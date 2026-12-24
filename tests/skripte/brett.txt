@@ -1,0 +1,18 @@
+neu
+farben
+zonen 1
+tag 5
+zeit 11
+geh -34.5
+warte 1
+bild q_b_strasse.png
+schirm 20
+warte 1
+bild q_b_brett.png
+klick 400 500
+warte .5
+bild q_b_brett2.png
+schirm 1
+warte 1
+bild q_b_hud.png
+melde

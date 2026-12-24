@@ -1,0 +1,598 @@
+# Kleine Szenen: Man sieht, was die Leute tun, wenn sie nicht mit dir reden. Jede läuft nur einmal.
+# @szene knoten ort von bis bedingung wer,wer      (Uhrzeit 7 bis 25, 25 = 1 Uhr nachts)
+#
+# Schalter, die hier gesetzt werden (sz_ = in einer Szene gesehen oder getan):
+# sz_hahn (man hat Frau Brzoska mit dem alten Hahn gesehen), sz_kessel (man ahnt, dass unter der Halle etwas ist), sz_wuttke_schlaf (er schläft nur neben Waschmaschinen),
+# sz_laken (Nilay und Tomek haben durch das Laken geredet)
+
+# ---------------------------------------------------------------- Hinterhof, abends und nachts
+@szene hof_buchstaben hof 18 21 brief_gelesen>=1&brzoska_brille==0&brzoska_fort==0&brzoska_weg==0&brzoska_zu==0 brzoska,juri
+@szene hof_guten_morgen hof 21 24 wuttke_schichtende==0&kennt_wuttke wuttke
+@szene hof_hund_als_brzoska hof 20 23 adomeit_liebe==1&adomeit_uhr==0 adomeit
+@szene hof_nagel hof 21 24 sandmann_wand==1&brzoska_fort==0&brzoska_weg==0&brzoska_zu==0 sandmann,brzoska
+@szene hof_leine hof 21 24.5 paar==0&nilay_elif==0&kennt_tomek&tomek_verraten==0 tomek
+@szene hof_bank hof 18 21 paar==1 nilay,tomek
+@szene hof_laken hof 18 22 paar==2&tomek_verraten==0 nilay,tomek
+@szene hof_schuhe hof 22 25 kiki_ertappt==1&kiki_verraten==0 kiki,adomeit
+@szene hof_skat hof 19 23 haus_durch==3&brzoska_brille==0&brzoska_weg==0 brzoska,wuttke
+@szene hof_eimer hof 22 25 dreh==1&kapitel>=2&kapitel<=5&versammlung_war==0 adomeit
+@szene hof_gruene_haende hof 18 21 dreh==2&kapitel>=2&kapitel<=5&versammlung_war==0 kiki,juri
+@szene hof_hahn hof 20 23 dreh==3&kapitel>=2&kapitel<=5&versammlung_war==0&brzoska_fort==0&brzoska_weg==0&brzoska_zu==0 brzoska
+@szene hof_kartoffeln hof 17 21 weg==1&brzoska_fort==0&brzoska_weg==0&brzoska_zu==0 brzoska,sandmann
+@szene hof_streit hof 18 22 weg==2&nilay_zu!=2&kiki_nie==0 nilay,kiki
+@szene hof_socken hof 21 24.5 weg==3 wuttke,kiki
+
+# ---------------------------------------------------------------- Hinterhof, abends und nachts
+== hof_buchstaben
+erzaehler: Juri malt mit Kreide ein A auf den Boden. Es ist so groß wie ein Fahrrad.
+juri: Und was ist das?
+brzoska: Ein A. Das würde ja sogar ein Blinder sehen.
+juri: Und das hier?
+brzoska/verlegen: Das ist... auch schön.
+erzaehler: Es ist ein B. Juri malt es einfach noch größer.
+* (still zusehen)
+    brzoska/froh: Ein B, wie Brzoska! Warum machst du die denn erst so klein?
+* (mit deiner Kreide helfen) [beide freuen sich]
+    ~ v.brzoska += 3
+    ~ v.juri += 3
+    erzaehler: Du malst das ganze Wort. Es geht vom Müll bis zur Haustür: "BRZOSKA."
+    brzoska: Mit s. Sehr gut.
+* Sie brauchen doch nur eine neue Brille. [ehrlich, sie wird sauer]
+    ~ v.brzoska -= 2
+    brzoska/wuetend: Ich brauch gar nichts. Der Junge braucht Übung.
+    juri: Ich kann das schon alles.
+-> ende
+
+== hof_guten_morgen
+erzaehler: Wuttke steht allein im Hof. Er redet mit der Mülltonne.
+wuttke: Guten Morgen.
+erzaehler: Er schüttelt den Kopf und versucht es noch einmal.
+wuttke: Guten Morgen, Kirsten.
+erzaehler: Er sagt immer nur "Guten Abend". Auch früh um acht.
+* Das klang schon ganz gut. [Wuttke freut sich]
+    ~ v.wuttke += 4
+    wuttke/verlegen: Guten Abend. Sie haben das nicht gehört.
+    wuttke: Ich habe seit dem letzten Abend im Werk keinen Morgen mehr gesagt.
+* (die Tonne antworten lassen) "Guten Morgen, Herr Wuttke."
+    ~ v.wuttke += 3
+    wuttke/staunen: Diese Tonne ist sehr höflich.
+* (leise weggehen)
+    erzaehler: Hinter dir hörst du ihn weiter üben. Beim zehnten Mal klingt es fast wach.
+-> ende
+
+== hof_hund_als_brzoska
+erzaehler: Der Hund sitzt auf einem Stuhl. Er hat ein Kopftuch um.
+adomeit/verlegen: Guten Abend, Frau Brzoska. Schönes Wetter, nicht wahr?
+erzaehler: Der Hund gähnt.
+adomeit: Nein, das war zu forsch. Noch einmal von vorn.
+* Fragen Sie sie nach der Suppe. [guter Rat, er freut sich]
+    ~ v.adomeit += 5
+    adomeit/staunen: Nach der Suppe. Darauf bin ich in all den Jahren nicht gekommen.
+* Frau Brzoska hat aber keine Ohren auf dem Kopf.
+    ~ v.adomeit += 2
+    adomeit/verlegen: Die Kollegin springt nur ein. Bitte sagen Sie es niemandem.
+* (still weitergehen)
+    adomeit: Guten Abend, Helga. Nein, um Gottes willen, Frau Brzoska.
+-> ende
+
+== hof_nagel
+erzaehler: Es klopft im Hof. Frau Sandmann übt Nägel einschlagen, an einem alten Brett.
+erzaehler: Alle Nägel sind krumm. Sie trägt weiße Hotelpantoffeln.
+brzoska: Nicht so vorsichtig! Der Nagel merkt, wenn Sie Angst haben!
+sandmann: Ich habe Brücken gebaut, Frau Brzoska.
+brzoska: Aber nicht selbst. Das hört man.
+* (ihr zeigen, wie man den Hammer hält) [Frau Sandmann freut sich]
+    ~ v.sandmann += 5
+    erzaehler: Der nächste Nagel geht gerade rein. Sie sieht ihn lange an.
+    sandmann/froh: Gerade. Den lasse ich im Brett, als Beweis.
+* Warum üben Sie das nachts?
+    ~ v.sandmann += 2
+    sandmann/verlegen: In meiner Wohnung ist nur Platz für einen Fehler. Den habe ich schon gemacht.
+* (zusehen)
+    erzaehler: Nach zwanzig Nägeln trifft sie. Frau Brzoska klatscht zweimal.
+-> ende
+
+== hof_leine
+erzaehler: Tomek repariert im Dunkeln die Wäscheleine vom Hof. Ganz ohne Lampe.
+{nilay_geheimnis==1} erzaehler: Nilay hat sich gestern über die Leine geärgert.
+{nilay_geheimnis!=1} erzaehler: Hier hängt sonst nur Nilay von der Wäscherei Wäsche auf.
+tomek/staunen: Oh.
+tomek/verlegen: Die war locker.
+* Ich verrate keinem, dass du es warst. [Tomek vertraut dir mehr]
+    ~ v.tomek += 4
+    tomek: Gut.
+* Sag Nilay doch, dass du es warst.
+    ~ v.tomek += 2
+    tomek: Dann muss ich reden.
+* (die Leine festhalten) [du hilfst ihm]
+    ! handgriff schrauben Schraub den Haken in die Wand
+    -> hof_leine_fest
+erzaehler: Am nächsten Tag hängen da zwölf Laken. Keins berührt den Boden.
+-> ende
+== hof_leine_fest
+wenn ergebnis==0 -> hof_leine_lose
+~ v.tomek += 6
+tomek/froh: Fest. Danke.
+erzaehler: Er hängt sich zur Probe dran. Die Leine hält sogar Tomek.
+-> ende
+== hof_leine_lose
+tomek: Lass. Ich mach das.
+-> ende
+
+== hof_bank
+erzaehler: Im Hof steht eine neue Bank. Sie war mal eine Tür, eine Klinke ist noch dran.
+nilay: Und dann war da ein Knopf im Sieb! Und das war meiner!
+tomek: Hm.
+nilay: Und dann hab ich ihn an deine Jacke genäht. Ist das schlimm?
+erzaehler: Tomek guckt an sich runter. Er hat einen rosa Knopf.
+tomek/froh: Nee.
+* Der steht dir gut. [beide freuen sich]
+    ~ v.tomek += 2
+    ~ v.nilay += 2
+    tomek: Weiß ich.
+* Darf ich mich dazusetzen?
+    ~ v.nilay += 2
+    nilay: Klar! Drück die Klinke, dann geht die Lehne zurück, also meistens.
+* (leise weitergehen)
+    erzaehler: Nilay redet weiter. Tomek hat die Augen zu und hört alles.
+-> ende
+
+== hof_laken
+erzaehler: Nilay hängt ein großes Laken auf. Tomek kommt mit seinem Eimer Wäsche.
+erzaehler: Jetzt steht jeder auf einer Seite vom Laken. Sie sehen sich nicht.
+nilay/traurig: Nimm die linke Leine. Die ist frei.
+tomek: Danke.
+nilay: Du wringst zu fest. Das hör ich.
+tomek/verlegen: Ist das schlimm?
+nilay: Nee. Also, für die Jacke schon.
+* (leise ein zweites Laken daneben hängen) [sie reden länger]
+    ~ sz_laken = 1
+    ~ v.nilay += 4
+    ~ v.tomek += 4
+    erzaehler: Sie reden noch zehn Minuten. So lange das Laken hängt, geht es gut.
+* Ihr könnt euch auch einfach angucken! [beide erschrecken]
+    ~ v.nilay -= 2
+    ~ v.tomek -= 2
+    erzaehler: Tomek nimmt den Eimer und geht. Nilay faltet ein nasses Laken zusammen.
+* (weitergehen)
+    erzaehler: Hinter dir ist es still. Dann sagt jemand leise: "Dreißig Grad reichen."
+-> ende
+
+== hof_schuhe
+erzaehler: Kiki schrubbt ihre Schuhe am Wasserhahn. Das Wasser wird grün.
+adomeit: Guten Abend. Das heißt, ich sehe hier niemanden.
+kiki: Das ist Moos.
+erzaehler: Herr Adomeit stellt eine kleine Flasche neben den Hahn. Dann geht er weiter.
+kiki/staunen: Farblöser. Der hat das extra für mich gekauft.
+* Der weiß wohl schon lange Bescheid.
+    ~ v.kiki += 2
+    kiki: Und verrät nichts. Der ist ja gefährlich nett.
+* (ihr die Bürste halten) [Kiki freut sich]
+    ~ v.kiki += 4
+    kiki: Links ist noch Moos. Sag nichts.
+* Bei welcher Mauer kommt denn die Streife nicht vorbei?
+    ~ v.kiki += 1
+    kiki: Bei keiner. Aber sie braucht immer elf Minuten bis zur nächsten Runde.
+-> ende
+
+== hof_skat
+erzaehler: Frau Brzoska und Wuttke spielen Skat auf einer Kiste. Sie hält die Karten falsch herum.
+erzaehler: Wuttke kann alles sehen. Er spielt trotzdem schlecht.
+brzoska/froh: Schon wieder gewonnen! Sie lernen das nie, Dennis.
+wuttke: Ich bitte um Nachsicht.
+* (nichts verraten) [Wuttke ist dir dankbar]
+    ~ v.wuttke += 4
+    erzaehler: Wuttke sieht dich an. Er hebt ganz leicht einen Finger an den Mund.
+* Frau Brzoska, die Karten sind falsch herum. [ehrlich, peinlich für beide]
+    ~ v.brzoska -= 2
+    ~ v.wuttke -= 3
+    brzoska: Das ist Absicht. So spielt man das bei uns im Haus.
+* Darf ich mitspielen?
+    ~ v.brzoska += 3
+    erzaehler: Du verlierst auch. Das ist schwer, wenn man alle Karten sieht.
+-> ende
+
+== hof_eimer
+erzaehler: Herr Adomeit trägt einen Eimer heißes Wasser durch den Hof. Es dampft.
+adomeit/staunen: Oh! Das ist nur für die Kollegin, sie badet.
+erzaehler: Der Hund sitzt daneben. Er ist ganz trocken und sieht beleidigt aus.
+~ sz_kessel = 1
+* Jede Nacht? Mit heißem Wasser?
+    adomeit/verlegen: Unter der Halle ist etwas, das nicht frieren darf. Das heißt: Rohre.
+* Soll ich tragen helfen? [er freut sich, sagt aber nichts]
+    ~ v.adomeit += 4
+    adomeit: Bis zum Tor, sehr gern. Ab da ist es dienstlich.
+* (dem Hund den Kopf kraulen)
+    ~ v.adomeit += 2
+    erzaehler: Das untere Ohr geht hoch. Er riecht nach Hund und kein bisschen nach Seife.
+-> ende
+
+== hof_gruene_haende
+erzaehler: Juri wäscht sich die Hände. Kiki steht daneben und passt auf.
+juri: Geht nicht ab. Mein Schuh ist auch noch ganz rot.
+kiki: Wenn deine Mama fragt, was sagst du?
+juri: Dass ich einen Frosch gestreichelt hab. Einen, der abfärbt.
+~ sz_kessel = 1
+* Wo gibt es denn so einen Frosch?
+    juri: Unter der roten Ha...
+    kiki/wuetend: Im Zoo! Er war im Zoo!
+* Mit Öl geht es ab. [du hilfst ihnen]
+    ~ v.kiki += 3
+    ~ v.juri += 3
+    kiki/staunen: Echt? Du stehst bei zwei mehr.
+* Ich hab nichts gesehen.
+    ~ v.kiki += 4
+    kiki: Gute Antwort. Juri, so macht man das.
+-> ende
+
+== hof_hahn
+erzaehler: Frau Brzoska sitzt im Hof und putzt etwas Schweres.
+! ding wasserhahn
+erzaehler: Es ist ein alter Griff von einem großen Hahn. Aus dem Farbwerk.
+! ding weg
+~ sz_hahn = 1
+brzoska/verlegen: Den hab ich mal mitgenommen. Damit ihn keiner aufdreht.
+* Welcher Hahn war das denn?
+    ~ v.brzoska += 1
+    brzoska: Der ganz unten. Fragen Sie nicht weiter, sonst wird die Suppe kalt.
+* Was wäre passiert, wenn er offen geblieben wäre?
+    ~ v.brzoska += 2
+    brzoska/traurig: Dann wäre alles in den Kanal gelaufen. Mehr sag ich nicht.
+* (dich dazusetzen und mitputzen) [sie vertraut dir mehr]
+    ~ v.brzoska += 5
+    erzaehler: Ihr putzt, bis er glänzt. Dann wickelt sie ihn in ein Küchentuch.
+    brzoska: So. Und Sie haben nichts gesehen, ich sag das nur.
+-> ende
+
+== hof_kartoffeln
+erzaehler: Frau Brzoska und Frau Sandmann schälen Kartoffeln. Für alle, die in der Halle helfen.
+brzoska: Was machen Sie denn da? Das sind ja Würfel!
+sandmann: So lassen sie sich besser stapeln.
+brzoska: Kartoffeln stapelt man nicht. Die isst man.
+* (mitschälen) [beide freuen sich]
+    ~ v.brzoska += 3
+    ~ v.sandmann += 3
+    erzaehler: Deine Kartoffeln sind rund. Frau Sandmann nimmt eine und misst sie heimlich nach.
+* Helfen Sie jetzt etwa uns, Frau Sandmann?
+    ~ v.sandmann += 2
+    sandmann: Nein. Ich helfe der Kartoffel.
+* (weitergehen)
+    brzoska: Lassen Sie mal, Frau Doktor. Würfel kochen auch.
+-> ende
+
+== hof_streit
+erzaehler: Nilay und Kiki streiten im Hof. Es geht um dich.
+kiki/wuetend: Verkauft hat sich da wer! Für eine Heizung und eine Samtjacke!
+nilay: Der Kessel bleibt doch heil! Und ehrlich, Kiki, eine Heizung ist super.
+kiki: Hinter Glas! Da kann man auch Fische reintun!
+erzaehler: Jetzt sehen sie dich.
+* Ihr habt beide recht. [beide sind überrascht]
+    ~ v.nilay += 2
+    ~ v.kiki += 3
+    kiki/skeptisch: Das ist die schlimmste Antwort. Jetzt kann ich nicht mal weiterschreien.
+* Ich brauch das Geld, Kiki. [ehrlich]
+    ~ v.kiki += 1
+    kiki: Ja. Das ist wenigstens ein Grund und keine Ausrede.
+* Ohne mich wäre alles abgerissen worden. [Kiki wird sauer]
+    ~ v.kiki -= 4
+    kiki: Hörst du dich gerade selber?
+-> ende
+
+== hof_socken
+erzaehler: Wuttke übt mit Kiki, wie man leise geht. Beide tragen nur Socken.
+wuttke: Erst die Ferse, dann die Zehen. Der Farbeimer bleibt immer links.
+kiki: Onkel, ich mach das seit zwei Jahren. Du trittst in jede Pfütze.
+erzaehler: Es macht platsch. Wuttke bleibt stehen.
+wuttke/verlegen: Ich vermerke: eine Pfütze.
+* (die Schuhe ausziehen und mitgehen) [beide freuen sich]
+    ~ v.wuttke += 3
+    ~ v.kiki += 3
+    erzaehler: Ihr geht dreimal um die Mülltonnen. Beim dritten Mal hört man fast nichts.
+* Warum helfen Sie eigentlich mit, Herr Wuttke?
+    ~ v.wuttke += 2
+    wuttke: Ich war immer nachts hier. Ich habe nur nie etwas hinterlassen.
+* (weiterschleichen)
+    kiki/froh: Siehst du, Onkel? So geht leise.
+-> ende
+
+# ---------------------------------------------------------------- Straße, morgens und tagsüber
+@szene morgen_telefon -12 7 8.5 juri_mutter==0 juri
+@szene morgen_teller -26 7 9.5 brzoska_fort==0&brzoska_weg==0&brzoska_zu==0&kennt_juri brzoska,juri
+@szene runde_fuenf -24 11 15 runde>=1&brzoska_fort==0&brzoska_weg==0&brzoska_zu==0 brzoska,nilay
+@szene runde_juri 9 7 17 runde>=1&dreh>=2 juri
+@szene kanal_preis 66 9 13 kiki_wand==1&kiki_nie==0 sandmann,kiki
+
+== morgen_telefon
+erzaehler: Juri steht allein an der Haltestelle. Er redet mit ganz tiefer Stimme in seine Hand.
+juri: Guten Tag. Hier ist die Mutter von Juri, und der ist heute krank.
+erzaehler: Er hustet. Dann probiert er es noch tiefer.
+juri/staunen: Hast du das gehört?
+* Warum willst du nicht in die Schule?
+    ~ v.juri += 2
+    juri: Mama hat heute frei. Sie schläft, und ich will da sein, wenn sie aufwacht.
+* Mütter reden meistens etwas höher.
+    ~ v.juri += 3
+    juri: Meine ist morgens immer so müde. Da klingt sie genau so.
+* Geh hin. Nach der Schule ist sie auch noch da. [er geht zur Schule]
+    ~ v.juri += 2
+    juri: Stimmt. Dann ist sie auch wach.
+erzaehler: Er nimmt den Ranzen. In der Seitentasche steckt ein Frühstück für zwei.
+-> ende
+
+== morgen_teller
+erzaehler: Vor Frau Brzoskas Tür steht ein sauberer Teller. Juri stellt etwas darauf.
+brzoska: Wer ist denn da? Ich seh Sie genau!
+juri/verlegen: Keiner! Also, ich, mit einer Birne.
+brzoska: Ich hab doch gesagt, du musst nichts zurückgeben.
+juri: Das ist nicht zurück. Das ist nur auch.
+* (selbst etwas dazulegen: ein Stück weißen Kalk)
+    ~ v.brzoska += 3
+    brzoska: Was ist das, Zucker? Na, hübsch sieht es aus.
+* Isst du wirklich jeden Abend hier?
+    ~ v.juri += 2
+    juri: Nur wenn Mama arbeitet. Also jeden Abend.
+* (weitergehen)
+    erzaehler: Hinter dir hörst du ein Messer. Sie teilt die Birne in drei Stücke.
+-> ende
+
+== runde_fuenf
+erzaehler: Frau Brzoska hat einen Teller zu viel aufs Fensterbrett gestellt.
+nilay: Das sind fünf! Du kochst doch immer für vier!
+brzoska/staunen: Ich weiß. Der fünfte Teller stand einfach da.
+nilay: Für wen denn?
+erzaehler: Beide drehen sich um. Da stehst du.
+* Der ist dann wohl für mich. [macht satt, sie freut sich]
+    ~ v.brzoska += 4
+    ! essen
+    brzoska: Komisch. Ich hätte schwören können, Sie mögen keine Möhren.
+    erzaehler: Das stimmt. Aber du hast es ihr nie erzählt.
+* Haben wir uns schon mal gesehen?
+    ~ v.brzoska += 2
+    ~ v.nilay += 1
+    nilay: Nee. Also, ich hätte mir deine Nummer gemerkt.
+    brzoska: Setzen Sie sich trotzdem. Sie wissen ja, wo der Löffel liegt.
+-> ende
+
+== runde_juri
+erzaehler: Juri bleibt vor dir stehen und guckt sehr genau.
+juri/skeptisch: Ich hab von dir geträumt. Da hast du hier auch gewohnt.
+ich: Und was hab ich da gemacht?
+juri: Dasselbe. Aber andere Bilder.
+* War es ein schöner Traum?
+    ~ v.juri += 3
+    juri: Ja. Am Ende war alles bunt, und dann hat Mama mich geweckt.
+* Dann mach ich diesmal etwas anders.
+    ~ v.juri += 2
+    juri: Gut. Zweimal dasselbe gilt nicht.
+-> ende
+
+== kanal_preis
+erzaehler: Frau Sandmann steht vor der bemalten Mauer am Kanal. Kiki sitzt auf dem Geländer.
+sandmann: Wissen Sie, was diese Mauer wert ist?
+kiki/skeptisch: Mit Bild oder ohne?
+sandmann: Ohne Bild: nichts. Mit Bild: Ich rechne noch.
+kiki: Und wenn man sie abreißt?
+sandmann/verlegen: Dann müsste ich vierzehn Leuten dabei in die Augen sehen.
+* Dann reißen Sie sie nicht ab.
+    ~ v.sandmann += 2
+    ~ v.kiki += 3
+    sandmann: Das wäre die einfachste Lösung. Deshalb traue ich ihr nicht.
+* Fragen Sie doch, wer es gemalt hat. [Kiki erschrickt]
+    ~ v.kiki -= 2
+    ~ v.sandmann += 1
+    sandmann: Das sehe ich an den Schuhen. Ich frage nur nicht.
+* (weitergehen)
+    kiki: Die Beine sind übrigens nicht zu kurz. Das ist Perspektive.
+-> ende
+
+# ---------------------------------------------------------------- Regen
+@szene regen_schirm 23 8 17 regen==1&kennt_adomeit adomeit,sandmann
+@szene regen_klemmbrett 66 17 24 regen==1&kiki_verraten==0&kennt_wuttke wuttke
+@szene regen_klinken 43 9 17 regen==1&tomek_verraten==0&paar!=2&nilay_elif==0 tomek,nilay
+
+== regen_schirm
+erzaehler: Es regnet stark. Herr Adomeit hält einen Schirm nur über den Hund.
+sandmann: Warum stehen Sie selbst nicht unter dem Schirm?
+adomeit: Er ist zu klein für zwei. Und sie hat kürzere Beine.
+erzaehler: Frau Sandmann überlegt. Dann hält sie ihren Schirm über Herrn Adomeit.
+adomeit/staunen: Aber jetzt werden Sie nass, Frau Doktor.
+sandmann: Ja. Das sehe ich.
+* (deinen Mantel über Frau Sandmann halten) [sie freut sich]
+    ~ v.sandmann += 5
+    ~ v.adomeit += 2
+    erzaehler: Jetzt ist nur noch einer nass, und das bist du.
+* Gehen Sie doch alle ins Pförtnerhaus!
+    ~ v.adomeit += 2
+    adomeit: Frau Doktor ist noch nicht eingetragen. Das heißt, heute mache ich eine Ausnahme.
+* (weiterlaufen, du wirst auch nass)
+    erzaehler: Du drehst dich noch mal um. Sie stehen immer noch so da.
+-> ende
+
+== regen_klemmbrett
+erzaehler: Wuttke steht im Regen am Kanal. Er hält sein Klemmbrett über das Geländer.
+erzaehler: Darunter ist ein kleines Bild aus Kreide. Es ist noch trocken.
+wuttke/verlegen: Guten Abend. Ich prüfe hier nur das Geländer.
+* Wissen Sie, wer das gemalt hat?
+    ~ v.wuttke += 2
+    wuttke: Nein. Und es wäre mir lieb, wenn das so bliebe.
+* Ihr Schichtplan wird nass.
+    ~ v.wuttke += 3
+    wuttke: Der Plan ist alt. Das Bild ist von heute.
+* (deinen Karton über das Bild legen) [Wuttke ist dir dankbar]
+    ~ v.wuttke += 5
+    ~ v.kiki += 2
+    wuttke/froh: Danke. Mein Arm ist schon eingeschlafen, und der Rest schläft ja nie.
+-> ende
+
+== regen_klinken
+erzaehler: Es fängt an zu regnen. Tomek rennt am Zaun entlang und deckt die Klinken zu.
+nilay: Tomek, die sind aus Messing! Die rosten doch gar nicht!
+tomek: Aber die frieren.
+erzaehler: Nilay sagt nichts. Dann holt sie einen Korb warme Handtücher.
+nilay/verlegen: Hier. Frisch aus der Neun.
+* (mit abdecken) [beide freuen sich]
+    ~ v.tomek += 4
+    ~ v.nilay += 3
+    erzaehler: Ihr schafft hundert Klinken. Danach seid ihr nass und die Klinken warm.
+* Türklinken können nicht frieren. [Tomek ist gekränkt]
+    ~ v.tomek -= 3
+    tomek: Hast du mal eine angefasst? Im Januar?
+* (dich unterstellen und zusehen)
+    erzaehler: Die beiden laufen im Regen hin und her. Keiner sagt, dass es Spaß macht.
+-> ende
+
+# ---------------------------------------------------------------- In den Häusern
+@szene wasch_schlaf waschraum 21 24.5 wuttke_schichtende==0&nilay_zu!=2&kennt_nilay nilay,wuttke
+@szene wasch_kittel waschraum 14 18 brzoska_fort==0&brzoska_weg==0&brzoska_zu==0&nilay_zu!=2 brzoska,nilay
+@szene wasch_schilder waschraum 17 22 paar==1&nilay_bleibt>=2 tomek,nilay
+@szene werkstatt_messen werkstatt 13 17 tomek_verraten==0&kennt_juri juri,tomek
+@szene pforte_grund pforte 17 21 kapitel>=3&weg==0&adomeit_verraten==0 adomeit,sandmann
+@szene halle9_brote halle9 17 21 kiki_verraten==0&kennt_kiki wuttke,kiki
+@szene werkstatt_fenster werkstatt 10 16 weg==1&tomek_verraten==0 tomek,adomeit
+@szene pforte_danach pforte 18 22 abend_fertig==1 adomeit,juri
+
+== wasch_schlaf
+erzaehler: Alle zwölf Maschinen laufen. Auf der Bank sitzt Wuttke und schläft.
+nilay: Psst! Der kommt jede Nacht für zehn Minuten.
+nilay: Zu Hause ist es ihm zu leise. Hier brummt es wie früher im Werk.
+~ sz_wuttke_schlaf = 1
+~ wuttke_schlaf_tipp = 1
+erzaehler: Maschine 4 wird fertig. Wuttke zuckt.
+* (schnell die nächste Maschine anstellen) [Nilay freut sich]
+    ~ v.nilay += 4
+    ~ v.wuttke += 3
+    erzaehler: Es brummt wieder. Wuttke schläft weiter und hält sein Klemmbrett im Arm.
+* Er kassiert euch ab, und du lässt ihn hier schlafen?
+    ~ v.nilay += 1
+    nilay: Ja, ich weiß. Aber guck ihn dir doch an.
+* (leise rausgehen)
+    nilay: Tür langsam zu. Die quietscht, also die Tür, nicht er.
+-> ende
+
+== wasch_kittel
+erzaehler: Frau Brzoska stellt einen Topf auf die Maschine. Nilay will ihn nicht nehmen.
+nilay: Der Kittel kostet nichts! Das war eine halbe Ladung!
+brzoska: Und das ist ein halber Topf. Also sind wir quitt.
+nilay: Der ist doch ganz voll!
+brzoska/verlegen: Dann haben Sie eben einen Kittel gut.
+* Ich nehm den Topf sonst. [macht satt]
+    ~ v.nilay += 1
+    ! essen
+    erzaehler: Sofort hat jede von beiden einen Löffel in der Hand. Es bleibt genug für dich.
+* Streitet ihr jede Woche so?
+    ~ v.brzoska += 2
+    ~ v.nilay += 2
+    nilay/froh: Seit Mai. Es steht unentschieden.
+* (weitergehen)
+    erzaehler: Später wäscht Nilay den Topf. Sie legt zwei warme Handtücher hinein.
+-> ende
+
+== wasch_schilder
+erzaehler: Tomek hängt an jede Waschmaschine ein Schild mit Draht. So wie bei seinen Klinken.
+tomek: Neun wird heiß. Nicht hauen.
+nilay/froh: Doch, hauen, aber nett! Schreib: "Nett hauen."
+erzaehler: Er schreibt es wirklich. Er lernt alles für die Tage, an denen Nilay am Theater ist.
+* Schaffst du das allein, Tomek?
+    ~ v.tomek += 3
+    tomek: Nee. Aber die Vier hilft mir.
+* (auch ein Schild malen) [beide freuen sich]
+    ~ v.tomek += 3
+    ~ v.nilay += 3
+    erzaehler: Du malst eins für die Tür: "Heute redet hier Tomek. Bitte Geduld."
+-> ende
+
+== werkstatt_messen
+erzaehler: Juri steht auf einer Kiste. Er malt einen Strich über Tomeks Kopf an die Tür.
+juri: Zwei Meter vier! Wieder nicht gewachsen!
+tomek: Hm. Schade.
+juri: Jetzt ich. Und nicht schummeln.
+erzaehler: Tomek schiebt ihm heimlich ein dünnes Brett unter die Schuhe.
+tomek: Zwei Zentimeter mehr.
+* (nichts sagen) [Tomek ist dir dankbar]
+    ~ v.tomek += 3
+    juri/froh: Das sind die Möhren! Das muss ich Frau Brzoska sagen!
+* Messt mich auch mal!
+    ~ v.juri += 3
+    erzaehler: Jetzt sind da drei Striche an der Tür. Juri schreibt an deinen: "Mantel."
+* Juri, guck mal unter deine Schuhe. [ehrlich, Juri ist enttäuscht]
+    ~ v.juri -= 1
+    ~ v.tomek -= 2
+    juri: Das weiß ich doch. Aber er freut sich immer so.
+-> ende
+
+== pforte_grund
+erzaehler: Frau Sandmann will sich ins Besucherbuch eintragen. Der Stift bleibt in der Luft.
+adomeit: Hier bitte der Grund des Besuchs. Ohne Grund darf ich Sie nicht hineinlassen.
+sandmann: Mir gehört das Gebäude.
+adomeit: Das ist kein Grund, Frau Doktor. Das ist nur ein Vertrag.
+sandmann/muede: Ich sitze seit zehn Minuten hier. Mir fällt nichts ein.
+* Schreiben Sie: "Nachsehen, was da ist." [beide freuen sich]
+    ~ v.sandmann += 4
+    ~ v.adomeit += 3
+    sandmann: Das stimmt sogar. Früher habe ich das immer zuerst getan.
+    adomeit/froh: Genehmigt. Aber nur bis zur ersten Tür.
+* Was ist denn hinter der letzten Tür, Herr Adomeit?
+    ~ v.adomeit -= 1
+    ~ sz_kessel = 1
+    adomeit/verlegen: Nur eine Treppe. Das heißt, bitte gehen Sie nicht hinunter.
+* (dich selbst eintragen) Grund: "Warm hier."
+    ~ v.adomeit += 3
+    adomeit: Sehen Sie, Frau Doktor? So einfach ist das.
+-> ende
+
+== halle9_brote
+erzaehler: Wuttke schmiert fünfzehn Brote. Auf jedes legt er einen Zettel mit Namen.
+erzaehler: Auf einem steht "Kirsten". Da hat er die Rinde abgeschnitten.
+kiki: Ich bin keine fünf mehr, Onkel.
+wuttke: Das ist vermerkt.
+erzaehler: Er geht zur Tür. Kiki nimmt das Brot und isst es sofort.
+kiki/verlegen: Was guckst du? Ist gut ohne Rinde.
+* Sag ihm doch mal Danke. [Kiki denkt darüber nach]
+    ~ v.kiki += 1
+    ~ v.wuttke += 2
+    kiki: Mach ich. Nächstes Jahr, schriftlich.
+* Kann ich die Rinde haben? [macht satt]
+    ~ v.kiki += 3
+    ! essen
+    kiki/froh: Zwei Punkte. Fürs Trauen.
+* Ich hab nichts gesehen.
+    ~ v.kiki += 2
+    kiki: Du siehst ganz schön oft nichts. Das mag ich.
+-> ende
+
+== werkstatt_fenster
+erzaehler: Tomek baut Fenster für Halle Rot. Jede Scheibe kommt aus einem anderen Haus.
+adomeit: Diese hier hat einen Aufkleber. Ein Pferd.
+tomek: Kinderzimmer. Bleibt dran.
+adomeit: Auf dem Plan sind keine Pferde vorgesehen. Das heißt, noch nicht.
+* (eine Scheibe sauber machen) [du hilfst mit]
+    ! handgriff wischen Wisch die alte Scheibe sauber
+    -> werkstatt_scheibe
+* Warum nehmt ihr kein neues Glas?
+    ~ v.tomek += 2
+    tomek: Da hat noch keiner rausgeguckt.
+-> ende
+== werkstatt_scheibe
+wenn ergebnis==0 -> werkstatt_scheibe_nicht
+~ v.tomek += 4
+~ v.adomeit += 3
+erzaehler: Unter dem Dreck ist die Scheibe leicht grün. Tomek hält sie gegen das Licht.
+tomek/froh: Die kommt nach vorne.
+-> ende
+== werkstatt_scheibe_nicht
+tomek: Lass ruhig. Der Dreck hält auch warm.
+-> ende
+
+== pforte_danach
+erzaehler: Juri und Herr Adomeit sitzen über dem Besucherbuch. Es ist voll, bis zur letzten Zeile.
+juri: Und was machst du jetzt? Jetzt passt keiner mehr rein.
+adomeit: Ich habe ein neues bestellt. Zum ersten Mal in meiner Dienstzeit.
+juri: Darf ich als Erster?
+adomeit/froh: Die Kollegin war schneller. Aber Seite eins hat noch Platz neben der Pfote.
+* (dich auch eintragen) Grund: "Wohne hier." [Herr Adomeit freut sich]
+    ~ v.adomeit += 5
+    ~ v.juri += 2
+    adomeit: Dann sind Sie ja gar kein Besuch.
+* (die alten Einträge lesen)
+    erzaehler: Ganz vorn steht dein erster Tag: "Jemand mit Mantel. Bleibt vielleicht."
+-> ende

@@ -1,0 +1,40 @@
+neu
+tag 5
+zeit 14
+geld 20000
+raum laden
+warte 1.6
+bild q_k_laden.png
+geh 525.2
+schirm 9
+warte .5
+klick 1220 372
+warte 1
+klick 1220 638
+warte 30
+bild q_k_1.png
+klick 1220 422
+warte 1
+klick 1406 832
+klick 1220 688
+warte 1
+klick 1570 832
+warte 30
+bild q_k_2.png
+klick 1200 916
+warte 1.5
+bild q_k_3.png
+klick 960 540
+warte 1
+klick 1220 588
+warte 1
+klick 1324 832
+warte 30
+bild q_k_4.png
+klick 1620 916
+warte 1
+bild q_k_5.png
+klick 80 1000
+warte 1.5
+bild q_k_6.png
+melde

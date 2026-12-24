@@ -1,0 +1,62 @@
+neu
+mal 0
+mal 1
+mal 2
+setze kennt_nilay 1
+setze kennt_tomek 1
+setze kennt_brzoska 1
+setze kennt_kiki 1
+setze kennt_wuttke 1
+setze v.nilay 45
+setze v.tomek 65
+setze v.brzoska 20
+setze v.wuttke -30
+setze nilay_geheimnis 1
+setze tomek_schulden 1
+setze auftrag_nilay 1
+verkaufe tomek 1 650
+zeit 12
+geh -44
+warte 0.4
+auslegen
+warte 0.6
+bild s_decke.png
+schirm 11
+warte 0.5
+bild s_faeden.png
+seite 0 2
+warte 0.2
+bild s_faeden_detail.png
+seite 1 0
+warte 0.2
+bild s_mappe.png
+seite 2 0
+warte 0.2
+bild s_zettel.png
+taste ESC
+geh 12
+warte 0.4
+geld 2500
+schirm 8
+warte 0.6
+bild s_automat.png
+taste ESC
+schirm 9
+warte 0.8
+maus 1300 430
+warte 0.3
+bild s_kleidung.png
+wagen 2
+taste ESC
+geh 47
+warte 0.6
+bild s_wagen.png
+schirm 10
+warte 0.5
+bild s_wagenmenue.png
+schirm 12
+warte 0.4
+bild s_pause.png
+schirm 13
+warte 0.4
+bild s_optionen.png

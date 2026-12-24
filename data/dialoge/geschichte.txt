@@ -1,0 +1,955 @@
+# Die Hauptgeschichte. Kurze Sätze, erst sagen, was los ist.
+#
+# Schalter, die hier gesetzt werden:
+# herkunft (1 Ladenschilder gemalt, 2 Wohnungen weiß gestrichen, 3 Büro), versprechen (1 ein Bild, vor dem jemand stehen bleibt, 2 eine eigene Tür, 3 ein Bild für die Schwester)
+# da_brzoska, da_tomek, da_nilay (1 ist heute Abend dabei), versammlung_war (1 man hat die Versammlung schon gehört)
+# halle_fertig (1 Halle Rot ist aufgeräumt; die 300 Euro nimmt vorher das Spiel)
+# kessel_rest (Weg 3: 1 ein Eimer bleibt übrig, 2 alles auf die Wände), galerie_wand (Weg 2: 1 weiß, 2 rot gelassen), galerie_name (Weg 2: 1 dein Name, 2 die Namen aus dem Werk)
+# abend_paar (1 Nilay und Tomek reden wieder), abend_rede (1 Danke, 2 die Wahrheit über den Anfang, 3 nichts gesagt), ende_glas (1 das Glas ging auf)
+@extern einleitung kapitel_1 kapitel_2 kapitel_3 kapitel_4 kapitel_5 kapitel_6 kapitel_7 versammlung halle_auf wand_1 wand_2 wand_3
+@extern galerie_1 galerie_2 ausstellung ende_1 ende_2 ende_3 atelier_gemietet atelier_fertig einleitung_neu
+
+# ================================================================ Einleitung
+== einleitung
+wenn runde>=1 -> einleitung_neu
+! blick 20
+erzaehler: Das ist Unterwerk. Und das hier war das Farbwerk.
+erzaehler: Hier wurde Farbe gemacht. Für das ganze Land.
+erzaehler: Aus den Schornsteinen kam bunter Dampf. Er legte sich auf alle Häuser.
+! blick -25
+erzaehler: Dieses Haus war rot. Keiner musste es je streichen.
+! blick -5
+erzaehler: Die Wäscherei war blau. Die weißen Hemden leider auch.
+! blick 46
+erzaehler: Hier hinten war alles gelb. Sogar die Tauben.
+! blick 20
+erzaehler: Dann kam eines Abends ein Brief. Das Werk ging aus.
+erzaehler: Vierhundert Leute gingen nach Hause. Es kam kein Dampf mehr.
+! blick 66
+erzaehler: Und dann hat es geregnet. Die Farbe lief von den Häusern in den Kanal.
+erzaehler: Seitdem ist Unterwerk grau. Die Leute haben sich daran gewöhnt.
+-> einl_spur
+
+== einl_spur
+! blick 23
+{dreh<=1} erzaehler: Nur im Pförtnerhaus brennt noch Licht. Jede Nacht, bis es hell wird.
+{dreh==2} erzaehler: Nur eins ist seltsam: Hier sind bunte Schuhabdrücke. Große und kleine.
+{dreh>=3} erzaehler: Nur eine alte Frau bleibt oft am Tor stehen. Dann geht sie schnell weiter.
+! blick -50
+erzaehler: Heute Nacht hält ein Güterzug auf der Brücke. Du steigst ab.
+erzaehler: Du hast einen alten Mantel, ein Stück Kohle und ein Stück Kalk. Sonst nichts.
+erzaehler: Früher hattest du eine Arbeit. Was hast du gemacht?
+-> einl_wer
+
+== einl_wer
+* Ich hab Schilder für Läden gemalt.
+    ~ herkunft = 1
+    erzaehler: Dann kamen Aufkleber. Die waren billiger als du.
+* Ich hab leere Wohnungen weiß gestrichen.
+    ~ herkunft = 2
+    erzaehler: Immer wenn jemand auszog. Danach sah man nichts mehr von den Leuten.
+* Ich saß in einem Büro.
+    ~ herkunft = 3
+    erzaehler: Beim Telefonieren hast du kleine Hunde gemalt. Das war der beste Teil vom Tag.
+erzaehler: Das ist vorbei. Und warum steigst du gerade hier aus?
+-> einl_warum
+
+== einl_warum
+* Ich will ein Bild malen, vor dem jemand stehen bleibt.
+    ~ versprechen = 1
+    erzaehler: Nur eins. Und nur einer müsste stehen bleiben.
+* Ich will wieder eine eigene Tür haben.
+    ~ versprechen = 2
+    erzaehler: Eine, die man zumachen kann. Und auf, wenn einer klopft.
+* Ich hab meiner Schwester ein Bild versprochen.
+    ~ versprechen = 3
+    erzaehler: Das ist Jahre her. Sie hat dir damals die Farben gekauft.
+-> einl_tonne
+
+== einl_tonne
+erzaehler: Unter der Brücke brennt eine Tonne. Keiner sitzt davor.
+ich/muede: Dann sitz ich da.
+! blick zurueck
+-> ende
+
+# ---------------------------------------------------------------- Zweites Spiel: man kommt von der anderen Seite, und die Leute sehen einen zuerst
+== einleitung_neu
+! blick 86
+erzaehler: Diesmal kommst du zu Fuß. Über die Brücke, von der anderen Seite.
+erzaehler: Es ist Abend. Du siehst noch keinen, aber alle sehen dich.
+! blick 66
+kiki/skeptisch: Da kommt wer. Großer Mantel, kein Koffer.
+wuttke: Guten Abend. Ich vermerke: eine Person, kein Gepäck.
+! blick 46
+tomek: Hm.
+erzaehler: Das war Tomek. Er hat dich gerade begrüßt.
+! blick 23
+adomeit: Das Farbwerk ist geschlossen. Das heißt, gehen Sie ruhig weiter.
+{dreh<=1} erzaehler: Er stellt sich schnell vor einen Eimer. Der Eimer dampft.
+{dreh==2} erzaehler: Hinter ihm klettern zwei Leute über den Zaun. Einer ist sehr klein.
+{dreh>=3} erzaehler: Neben ihm steht eine alte Frau. Sie sieht dich und geht schnell weg.
+! blick -5
+nilay: Den Mantel kenn ich! Also nicht dich, nur den Mantel.
+! blick -25
+juri: Da ist jemand Neues. Darf ich fragen, wie lange?
+-> einl_neu_tonne
+
+== einl_neu_tonne
+! blick -50
+erzaehler: Früher hat das Farbwerk hier alles bunt gemacht. Jetzt ist es zu, und alles ist grau.
+erzaehler: Unter der Brücke brennt eine Tonne. Hier bleibst du.
+erzaehler: In der Manteltasche findest du etwas von früher.
+* Einen kleinen Pinsel für Schilder.
+    ~ herkunft = 1
+    erzaehler: Du hast Namen über Läden gemalt. Die Läden sind jetzt zu.
+* Einen Spachtel mit weißer Farbe dran.
+    ~ herkunft = 2
+    erzaehler: Du hast leere Wohnungen weiß gestrichen. Viele, und immer allein.
+* Einen Kugelschreiber von einer Firma.
+    ~ herkunft = 3
+    erzaehler: Du saßt in einem Büro. Der Kugelschreiber geht noch, die Firma nicht.
+erzaehler: In der anderen Tasche ist ein Zettel. Darauf steht, was du hier willst.
+-> einl_neu_zettel
+
+== einl_neu_zettel
+* "Einer soll stehen bleiben." Vor einem Bild von mir.
+    ~ versprechen = 1
+* "Eine Tür." Eine eigene.
+    ~ versprechen = 2
+* "Das Bild für meine Schwester." Es ist längst fällig.
+    ~ versprechen = 3
+ich: Gut. Morgen fang ich an.
+! blick zurueck
+-> ende
+
+# ================================================================ Kapitel
+== kapitel_1
+! thema Kohle und Kalk
+ich: Kohle, Kalk und Karton. Damit kann man anfangen.
+erzaehler: Mal ein Bild und verkauf es auf der Straße. Und iss heute etwas.
+-> ende
+
+== kapitel_2
+! thema Neun Klingeln
+erzaehler: Jemand hat Geld für ein Bild von dir bezahlt. Echtes Geld!
+erzaehler: Aber du kennst hier noch kaum jemanden. Am Mietshaus sind neun Klingeln.
+erzaehler: Rede mit vier Leuten. Und hilf einem von ihnen mit den Händen.
+{brzoska_weg!=1} erzaehler: Besuch auch Frau Brzoska in ihrer Küche. Sie hat einen Brief bekommen.
+-> ende
+
+== kapitel_3
+! thema Vier Räder
+erzaehler: Die ersten Leute grüßen dich. Aber du verkaufst immer noch vom Boden.
+{wagen!=1} erzaehler: Auf Tomeks Hof steht ein alter Wagen. Er kostet 180 Euro.
+{wagen!=1} erzaehler: Kauf ihn. Dann verkauf drei Bilder am Wagen.
+{wagen==1} erzaehler: Zum Glück hast du jetzt den Wagen. Verkauf dort drei Bilder.
+-> ende
+
+== kapitel_4
+! thema Eigene Wände
+erzaehler: Du hast jetzt einen Laden auf Rädern. Aber du schläfst noch draußen.
+{atelier!=1} erzaehler: Neben deiner Tonne ist ein Tor. Bogen 18 ist frei, für 250 Euro.
+{atelier!=1 & versprechen==2} ich/staunen: Eine eigene Tür! Deshalb bin ich hier.
+erzaehler: Du brauchst zwei Sachen für dein Atelier. Und misch dir eine eigene Farbe.
+-> ende
+
+== kapitel_5
+! thema Wem gehört die Farbe?
+erzaehler: Am Werktor hängt ein neues Schild: "Abriss. Hier entstehen Wohnungen."
+erzaehler: Frau Sandmann will das Farbwerk abreißen. Die ganze Straße redet davon.
+erzaehler: Frag Herrn Adomeit, Frau Brzoska und Frau Sandmann nach dem Werk.
+erzaehler: Danach treffen sich alle im Hinterhof. Abends, ab 19 Uhr.
+-> ende
+
+== kapitel_6
+wenn weg==2 -> kapitel_6_geld
+wenn weg==3 -> kapitel_6_nacht
+! thema Offene Tore
+erzaehler: Ihr wollt Halle Rot aufmachen. Ein benutztes Haus darf keiner abreißen.
+erzaehler: Allein schaffst du das nicht. Frag vier Leute, ob sie mitmachen.
+erzaehler: Dann räumt ihr die Halle auf. Glas und Lampen kosten 300 Euro.
+-> ende
+== kapitel_6_geld
+! thema Ein guter Preis
+erzaehler: Frau Sandmann baut dir eine Galerie. In Halle Rot, mit Licht und Heizung.
+erzaehler: Dafür will sie drei gute Bilder von dir kaufen.
+erzaehler: Und du sollst eine Samtjacke tragen. Nilay hat eine im Regal.
+-> ende
+== kapitel_6_nacht
+! thema Nachtfarbe
+erzaehler: Ihr holt die Farbe heimlich aus dem Kessel. Sie soll auf die Häuser.
+erzaehler: Rede vorher noch einmal mit Kiki und mit Wuttke. Beide haben Angst.
+erzaehler: Dann mal ab 21 Uhr eine leere Wand an. Jede Nacht eine, dreimal.
+-> ende
+
+== kapitel_7
+wenn weg==2 -> kapitel_7_geld
+wenn weg==3 -> kapitel_7_nacht
+! thema Der erste Abend
+erzaehler: Halle Rot ist sauber. Man sieht wieder, warum sie so heißt.
+erzaehler: Jetzt fehlen nur noch Bilder. Häng sechs Stück auf.
+erzaehler: Dann mach abends ab 18 Uhr die Tür auf. Alle kommen.
+-> ende
+== kapitel_7_geld
+! thema Der erste Abend
+erzaehler: Die Galerie ist fertig. An der Tür liegen gedruckte Einladungen.
+erzaehler: Häng sechs Bilder auf. Abends ab 18 Uhr kommen die Gäste.
+{v.brzoska>=20 & brzoska_weg!=1} erzaehler: Frau Brzoska fragt, ob man dafür Eintritt zahlen muss. Man muss nicht.
+-> ende
+== kapitel_7_nacht
+! thema Der erste Abend
+erzaehler: Drei Häuser sind bunt. Morgens stehen die Leute davor und suchen, wer es war.
+erzaehler: Kiki will mehr: eine Ausstellung in Halle Rot, ohne Erlaubnis.
+erzaehler: Häng sechs Bilder auf. Abends ab 18 Uhr macht ihr die Tür auf.
+-> ende
+
+# ================================================================ Die Versammlung
+== versammlung
+wenn versammlung_war==1 -> versammlung_wieder
+! thema Was wird aus dem Farbwerk?
+~ da_brzoska = 1
+~ da_tomek = 1
+~ da_nilay = 1
+{brzoska_fort==1 | brzoska_weg==1 | brzoska_zu==2} ~ da_brzoska = 0
+{tomek_verraten==1} ~ da_tomek = 0
+{nilay_zu==2} ~ da_nilay = 0
+erzaehler: Es ist Abend im Hinterhof. Jeder hat seinen eigenen Stuhl mitgebracht.
+{da_brzoska==0} erzaehler: Ein Stuhl bleibt leer. Da hätte Frau Brzoska gesessen.
+{da_tomek==0} erzaehler: Tomek ist nicht gekommen. Er will dich nicht sehen.
+{da_nilay==0} erzaehler: Nilay ist nicht da. Drüben laufen alle Maschinen.
+sandmann: Guten Abend. Ich sage es Ihnen lieber selbst.
+! ding bauplan
+sandmann: Das Farbwerk wird abgerissen. In drei Wochen kommt der Bagger.
+sandmann: Hier entstehen 120 Wohnungen. Mit Balkon.
+{da_brzoska==1} brzoska/wuetend: Und wer hat die bestellt?
+{da_tomek==1} tomek: Ich nicht.
+juri: Sind die für uns?
+sandmann/verlegen: Nein. Die sind für Leute mit mehr Geld.
+! ding weg
+* Muss die Halle wirklich weg?
+    sandmann: Sie steht leer. Jeden Winter bricht ein Stück vom Dach herunter.
+* Sie hätten uns vorher fragen können. [Frau Sandmann hört das nicht gern]
+    ~ v.sandmann -= 2
+    ~ v.brzoska += 2
+    ~ v.tomek += 2
+    sandmann: Ja. Das hätte ich.
+* (erst mal zuhören)
+    erzaehler: Du sagst nichts. Der Hund seufzt für alle.
+wenn dreh==2 -> vers_kinder
+wenn dreh>=3 & da_brzoska==1 -> vers_hahn
+wenn dreh>=3 -> vers_hahn_ohne
+-> vers_adomeit
+
+# dreh 1: Adomeit gibt es zu
+== vers_adomeit
+adomeit/verlegen: Moment, bitte. Das heißt, ich muss etwas melden.
+adomeit: Unter Halle Rot steht noch ein Kessel. Er ist voll mit Farbe.
+erzaehler: Keiner sagt etwas. Nur der Hund wedelt, er wusste es schon.
+{da_brzoska==1} brzoska/wuetend: Voll? Und ich gucke all die Jahre auf graue Wände?
+wuttke/skeptisch: Das steht in keinem Protokoll, Herr Adomeit.
+adomeit/traurig: Ich sehe jede Nacht nach ihm. Ich hatte Angst, dass ihn jemand abholt.
+* Sie haben gut auf ihn aufgepasst. [Herr Adomeit freut sich]
+    ~ v.adomeit += 6
+    adomeit/froh: Danke. Das sagt man mir selten.
+* Das hätten Sie uns sagen müssen. [Herr Adomeit ist getroffen]
+    ~ v.adomeit -= 4
+    ~ v.brzoska += 3
+    adomeit/traurig: Ja. Es hat nur nie jemand gefragt.
+* Was genau ist da drin?
+    adomeit: Etwas sehr Schönes. Ich habe leider nur eine kleine Lampe.
+-> vers_kessel
+
+# dreh 2: Juri und Kiki haben ihn gefunden
+== vers_kinder
+juri: Und wo kommt dann der bunte Kessel hin?
+erzaehler: Alle sehen Juri an. Kiki zieht die Kapuze tiefer.
+kiki/wuetend: Juri! Das war geheim!
+sandmann/staunen: Welcher Kessel?
+kiki/verlegen: Unter Halle Rot. Juri ist dem Hund nachgekrochen, und ich Juri.
+kiki: Da steht noch Farbe drin. Mein Grün kommt von da.
+adomeit/staunen: Darum fehlen drei Eimer! Ich habe "verdunstet" ins Buch geschrieben.
+* Gut, dass ihr ihn gefunden habt. [Kiki und Juri freuen sich]
+    ~ v.kiki += 5
+    ~ v.juri += 5
+    juri/froh: Ich hab ihn gefunden. Kiki hat nur nicht durchs Loch gepasst.
+* Ihr habt die Farbe einfach genommen? [Kiki wird sauer]
+    ~ v.kiki -= 5
+    ~ v.adomeit += 4
+    kiki/wuetend: Genommen und benutzt. Hier hat sie ja keiner angeguckt!
+* Sie wussten davon, Herr Adomeit?
+    ~ v.adomeit += 1
+    adomeit/verlegen: Ja. Jede Nacht gehe ich einmal ums Werk und einmal zum Kessel.
+-> vers_kessel
+
+# dreh 3: Frau Brzoska hat den Hahn zugedreht
+== vers_hahn
+brzoska: Abreißen geht nicht. Da unten steht noch mein Kessel.
+wuttke: Der wurde am letzten Abend geleert. So war die Anweisung.
+brzoska/verlegen: Eben nicht. Alles sollte in den Kanal, aber ich hab den Hahn zugedreht.
+! ding wasserhahn
+brzoska: Hier ist der Griff. Der Kessel ist noch voll.
+brzoska/traurig: Danach wurde alles grau. Ich glaube, das ist meine Schuld.
+! ding weg
+erzaehler: Es ist ganz still. Wuttke legt sein Klemmbrett weg.
+wuttke/verlegen: Ich wusste es. Ich habe gemeldet: "Kessel leer." Das war falsch.
+adomeit/verlegen: Und ich habe ins Buch geschrieben: "Hahn klemmt."
+brzoska/staunen: Sie haben beide für mich gelogen? Und nie was gesagt?
+* Grau wurde es vom Regen. Nicht von Ihnen. [sie ist erleichtert]
+    ~ v.brzoska += 8
+    brzoska: Vom Regen? Dann hab ich mich ja ganz umsonst geschämt.
+* Die zwei wollten Sie schützen. [Wuttke und Adomeit freuen sich]
+    ~ v.wuttke += 4
+    ~ v.adomeit += 4
+    brzoska/verlegen: Das seh ich. So blind bin ich nicht.
+* Das hätten Sie uns früher sagen müssen. [ehrlich, tut ihr weh]
+    ~ v.brzoska -= 3
+    brzoska: Ja. Den Satz hab ich oft geübt, aber nur vor dem Herd.
+-> vers_kessel
+
+== vers_hahn_ohne
+adomeit: Frau Brzoska ist nicht hier. Darum muss ich es wohl sagen.
+adomeit: Unter Halle Rot steht noch ein Kessel. Er ist voll mit Farbe.
+adomeit: Am letzten Abend sollte alles in den Kanal. Sie hat den Hahn zugedreht.
+wuttke/verlegen: Ich habe damals gemeldet: "Kessel leer." Das war falsch.
+adomeit: Und ich schrieb ins Buch: "Hahn klemmt." Sie sollte keinen Ärger bekommen.
+juri: Weiß sie, dass Sie das wissen?
+adomeit/traurig: Nein. Sie glaubt, dass wegen ihr alles grau wurde.
+* Das müssen Sie ihr sagen. [Herr Adomeit nimmt sich das vor]
+    ~ v.adomeit += 4
+    adomeit: Ich schreibe ihr. In sehr großer Schrift.
+* Ohne sie wäre die Farbe weg.
+    ~ v.adomeit += 2
+    ~ v.wuttke += 2
+    wuttke: Ja. Das müsste man ihr einmal quittieren.
+-> vers_kessel
+
+== vers_kessel
+adomeit: In dem Kessel ist von jeder Farbe der letzte Rest.
+adomeit: Unten liegt Rot, ganz oben Blau. Er wurde nie umgerührt.
+juri: Und wenn man doch rührt?
+{da_brzoska==1} brzoska: Dann ist alles braun. Und bleibt es auch.
+{da_brzoska!=1} adomeit: Dann ist alles braun. Und bleibt es leider auch.
+wuttke: Wenn ein Bagger kommt, wackelt der Boden. Das ist wie umrühren.
+sandmann: Dann lasse ich den Kessel vorher leer pumpen.
+{da_nilay==1} nilay/wuetend: Leer pumpen? Das ist doch kein Spülwasser!
+{da_tomek==1} tomek/wuetend: Das ist nicht deine Farbe.
+sandmann: Laut Vertrag gehört sie mir. Aber ich höre mir gern einen besseren Plan an.
+-> vers_streit
+
+== vers_streit
+{da_brzoska==1} brzoska: Dann machen wir die Halle auf! Für alle!
+{da_brzoska!=1} adomeit: Man könnte die Halle öffnen. Das heißt, für alle.
+wuttke: Das ginge. Ein leeres Haus darf man abreißen, ein benutztes nicht.
+sandmann/skeptisch: Und wer räumt sie auf? Wer bezahlt das Licht?
+erzaehler: Jetzt reden alle durcheinander. Dann sehen alle dich an.
+juri: Du hast noch gar nicht gesagt, was du willst.
+-> vers_wahl
+
+== versammlung_wieder
+! thema Was wird aus dem Farbwerk?
+erzaehler: Die Stühle stehen noch im Hof. Alle warten auf deine Antwort.
+juri: Hast du jetzt fertig gedacht?
+-> vers_wahl
+
+== vers_wahl
+~ versammlung_war = 1
+! thema Deine Entscheidung
+adomeit: Wir können die Halle selbst öffnen. Es ist viel Arbeit, aber sie gehört dann allen.
+sandmann: Oder ich baue, und Halle Rot wird Ihre Galerie. Sie verdienen gut, und ich bestimme.
+sandmann: Der Kessel bliebe heil. Hinter Glas.
+erzaehler: Kiki beugt sich zu dir. Sie flüstert.
+kiki: Oder wir holen die Farbe nachts raus. Alles auf die Wände, bis der Kessel leer ist.
+* Wir machen die Halle auf. Für alle. [Weg 1: viel Arbeit, kostet 300 €]
+    ! weg 1
+    -> vers_weg1
+* Frau Sandmann, bauen Sie die Galerie. [Weg 2: viel Geld, sie bestimmt]
+    ! weg 2
+    -> vers_weg2
+* (Kiki zunicken) [Weg 3: heimlich, der Kessel wird leer]
+    ! weg 3
+    -> vers_weg3
+* Ich muss nachdenken. [du kannst abends wiederkommen]
+    -> vers_spaeter
+
+== vers_spaeter
+sandmann: Das ist vernünftig. Der Bagger kommt aber trotzdem.
+adomeit: Der Hof ist jeden Abend offen. Ab 19 Uhr, wenn es recht ist.
+-> ende
+
+== vers_weg1
+~ v.brzoska += 6
+~ v.adomeit += 6
+~ v.sandmann -= 3
+{da_brzoska==1} brzoska/froh: Na also. Ich hol schon mal den Besen.
+adomeit/staunen: Alle durch mein Tor? Dann brauche ich ein neues Besucherbuch.
+{da_tomek==1} tomek: Passt.
+sandmann: Zeigen Sie mir eine Halle voller Leute. Dann bestelle ich den Bagger ab.
+kiki/skeptisch: Eine Halle mit Öffnungszeiten. Aufregend.
+erzaehler: Jetzt brauchst du vier Leute, die mitmachen. Frag jeden einzeln.
+-> ende
+
+== vers_weg2
+~ v.sandmann += 10
+~ v.brzoska -= 5
+~ v.kiki -= 5
+sandmann/froh: Einverstanden. Ich brauche drei gute Bilder von Ihnen.
+{da_brzoska==1} brzoska/traurig: Hinter Glas. Wie die Wurst beim Metzger.
+{da_tomek==1} tomek: Hm.
+adomeit: Aber er bleibt heil? Der Kessel?
+sandmann: Er bleibt heil. Und die Mieten hier bleiben fünf Jahre gleich.
+juri: Darf man das Glas anfassen?
+sandmann: Nein.
+erzaehler: Verkauf Frau Sandmann drei gute Bilder. Und besorg dir eine Samtjacke.
+-> ende
+
+== vers_weg3
+~ v.kiki += 10
+~ v.wuttke += 3
+ich: Ich weiß es noch nicht, Frau Sandmann.
+erzaehler: Das war gelogen. Frau Sandmann nickt und geht.
+{kiki_nie==1 | kiki_verraten==1} kiki: Ich mach das nicht für dich. Ich mach das für die Wände.
+{kiki_nie!=1 & kiki_verraten!=1} kiki/froh: Du stehst gerade bei sechzig. Heute Nacht geht's los.
+wuttke/skeptisch: Kirsten, das ist verboten. Ich muss das leider beaufsichtigen.
+kiki/staunen: Du machst mit?
+wuttke: Ich halte die Lampe. Einer muss es ja ordentlich machen.
+{da_brzoska==1} brzoska: Ich hab nichts gehört. Aber mein Haus war übrigens rot.
+erzaehler: Mal in drei Nächten je eine Wand an. Geh dazu ab 21 Uhr an eine leere Wand.
+-> ende
+
+# ================================================================ Weg 1: Halle Rot aufräumen
+== halle_auf
+wenn halle_fertig==1 -> halle_schon
+! thema Halle Rot aufräumen
+erzaehler: Halle Rot ist riesig und voller Staub. Durch das Dach guckt der Himmel.
+adomeit: Bitte eintreten. Das heißt, bitte mit Besen.
+adomeit: Das Glas und die Lampen sind da. 300 Euro, hier ist Ihre Quittung.
+* Danke. Womit fangen wir an?
+    adomeit: Mit dem Boden. Darunter soll noch etwas sein.
+* Eine Quittung? Von Herrn Wuttke gelernt?
+    ~ v.adomeit += 2
+    adomeit/froh: Ja. Meine ist aber mit Schleife.
+-> halle_boden_los
+
+== halle_boden_los
+! thema Halle Rot aufräumen
+{dabei_brzoska==1} brzoska: Hier stand mein Mischer. Genau da fangen wir an.
+{dabei_juri==1} juri: Ich hab ein Schild gemalt. "Vorsicht, nass, aber schön."
+{dabei_kiki==1} kiki: Ich feg nicht. Ich schieb nur Staub woandershin.
+{dabei_wuttke==1} wuttke: Ich habe den Boden in Felder eingeteilt. Sie haben Feld eins.
+erzaehler: Unter dem Staub ist etwas Rotes.
+! handgriff wischen Wisch den Boden, bis das Rot kommt
+{ergebnis==0} adomeit: Machen Sie ruhig Pause. Den Rest wischen wir zusammen.
+erzaehler: Der ganze Boden ist rot! Es sieht aus wie frisch gestrichen.
+{dabei_brzoska==1} brzoska/froh: Das ist mein Rot. Da hab ich mal gekleckert.
+{dabei_brzoska!=1} adomeit/froh: So sah es aus, als hier noch gearbeitet wurde.
+-> halle_licht
+
+== halle_licht
+! thema Licht für Halle Rot
+{dabei_tomek==1} tomek: Fenster sind drin. Aus vier Häusern.
+{dabei_nilay==1} nilay: Kabel liegt! Also fast, also bitte nicht drauftreten!
+{dabei_sandmann==1} sandmann: Der dritte Balken trägt nicht. Hängen Sie bitte nichts daran.
+erzaehler: Die Lampen hängen an einem langen Seil. An der Wand ist eine Kurbel.
+! handgriff takt Zieh die Lampen im Takt nach oben
+{ergebnis==0} adomeit: Die Kurbel klemmt gern. Ich helfe Ihnen, wenn ich darf.
+~ halle_fertig = 1
+erzaehler: Die Lampen gehen an. Alle halten kurz den Mund.
+{dabei_tomek==1} tomek/froh: Hell.
+{dabei_kiki==1} kiki/staunen: Das ist ja besser als eine Mauer. Sag das keinem.
+adomeit: Eintrag, heute: "Licht." Mehr muss da nicht stehen.
+* Danke, dass ihr alle geholfen habt. [alle freuen sich]
+    ~ v.adomeit += 3
+    {dabei_tomek==1} ~ v.tomek += 3
+    {dabei_nilay==1} ~ v.nilay += 3
+    {dabei_brzoska==1} ~ v.brzoska += 3
+    {dabei_kiki==1} ~ v.kiki += 3
+    {dabei_wuttke==1} ~ v.wuttke += 3
+    {dabei_juri==1} ~ v.juri += 3
+    erzaehler: Es gibt belegte Brote. Auf jedem ist ein roter Fingerabdruck.
+    ! essen
+* Und jetzt kommen die Bilder. [weiter geht's]
+    adomeit: Sechs Stück sollten es sein. Sonst wirkt die Wand so allein.
+-> ende
+
+== halle_schon
+adomeit: Die Halle ist sauber. Ich bitte darum, die Schuhe abzutreten.
+-> ende
+
+# ================================================================ Weg 3: Nach jeder Nachtwand
+== wand_1
+! thema Die erste Wand
+erzaehler: Die Wand ist fertig. Aber die Farbe läuft langsam nach unten.
+kiki/wuetend: Mist, die hält nicht! Beim nächsten Regen ist alles im Kanal.
+ich: Ich hab noch Kalk. Den mischen wir rein.
+{herkunft==2} ich: Das weiß ich vom Streichen. Mit Kalk wird die Farbe wie Stein.
+{herkunft!=2} ich: Kalk wird hart. Dann kriegt der Regen sie nicht mehr ab.
+erzaehler: Ihr macht alles noch mal, mit Kalk. Diesmal bleibt die Farbe oben.
+kiki/staunen: Sie hält! Dein weißes Zeug kann ja was.
+* Wir zwei sind gut. [Kiki freut sich]
+    ~ v.kiki += 5
+    kiki/verlegen: Behauptung. Aber keine schlechte.
+* Wo ist eigentlich dein Onkel?
+    ~ v.kiki += 2
+    kiki: Der steht da hinten und hält die Lampe. In die falsche Richtung.
+kiki: Noch zwei Wände. Morgen Nacht, wenn alle schlafen.
+-> ende
+
+== wand_2
+! thema Die zweite Wand
+erzaehler: Du wäschst den Pinsel aus. Plötzlich ist es hell.
+wuttke: Guten Abend. Nicht erschrecken, das ist nur die Lampe.
+erzaehler: Er leuchtet auf die Wand. Er leuchtet sehr lange.
+wuttke/verlegen: Da oben ist noch eine graue Ecke. So kann man das nicht lassen.
+kiki/staunen: Onkel! Du hast ja Farbe am Schnauzer!
+wuttke: Das ist dienstlich.
+* Wollen Sie die Ecke selbst malen? [Wuttke freut sich]
+    ~ v.wuttke += 6
+    ~ v.kiki += 3
+    erzaehler: Er malt mit beiden Händen. Es wird die ordentlichste Ecke der Straße.
+* Kriegen wir eine Quittung?
+    ~ v.wuttke += 3
+    wuttke/froh: Selbstverständlich. "Eine Wand, bunt, dankend erhalten."
+kiki: Im Kessel ist nur noch wenig. Eine Wand geht noch.
+-> ende
+
+== wand_3
+! thema Der letzte Eimer
+erzaehler: Drei Wände leuchten. Im Kessel ist noch ein einziger Eimer.
+kiki: Den machen wir auch noch leer. Unten fehlt was.
+{dreh==2} juri: Ich bin wach geworden. Nehmt ihr jetzt alles?
+{dreh!=2} wuttke/skeptisch: Kirsten, dann ist nichts mehr da. Gar nichts.
+{dreh==2} wuttke: Der Junge hat recht. Danach ist nichts mehr da.
+kiki: Du hast angefangen. Also sag du.
+* Alles auf die Wand. [der Kessel ist dann leer]
+    ~ kessel_rest = 2
+    ~ v.kiki += 5
+    kiki/froh: Ja! Farbe im Eimer sieht keiner.
+    erzaehler: Du kippst den Eimer aus. Unten an der Wand wächst jetzt ein bunter Streifen.
+* Den Eimer heben wir auf. [ein Rest bleibt übrig]
+    ~ kessel_rest = 1
+    ~ v.wuttke += 5
+    wuttke/froh: Ich beschrifte ihn. "Rest. Bitte nicht umrühren."
+    kiki: Na gut. Für graue Notfälle.
+erzaehler: Es wird hell. Im ersten Haus geht ein Fenster auf, und jemand sagt: "Oh."
+-> ende
+
+# ================================================================ Weg 2: Die Galerie
+== galerie_1
+! thema Welche Farbe haben die Wände?
+erzaehler: In Halle Rot wird gebaut. Es gibt schon eine Heizung.
+sandmann: Morgen kommen die Maler. Eine Galerie braucht weiße Wände.
+{sandmann_wandbild==1} sandmann: Nur die Wand mit dem Bild meiner Schwester bleibt.
+erzaehler: Die alten Farbflecken wären dann weg. Neun Jahre hat Herr Adomeit sie bewacht.
+{herkunft==2} ich: Weiß streichen kann ich. Das war früher mein Beruf.
+adomeit/traurig: Das heißt, man sieht dann nichts mehr von früher?
+* Ja, streichen Sie alles weiß. [Bilder wirken besser, Adomeit ist traurig]
+    ~ galerie_wand = 1
+    ~ v.sandmann += 5
+    ~ v.adomeit -= 8
+    sandmann: Eine klare Entscheidung. Das macht es einfacher.
+    erzaehler: Herr Adomeit geht noch einmal an der Wand entlang. Ganz langsam.
+* Lassen Sie die Wände, wie sie sind. [Adomeit freut sich]
+    ~ galerie_wand = 2
+    ~ v.adomeit += 8
+    ~ v.sandmann += 1
+    sandmann/skeptisch: Dann sieht man aber auch jeden Fleck.
+    ich: Genau.
+    sandmann: Gut, ich sage den Malern ab. Sie dürfen das Geld behalten.
+-> ende
+
+== galerie_2
+! thema Welcher Name steht am Eingang?
+! ding schild
+sandmann: Morgen kommt das Schild über die Tür. Es muss nur noch der Name drauf.
+sandmann: Ich dachte an Ihren. Namen verkaufen sich gut.
+{herkunft==1} ich: Schilder kann ich. Aber meinen Namen hab ich nie gemalt.
+{v.brzoska>=20 & brzoska_weg!=1} ich: Frau Brzoska hat hier 31 Jahre gearbeitet. Ihr Name steht nirgends.
+* Schreiben Sie meinen Namen drauf. [deine Bilder werden teurer]
+    ~ galerie_name = 1
+    ~ v.sandmann += 4
+    sandmann/froh: Groß oder sehr groß?
+    ~ geld += 40
+    sandmann: Hier sind 40 Euro Vorschuss. Ab morgen kennt man Sie.
+* Schreiben Sie die Namen der Arbeiter drauf. [die Nachbarn freuen sich]
+    ~ galerie_name = 2
+    ~ v.brzoska += 6
+    ~ v.wuttke += 6
+    ~ v.adomeit += 4
+    sandmann/staunen: Das sind vierhundert Namen.
+    ich: Dann brauchen Sie ein großes Schild.
+    sandmann: Herr Adomeit hat eine Liste. Natürlich hat er eine Liste.
+! ding weg
+-> ende
+
+# ================================================================ Der erste Abend
+== ausstellung
+! thema Der erste Abend
+wenn weg==2 -> aus_auf_geld
+wenn weg==3 -> aus_auf_nacht
+erzaehler: Es ist sechs Uhr. Du machst das große Tor auf.
+adomeit: Einen Moment, bitte. Jeder trägt sich ins Besucherbuch ein.
+erzaehler: Draußen steht eine Schlange. So etwas gab es hier zuletzt am Zahltag.
+-> aus_gefuehl
+== aus_auf_geld
+erzaehler: Es ist sechs Uhr. Die Tür geht von allein auf, mit Motor.
+sandmann: Es kommen sechzig Gäste aus der Stadt. Und Ihre Nachbarn.
+{galerie_wand==1} erzaehler: Die Wände sind weiß. Nur deine Bilder haben Farbe.
+{galerie_wand!=1} erzaehler: An den Wänden sind noch die alten Flecken. Die Gäste fotografieren sie.
+-> aus_gefuehl
+== aus_auf_nacht
+erzaehler: Es ist sechs Uhr. Keiner hat euch die Halle erlaubt.
+wuttke: Guten Abend. Bitte durch das Loch im Zaun, und Kopf einziehen.
+kiki/froh: Dreißig Leute! Und keiner hat gefragt, ob er darf.
+-> aus_gefuehl
+
+== aus_gefuehl
+* (tief Luft holen)
+    ich: Jetzt kann ich nicht mehr weglaufen.
+* (dich hinter einer Säule verstecken)
+    juri: Man sieht deine Füße.
+* (den Leuten die Tür aufhalten)
+    erzaehler: Viele sagen Danke. Einer gibt dir seinen Mantel, aus Versehen.
+-> aus_brzoska
+
+== aus_brzoska
+wenn brzoska_weg==1 -> aus_brzoska_kissen
+{brzoska_fort==1} brzoska: Um sechs gibt es im Heim Abendbrot. Heute ohne mich.
+{brzoska_fort!=1 & haus_durch==1} brzoska: Ich darf da drüben wohnen bleiben. Da kann ich auch mal ausgehen.
+{brzoska_fort!=1 & haus_durch==2} brzoska: Die Frau Sandmann hat mich abgeholt. Mit dem Suppentopf auf dem Schoß.
+{brzoska_fort!=1 & haus_durch==3} brzoska: Meine drei Skatbrüder sind auch da. Die tragen heute Krawatte.
+{brzoska_fort!=1 & haus_durch==0} brzoska: Ich hab die gute Jacke an. Die war zuletzt bei der Rente dran.
+{v.brzoska<=-10} brzoska/skeptisch: Ich bin wegen der Halle hier. Nicht wegen Ihnen.
+{v.brzoska>-10} brzoska: Wo stand denn mein Mischer? Ach, genau hier.
+{brzoska_brille!=1} erzaehler: Sie bleibt vor einem Bild stehen. Sie sieht es sehr schlecht.
+{brzoska_brille==1} erzaehler: Sie bleibt vor einem Bild stehen. Mit der neuen Brille sieht sie jeden Strich.
+* {brzoska_brille!=1} (ihr leise sagen, was auf dem Bild ist) [sie freut sich]
+    ~ v.brzoska += 6
+    brzoska: Das seh ich doch. Reden Sie ruhig weiter.
+* (ihr einen Stuhl hinstellen)
+    ~ v.brzoska += 3
+    brzoska: Schieben Sie mich näher ran. So, jetzt ist es ein Bild.
+* (sie in Ruhe gucken lassen)
+    ~ v.brzoska += 1
+    erzaehler: Sie legt die Hand auf den Rahmen. Wie auf einen warmen Kessel.
+-> aus_adomeit
+== aus_brzoska_kissen
+erzaehler: Ein Stuhl ganz vorn ist leer. Darauf liegt ein geblümtes Kissen.
+juri/traurig: Das hat Frau Brzoska geschickt. Damit sie auch da ist.
+-> aus_adomeit
+
+== aus_adomeit
+{adomeit_uhr==1 & brzoska_weg!=1} adomeit/froh: Ich bin heute privat hier. Frau Brzoska hat mir die Mütze abgenommen.
+{adomeit_uhr==2} erzaehler: Herr Adomeit bleibt an der Tür. Er grüßt jeden, aber er kommt nicht rein.
+{adomeit_verraten==1} adomeit: Ich bekomme kein Gehalt mehr. Aber heute wollte ich Dienst haben.
+{adomeit_uhr!=1 | brzoska_weg==1} adomeit: Einundvierzig Besucher. Die Kollegin zählt als halber.
+adomeit: So viele Schritte waren hier lange nicht zu hören.
+-> aus_paar
+
+== aus_paar
+wenn tomek_verraten==1 -> aus_tomek_draussen
+wenn paar==1 -> aus_paar_ja
+wenn nilay_elif==3 -> aus_elif
+wenn paar==2 -> aus_paar_nein
+erzaehler: Nilay und Tomek stehen vor demselben Bild. Zwischen ihnen ist viel Platz.
+nilay/verlegen: Dreißig Grad. Also, ich mein, warm hier.
+tomek/verlegen: Ja.
+* (dich zwischen sie stellen und einen Schritt zurückgehen)
+    ~ v.nilay += 2
+    ~ v.tomek += 2
+    erzaehler: Beide rücken nach. Jetzt ist zwischen ihnen kein Platz mehr.
+* (sie in Ruhe lassen)
+    erzaehler: Nach einer Stunde stehen sie immer noch da.
+-> aus_wuttke
+== aus_paar_ja
+nilay/froh: Wir sind da! Er hat ein gebügeltes Hemd an!
+tomek/verlegen: Sie hat gebügelt. Ich hab gehalten.
+nilay: Welches Bild ist das teuerste? Nur damit ich da nicht niese.
+tomek/froh: Das da. Das ist gut.
+-> aus_wuttke
+== aus_elif
+nilay/froh: Das ist Elif vom Theater! Ich hab dir von ihr erzählt, oder?
+erzaehler: Elif gibt dir die Hand. Beide haben Kopfhörer um den Hals.
+tomek: Sie ist froh. Passt.
+* Und du, Tomek? [er freut sich, dass du fragst]
+    ~ v.tomek += 4
+    tomek: Geht. Ich guck mir das Gelbe da an.
+* Willkommen, Elif!
+    ~ v.nilay += 3
+    nilay/verlegen: Sie findet dein Bild gut! Und Maschine vier auch!
+-> aus_wuttke
+== aus_paar_nein
+erzaehler: Nilay steht ganz links. Tomek steht ganz rechts.
+erzaehler: Ein großes Bild hängt schief. Einer allein kriegt es nicht gerade.
+* Nilay, Tomek, könnt ihr mal halten? [vielleicht reden sie wieder]
+    ~ abend_paar = 1
+    ~ v.nilay += 4
+    ~ v.tomek += 4
+    nilay: Links höher. Nee, dein Links.
+    tomek: So?
+    nilay/verlegen: Ja, so. Hallo übrigens.
+    tomek: Hallo.
+* (das Bild schief lassen)
+    erzaehler: Es hängt den ganzen Abend schief. Beide sehen es, keiner sagt etwas.
+-> aus_wuttke
+== aus_tomek_draussen
+erzaehler: Tomek steht draußen vor dem Tor. Er guckt durch das Fenster.
+* (rausgehen und dich neben ihn stellen) [er merkt es sich]
+    ~ v.tomek += 8
+    tomek: Das zweite von links. Das ist gut.
+    erzaehler: Mehr sagt er nicht. Rein kommt er nicht.
+* (ihn in Ruhe lassen)
+    erzaehler: Später ist er weg. Am Fenster ist noch der Fleck von seiner Stirn.
+-> aus_wuttke
+
+== aus_wuttke
+{wuttke_schichtende==1} wuttke/froh: Guten Abend. Heute stimmt es sogar, es ist Abend.
+{wuttke_schichtende!=1} wuttke: Guten Abend. Für heute entfällt die Standgebühr.
+{tomek_schulden==1 & tomek_verraten!=1} erzaehler: Tomek will ihm zwanzig Euro geben. Wuttke steckt sie ihm wieder in die Jacke.
+{tomek_schulden==3 & tomek_verraten!=1} erzaehler: Tomek und Wuttke geben sich die Hand. Wuttke schreibt es nicht auf.
+wenn kiki_nie==1 | kiki_verraten==1 -> aus_kiki_weg
+{kiki_wand==1} kiki: Mein Onkel hat vierzehn Leute mitgebracht. Die von meiner Mauer.
+{kiki_wand!=1} kiki: Nicht schlecht. Nur ein bisschen viel Rahmen.
+{weg==2} kiki/skeptisch: Es gibt hier Käse auf Spießen. Wer spießt Käse auf?
+{weg!=2} kiki/froh: Du stehst bei achtundneunzig. Mehr gibt es heute nicht.
+-> aus_juri
+== aus_kiki_weg
+erzaehler: Kiki ist nicht reingekommen. Vor dem Tor hat jemand ein Strichmännchen gemalt.
+wuttke: Es trägt Ihren Mantel. Ich lasse es liegen.
+-> aus_juri
+
+== aus_juri
+{juri_mutter==1} juri: Das ist Mama! Sie hat heute frei genommen, extra.
+{juri_mutter!=1} juri: Mama kommt gleich. Diesmal wirklich, sie hat angerufen.
+{dabei_juri==1} juri: Ich bin der Direktor. Kinder zahlen nichts, und der Hund darf rein.
+juri: Ist das fertig, oder hast du aufgehört?
+* Es ist fertig.
+    ~ v.juri += 2
+    juri: Ja. Das finde ich auch.
+* Ich hab aufgehört.
+    ~ v.juri += 3
+    juri: An der richtigen Stelle.
+* Sag du es mir.
+    ~ v.juri += 4
+    juri/froh: Fertig. Jetzt guckt da was zurück.
+-> aus_sandmann
+
+== aus_sandmann
+wenn weg==3 -> aus_sandmann_nacht
+wenn weg==2 -> aus_sandmann_geld
+erzaehler: Zuletzt kommt Frau Sandmann. Sie zählt die Leute.
+sandmann: Hundertzwölf. Ich hatte mit zwanzig gerechnet.
+{dabei_sandmann==1} sandmann/froh: Und alle Balken halten. Ich habe es dreimal geprüft.
+{sandmann_wandbild==1} sandmann: Ich war zuerst beim Bild meiner Schwester. Es sieht gut aus hier.
+{sandmann_wand==1 & sandmann_wandbild!=1} sandmann: Ich bin zu Fuß gekommen. Ich wohne ja nebenan.
+sandmann: Eine benutzte Halle darf ich nicht abreißen. Das wissen Sie sicher.
+* Das war der Plan.
+    ~ v.sandmann += 4
+    sandmann/froh: Es war ein guter Plan. Meiner war nur teurer.
+* Bleiben Sie. Es gibt Suppe. [sie freut sich]
+    ~ v.sandmann += 6
+    sandmann/verlegen: Gern. Wo stellt man sich da an?
+-> aus_rede
+== aus_sandmann_geld
+sandmann: Vier Bilder sind schon verkauft. Die Käufer wollen Sie kennenlernen.
+erzaehler: Deine Nachbarn stehen auf der anderen Seite. Sie halten sich an den Gläsern fest.
+* (zu den Käufern gehen) [du verdienst mehr]
+    ~ geld += 60
+    ~ v.sandmann += 4
+    erzaehler: Alle geben dir die Hand. Einer steckt dir 60 Euro zu, für die Kunst.
+* (zu den Nachbarn gehen) [die Nachbarn freuen sich]
+    ~ v.adomeit += 3
+    ~ v.nilay += 3
+    {brzoska_weg!=1} ~ v.brzoska += 4
+    nilay/froh: Endlich! Hier drüben ist es so still wie ohne Strom.
+* Kommen Sie alle mal zusammen!
+    ~ v.sandmann += 2
+    ~ v.juri += 2
+    erzaehler: Juri erklärt einem Käufer ein Bild. Der Käufer nimmt es sofort.
+-> aus_rede
+== aus_sandmann_nacht
+erzaehler: Plötzlich ist es still. Frau Sandmann steht in der Halle.
+sandmann: Das ist mein Gebäude. Und das ist ein Einbruch.
+wuttke: Ich habe alles vermerkt. Es wurde nichts kaputt gemacht.
+* Sehen Sie sich erst die Bilder an. Dann rufen Sie an. [sie überlegt es sich]
+    ~ v.sandmann += 5
+    erzaehler: Sie geht von Bild zu Bild. Das Telefon steckt sie wieder ein.
+* Haben Sie die drei Wände gesehen?
+    ~ v.sandmann += 3
+    sandmann: Ja. Ich bin heute viermal daran vorbeigefahren.
+* Rufen Sie ruhig die Polizei. [sie wird kühl]
+    ~ v.sandmann -= 4
+    sandmann: Morgen. Heute sind zu viele Leute da, die mich ansehen.
+-> aus_rede
+
+== aus_rede
+erzaehler: Jemand klopft an ein Glas. Alle drehen sich zu dir um.
+* Danke. Mehr kann ich gerade nicht sagen.
+    ~ abend_rede = 1
+    tomek: Reicht.
+* Ich kam hier mit einem Stück Kohle an. Den Rest habt ihr gemacht.
+    ~ abend_rede = 2
+    erzaehler: Es ist kurz still. Dann klatscht einer, und dann alle.
+* (nichts sagen und das Licht auf die Bilder drehen)
+    ~ abend_rede = 3
+    erzaehler: Alle drehen sich wieder um. Genau das wolltest du.
+erzaehler: Es wird spät. Keiner geht nach Hause.
+-> ende
+
+# ================================================================ Schluss, Weg 1
+== ende_1
+! thema Der Kessel geht auf
+erzaehler: Um Mitternacht gehen alle zusammen in den Keller. Da steht der Kessel.
+{dreh<=1} adomeit/verlegen: Ich habe ihn lange allein angesehen. Bitte, jetzt sind Sie alle dran.
+{dreh==2} juri: Wir haben ihn zuerst gefunden. Aber ihr dürft auch.
+{dreh==2} kiki: Diesmal durch die Tür. Durchs Loch ging es schneller.
+{dreh>=3 & brzoska_weg!=1} brzoska: Zugedreht hab ich den Hahn. Dann dreh ich ihn auch wieder auf.
+{dreh>=3 & brzoska_weg==1} adomeit: Den Hahn hat Frau Brzoska zugedreht. Drei Männer kriegen ihn kaum auf.
+erzaehler: Jeder darf ein Glas füllen. Es gibt nur eine Regel: nicht umrühren.
+erzaehler: Rot, Gelb, Grün und Blau. Hinter dir wird schon gedrängelt.
+{tomek_verraten!=1} tomek: Gelb. Für meine Tür.
+{nilay_zu!=2} nilay/froh: Blau! Nee, wartet, doch, Blau.
+sandmann: Ich habe den Bagger abbestellt. Für dieses Jahr.
+wuttke: Und nächstes Jahr?
+sandmann: Da müssen Sie eben wieder aufmachen.
+{brzoska_weg!=1} brzoska: Das kriegen wir hin. Wir machen ja morgen auch auf.
+* Was nehmen Sie, Frau Sandmann? [sie freut sich über die Frage]
+    ~ v.sandmann += 4
+    sandmann/verlegen: Darf ich denn? Dann Orange, das hatte ich noch nie.
+* (selbst ein Glas füllen)
+    erzaehler: Du nimmst die Farbe zwischen Rot und Gelb. Sie hat keinen Namen.
+-> ende_dein
+
+# ================================================================ Schluss, Weg 2
+== ende_2
+! thema Der Kessel hinter Glas
+erzaehler: Die Gäste aus der Stadt sind weg. Nur die Nachbarn sind noch da.
+erzaehler: Frau Sandmann macht im Keller das Licht an. Da steht der Kessel, hinter Glas.
+erzaehler: Man sieht alle Farben übereinander. Es ist sehr schön und sehr sauber.
+{dreh<=1} adomeit: Ich darf weiter auf ihn aufpassen. Jetzt mit Licht und mit Stuhl.
+{dreh==2} erzaehler: Unten am Glas ist ein grüner Handabdruck. Er ist sehr klein.
+{dreh==2} sandmann: Den lasse ich dran. Der Putzmann weiß Bescheid.
+{dreh>=3} erzaehler: Am Hahn hängt ein Schild: "Zugedreht von Helga Brzoska."
+{dreh>=3} sandmann: Mit s. Ich habe es dreimal geprüft.
+{brzoska_weg!=1} brzoska: Schön. Nur anfassen darf ich ihn nicht mehr.
+sandmann: Und das hier ist Ihr Anteil. 200 Euro, für den ersten Abend.
+~ geld += 200
+* Machen Sie das Glas einmal auf. Nur heute. [mal sehen, ob sie es tut]
+    -> ende_2_glas
+* So ist er sicher. Das ist gut.
+    ~ v.sandmann += 3
+    sandmann: Ja. Schönes muss man manchmal wegschließen.
+    juri: Mein Rad schließ ich auch ab. Aber ich fahr auch damit.
+    -> ende_dein
+== ende_2_glas
+wenn v.sandmann>=30 -> ende_2_auf
+sandmann: Das geht nicht. Die Versicherung würde mich anrufen.
+sandmann/verlegen: Fragen Sie mich nächstes Jahr noch einmal.
+-> ende_dein
+== ende_2_auf
+~ ende_glas = 1
+erzaehler: Frau Sandmann sieht sich um. Dann holt sie einen kleinen Schlüssel aus dem Mantel.
+sandmann: Zehn Minuten. Und keiner rührt um.
+{brzoska_weg!=1} erzaehler: Frau Brzoska legt die Hand an den Kessel. Keiner sagt etwas.
+{brzoska_weg==1} erzaehler: Herr Adomeit legt die Hand an den Kessel. Keiner sagt etwas.
+juri/froh: Er ist ja warm!
+-> ende_dein
+
+# ================================================================ Schluss, Weg 3
+== ende_3
+! thema Hält die Farbe?
+erzaehler: Als alle gehen wollen, fängt es an zu regnen. Sehr stark.
+kiki/staunen: Die Wände!
+erzaehler: Alle rennen raus. Damals hat der Regen die ganze Farbe abgewaschen.
+erzaehler: Ihr steht da und guckt. Das Wasser läuft über Rot, Gelb und Grün.
+erzaehler: Die Farbe bleibt. Diesmal ist Kalk drin.
+kiki/froh: Sie hält! SIE HÄLT!
+{dreh<=1} adomeit: Der Kessel ist leer. Dann bewache ich jetzt eben die Wände.
+{dreh==2} juri: Unten ist meine Hand drauf. So weit unten war nur ich.
+{dreh>=3 & brzoska_weg!=1} brzoska: Dafür hab ich also den Hahn zugedreht. Jetzt weiß ich es.
+{dreh>=3 & brzoska_weg==1} adomeit: Dafür hat Frau Brzoska den Hahn zugedreht. Ich schreibe es ihr.
+{kessel_rest==1} wuttke: Ein Eimer ist noch übrig. Er steht bei mir, beschriftet.
+{kessel_rest!=1} wuttke: Es ist kein Tropfen übrig. Ich habe zweimal nachgesehen.
+erzaehler: Frau Sandmann steht ohne Schirm im Regen. Sie hält ein nasses Papier.
+sandmann: Hier steht: "Graues Viertel, nichts von Wert." Das stimmt nicht mehr.
+sandmann: Ich brauche ein neues Gutachten. So etwas dauert zwei Jahre.
+* Und was machen Sie so lange?
+    ~ v.sandmann += 4
+    sandmann: Ich weiß es nicht. Das hatte ich lange nicht.
+* Danke. [sie freut sich]
+    ~ v.sandmann += 6
+    sandmann: Danken Sie nicht mir. Danken Sie dem Papier.
+wuttke: Ich trage ein: "Drei Wände, bunt. Genehmigt, rückwirkend."
+-> ende_dein
+
+# ================================================================ Schluss für dich (alle Wege)
+== ende_dein
+wenn versprechen==1 -> ende_bild
+wenn versprechen==2 -> ende_tuer
+wenn versprechen==3 -> ende_paket
+erzaehler: Dann gehst du nach Hause. Unterwegs grüßen dich fünf Leute.
+-> ende_letzte
+== ende_bild
+erzaehler: Du gehst noch einmal zurück in die Halle. Da steht eine fremde Frau.
+erzaehler: Sie steht vor deinem Bild. Ihr letzter Bus ist seit einer Stunde weg.
+erzaehler: Sie hat es nicht gemerkt.
+ich/froh: Eine ist stehen geblieben.
+-> ende_letzte
+== ende_tuer
+{atelier==1} erzaehler: Dann gehst du nach Hause. An deinem Bogen ist eine Tür.
+{tomek_eigene==1} erzaehler: Daran ist die Klinke, die Tomek für dich gemacht hat.
+{atelier!=1} erzaehler: Du stehst vor Bogen 18. Er ist noch zu, aber du weißt jetzt, was er kostet.
+{atelier==1} erzaehler: Du machst die Tür zu. Dann klopft es, und du machst sie auf.
+{atelier==1} juri: Ich wollte nur gucken, ob du da bist.
+ich/froh: Ich bin da.
+-> ende_letzte
+== ende_paket
+juri: Mama hat dein Paket gepackt. Das für deine Schwester.
+juri: Sie packt vierhundert am Tag. Deins war Nummer vierhunderteins.
+ich/staunen: Hat sie "Vorsicht" draufgeschrieben?
+juri: Dreimal. Und "Bild", falls sie es nicht erkennt.
+-> ende_letzte
+== ende_letzte
+{herkunft==1} erzaehler: Zu Hause malst du noch ein Schild. Darauf steht nur: "OFFEN."
+{herkunft==2} erzaehler: An deinem Ärmel ist Rot. Früher war da immer nur Weiß.
+{herkunft==3} erzaehler: Auf der Einladung ist noch Platz. Du malst einen kleinen Hund drauf.
+{abend_paar==1} erzaehler: In der Wäscherei brennt Licht. Zwei Leute falten ein sehr großes Laken.
+{runde>=1} erzaehler: Unterwerk ist heute anders geworden als beim letzten Mal. Du auch.
+ich/muede: Morgen mal ich weiter.
+-> ende
+
+# ================================================================ Dein Atelier in Bogen 18
+== atelier_gemietet
+! thema Bogen 18 gehört dir
+! ding schluessel
+erzaehler: Der Schlüssel ist groß und rostig. Das Tor geht beim dritten Mal auf.
+erzaehler: Drinnen ist nichts. Vier Wände, ein Dach, und es zieht nicht.
+! ding weg
+{tomek_eigene==1} ich: Für die Tür hab ich schon eine Klinke. Tomek hatte recht.
+{versprechen==2} ich/staunen: Das ist meine Tür! Ich mach sie gleich noch mal zu.
+{herkunft==2} ich: Die Wände bleiben, wie sie sind. Ich streich nichts weiß.
+* (die Tür zumachen und die Stille hören)
+    erzaehler: Es ist still. Dann fährt ein Zug drüber, und alles wackelt.
+    ich/froh: Mein Zug.
+* (deinen Namen an die Wand schreiben)
+    erzaehler: Du schreibst ihn klein, neben die Tür. So hoch, wie du groß bist.
+* (laut "Hallo" rufen)
+    juri: Hallo!
+    erzaehler: Er steht hinter dir. Er war schneller drin als du.
+erzaehler: Jetzt brauchst du Möbel. Zwei Sachen reichen für den Anfang.
+-> ende
+
+== atelier_fertig
+! thema Dein Atelier ist fertig
+erzaehler: Es sieht aus, als würde hier jemand wohnen. Das bist du.
+{brzoska_weg!=1 & v.brzoska>=0} brzoska: Ich bring Ihnen einen Topf. Für die Suppe, nicht für die Pinsel.
+{brzoska_weg==1 | v.brzoska<0} juri: Riecht gut. Nach Farbe und nach Brot.
+{tomek_verraten!=1} tomek: Regal ist schief. Ich mach's.
+{tomek_verraten!=1} erzaehler: Er schiebt einen Kronkorken unter das Regal. Jetzt ist es gerade.
+* Bleibt noch ein bisschen. [alle freuen sich]
+    ~ v.juri += 2
+    {brzoska_weg!=1} ~ v.brzoska += 3
+    {tomek_verraten!=1} ~ v.tomek += 3
+    erzaehler: Es gibt nur einen Stuhl. Ihr sitzt alle auf dem Boden.
+* Danke. Ich will jetzt malen.
+    erzaehler: Sie gehen leise raus. Die Tür machen sie zu, und es ist deine.
+-> ende

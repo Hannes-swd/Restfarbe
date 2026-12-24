@@ -1,0 +1,1188 @@
+# Juri, 9, zu großer Schulranzen, Zahnlücke, Regenjacke. Duzt.
+# Ganz kurze Sätze. Hat für alles eine Regel ("Das zählt", "Das gilt nicht") und fragt nach. Rechnet in Kronkorken.
+# Sagt über Bilder genau, was er sieht. Sagt "gleich", wenn er nicht weiß, wann seine Mutter kommt.
+# Geht mit niemandem mit, der das Passwort nicht kennt (Regel seiner Mutter). Diese Regel wird nie als falsch hingestellt.
+#
+# Eigene Schalter: juri_tag, juri_warten (Kapitel Warten), juri_kronkorken (1 man kennt den Plan mit dem Fahrrad), juri_wahrheit (1 gesagt, dass die Aktion
+# vorbei ist, 2 angelogen), juri_rad (1 er hat das Rad), juri_bild (seine Zeichnung beurteilt: 1 ehrlich, 2 gelogen, 3 gemein), juri_nacht (langer Abend),
+# juri_ort (1 Wäscherei, 2 Brzoska, 3 Pförtnerhaus, 4 weggeschickt), juri_passwort (man kennt es), juri_sauer (Tag, bis zu dem er nicht redet), juri_geklaut (Kronkorken geklaut)
+# Neu: juri_kessel (Gespräch über das Werk), juri_meinung (Reaktion auf weg), juri_dabei_tag, juri_abend, juri_spaet (0..6 Gespräche ab Tag 15),
+# juri_hilfe (Tag der letzten Hilfe), juri_ranzen, juri_sortiert, juri_fa (nur im Knoten fragen)
+# Aus brzoska.txt: brzoska_topf (1 Suppe für ihn unterwegs), brzoska_brille_weg (1 er hat ihre Brille im Ranzen)
+@auftrag bunt>=0.45 detail>=0.3 | Ein Tier, das ein Bus ist. Sehr bunt, mit Fenstern und Zähnen und vielen kleinen Sachen.
+
+@einstieg
+  wenn !kennt_juri -> erste
+  wenn brzoska_brille_weg==1 -> brille_holen
+  wenn brzoska_topf==1 -> suppe_da
+  wenn tag<juri_sauer -> sauer1 | sauer2
+  wenn tomek_rad==2 & !juri_rad -> rad
+  wenn kapitel>=5 & weg==0 & !juri_kessel -> kessel
+  wenn abend_fertig==1 & !juri_abend -> abend
+  wenn weg>0 & abend_fertig==0 & !juri_meinung -> meinung
+  wenn weg==1 & kapitel==6 & !dabei_juri & juri_dabei_tag!=tag -> dabei
+  wenn juri_ausgeliefert==0 & juri_geklaut==1 & tag>juri_tag -> geklaut_folge
+  wenn tag==juri_tag -> plausch
+  wenn !juri_warten & phase>=2 -> warten
+  wenn !juri_kronkorken -> kronkorken
+  wenn juri_warten==1 & !juri_nacht & phase>=2 & v.juri>=14 -> nacht
+  wenn !juri_bild & v.juri>=6 -> zeichnung
+  wenn juri_wahrheit==2 & !juri_rad & tag>juri_tag+2 -> luege_folge
+  wenn juri_nacht==1 & !juri_zettel -> zettel
+  wenn v.juri>=60 & !juri_mutter -> mutter
+  wenn tag>=15 & juri_spaet<6 & v.juri>-10 -> spaet
+  sonst -> plausch
+
+# ---------------------------------------------------------------- Kapitel 1: Kennenlernen
+== erste
+! thema Juri, ein Junge mit Ranzen
+~ kennt_juri = 1
+~ juri_tag = tag
+erzaehler: Ein kleiner Junge bleibt vor dir stehen. Sein Schulranzen ist fast so groß wie er.
+{runde>=1} juri/staunen: Dich kenn ich! Du warst schon mal da! Oder hab ich das geträumt?
+{runde>=1} juri: Wenn ich es geträumt hab, zählt es nur halb.
+juri: Malst du Bilder? Ist dein Bild fertig? Oder hast du einfach aufgehört?
+* Es ist fertig.
+    ~ v.juri += 1
+    juri/skeptisch: Aha. Gut, dass ich gefragt hab.
+* Ich hab einfach aufgehört. [ehrlich, das mag er]
+    ~ v.juri += 5
+    juri: Das mach ich auch. Dann sag ich, es ist ein Hund.
+* Was fehlt denn noch? [das mag er]
+    ~ v.juri += 5
+    juri: Da muss was drauf, das Augen hat. Dann guckt das Bild zurück.
+* Geh spielen. [er ist beleidigt]
+    ~ v.juri -= 4
+    juri: Ich spiele doch. Ich spiele Museum.
+juri: Was kostet ein Bild? Ich hab kein Geld. Ich hab Kronkorken.
+! ding kronkorken
+* Zwölf Kronkorken. Und einer muss golden sein. [er freut sich]
+    ~ v.juri += 7
+    juri/staunen: Du kannst ja richtig handeln! Erwachsene sagen sonst nur: "Wie süß."
+* Kronkorken sind kein Geld.
+    ~ v.juri -= 1
+    juri: Doch. Mein Geld ist aus Blech. Deins ist nur aus Papier.
+* Für dich umsonst.
+    ~ v.juri += 2
+    juri: Nein. Umsonst gilt nicht. Dann hab ich es ja nicht gekauft.
+juri: Ich heiße Juri. Ich bin neun. Ich muss jetzt weiter.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 2: Gleich
+== warten
+! thema Juri wartet auf seine Mutter
+~ juri_warten = 1
+~ juri_tag = tag
+erzaehler: Es wird dunkel. Juri sitzt ganz allein auf seinem Ranzen.
+juri: Ich warte auf meine Mama. Sie kommt gleich mit dem Bus.
+* Wann ist gleich?
+    ~ v.juri += 4
+    juri: Gleich ist der nächste Bus. Oder der danach.
+* Ist dir kalt?
+    ~ v.juri += 2
+    juri: Nur an den Füßen.
+* Du gehörst ins Bett.
+    ~ v.juri -= 2
+    juri: Da ist aber keiner zu Hause. Und die Heizung macht komische Geräusche.
+juri: Mama packt Pakete. Vierhundert am Tag. Deshalb kommt sie so spät.
+* Ich warte mit dir. [dauert 1 Stunde, er freut sich]
+    ~ v.juri += 8
+    -> warten_mit
+* Soll ich dich nach Hause bringen?
+    ~ v.juri += 1
+    -> warten_passwort
+* {kennt_brzoska==1 & brzoska_fort==0} Geh doch zu Frau Brzoska. Da gibt es Suppe.
+    ~ v.juri += 3
+    ~ juri_suppe = 1
+    juri: Gute Idee. Die hat immer zu viel gekocht.
+    -> ende
+* Na dann, tschüss. [du lässt ihn allein]
+    ~ v.juri -= 5
+    erzaehler: Du gehst. Hinter dir redet Juri laut mit sich selbst. So klingt es nach zwei.
+    -> ende
+
+== warten_mit
+! zeit 1
+erzaehler: Ein Bus kommt. Seine Mutter ist nicht drin. Ihr wartet weiter.
+juri: Wir spielen was. Da kommt ein Lastwagen. Was ist da drin?
+* Tausend Kuckucksuhren!
+    ~ v.juri += 6
+    juri/froh: Und wenn er bremst, rufen die alle Kuckuck!
+* Schrauben.
+    ~ v.juri += 2
+    juri: Langweilig. Aber stimmt bestimmt.
+* Nichts. Der Fahrer fährt nach Hause.
+    ~ v.juri += 5
+    juri: Der hat es gut.
+erzaehler: Im nächsten Bus sitzt sie. Sie sieht sehr müde aus. Aber sie rennt zu ihm.
+-> ende
+
+== warten_passwort
+juri/skeptisch: Wie heißt das Passwort?
+ich: Welches Passwort?
+juri: Dann darf ich nicht mit. Wer es nicht kennt, mit dem geh ich nicht.
+* Das ist eine gute Regel. [das mag er]
+    ~ v.juri += 8
+    juri/froh: Die ist von Mama. Aber warten darfst du mit mir.
+    -> warten_mit
+* Komm schon, du kennst mich doch. [er bekommt Angst]
+    ~ v.juri -= 6
+    juri/skeptisch: Nein. Regel ist Regel.
+    -> ende
+* Okay. Dann warten wir hier. [dauert 1 Stunde]
+    ~ v.juri += 5
+    juri: Das geht. Da steht nichts gegen in den Regeln.
+    -> warten_mit
+
+# ---------------------------------------------------------------- Kapitel 3: Tausend Kronkorken
+== kronkorken
+! thema Ein Fahrrad für 1000 Kronkorken
+~ juri_kronkorken = 1
+~ juri_tag = tag
+! ding kronkorken
+juri/froh: Guck mal, ich hab 611 Kronkorken! Bei tausend krieg ich ein Fahrrad!
+juri: Das steht hier in der Zeitung. Dann kann ich Mama vom Bus abholen.
+! ding papier
+erzaehler: Du liest die Zeitung. Sie ist zwanzig Jahre alt. Die Aktion ist lange vorbei.
+wenn dreh==2 -> kronkorken_zwei
+* Juri, das ist lange vorbei. Schau aufs Datum. [die Wahrheit]
+    ~ juri_wahrheit = 1
+    -> kronkorken_wahr
+* Dann fehlen dir ja nur noch 389! [du verschweigst die Wahrheit]
+    ~ juri_wahrheit = 2
+    ~ v.juri += 7
+    juri/froh: Genau! Das schaff ich bis zum Sommer!
+    -> ende
+* Hier, ich schenke dir vier Kronkorken. [du verschweigst die Wahrheit]
+    ~ v.juri += 5
+    ~ juri_wahrheit = 2
+    juri/staunen: Einer hat einen HIRSCH! Der ist zehn wert!
+    -> ende
+* Ich kaufe dir alle ab. Für zwei Euro.
+    -> kronkorken_kauf
+
+== kronkorken_wahr
+! ding papier
+erzaehler: Er liest das Datum. Er rechnet mit den Fingern. Die Finger reichen nicht.
+juri/traurig: Da war ich noch gar nicht geboren. Dann war das alles umsonst.
+* Vielleicht finden wir ein anderes Fahrrad. [neue Aufgabe]
+    ~ v.juri += 6
+    juri: Echt? Wo denn?
+    ich: Tomek hat einen Schrottplatz. Den frag ich mal.
+* Tut mir leid, Juri.
+    ~ v.juri += 4
+    juri: Du hast die Zeitung ja nicht gemacht.
+* So ist das Leben. [kalt]
+    ~ v.juri -= 5
+    juri: Das sagen Erwachsene immer, wenn sie nicht helfen wollen.
+juri: Ich sammle trotzdem weiter. Vielleicht kommt noch mal so eine Zeitung.
+-> ende
+
+== kronkorken_zwei
+# dreh 2: er weiß längst, dass die Aktion vorbei ist, und spielt es für seine Mutter
+* Juri, das ist lange vorbei. Schau aufs Datum. [die Wahrheit]
+    ~ juri_wahrheit = 1
+    ~ v.juri += 8
+    juri: Pscht! Ich weiß das. Aber Mama weiß es nicht.
+    -> kronkorken_mama
+* Dann fehlen dir ja nur noch 389! [du verschweigst die Wahrheit]
+    ~ juri_wahrheit = 1
+    ~ v.juri -= 3
+    juri/skeptisch: Du hast das Datum gesehen. Das hab ich gemerkt. Ich kenn das auch.
+    -> kronkorken_mama
+
+== kronkorken_mama
+juri: Mama hat mir die Zeitung geschenkt. Sie war so froh. Da sammle ich eben weiter.
+juri/traurig: Sonst ist sie traurig, weil sie kein Fahrrad kaufen kann.
+* Ich frage Tomek nach einem Fahrrad. [neue Aufgabe]
+    ~ v.juri += 6
+    juri/staunen: Den Riesen vom Schrottplatz? Du traust dich was!
+* Das ist sehr lieb von dir.
+    ~ v.juri += 4
+    juri: Das ist nicht lieb. Das ist geheim.
+* Sag deiner Mama lieber die Wahrheit.
+    ~ v.juri += 1
+    juri: Mach ich. Bei tausend.
+-> ende
+
+== kronkorken_kauf
+juri/skeptisch: Zwei Euro für alle? Das ist wenig.
+* {geld>=2} Gut, drei Euro. (aber nur zwei geben) [kostet 2 €, das ist Betrug]
+    ~ geld -= 2
+    ~ v.juri -= 12
+    ~ juri_wahrheit = 2
+    ~ juri_geklaut = 1
+    erzaehler: Er gibt dir alle Kronkorken. Er zählt das Geld nicht nach. Er vertraut dir.
+    -> ende
+* War nur Spaß. Behalte sie.
+    ~ v.juri += 1
+    juri: Beim Handeln macht man keinen Spaß. Das ist eine Regel.
+    -> ende
+* Die sind nichts wert. Lies mal das Datum. [die Wahrheit, aber gemein]
+    ~ v.juri -= 6
+    ~ juri_wahrheit = 1
+    -> kronkorken_wahr
+
+== geklaut_folge
+! thema Du hast Juri betrogen
+~ juri_ausgeliefert = 1
+~ juri_tag = tag
+! ding geld
+juri: Das waren gar keine drei Euro. Das waren nur zwei. Ich hab zu Hause gezählt.
+juri/traurig: Ich hab keinem gesagt, dass du das warst.
+* Hier sind deine Kronkorken. Tut mir leid. [er verzeiht dir]
+    ~ v.juri += 12
+    ~ juri_geklaut = 2
+    ! ding kronkorken
+    erzaehler: Er zählt alle 611 nach. Du wartest, bis er fertig ist.
+    juri: Stimmt. Jetzt sind wir wieder quitt.
+    -> ende
+* Pech. Verkauft ist verkauft. [er redet 4 Tage nicht mit dir]
+    ~ v.juri -= 30
+    ~ juri_sauer = tag+4
+    ~ juri_geklaut = 2
+    juri/wuetend: Dann mach ich nie wieder ein Geschäft mit dir!
+    -> ende
+* Ich hab mich verzählt. [gelogen, er redet 2 Tage nicht mit dir]
+    ~ v.juri -= 12
+    ~ juri_geklaut = 2
+    ~ juri_sauer = tag+2
+    juri/skeptisch: Hast du nicht. Du hast ganz genau geguckt.
+    -> ende
+
+== luege_folge
+! thema Es gibt kein Fahrrad
+~ juri_wahrheit = 1
+~ juri_tag = tag
+! ding papier
+juri/traurig: Ich war mit Mama bei dem Fahrradladen. Den gibt es gar nicht mehr.
+juri: Die Zeitung ist zwanzig Jahre alt. Und du hast sie gelesen!
+* Ja. Ich wollte dich nicht traurig machen. [die Wahrheit]
+    ~ v.juri -= 6
+    juri: Jetzt bin ich trotzdem traurig. Nur später.
+* Das wusste ich nicht. [gelogen, er merkt es]
+    ~ v.juri -= 10
+    juri/skeptisch: Doch. Du hast auf das Datum geguckt. Ich hab das gesehen.
+* Dafür hast du jetzt ganz viele Kronkorken.
+    ~ v.juri -= 5
+    juri: 702. Aber damit kann man nicht fahren.
+juri: Das war Mamas einziger freier Tag.
+{kennt_tomek==1} erzaehler: Vielleicht kann Tomek auf dem Schrottplatz ein Fahrrad bauen.
+-> ende
+
+== rad
+! thema Ein Fahrrad für Juri!
+~ juri_rad = 1
+~ juri_wahrheit = 1
+~ juri_tag = tag
+~ v.juri += 25
+! ding fahrrad
+{ding_fahrrad==1} ! geben fahrrad
+juri/staunen: Ein Fahrrad! Wem gehört das?
+* Dir! Du hast genug Kronkorken gesammelt.
+    ~ v.juri += 5
+    juri: Aber das ist doch vorbei. Seit zwanzig Jahren.
+    ich: Es hat eben etwas länger gedauert.
+    -> rad_ja
+* Dir! Tomek hat es gebaut. [die Wahrheit, gut für Tomek]
+    ~ v.juri += 6
+    ~ v.tomek += 3
+    juri/staunen: Der Riese? Für mich? Dem sag ich morgen Hallo!
+    -> rad_ja
+* Dir, für 611 Kronkorken. [ein echter Tausch]
+    ~ v.juri += 7
+    -> rad_tausch
+
+== rad_tausch
+! ding kronkorken
+erzaehler: Er kippt alle Kronkorken auf die Straße. Einen nimmt er schnell zurück.
+juri: Den mit dem Hirsch behalte ich. Gilt es trotzdem?
+ich: Es gilt.
+! ding fahrrad
+-> rad_ja
+== rad_ja
+juri/froh: Die Klingel ist ja eine Türklinke! Aber sie wackelt. Schraubst du sie fest?
+! handgriff schrauben Schraub die Klingel fest
+{ergebnis==1} ~ v.juri += 4
+{ergebnis==1} juri/froh: Kling! Kling! Kling! Hörst du das?
+{ergebnis!=1} juri: Egal. Dann ruf ich eben selber Kling.
+erzaehler: Er fährt los. Er fährt gegen eine Laterne. Er sagt "Entschuldigung" und fährt weiter.
+juri/froh: Jetzt kann ich Mama vom Bus abholen!
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 4: Die Zeichnung
+== zeichnung
+! thema Juri hat ein Bild gemalt
+~ juri_tag = tag
+! ding papier
+juri: Jetzt hab ich mal was gemalt. Sag, wie du es findest. Aber ehrlich!
+erzaehler: Du siehst ein Haus mit neun Fenstern. In einem Fenster sitzt ein ganz kleiner Mensch.
+* Das Haus ist gut. Aber der Himmel ist nur ein Strich. [ehrlich]
+    ~ juri_bild = 1
+    ~ v.juri += 9
+    juri/staunen: Stimmt! Der Himmel geht ja bis ganz runter!
+* Wer ist das in dem Fenster? [du siehst genau hin]
+    ~ juri_bild = 1
+    ~ v.juri += 8
+    juri: Das bin ich, abends. Ich warte da auf Mama.
+* Toll! Super! Ganz toll! [ohne hinzusehen]
+    ~ juri_bild = 2
+    ~ v.juri -= 3
+    juri/skeptisch: Du hast gar nicht hingeguckt. Das gilt nicht.
+* Das kann ja meine Oma besser. [gemein, er redet 2 Tage nicht mit dir]
+    ~ juri_bild = 3
+    ~ v.juri -= 14
+    ~ juri_sauer = tag+2
+    erzaehler: Er faltet das Blatt ganz klein zusammen. Er sagt nichts mehr.
+    -> ende
+! ding kreide
+ich: Hier, ein Stück Kreide. Für den Himmel.
+~ v.juri += 1
+juri/froh: Danke! Ich mal es noch mal. Und dann guckst du noch mal!
+-> thema_kurz
+
+# ---------------------------------------------------------------- Kapitel 5: Der letzte Bus
+== nacht
+! thema Juris Mutter kommt heute spät
+~ juri_nacht = 1
+~ juri_tag = tag
+erzaehler: Es ist spät. Der letzte Bus ist weg. Juri sitzt allein da und friert.
+{dreh!=3} juri: Mama muss heute länger arbeiten. Ich soll allein nach Hause gehen.
+{dreh==3} juri: Der Bus ist kaputt. Mama kommt zu Fuß. Das dauert ganz lange.
+juri/traurig: Aber allein zu Hause hab ich Angst.
+* {juri_waescherei==1} Komm, in der Wäscherei ist es warm. [Nilay passt auf ihn auf]
+    ~ juri_ort = 1
+    -> nacht_ort
+* {kennt_brzoska==1 & brzoska_fort==0 & juri_waescherei!=1} Komm, wir gehen zu Frau Brzoska. [sie passt auf ihn auf]
+    ~ juri_ort = 2
+    ~ juri_suppe = 1
+    -> nacht_ort
+* {juri_pforte==1} Komm, Herr Adomeit hat geheizt. Und einen Hund. [er passt auf ihn auf]
+    ~ juri_ort = 3
+    -> nacht_ort
+* Ich warte hier mit dir. [dauert 2 Stunden, er freut sich]
+    ~ v.juri += 10
+    -> nacht_warten
+* Du bist doch schon groß. [du lässt ihn allein]
+    ~ juri_ort = 4
+    ~ v.juri -= 12
+    juri/traurig: Ja. Neun.
+    erzaehler: Er geht nach Hause. Du siehst, wie er dort in jedem Zimmer Licht macht.
+    -> ende
+
+== nacht_warten
+! zeit 2
+erzaehler: Juri schläft an deiner Schulter ein. Du bewegst dich nicht.
+{dreh!=3} erzaehler: Dann kommt ein Taxi. Seine Mutter steigt aus. Sie hat das Taxi selbst bezahlt.
+{dreh==3} erzaehler: Dann kommt seine Mutter die Straße entlang. Sie trägt ihre Schuhe in der Hand.
+erzaehler: Sie sieht ihn an. Dann dich. Sie sagt leise: "Danke."
+-> ende
+
+== nacht_ort
+~ v.juri += 14
+juri: Gut. Aber du gehst vor, und ich gehe zwei Meter dahinter. Dann ist es kein Mitgehen.
+wenn juri_ort==1 -> nacht_waescherei
+wenn juri_ort==2 -> nacht_brzoska
+-> nacht_pforte
+== nacht_waescherei
+~ v.nilay += 5
+! rein waschraum
+nilay: Hey, Kollege! Rein mit dir. Hier, warme Handtücher!
+erzaehler: Juri verschwindet im Handtuchberg. Nach fünf Minuten schläft er.
+erzaehler: Um eins kommt seine Mutter. Sie sagt siebenmal Danke.
+! raus
+-> ende
+== nacht_brzoska
+~ v.brzoska += 6
+! rein kueche
+brzoska: Kartoffelsalat.
+juri/froh: Das ist das Passwort! Oh. Jetzt weißt du es auch.
+brzoska: Es gibt auch wirklich welchen. Schuhe aus, Hände waschen!
+~ juri_passwort = 1
+erzaehler: Juri isst drei Teller. Um eins holt ihn seine Mutter ab.
+! raus
+-> ende
+== nacht_pforte
+~ v.adomeit += 6
+! rein pforte
+adomeit: Guten Abend, Juri. Sie helfen heute bei der Wache. Bitte wärmen Sie den Hund.
+erzaehler: Nach zehn Minuten schlafen beide, Juri und der Hund.
+erzaehler: Um eins holt ihn seine Mutter ab. Adomeit salutiert.
+! raus
+-> ende
+
+== zettel
+! thema Ein Zettel von Juris Mutter
+~ juri_zettel = 1
+~ juri_tag = tag
+~ v.juri += 5
+! ding papier
+juri: Der Zettel ist von Mama. Für dich. Ich hab nicht reingeguckt. Nur ein bisschen.
+erzaehler: "Juri redet jeden Tag von Ihnen. Ich wollte Danke sagen. Seine Mutter"
+wenn juri_ort==4 -> zettel_schaemen
+* (den Zettel gut einstecken)
+    ~ v.juri += 4
+    juri/froh: Du hebst ihn auf! Das sag ich ihr.
+* Sag ihr, das hab ich gern gemacht.
+    ~ v.juri += 3
+    juri: Mach ich. Sie hat beim Schreiben ganz lange überlegt.
+* Weiß sie, dass ich draußen schlafe?
+    ~ v.juri += 4
+    juri: Ja. Sie hat gefragt, ob du eine Decke brauchst.
+-> ende
+== zettel_schaemen
+erzaehler: An dem einen Abend hast du ihn allein gelassen. Das hat er ihr nicht erzählt.
+-> ende
+
+== mutter
+! thema Das geheime Passwort
+~ juri_mutter = 1
+~ juri_tag = tag
+juri: Mama hat Ja gesagt. Du kriegst das Passwort! Jetzt darf ich mit dir mitgehen.
+{juri_passwort==1} juri: Du kennst es schon. Aber jetzt darfst du es auch kennen.
+{juri_passwort!=1} erzaehler: Er flüstert dir ins Ohr: "Kartoffelsalat."
+~ juri_passwort = 1
+* Ich verrate es keinem. [er vertraut dir]
+    ~ v.juri += 5
+    juri: Gut. Sonst müssen wir Nudelsalat nehmen.
+* Das ist eine große Ehre.
+    ~ v.juri += 4
+    juri/froh: Nur fünf Leute wissen es. Und der Hund. Aber der sagt nichts.
+juri: Und das hier ist auch für dich. Meine Wachskreide. Orange!
+! farbe orange
+erzaehler: Sie ist klein und hat Zahnabdrücke. Aber sie malt sehr gut.
+-> ende
+
+# ---------------------------------------------------------------- Hinbringen: Suppe und Brille für und von Frau Brzoska
+== brille_holen
+! thema Das Paket für Frau Brzoska
+~ brzoska_brille_weg = 2
+juri: Oh nein! Die Brille von Frau Brzoska! Die ist noch in meinem Ranzen!
+erzaehler: Er räumt alles aus. Zwei Hefte, eine alte Banane und ein kleines Paket.
+! bekommen brille
+* Ich bringe sie ihr. [Aufgabe: Brille zu Frau Brzoska bringen]
+    ~ v.juri += 2
+    juri: Sag ihr, ich hab gut drauf aufgepasst. Drei Tage lang!
+* Hast du sie ausprobiert?
+    ~ v.juri += 3
+    juri/froh: Ja! Der Hund war so groß wie ein Pferd! Bringst du sie ihr?
+-> ende
+
+== suppe_da
+! thema Suppe für Juri
+~ brzoska_topf = 2
+~ juri_suppe = 1
+~ v.juri += 6
+! ding suppe
+{ding_suppe==1} ! geben suppe
+ich: Hier. Suppe von Frau Brzoska.
+juri/skeptisch: Sind da Möhren drin?
+* Nein. [das sollst du sagen]
+    juri: Da ist eine. Da auch. Na gut, die sind klein. Die zählen nicht.
+* Ja. Ganz kleine. [ehrlich]
+    ~ v.juri += 3
+    juri: Danke, dass du es sagst. Dann ess ich sie mit Augen zu.
+erzaehler: Er isst alles auf. Auch die Möhren.
+! bekommen kronkorken
+juri: Der goldene ist für Frau Brzoska. Als Bezahlung. Bringst du ihn ihr?
+ich: Mach ich.
+-> ende
+
+# ---------------------------------------------------------------- Das Farbwerk (Kapitel 5 bis 7)
+== kessel
+~ juri_kessel = 1
+wenn dreh==2 -> kessel_fund
+! thema Was wird aus dem Farbwerk?
+juri: Die Frau mit dem hellen Mantel will das Farbwerk kaputt machen. Stimmt das?
+* Ja. Sie will dort Wohnungen bauen.
+    ~ v.juri += 2
+    juri: Kriegen Mama und ich da eine? Nein, oder?
+* Noch ist nichts entschieden.
+    ~ v.juri += 2
+    juri: Dann entscheide schnell. Bagger sind auch schnell.
+* Was würdest du daraus machen? [das mag er]
+    ~ v.juri += 5
+    juri/froh: Ein Museum! Mit Rutsche! Und einen Raum, wo man warten kann.
+-> ende
+
+== kessel_fund
+# dreh 2: Juri und Kiki haben den Kessel unter Halle Rot gefunden
+! thema Das Geheimnis unter Halle Rot
+juri: Ich muss dir was sagen. Aber es ist geheim. Schwör!
+* Ich schwöre. [er vertraut dir]
+    ~ v.juri += 5
+    -> kessel_erzaehlt
+* Ist es was Gefährliches?
+    ~ v.juri += 2
+    juri: Nur ein bisschen. Es ist vor allem rot.
+    -> kessel_erzaehlt
+
+== kessel_erzaehlt
+juri: Kiki und ich waren im Keller vom Farbwerk. Da steht ein riesiger Topf.
+juri/staunen: Und der ist VOLL! Mit Farbe! Ich hab meinen Schuh reingehalten!
+* Voll? Nach neun Jahren?
+    ~ v.juri += 2
+    juri: Ja! Mein Schuh ist immer noch rot. Der zählt als Beweis.
+* Geh da bitte nie allein runter! [er hört auf dich]
+    ~ v.juri += 2
+    juri: Kiki hat das auch gesagt. Und die hört sonst auf keinen.
+* Dann darf man das Werk nicht abreißen.
+    ~ v.juri += 5
+    juri: Sag ich doch! Sonst läuft alles aus. Dann ist die Straße rot. Hm. Auch schön.
+juri: Der Pförtner weiß es bestimmt auch. Der wird ganz komisch, wenn man fragt.
+-> ende
+
+== meinung
+~ juri_meinung = weg
+wenn weg==2 -> meinung_sandmann
+wenn weg==3 -> meinung_nacht
+! thema Wir behalten das Farbwerk
+juri/froh: Ihr behaltet das Farbwerk! Hab ich gehört! Kommt da eine Rutsche rein?
+* Eine kleine Rutsche. Versprochen. [er merkt sich das]
+    ~ v.juri += 6
+    juri/froh: Versprochen zählt!
+* Erst mal müssen wir aufräumen.
+    ~ v.juri += 2
+    juri: Das sagt Mama auch immer.
+-> ende
+== meinung_sandmann
+! thema Du arbeitest mit Frau Sandmann
+juri/skeptisch: Du bist jetzt bei der Frau mit dem hellen Mantel. Bist du dann reich?
+* Vielleicht ein bisschen.
+    ~ v.juri -= 1
+    juri: Redest du dann noch mit mir? Reiche haben immer keine Zeit.
+* Ich bleibe trotzdem hier. [das beruhigt ihn]
+    ~ v.juri += 5
+    juri: Gut. Dann ist es mir egal, was du anhast.
+-> ende
+== meinung_nacht
+! thema Du malst nachts mit Wuttke
+juri/staunen: Du malst nachts heimlich ganze Wände an! Darf ich mit?
+* Nein. Du musst nachts schlafen. [vernünftig]
+    ~ v.juri += 2
+    juri: Das hat Kiki auch gesagt. Dann mal mir wenigstens einen Hund hin.
+* Du darfst morgens der Erste sein, der guckt. [er freut sich]
+    ~ v.juri += 6
+    juri/froh: Vor allen anderen? Dann steh ich um sechs auf!
+-> ende
+
+== dabei
+! thema Macht Juri mit?
+{!juri_dabei_tag} ich: Wir räumen Halle Rot auf und machen eine Ausstellung. Machst du mit?
+{juri_dabei_tag>0} ich: Ich frage noch mal: Machst du bei Halle Rot mit?
+~ juri_dabei_tag = tag
+wenn v.juri>=40 -> dabei_ja
+juri/traurig: Ich kann nicht. Mein Hirsch ist weg! Mein bester Kronkorken!
+juri: Er ist irgendwo im Ranzen. Aber da unten ist es dunkel und klebrig.
+* Ich suche ihn. [Handgriff: danach macht er mit]
+    -> dabei_suchen
+* Heute hab ich keine Zeit. [du kannst ihn morgen wieder fragen]
+    juri: Dann such ich allein. Das dauert aber.
+    -> ende
+== dabei_suchen
+! handgriff tasten Such den Hirsch-Kronkorken im Ranzen
+wenn ergebnis==1 -> dabei_gefunden
+juri: Das war die Banane. Noch mal?
+* Noch mal. [Handgriff]
+    -> dabei_suchen
+* Später. [du kannst morgen weitersuchen]
+    -> ende
+== dabei_gefunden
+~ v.juri += 8
+! ding kronkorken
+juri/froh: Der Hirsch! Du hast ihn! Danke, danke, danke!
+-> dabei_ja
+== dabei_ja
+~ dabei_juri = 1
+juri/froh: Ich mache mit! Ich bin der Museumsdirektor!
+juri: Regel eins: Kinder zahlen nichts. Regel zwei: Der Hund darf rein.
+-> ende
+
+== abend
+! thema Der erste Abend im Farbwerk
+~ juri_abend = 1
+~ v.juri += 5
+juri/froh: Die Ausstellung war so toll! Ich hab alle Bilder gezählt. Zweimal!
+juri: Und Mama war da! Sie hat extra freigenommen.
+* Welches Bild fand sie am besten?
+    ~ v.juri += 3
+    juri: Das mit den Augen. Das hat sie angeguckt, und es hat zurückgeguckt.
+* Und welches fandest du doof?
+    ~ v.juri += 4
+    juri: Das sag ich dir, wenn du groß bist.
+* Danke, dass du da warst.
+    ~ v.juri += 4
+    juri: Klar. Wir sind doch Freunde. Das ist keine Regel. Das ist einfach so.
+-> ende
+
+# ---------------------------------------------------------------- Ab Tag 15: sechs kleine Gespräche, eins pro Tag
+== spaet
+~ juri_tag = tag
+~ juri_spaet += 1
+wenn juri_spaet==1 -> sp_zahn
+wenn juri_spaet==2 -> sp_museum
+wenn juri_spaet==3 -> sp_aufsatz
+wenn juri_spaet==4 -> sp_frei
+wenn juri_spaet==5 -> sp_heizung
+-> sp_tauschen
+
+== sp_zahn
+! thema Juris Wackelzahn
+juri: Mein Zahn wackelt. Guck! Soll ich ihn rausziehen?
+* Lass ihn von allein rausfallen.
+    ~ v.juri += 2
+    juri: Mach ich. Dann hab ich länger was zum Wackeln.
+* Ich zähle bis drei. Eins, zwei ... [ihr macht es zusammen]
+    ~ v.juri += 6
+    juri/froh: Er ist raus! Bei zwei! Du hast noch gar nicht drei gesagt!
+* Igitt.
+    ~ v.juri += 1
+    juri/froh: Ich weiß! Toll, oder?
+-> ende
+
+== sp_museum
+! thema Das kleinste Museum der Welt
+! ding nagel
+juri: Mein Ranzen ist jetzt ein Museum. Hier: ein Nagel aus dem Farbwerk. Eintritt frei.
+* Sehr schön. Wie alt ist der? [du spielst mit]
+    ~ v.juri += 5
+    juri: Zehntausend Jahre. Oder neun.
+* {bilder>0} Ich hab was für dein Museum. [Bild verschenken]
+    -> sp_museum_bild
+* Das ist nur ein rostiger Nagel.
+    ~ v.juri -= 2
+    juri: Ja. Aber jetzt steht "Museum" dran. Dann zählt er.
+-> ende
+== sp_museum_bild
+! schenken
+wenn ergebnis==0 -> ende
+~ v.juri += 6
+juri/staunen: Ein echtes Bild! Jetzt muss ich Eintritt nehmen!
+-> ende
+
+== sp_aufsatz
+! thema Juris Aufsatz über dich
+! ding papier
+juri: Wir mussten in der Schule über ein Vorbild schreiben. Ich hab dich genommen.
+erzaehler: Da steht: "Hat kein Geld und malt trotzdem. Hört auch zu. Riecht nach Rauch."
+* Das ist das Schönste, was ich je gelesen hab. [er ist stolz]
+    ~ v.juri += 6
+    juri/verlegen: Ich hab eine Zwei gekriegt. Wegen dem Rauch.
+* Rieche ich wirklich nach Rauch?
+    ~ v.juri += 4
+    juri: Ja. Aber nach gutem Rauch.
+* Nimm lieber deine Mama als Vorbild.
+    ~ v.juri += 5
+    juri: Die hatte ich letztes Jahr. Man darf jeden nur einmal nehmen.
+-> ende
+
+== sp_frei
+! thema Mama hat heute frei
+juri/froh: Mama hat heute frei! Den ganzen Tag! Wir wissen nur nicht, was wir machen.
+* Geht an den Kanal und füttert die Enten.
+    ~ v.juri += 4
+    juri/froh: Au ja! Mama nennt die Enten immer "Kollegen".
+* {geld>=5} Hier, für zwei Eis. [kostet 5 €, er freut sich sehr]
+    ~ geld -= 5
+    ~ v.juri += 8
+    juri/staunen: Für Mama auch? Die sagt sonst immer, sie mag kein Eis.
+* Lasst sie einfach mal ausschlafen.
+    ~ v.juri += 3
+    juri: Sie schläft noch. Ich hab ihr zwei Decken draufgelegt.
+-> ende
+
+== sp_heizung
+! thema Das Monster in der Heizung
+juri: Unsere Heizung knackt nachts. Ich glaube, da wohnt was drin.
+* Das ist nur warmes Wasser. [erklären]
+    ~ v.juri += 3
+    juri: Aha. Das Monster besteht also aus Wasser.
+* Gib ihm einen Namen. Dann ist es nicht mehr gruselig. [guter Trick]
+    ~ v.juri += 7
+    juri/froh: Dann heißt es Bernd. Gute Nacht, Bernd. Das geht!
+* Klopf dreimal zurück.
+    ~ v.juri += 5
+    juri/staunen: Und wenn es dann noch mal klopft? Dann haben wir uns unterhalten!
+-> ende
+
+== sp_tauschen
+! thema Tauschen mit Juri
+! ding kronkorken
+juri: Ich tausche mit dir. Du kriegst meinen Hirsch. Was krieg ich?
+* Den nehme ich nicht. Das ist dein bester. [das rührt ihn]
+    ~ v.juri += 6
+    juri/froh: Gut. Das war ein Test. Du hast bestanden.
+* {bilder>0} Ein Bild von mir. [Bild verschenken]
+    -> sp_tauschen_bild
+* Einen Witz. Was ist rot und steht im Wald?
+    ~ v.juri += 4
+    juri: Ein Kirsch! Den kennt jeder! Den Hirsch behalte ich.
+-> ende
+== sp_tauschen_bild
+! schenken
+wenn ergebnis==0 -> ende
+~ v.juri += 6
+erzaehler: Du bekommst den Hirsch. Nach zehn Schritten kommt Juri zurück.
+juri/verlegen: Können wir sagen, der Hirsch wohnt nur bei dir? Und schläft bei mir?
+-> ende
+
+# ---------------------------------------------------------------- Er redet nicht
+== sauer1
+! thema Juri ist sauer auf dich
+juri: Ich rede heute nicht mit dir. Das war das Letzte, was ich sage.
+-> sauer_wahl
+== sauer2
+! thema Juri ist sauer auf dich
+erzaehler: Juri hält sich die Ohren zu und summt.
+-> sauer_wahl
+== sauer_wahl
+* Es tut mir leid, Juri. [er ist einen Tag kürzer sauer]
+    ~ v.juri += 2
+    ~ juri_sauer = juri_sauer-1
+    juri: Das zählt erst morgen.
+    -> ende
+* {bilder>0} (ihm ein Bild schenken) [dann redet er wieder]
+    ! schenken
+    wenn ergebnis==0 -> ende
+    ~ juri_sauer = 0
+    ~ v.juri += 6
+    juri: Na gut. Ich rede wieder mit dir. Aber das war knapp.
+    -> ende
+* (gehen)
+    -> ende
+
+# ---------------------------------------------------------------- Praktisch helfen, einmal am Tag
+== helfen
+~ juri_hilfe = tag
+wenn !juri_ranzen -> ranzen
+wenn juri_rad==1 -> reifen
+wenn !juri_sortiert -> sortieren
+-> schuhe
+
+== ranzen
+! thema Juris Ranzen ist kaputt
+juri: Ja! Der Gurt von meinem Ranzen reißt. Kannst du nähen?
+! handgriff naehen Näh den Gurt vom Ranzen fest
+wenn ergebnis!=1 -> helfen_nein
+~ juri_ranzen = 1
+~ v.juri += 7
+juri/froh: Der hält! Ich spring mal. Er hält immer noch!
+-> ende
+
+== reifen
+! thema Juris Rad hat einen Platten
+! ding fahrrad
+juri: Mein Reifen ist platt. Pumpst du? Ich zähl mit.
+! handgriff takt Pump den Reifen auf
+wenn ergebnis!=1 -> helfen_nein
+~ v.juri += 4
+juri/froh: 34 Mal! Jetzt fährt es wieder. Kling!
+-> ende
+
+== sortieren
+! thema 611 Kronkorken sortieren
+! ding kronkorken
+juri: Ja! Alle Kronkorken sind durcheinander. Hilfst du mir sortieren?
+! handgriff sortieren Sortier die Kronkorken nach Farbe
+wenn ergebnis!=1 -> helfen_nein
+~ juri_sortiert = 1
+~ v.juri += 6
+juri/froh: Jetzt sieht es aus wie im Laden! Danke!
+-> ende
+
+== schuhe
+! thema Matsch auf Juris Jacke
+! ding jacke
+juri/verlegen: Meine Jacke ist voller Matsch. Mama darf das nicht sehen. Hilfst du mir?
+! handgriff wischen Wisch den Matsch von der Jacke
+wenn ergebnis!=1 -> helfen_nein
+~ v.juri += 4
+juri/froh: Sauber! Das bleibt unser Geheimnis.
+-> ende
+
+== helfen_nein
+juri: Macht nichts. Ich kann auch nicht alles.
+-> ende
+
+# ---------------------------------------------------------------- Plaudern und Themen
+== plausch
+wenn atelier==1 & !juri_atelier -> p_atelier
+wenn regen & (juri_regen==0 | tag>juri_regen+3) -> p_regen
+wenn wagen==1 & !juri_wagen -> p_wagen
+wenn sandmann_plakat==1 & !juri_plakat -> p_plakat
+wenn brzoska_fort==1 & !juri_brzoska -> p_brzoska
+wenn juri_rad==1 -> r1 | p2 | r2 | p4 | p5
+wenn v.juri<=-10 -> kalt1 | kalt2
+-> p1 | p2 | p3 | p4 | p5 | p6
+== p1
+juri: Weißt du, was ich heute gelernt hab? Nichts. Unsere Lehrerin war krank.
+-> thema
+== p2
+juri: Kiki hat grüne Schuhe. Sie sagt, sie war früher ein Frosch. Ich glaub das nicht. Fast nicht.
+-> thema
+== p3
+juri: Ich kann eine Minute auf einem Bein stehen. Willst du zählen?
+-> thema
+== p4
+juri/froh: Der Hund Sicherung hat mir heute die Pfote gegeben! Einfach so!
+-> thema
+== p5
+juri: Bist du eigentlich arm?
+* Ja.
+    ~ v.juri += 2
+    juri: Wir auch. Aber wir haben ein Sofa.
+* Ein bisschen.
+    ~ v.juri += 1
+    juri: Mama sagt auch immer: ein bisschen.
+* So was fragt man nicht.
+    juri: Warum nicht? Weißt du es nicht?
+-> thema
+== p6
+juri: Mein Ranzen ist so groß, da passt ein Hund rein. Ich hab es probiert.
+-> thema
+== r1
+juri/froh: Kling! Ich bin heute schon sechsmal bis zum Kanal gefahren!
+-> thema
+== r2
+juri/froh: Ich hab Mama mit dem Rad vom Bus abgeholt! Sie ist neben mir gelaufen.
+-> thema
+== p_regen
+~ juri_regen = tag
+juri: Guck mal, ich esse Regen. Schmeckt nach Dach.
+-> thema
+== p_wagen
+~ juri_wagen = 1
+~ v.juri += 4
+juri/staunen: Du hast einen Wagen! Wohnst du da drin? Hat der eine Hupe?
+-> thema
+== p_plakat
+~ juri_plakat = 1
+! ding plakat
+juri: Dein Bild hängt am Bauzaun. Von der ganzen Straße. Aber es sind keine Menschen drauf.
+* Das sollte so sein. Dafür gab es Geld.
+    ~ v.juri -= 4
+    juri: Kosten Menschen extra?
+* Du hast recht. Das stört mich auch. [ehrlich]
+    ~ v.juri += 4
+    juri: Man könnte mit Kreide welche dazumalen. Ganz kleine.
+* Du stehst hinter dem Haus.
+    ~ v.juri += 2
+    juri: Ach so! Und was mach ich da?
+-> thema
+== p_brzoska
+~ juri_brzoska = 1
+juri/traurig: Frau Brzoska schläft jetzt woanders. Aber sie kommt jeden Tag her. Zum Glück.
+-> thema
+== p_atelier
+~ juri_atelier = 1
+~ v.juri += 3
+juri/staunen: Du hast jetzt ein eigenes Zimmer zum Malen? Mit Tür? Darf ich da klopfen?
+-> thema
+== kalt1
+juri: Ich muss nicht mit allen reden, sagt Mama. Bei dir überlege ich noch.
+-> thema
+== kalt2
+juri/skeptisch: Willst du wieder was von mir haben?
+-> thema
+
+== thema
+* {bilder>0} Ich hab ein Bild dabei.
+    -> bild
+* {auftrag_juri==0 & v.juri>=10} Soll ich dir was malen? [Auftrag für 5 €]
+    -> auftrag
+* {juri_hilfe!=tag & v.juri>=0} Kann ich dir bei was helfen? [Handgriff: einmal am Tag]
+    -> helfen
+* Darf ich dich was fragen?
+    -> fragen
+* Ich muss los, Juri.
+    -> tschuess
+== tschuess
+-> tsch1 | tsch2 | tsch3
+== tsch1
+juri: Tschüss! Du musst auch Tschüss sagen, sonst zählt es nicht.
+-> ende
+== tsch2
+juri: Bis morgen!
+-> ende
+== tsch3
+erzaehler: Er winkt mit beiden Armen. Der Ranzen zieht ihn fast um.
+-> ende
+== thema_kurz
+* Noch eine Frage, Juri.
+    -> fragen
+* Mach's gut!
+    -> ende
+
+== bild
+* {auftrag_juri==1 | auftrag_juri==2} Hier ist dein Bus-Tier. [Auftrag abgeben, 5 €]
+    -> abliefern
+* Willst du ein Bild kaufen? [er hat wenig Geld]
+    -> zeigen
+* Ich schenke dir eins. [er mag dich dann mehr]
+    -> schenken
+* Ach, es ist noch nicht fertig.
+    -> unfertig
+
+== unfertig
+juri: Dann mal weiter! Ich warte. Aber nicht hier.
+-> thema_kurz
+
+== zeigen
+juri: Halt es tiefer. Noch tiefer. Ich bin hier unten!
+! zeigen
+wenn ergebnis==1 -> zeigen_ja
+wenn ergebnis==2 -> geschenk
+wenn ergebnis==3 -> zeigen_sauer
+juri: Heute nicht. Ich muss sparen.
+-> thema_kurz
+== zeigen_ja
+~ juri_gabe = tag
+juri/froh: Das hänge ich über mein Bett!
+-> ende
+== zeigen_sauer
+~ v.juri -= 5
+juri/wuetend: Das ist gemein! Ich bin neun, nicht blöd!
+-> ende
+== schenken
+! schenken
+wenn ergebnis==0 -> thema_kurz
+-> geschenk
+== geschenk
+wenn juri_gabe==tag -> geschenk_zweit
+~ juri_gabe = tag
+-> geschenk1 | geschenk2 | geschenk3
+== geschenk1
+! ding kronkorken
+juri: Wer was geschenkt kriegt, muss was zurückschenken. Das ist eine Regel.
+erzaehler: Du bekommst einen Kronkorken und eine halbe Banane.
+-> ende
+== geschenk2
+juri/froh: Das hänge ich über die Heizung! Dann ist die nicht mehr so gruselig!
+-> ende
+== geschenk3
+juri/froh: Das zeig ich Mama! Heute bleib ich extra wach!
+-> ende
+== geschenk_zweit
+juri: Noch eins? Ich hab doch gar nicht Geburtstag!
+-> ende
+
+== auftrag
+! thema Ein Bild für Juri
+juri/staunen: Du malst mir, was ich will? Egal was?
+juri: Dann ein Tier, das ein Bus ist! Mit Fenstern und Zähnen. Und ganz, ganz bunt!
+* Mach ich! [Auftrag annehmen: 5 €]
+    ! auftrag juri
+    ~ v.juri += 3
+    -> auftrag_preis
+* Wohin fährt das Bus-Tier? [Auftrag annehmen: 5 €]
+    ! auftrag juri
+    ~ v.juri += 5
+    juri/froh: Zu allen, die auf jemanden warten! Es holt die ab!
+    -> auftrag_preis
+* So ein Tier gibt es doch gar nicht. [er ist enttäuscht]
+    ~ v.juri -= 3
+    juri: Deshalb sollst du es ja malen!
+    -> thema_kurz
+== auftrag_preis
+juri: Ich zahle fünf Euro. Die sind von der Zahnfee.
+-> ende
+
+== abliefern
+! thema Das Bus-Tier
+juri: Mein Bus-Tier? Warte! Ich mach erst die Augen zu.
+~ juri_vorher = geld
+! abliefern juri
+wenn ergebnis==1 -> abliefern_ja
+wenn ergebnis==2 -> ende
+juri: Hm. Nein. Das ist noch kein Bus-Tier.
+juri: Da müssen mehr Farben rein. Und mehr kleine Sachen!
+* Mehr Zähne?
+    ~ v.juri += 4
+    juri/froh: Ja! Und mehr Fenster! Und in jedem Fenster passiert was!
+* Du bist aber streng.
+    ~ v.juri += 1
+    juri: Ich bin nicht streng. Ich gucke nur genau.
+-> ende
+== abliefern_ja
+# Das Spiel zahlt nach Bildwert, hier kommt der Rest bis zum versprochenen Lohn dazu
+{geld<juri_vorher+5} ~ geld += juri_vorher+5-geld
+juri/staunen: Boah! Das ist es! Ganz genau das!
+juri/froh: Und da hinten im Fenster sitzt Mama! Hier sind deine fünf Euro!
+* Klar ist das deine Mama. [er strahlt]
+    ~ v.juri += 2
+    juri/froh: Ich hab sie sofort erkannt!
+* Das ist nur ein Klecks.
+    ~ v.juri += 1
+    juri: Nein. Das ist Mama.
+-> ende
+
+== fragen
+# immer nur eine besondere Frage, die nächste kommt beim nächsten Mal
+~ juri_fa = 0
+{!juri_f_werden & v.juri>=8} ~ juri_fa = 4
+{!juri_f_papa & v.juri>=20} ~ juri_fa = 3
+{!juri_f_leute} ~ juri_fa = 2
+{!juri_f_mama & juri_warten==1} ~ juri_fa = 1
+* {juri_fa==1} Wo arbeitet deine Mama?
+    -> f_mama
+* {juri_fa==2} Wen magst du hier am liebsten?
+    -> f_leute
+* {juri_fa==3} Wo ist dein Papa?
+    -> f_papa
+* {juri_fa==4} Was willst du mal werden?
+    -> f_werden
+* Hast du heute was entdeckt?
+    -> s1 | s2 | s3 | s4
+* Schon gut. Tschüss!
+    -> ende
+
+== f_mama
+~ juri_f_mama = 1
+juri: Im Paketzentrum. Da steht ein Mann mit einer Uhr. Alle müssen ganz schnell packen.
+* Und was macht der Mann selbst?
+    ~ v.juri += 3
+    juri: Nichts! Ich hab ihn gefragt. Dann hat er zwei Pakete gepackt.
+* Das ist nicht gerecht.
+    ~ v.juri += 2
+    juri: Nein. Aber freitags bringt Mama Knallfolie mit!
+-> thema_kurz
+== f_leute
+~ juri_f_leute = 1
+juri: Erst den Hund. Dann Frau Brzoska. Dann dich, wenn du nicht so erwachsen redest.
+* Und Wuttke?
+    ~ v.juri += 1
+    juri: Der hat mir mal eine Quittung geschrieben. "Ein Ranzen, blau." Die hab ich noch.
+* Hast du vor jemandem Angst?
+    ~ v.juri += 2
+    juri: Nur vor unserer Heizung. Die knackt nachts.
+-> thema_kurz
+== f_papa
+~ juri_f_papa = 1
+juri: Der ist nicht da. Der war noch nie richtig da.
+* Vermisst du ihn?
+    ~ v.juri += 3
+    juri: Nein. Ich kenn ihn ja nicht. Ich vermisse Mama. Die kommt dann auch.
+* Tut mir leid. Blöde Frage.
+    ~ v.juri += 2
+    juri: Nö. Fragen darf man alles.
+-> thema_kurz
+== f_werden
+~ juri_f_werden = 1
+juri: Busfahrer! Aber einer, der wartet, wenn noch jemand rennt.
+* Dann kommst du immer zu spät.
+    ~ v.juri += 2
+    juri: Ja. Aber mit allen.
+* Und nicht Künstler?
+    ~ v.juri += 1
+    juri: Nein. Da friert man. Guck dich an.
+-> thema_kurz
+== s1
+juri: Ja! Der Automat am Werktor brummt. Wenn man zurückbrummt, wird er lauter.
+-> thema_kurz
+== s2
+juri: Die Schornsteine sehen aus wie Stifte. Wie leere Stifte.
+-> thema_kurz
+== s3
+juri: Die Uhr am Farbwerk ist zweimal am Tag richtig. Ich hab das nachgerechnet.
+-> thema_kurz
+== s4
+juri: Da, wo du immer malst, ist der Boden ganz bunt. Das ist auch ein Bild!
+-> thema_kurz
+
+# ---------------------------------------------------------------- Sprüche
+%% bild_liebt
+Boah! Das ist das beste Bild von heute!
+Wow! Da will ich reinklettern!
+Darf ich noch mal gucken? Und noch mal?
+%% bild_mag
+Das ist gut. Das würde ich aufhängen.
+Schön! Und es ist nicht mal ein Pferd drauf.
+Das gefällt mir. Echt. Ich sag das nicht nur so.
+%% bild_egal
+Das ist wie Kartoffeln. Nicht schlimm.
+Hm. Kannst du da noch was dazumalen?
+Geht so. Drei von fünf Kronkorken.
+%% bild_nichts
+Das find ich nicht gut. Du hast gesagt, ich soll ehrlich sein.
+War dir schlecht beim Malen?
+Meine Lehrerin sagt dann immer: "Du hast dich bemüht."
+%% bild_faul
+Das sind zwei Striche. Ich hab gezählt.
+Musstest du plötzlich aufs Klo?
+%% bild_gekritzel
+Das ist Gekritzel. Das hab ich mit drei auch gemacht.
+Hast du gemalt oder ist dir der Stift weggerannt?
+%% bild_kopie
+Das hast du schon mal gemalt. Das zählt nicht!
+Das ist ja genau dasselbe! Abschreiben gilt nicht!
+%% zug_dunkel
+Das ist ganz schön dunkel. Ist da ein Monster drin?
+So dunkel ist es bei uns im Flur.
+%% zug_hell
+Das ist so hell! Ist das Schnee?
+Ganz hell! Wie wenn Mama freihat.
+%% zug_bunt
+Da ist ja JEDE Farbe drin!
+So bunt! Wie eine Tüte Gummibärchen!
+%% zug_ruhig
+Pscht. Das Bild schläft.
+Da passiert nichts. Aber schön nichts.
+%% zug_wild
+Das Bild rennt! In der Schule darf man das nicht!
+Da ist ja richtig was los!
+%% zug_detail
+Da sind so viele kleine Sachen! Ich bin erst bei dreiundsechzig!
+Da ist was ganz Kleines versteckt! Hast du das gewusst?
+%% zug_leer
+Da ist noch ganz viel frei. Hattest du keine Lust mehr?
+Meine Lehrerin schreibt dann: "Bitte Hintergrund ausmalen."
+%% zug_rot
+Rot! Wie eine Ampel. Ich bleib stehen.
+So rot wie die Tapete bei Frau Brzoska!
+%% zug_gelb
+Gelb wie Tomeks Handschuhe!
+Das ist gelb wie eine Zitrone. Aber eine nette.
+%% zug_gruen
+Grün wie ein Frosch! Oder wie Kikis Schuhe!
+So grün ist der Kanal auch. Nur nasser.
+%% zug_blau
+Das ist so blau. Da braucht man eine Jacke.
+Blau wie abends im Bus.
+%% zug_violett
+Lila! Wie das Häuschen vom Pförtner!
+Lila ist Rot und Blau, wenn die sich vertragen.
+%% handel_angebot
+Ich hab {preis} Euro. Und ganz viele Kronkorken.
+{preis} Euro! Das ist mein ganzes Zahnfee-Geld.
+Ich geb dir {preis} Euro. Mehr hab ich nicht, ich bin neun.
+%% handel_ja
+Gekauft! Jetzt ist es meins!
+Hand drauf! Aber richtig drücken, sonst gilt es nicht.
+%% handel_nein
+Nein. Dafür krieg ich ja einen Döner.
+Das ist zu viel. So viele Zähne hab ich gar nicht.
+%% handel_beleidigt
+So viel? Das ist unfair! Ich bin in Mathe gut!
+So viel kostet ja ein Meerschweinchen!
+%% handel_billiger
+Billiger? Du bist aber schlecht im Verkaufen!
+Echt? Dann sag ich ganz schnell Ja!
+%% handel_geschenk
+Geschenkt? Und ich muss nichts dafür machen?
+Danke! Das sag ich jetzt nicht nur wegen Mama.
+%% handel_zuarm
+Ich hab gerade nur Kronkorken.
+Montag krieg ich Taschengeld. Vielleicht.
+%% vorbei
+Hallo! Hallo! Hallo!
+Achtung, der Boden ist Lava!
+Hast du heute schon was gemalt?
+Mama kommt gleich!
+%% betteln
+Hier, ein Kronkorken. Der goldene ist drei wert.
+Du brauchst einen Hund. Dann geben die Leute mehr.
+Ich setz mich kurz zu dir. Dann bist du nicht so allein.
+%% regen
+Pfützen! Ich hab Gummistiefel an!
+Bei Regen kommt der Bus später. Aber er kommt.
+Meine Kapuze hat ein Loch. Das kitzelt.

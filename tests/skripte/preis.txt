@@ -1,0 +1,28 @@
+neu
+tag 5
+zeit 13
+geld 5000
+palette
+farben
+mal 0
+mal 1
+mal 2
+geh -44
+warte .5
+auslegewahl
+warte .5
+klick 330 480
+warte .3
+bild q_p_zeigen.png
+taste ESC
+gespraech brzoska
+warte 2
+bild q_p_reden.png
+taste ENTER
+taste ENTER
+taste ENTER
+taste ENTER
+taste ENTER
+taste ENTER
+warte .6
+bild q_p_wahl.png

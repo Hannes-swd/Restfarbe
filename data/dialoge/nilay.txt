@@ -1,0 +1,1703 @@
+# Nilay Aksoy, 26, macht nachts die Wäscherei ihrer Tante. Duzt sofort.
+# Sprache: kurze Sätze, schnell, ein Ausruf, manchmal korrigiert sie sich ("Er ist feucht. Also nass.").
+# Eigenheiten: Ihre Maschinen haben Nummern. Zu jedem vergessenen Kleidungsstück hat sie eine Theorie.
+# Sie nennt einen "Hundertzwölf" (Nummer des Mantels). Wenn Tomek kommt, sagt sie nur "Dreißig Grad".
+#
+# Eigene Schalter: nilay_tag, nilay_rat (1 Schrauben zurückgeben, 2 großes Schild, 3 lass es, 4 gelogen "er hat eine", 5 man bringt ihm die Kassette),
+# nilay_rat_tag, nilay_weg (wie es gut ausging: 1 Schrauben, 2 Schild, 3 Klinke von Tomek, 4 trotz Lüge), nilay_schrauben, nilay_schild,
+# nilay_zu (1 redet nicht bis nilay_zu_bis, 2 nie wieder), nilay_tante, nilay_bleibt (1 bleibt, 2 geht im Herbst ans Theater, 3 beides),
+# nilay_zurueck (man will den Schaden bei Tomek zurücknehmen), nilay_korb (man hat es selbst versucht), nilay_vier (kennt die Musik der Maschine)
+# Neu: nilay_kassette (1 hat dir die Kassette gegeben, 2 weiß, dass sie angekommen ist), nilay_klinke (1 hat Tomeks Klinke bekommen, von dir),
+# nilay_ahnung (dreh 2: Tomek war komisch), nilay_elif (dreh 3: 1 sie mag Elif, 2 Kassette geschickt, 3 Antwort da), nilay_hilfe_tag,
+# nilay_abriss, nilay_meinung (hat auf den Weg reagiert), dabei_nilay, nilay_abend, nilay_neu (Gespräche ab Tag 15), nilay_wieder (runde)
+@auftrag blau>=0.4 dunkel>=0.35 wild>=0.35 | Meine Maschine vier, wie sie nachts schleudert. Blau, dunkel und wild.
+
+@einstieg
+  wenn !kennt_nilay -> erste
+  wenn ding_klinke==1 & !nilay_klinke & paar==0 -> klinke_da
+  wenn nilay_zu==2 -> bar1 | bar2 | bar3
+  wenn nilay_zu==1 & tag<nilay_zu_bis -> bar1 | bar2 | bar3
+  wenn nilay_zu==1 -> versoehnen
+  wenn paar==1 & !nilay_paar -> zusammen
+  wenn paar==2 & !nilay_paar -> kaputt
+  wenn tomek_weiss_es==2 & paar==0 & !nilay_blamiert -> blamiert
+  wenn weg==1 & !nilay_meinung -> weg1
+  wenn weg==2 & !nilay_meinung -> weg2
+  wenn weg==3 & !nilay_meinung -> weg3
+  wenn abend_fertig==1 & !nilay_abend -> abend
+  wenn nilay_kassette==1 & tomek_kassette==1 & paar==0 -> kassette_da
+  wenn tag==nilay_tag -> plausch
+  wenn kapitel==5 & weg==0 & !nilay_abriss -> abriss
+  wenn !nilay_regal -> regal
+  wenn nilay_rat==1 & !nilay_schrauben & paar==0 -> schrauben
+  wenn nilay_rat==2 & !nilay_schild & paar==0 -> schild
+  wenn nilay_rat==4 & paar==0 & tag>=nilay_rat_tag+3 -> luege_auf
+  wenn dreh==3 & !nilay_elif & paar==0 & (v.nilay>=10 | (v.nilay>=0 & gespraeche_nilay>=10)) -> elif_eins
+  wenn dreh==2 & !nilay_geheimnis & !nilay_ahnung & (v.nilay>=10 | (v.nilay>=0 & gespraeche_nilay>=10)) & paar==0 & tomek_weiss_es==0 -> tomek_komisch
+  wenn dreh==2 & !nilay_geheimnis & nilay_ahnung==1 & paar==0 & tomek_weiss_es==0 & tag>=nilay_ahnung_tag+4 -> gemerkt
+  wenn dreh!=2 & dreh!=3 & !nilay_geheimnis & (v.nilay>=10 | (v.nilay>=0 & gespraeche_nilay>=10)) & paar==0 & tomek_weiss_es==0 -> tomek_da
+  wenn nilay_geheimnis==1 & !nilay_rat & paar==0 & tomek_weiss_es==0 & !nilay_kassette -> rat
+  wenn !nilay_vier & (v.nilay>=6 | (v.nilay>=0 & gespraeche_nilay>=6)) -> vier
+  wenn !hat_nachtblau & v.nilay>=30 -> trommel
+  wenn nilay_elif==1 & tag>nilay_elif_tag+1 & paar==0 -> elif_zwei
+  wenn nilay_elif==2 & tag>nilay_elif_tag+2 & paar!=1 -> elif_drei
+  wenn !nilay_tante & (v.nilay>=16 | (v.nilay>=0 & gespraeche_nilay>=14)) -> tante
+  wenn nilay_tante==1 & !nilay_bleibt & tag>nilay_tag+1 -> tante_zwei
+  wenn nilay_rat==3 & paar==0 & tomek_weiss_es==0 & tag>=nilay_rat_tag+4 -> rat_nochmal
+  wenn v.nilay>=60 & !nilay_schluessel -> schluessel
+  wenn runde>=1 & !nilay_wieder & v.nilay>=20 -> wieder
+  wenn tag>=15 & nilay_neu<6 & v.nilay>=0 -> neu
+  sonst -> plausch
+
+# ---------------------------------------------------------------- Kapitel 1: Hundertzwölf
+== erste
+! thema Die Frau aus der Wäscherei
+~ kennt_nilay = 1
+~ nilay_tag = tag
+erzaehler: Eine junge Frau mit Kopfhörern kämpft mit einem nassen Bettlaken. Das Laken gewinnt.
+nilay: Hallo! Wenn du Wäsche abholst: Die ist noch feucht. Also nass.
+{runde>=1} nilay/skeptisch: Warte mal. Kennen wir uns? Du kommst mir bekannt vor.
+wenn kleidung==0 -> erste_mantel
+-> erste_nummer
+
+== erste_mantel
+nilay/staunen: Moment. Dein Mantel! Den kenn ich!
+nilay: Der lag drei Monate bei mir im Regal. Keiner hat ihn abgeholt, da hab ich ihn weggegeben.
+* Willst du ihn zurückhaben?
+    ~ v.nilay += 4
+    nilay/froh: Nee! Behalt ihn. Sonst muss ich ihn wieder falten.
+* Wem hat er früher gehört?
+    ~ v.nilay += 6
+    nilay/froh: Weiß keiner! Ich glaube, einem Mann, der Regenschirme verkauft.
+* Das ist jetzt mein Mantel.
+    ~ v.nilay += 1
+    nilay: Ja klar! Ich nehm dir den nicht weg.
+* Mir ist kalt.
+    ~ v.nilay += 4
+    nilay: Dann stell dich an Maschine neun. Die ist kaputt, aber schön heiß.
+nilay: Der Mantel hatte bei mir die Nummer 112. Namen vergesse ich, Nummern nie.
+nilay: Also heißt du jetzt Hundertzwölf.
+-> erste_ende
+
+== erste_nummer
+nilay: Du holst gar nichts ab, oder? Macht nichts, hier drin ist es warm.
+* Ich verkaufe Bilder.
+    ~ v.nilay += 3
+    nilay: Bilder? In dieser Straße? Du bist mutig.
+* Darf ich mich kurz aufwärmen?
+    ~ v.nilay += 4
+    nilay: Klar. Stell dich an Maschine neun, die ist immer zu heiß.
+* Verkaufst du auch etwas?
+    ~ v.nilay += 3
+    nilay: Ja, Kleidung. Alles, was drei Monate keiner abholt.
+nilay: Namen vergesse ich, Nummern nie. Die 112 ist gerade frei.
+nilay: Also heißt du jetzt Hundertzwölf.
+-> erste_ende
+
+== erste_ende
+nilay: Ich bin Nilay. Die Wäscherei gehört meiner Tante, ich mach die Nachtschicht.
+* Hörst du mich mit den Kopfhörern?
+    ~ v.nilay += 3
+    ! ding kopfhoerer
+    nilay/verlegen: Ja. Die sind seit Mai kaputt.
+    nilay: Ich trag sie nur, damit mich keiner anquatscht. Hat super geklappt, bis eben.
+    ~ nilay_kopfhoerer = 1
+* Wo ist deine Tante?
+    ~ v.nilay += 1
+    nilay: Im Urlaub, in Izmir. Für zwei Wochen, hat sie gesagt.
+    nilay: Das war an Ostern.
+* Ist das nicht langweilig, immer Wäsche?
+    ~ v.nilay += 2
+    nilay: Nie! Wäsche verrät alles über die Leute.
+erzaehler: Eine Maschine piept. Nilay rennt los.
+nilay: Komm morgen wieder! Ich kann immer Hilfe brauchen!
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 2: Das Regal
+== regal
+! thema Das Regal mit vergessener Wäsche
+~ nilay_regal = 1
+~ nilay_tag = tag
+nilay/froh: Hundertzwölf! Komm mit rein, ich zeig dir mein Regal.
+! rein waschraum
+erzaehler: Ein Regal bis zur Decke. Darin liegt Kleidung, die keiner abgeholt hat.
+nilay: Ich rate immer, wem die Sachen gehören. Hier: ein teures Hemd, und alle Knöpfe sind ab.
+nilay: Was meinst du? Wem gehört das?
+* Einem, der es beim Ausziehen eilig hatte.
+    ~ v.nilay += 4
+    nilay/froh: Das glaub ich auch! Und jetzt ist es ihm peinlich.
+* Einem Mann, der Knöpfe verkauft.
+    ~ v.nilay += 6
+    nilay/staunen: Oh, das ist besser als meine Idee!
+* Deine Maschine hat die Knöpfe gefressen.
+    ~ v.nilay += 3
+    nilay: Das war Maschine sechs! Die frisst auch Socken.
+* Ist doch egal. Es ist ein Hemd.
+    ~ v.nilay -= 3
+    nilay/traurig: Okay. Dann ist es ein Hemd.
+-> regal_zwei
+
+== regal_zwei
+nilay: Und das ist ein Kinderhandschuh. Nur einer, er liegt hier seit Februar.
+nilay: Meine Tante sagt, ich soll ihn wegwerfen. Ich kann das nicht.
+* Heb ihn auf. Vielleicht kommt das Kind noch.
+    ~ v.nilay += 4
+    nilay/froh: Genau. Er bleibt.
+* Du hebst Sachen auf, die keiner will. Wie ich.
+    ~ v.nilay += 3
+    nilay: Stimmt! Du malst ja auf alte Pappe.
+* Verkauf ihn doch.
+    ~ v.nilay -= 1
+    nilay: Einen einzelnen Handschuh? An wen, an einen Piraten?
+-> regal_hilfe
+
+== regal_hilfe
+nilay: Sag mal, hast du kurz Zeit? Da steht ein Berg Wäsche, und ich bin allein.
+* Klar. Ich sortiere die Wäsche. [du hilfst ihr]
+    -> regal_sortieren
+* Heute nicht.
+    nilay: Kein Problem. Der Berg läuft nicht weg, leider.
+    ! raus
+    -> thema
+
+== regal_sortieren
+~ nilay_hilfe_tag = tag
+! handgriff sortieren Sortier die Wäsche nach Farbe
+{ergebnis==1} ~ v.nilay += 6
+{ergebnis==1} nilay/staunen: Du bist ja schnell! Und nichts ist rosa geworden!
+{ergebnis!=1} nilay: Lass gut sein. Weiß ist eigentlich eh langweilig.
+nilay: Wenn du Kleidung brauchst, sag Bescheid. Ich mach dir einen guten Preis.
+! raus
+-> thema
+
+# ---------------------------------------------------------------- Kapitel 3: Die Vier
+== vier
+! thema Maschine vier macht Musik
+~ nilay_vier = 1
+~ nilay_tag = tag
+nilay: Komm schnell mit rein! Du musst was hören!
+! rein waschraum
+erzaehler: Maschine vier schleudert. Sie rumpelt, aber immer im gleichen Takt.
+nilay: Hörst du das? Das ist wie ein Schlagzeug!
+* Ja! Das ist Musik.
+    ~ v.nilay += 6
+    nilay/staunen: Du hörst es auch! Ich dachte schon, ich spinne.
+* Das ist eine kaputte Waschmaschine.
+    ~ v.nilay += 1
+    nilay: Das sagt der Handwerker auch. Der hat aber keine Ohren.
+* Ich klopfe mit! [du klopfst im Takt]
+    ! handgriff takt Klopf im Takt der Maschine mit
+    ~ v.nilay += 4
+    {ergebnis==1} ~ v.nilay += 4
+    {ergebnis==1} nilay/froh: Du kannst das! Wir sind eine Band!
+    {ergebnis!=1} nilay/froh: Das war falsch. Aber falsch mit Gefühl!
+* Nimmst du das auf?
+    ~ v.nilay += 5
+    nilay/verlegen: Ja, auf Kassette. Ich hab schon zweiundachtzig Stück.
+nilay: Ich nehm nachts die Maschinen auf. Das weiß sonst keiner.
+{nilay_kopfhoerer!=1} nilay: Die Kopfhörer sind übrigens kaputt. Die trag ich nur, damit mich keiner anquatscht.
+~ nilay_kopfhoerer = 1
+nilay: Hier wurden früher die Kittel vom Farbwerk gewaschen. Ich glaub, das hört man noch.
+! raus
+-> thema
+
+# ---------------------------------------------------------------- Kapitel 4: Dreißig Grad (dreh 1)
+== tomek_da
+! thema Nilay und Tomek
+~ nilay_geheimnis = 1
+~ nilay_tag = tag
+nilay: Und dann sag ich zu der Kundin: Das ist kein Fleck, das
+erzaehler: Tomek kommt dazu, der große Mann vom Schrottplatz. Er gibt ihr seine gelbe Jacke.
+nilay/verlegen: Dreißig Grad.
+tomek: Gut.
+erzaehler: Er geht wieder. Nilay ist rot bis zu den Ohren.
+* Was war das denn?
+    -> geheimnis
+* Du magst ihn!
+    ~ v.nilay += 2
+    -> geheimnis
+* (nichts sagen und lächeln)
+    ~ v.nilay += 5
+    nilay/verlegen: Du hast nichts gesehen!
+    -> geheimnis
+* Der stinkt nach Diesel. [das verletzt sie]
+    ~ v.nilay -= 5
+    nilay/wuetend: Der stinkt nicht! Der riecht nach Arbeit!
+    -> geheimnis
+
+== geheimnis
+nilay/verlegen: Okay. Ich mag Tomek, sehr sogar.
+nilay/traurig: Ich kann mit allen reden. Nur bei ihm fällt mir nichts ein außer "Dreißig Grad".
+! ding schraube
+erzaehler: Sie holt ein Glas voller Schrauben unter der Theke hervor.
+nilay: Die waren in seinen Taschen. Siebenundvierzig Stück, ich hab sie alle aufgehoben.
+* Das ist richtig schön.
+    ~ v.nilay += 6
+    nilay/verlegen: Echt? Sag das noch mal.
+* Das ist ein bisschen unheimlich.
+    ~ v.nilay += 3
+    nilay: Ich weiß! Darum versteck ich es ja!
+* Seit wann magst du ihn?
+    ~ v.nilay += 3
+    nilay: Seit November. Da hat er meine Tür repariert und "Passt" gesagt.
+-> geheimnis_still
+
+== geheimnis_still
+! ding weg
+nilay: Bitte sag es keinem. Versprochen?
+* Versprochen. [du behältst es für dich]
+    ~ v.nilay += 4
+    nilay/froh: Danke. Du bist gut.
+    -> ende
+* Was zahlst du mir dafür? [sie erschrickt]
+    ~ v.nilay -= 10
+    nilay/skeptisch: Das war ein Witz, oder?
+    -> geheimnis_witz
+* Sag es ihm doch einfach.
+    ~ v.nilay += 1
+    nilay: Einfach? Du bist lustig!
+    -> ende
+
+== geheimnis_witz
+* Klar war das ein Witz.
+    ~ v.nilay += 2
+    nilay: Okay. Ein schlechter. Mach das nie wieder.
+    -> ende
+* Nein. Gib mir fünf Euro. [+5 €, sie ist sehr verletzt]
+    ~ v.nilay -= 25
+    ~ geld += 5
+    ~ nilay_erpresst = 1
+    erzaehler: Sie legt fünf Euro hin. Sie sieht dich dabei nicht an.
+    -> ende
+
+# dreh 2: Tomek mag sie zuerst, sie merkt es nicht
+== tomek_komisch
+! thema Tomek ist heute komisch
+~ nilay_ahnung = 1
+~ nilay_ahnung_tag = tag
+~ nilay_tag = tag
+erzaehler: Tomek vom Schrottplatz bringt Nilay seine gelbe Jacke. Er ist knallrot.
+nilay: Hallo Tomek! Schönes Wetter! Wie viel Grad soll ich nehmen?
+tomek/verlegen: Dreißig.
+erzaehler: Er dreht sich um und läuft gegen den Türrahmen.
+nilay/skeptisch: Was hat der denn? Der kommt jede Woche mit derselben Jacke.
+* Ich glaube, er mag dich. [du verrätst es ihr]
+    ~ v.nilay += 4
+    nilay/staunen: Tomek? Mich? Quatsch! ...Meinst du?
+* Vielleicht wäscht er einfach gern.
+    ~ v.nilay += 2
+    nilay: Keiner wäscht gern. Ich muss das wissen.
+* Frag ihn doch.
+    ~ v.nilay += 3
+    nilay: Der sagt doch immer nur ein Wort. Das wird ein kurzes Gespräch.
+nilay: Er hat mir auch mal die Tür repariert. Einfach so, ohne Geld.
+erzaehler: Sie faltet die Jacke. Sehr, sehr ordentlich.
+-> ende
+
+== gemerkt
+! thema Nilay hat etwas gemerkt
+~ nilay_geheimnis = 1
+~ nilay_tag = tag
+nilay: Hundertzwölf! Ich hab was gemerkt. Tomek mag mich!
+nilay: Er macht seine Jacke extra schmutzig. Ich hab ihn dabei gesehen!
+! ding schraube
+nilay/verlegen: Und ich hab alle Schrauben aus seinen Taschen aufgehoben. In diesem Glas!
+* Und du? Magst du ihn auch?
+    ~ v.nilay += 5
+    nilay/verlegen: Ich hab gestern drei Stunden an ihn gedacht. Also ja.
+* Endlich merkst du es!
+    ~ v.nilay += 3
+    nilay: Du wusstest das? Und sagst nichts?!
+* Der Arme.
+    ~ v.nilay += 1
+    nilay/verlegen: Wieso der Arme? Ich mag ihn doch auch!
+nilay: Aber jetzt krieg ich bei ihm auch kein Wort mehr raus. Es ist ansteckend!
+-> geheimnis_still
+
+# dreh 3: Nilay mag jemand anderen
+== elif_eins
+! thema Wen Nilay wirklich mag
+~ nilay_elif = 1
+~ nilay_elif_tag = tag
+~ nilay_tag = tag
+nilay: Alle hier denken, ich mag Tomek. Stimmt aber nicht.
+nilay/verlegen: Also, er ist nett. Aber ich mag jemand anderen.
+* Wen denn?
+    ~ v.nilay += 4
+    -> elif_wer
+* Mich? [du fragst mutig]
+    ~ v.nilay += 1
+    nilay/froh: Nee! Aber frech gefragt.
+    -> elif_wer
+* Das geht mich nichts an.
+    ~ v.nilay += 3
+    nilay: Doch! Ich platze sonst!
+    -> elif_wer
+
+== elif_wer
+nilay: Sie heißt Elif. Sie macht den Ton am Theater in Haldenfeld.
+nilay: Sie war einmal hier, mit einem nassen Vorhang. Wir haben bis drei Uhr geredet.
+nilay/traurig: Und ich hab nicht mal nach ihrer Nummer gefragt.
+* Fahr hin. Es sind nur vier Kilometer.
+    ~ v.nilay += 4
+    nilay/staunen: Vier Kilometer. Das klingt so nah, wenn du das sagst.
+* Schick ihr etwas von dir.
+    ~ v.nilay += 5
+    nilay/froh: Ich hab nur Kassetten mit Waschmaschinen. ...Das ist vielleicht perfekt!
+* Vergiss sie lieber. [das macht sie traurig]
+    ~ v.nilay -= 4
+    nilay/traurig: Hab ich versucht. Geht nicht.
+-> ende
+
+== elif_zwei
+! thema Eine Kassette für Elif
+~ nilay_tag = tag
+nilay: Ich schick Elif eine Kassette! Mit der Musik von Maschine vier.
+! rein waschraum
+! ding kassette
+nilay: Hilfst du mir beim Aufnehmen? Du drückst im richtigen Moment den Knopf.
+* Klar, ich drücke. [du hilfst ihr]
+    -> elif_aufnahme
+* Mach das lieber allein.
+    ~ v.nilay -= 1
+    nilay: Okay. Dann drück ich mit dem Fuß.
+    ! raus
+    ~ nilay_elif = 2
+    ~ nilay_elif_tag = tag
+    -> ende
+
+== elif_aufnahme
+! handgriff takt Drück im richtigen Moment auf Aufnahme
+~ nilay_elif = 2
+~ nilay_elif_tag = tag
+{ergebnis==1} ~ v.nilay += 9
+{ergebnis==1} nilay/froh: Perfekt! Man hört sogar, wie wir die Luft anhalten!
+{ergebnis!=1} ~ v.nilay += 3
+{ergebnis!=1} nilay: Der Anfang fehlt. Egal, dann fängt es eben in der Mitte an.
+nilay/verlegen: Ganz am Ende sag ich "Hallo Elif". Mehr hab ich mich nicht getraut.
+! raus
+-> ende
+
+== elif_drei
+! thema Elif hat geantwortet
+~ nilay_elif = 3
+~ nilay_tag = tag
+~ nilay_neigung += 1
+~ v.nilay += 6
+nilay/froh: Elif hat geantwortet! Auch mit einer Kassette!
+! ding kassette
+nilay: Darauf sind Regen, ein Applaus und ein Satz: "Komm Samstag vorbei."
+* Du gehst natürlich hin!
+    ~ v.nilay += 3
+    nilay/verlegen: Was zieht man da an? Ich hab nur Sachen von fremden Leuten!
+* Ich passe so lange auf den Laden auf.
+    ~ v.nilay += 6
+    nilay/staunen: Das würdest du machen? Aber fass Maschine sechs nicht an!
+* Schön für dich.
+    ~ v.nilay += 1
+    nilay: Ja! Für mich! Endlich mal!
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 5: Der Rat
+== rat
+! thema Was soll Nilay tun?
+~ nilay_tag = tag
+nilay: Ich brauch einen Rat. Ich mag Tomek, und er weiß es nicht.
+{brzoska_hinweis==1 & dreh!=2} ich: Frau Brzoska sagt, seine Jacke ist immer schon sauber.
+{brzoska_hinweis==1 & dreh!=2} nilay/staunen: Was? Aber da ist doch immer ein Fleck am Ärmel.
+nilay: Was soll ich machen?
+-> rat_wahl
+
+== rat_wahl
+* Gib mir etwas für ihn mit. [du bringst es zu Tomek]
+    ~ v.nilay += 4
+    -> kassette_geben
+* Gib ihm seine Schrauben zurück. [sie zeigt ihm das Glas]
+    ~ nilay_rat = 1
+    ~ v.nilay += 5
+    nilay/staunen: Dann sieht er, dass ich jede aufgehoben habe! Das ist furchtbar. Und gut!
+    nilay: Ich mach das. Komm morgen, dann erzähl ich es dir.
+    -> rat_ende
+* {!nilay_schild} Schreib seinen Namen groß ans Haus. [ihr baut das Schild um]
+    -> rat_schild
+* Lass ihn lieber in Ruhe.
+    -> rat_lassen
+
+== rat_lassen
+nilay/traurig: Meinst du? Warum denn?
+* Dann bleibt wenigstens alles, wie es ist. [sie unternimmt nichts]
+    ~ nilay_rat = 3
+    ~ v.nilay -= 1
+    nilay/traurig: Ja. Wahrscheinlich hast du recht.
+    -> rat_ende
+* Er hat schon eine Freundin. [das ist gelogen]
+    ~ nilay_rat = 4
+    nilay/traurig: Oh. ...Klar. So nett, wie der ist.
+    erzaehler: Sie stellt das Glas mit den Schrauben ganz nach hinten ins Regal.
+    -> rat_ende
+* Ach nein, trau dich! Ich hab nur Quatsch geredet.
+    nilay: Mach mich nicht verrückt! Also, was soll ich tun?
+    -> rat_wahl
+
+== rat_schild
+~ nilay_rat = 2
+~ v.nilay += 3
+nilay/froh: Unser Ladenschild! Da kann man die Buchstaben umhängen!
+nilay: Ich schreib "HEY TOMEK"! Halt du die Leiter und schraub mit.
+! ding schild
+! handgriff schrauben Schraub die Buchstaben fest
+{ergebnis==1} ~ v.nilay += 4
+{ergebnis==1} nilay: Super! Den Rest mach ich heute Nacht. Mir ist schlecht vor Aufregung.
+{ergebnis!=1} nilay: Komm runter, ich mach das heute Nacht fertig.
+-> rat_ende
+
+== rat_ende
+~ nilay_rat_tag = tag
+-> ende
+
+== kassette_geben
+~ nilay_rat = 5
+~ nilay_rat_tag = tag
+~ nilay_kassette = 1
+nilay: Etwas mitgeben? Warte! Ich weiß was!
+! ding kassette
+nilay: Das ist eine Kassette. Darauf ist die Musik von meiner Maschine vier.
+nilay/verlegen: Und ganz am Ende sag ich was zu ihm. Hör es dir bitte nicht an!
+! bekommen kassette
+nilay: Bring sie Tomek. Er ist auf dem Schrottplatz, die Straße rechts runter.
+-> ende
+
+== kassette_da
+! thema Tomek hat die Kassette
+~ nilay_kassette = 2
+~ nilay_tag = tag
+~ v.nilay += 6
+nilay/staunen: Du hast Tomek die Kassette gegeben? Und? Was hat er gesagt?
+* Nicht viel. Aber er hat sich gefreut.
+    ~ v.nilay += 4
+    nilay/froh: Gefreut! Woran hast du das gesehen? An den Ohren?
+* Frag ihn selbst.
+    ~ v.nilay += 2
+    nilay/verlegen: Ich? Fragen? Lieber wasch ich hundert Hemden.
+nilay: Schau bitte noch mal bei ihm vorbei. Vielleicht hat er eine Antwort für mich.
+-> ende
+
+# Tomeks Antwort: du bringst seine Klinke
+== klinke_da
+! thema Ein Geschenk von Tomek
+~ nilay_tag = tag
+ich: Das ist für dich. Von Tomek.
+! geben klinke
+~ nilay_klinke = 1
+! ding klinke
+nilay/staunen: Eine Türklinke?
+ich: Er sammelt sie. Er verschenkt sonst nie eine.
+wenn dreh==3 -> klinke_nein
+wenn dreh==2 & !nilay_geheimnis -> klinke_zwei
+-> klinke_ja
+
+== klinke_ja
+~ paar = 1
+~ nilay_paar = 1
+~ nilay_geheimnis = 1
+~ nilay_weg = 3
+~ nilay_kopfhoerer = 2
+~ v.nilay += 14
+erzaehler: Nilay sagt nichts. Das hast du bei ihr noch nie erlebt.
+nilay/froh: Er mag mich auch! Oder? Das heißt das doch!
+nilay: Die kommt an meine Tür! Jetzt sofort! Hast du einen Schraubenzieher?
+* Ich schraub sie dir an. [du hilfst ihr]
+    ! handgriff schrauben Schraub Tomeks Klinke an die Tür
+    {ergebnis==1} ~ v.nilay += 6
+    {ergebnis==1} nilay/froh: Sie passt! Guck, wie sie glänzt!
+    {ergebnis!=1} nilay: Lass. Das soll er selber machen. Dann muss er herkommen!
+* Lass das lieber Tomek machen.
+    ~ v.nilay += 4
+    nilay/froh: Stimmt! Dann muss er herkommen!
+nilay: Ich geh jetzt zu ihm. Ohne Wäsche!
+erzaehler: Sie rennt los. Dann kommt sie zurück, weil sie Hausschuhe anhat.
+{ding_kassette==1} ! geben kassette
+{ding_kassette==1} nilay: Und gib mir die Kassette. Die bring ich ihm selbst!
+-> ende
+
+== klinke_zwei
+~ nilay_geheimnis = 1
+~ v.nilay += 6
+nilay: Warum schenkt der mir eine Klinke? Der redet doch kaum mit mir!
+* Er mag dich. Schon lange. [die Wahrheit]
+    ~ v.nilay += 5
+    nilay/staunen: Darum kommt er jede Woche! Oh. Oh!
+    nilay/verlegen: Ich mag ihn auch, glaub ich. Mir ist ganz warm, und das ist nicht Maschine neun.
+    -> klinke_zwei_antwort
+* Denk mal kurz nach.
+    ~ v.nilay += 3
+    erzaehler: Sie denkt nach. Dann wird sie rot, von unten nach oben.
+    nilay/staunen: Er mag mich! Und ich ihn auch!
+    -> klinke_zwei_antwort
+* Das ist nur Schrott. Wirf es weg. [gelogen, Tomek wird traurig]
+    ~ paar = 2
+    ~ nilay_paar = 2
+    ~ v.nilay -= 6
+    nilay/traurig: Ach so. Ich dachte kurz, das heißt was.
+    erzaehler: Sie wirft die Klinke nicht weg. Sie legt sie zu den vergessenen Sachen.
+    -> ende
+
+== klinke_zwei_antwort
+~ paar = 1
+~ nilay_paar = 1
+~ nilay_weg = 3
+~ nilay_kopfhoerer = 2
+~ v.nilay += 8
+! ding kassette
+nilay: Er bekommt auch was von mir! Eine Kassette mit meiner Waschmaschinen-Musik!
+nilay: Und die bring ich ihm selbst. Jetzt sofort!
+erzaehler: Sie rennt los. Dann kommt sie zurück, weil sie Hausschuhe anhat.
+-> ende
+
+== klinke_nein
+~ paar = 2
+~ nilay_paar = 2
+~ v.nilay += 3
+nilay/traurig: Oh nein. Er mag mich, oder? So richtig?
+nilay: Er ist wirklich lieb. Aber ich mag jemand anderen.
+* Sag es ihm ehrlich.
+    ~ v.nilay += 5
+    nilay: Ja. Das hat er verdient. Ich geh nachher zu ihm.
+* Soll ich die Klinke zurückbringen?
+    ~ v.nilay += 3
+    nilay: Nein. Das mach ich selbst, sonst tut es doppelt weh.
+* Der Arme.
+    ~ v.nilay += 1
+    nilay: Ich weiß. Ich fühl mich wie Maschine sechs.
+erzaehler: Am Abend siehst du die zwei vor dem Laden sitzen. Er nickt. Sie auch.
+-> ende
+
+# Der Rat "Lass es"
+== rat_nochmal
+! thema Nilay denkt noch an Tomek
+~ nilay_tag = tag
+~ nilay_rat_tag = tag
+nilay: Du hast gesagt, ich soll Tomek in Ruhe lassen. Hab ich gemacht, vier Tage lang.
+nilay/traurig: Heute hab ich mal "Vierzig Grad" gesagt. Da sagt er: "Die geht dann ein."
+* Das waren vier Wörter! So viel redet er sonst nie.
+    ~ v.nilay += 6
+    nilay/staunen: Stimmt! Vier! Das ist Rekord!
+    -> rat_wahl
+* Mein Rat war falsch. Versuch es doch. [sie traut sich wieder]
+    ~ v.nilay += 5
+    nilay: Na toll! Und wie?
+    -> rat_wahl
+* Halt durch. Das geht vorbei.
+    ~ v.nilay -= 1
+    nilay: Das sagt man bei Schnupfen.
+    -> thema
+
+# Weg 1: Schrauben
+== schrauben
+! thema Das Glas mit den Schrauben
+~ nilay_schrauben = 1
+~ nilay_tag = tag
+nilay: Ich hab Tomek das Glas mit seinen Schrauben gegeben!
+nilay/wuetend: Und weißt du, was er macht? Er ZÄHLT sie!
+nilay: Dann sagt er: "Da fehlt eine." Und geht!
+* {tomek_jacke==1 | tomek_schraube==1} Er hat die letzte selbst. Er will wiederkommen! [die Wahrheit]
+    ~ paar = 1
+    ~ nilay_weg = 1
+    ~ v.nilay += 12
+    -> schrauben_ja
+* Geh hin und such sie mit ihm zusammen. [sie geht zu Tomek]
+    ~ paar = 1
+    ~ nilay_weg = 1
+    ~ v.nilay += 10
+    nilay: Auf dem Schrottplatz? Da liegen eine Million Schrauben!
+    nilay/staunen: Das kann ja ewig dauern. ...Das ist ja toll!
+    erzaehler: Sie hängt ein Schild an die Tür: BIN GLEICH WIEDER DA. Das "gleich" streicht sie durch.
+    -> ende
+* Er ist eben genau. Das heißt nichts.
+    ~ v.nilay -= 2
+    nilay/traurig: Nee. Heißt nichts. Ist nur eine Schraube.
+    -> thema_kurz
+* Er sagt, du klaust Schrauben. [gelogen, macht alles kaputt]
+    ~ paar = 2
+    ~ nilay_luege = 1
+    nilay/traurig: Das hat er gesagt?
+    erzaehler: Sie sagt es ganz leise. Nilay ist sonst nie leise.
+    -> ende
+
+== schrauben_ja
+nilay: Woher weißt du das?
+{tomek_jacke==1 & dreh!=2} ich: Er macht seine Jacke extra schmutzig. Damit er zu dir kann.
+{tomek_jacke!=1 | dreh==2} ich: Ich weiß es von ihm. Er trägt sie in der Brusttasche.
+{tomek_jacke==1 & dreh!=2} nilay/froh: Ich wasche seit November eine saubere Jacke!
+{tomek_jacke!=1 | dreh==2} nilay/froh: In der Brusttasche! Direkt am Herzen!
+erzaehler: Nilay setzt sich auf die heiße Maschine neun. Sie merkt es nicht mal.
+-> ende
+
+# Weg 2: das Schild (aus WÄSCHEREI AKSOY kann man HEY O EK legen, T und M fehlen)
+== schild
+! thema Das neue Ladenschild
+~ nilay_schild = 1
+~ nilay_tag = tag
+! ding schild
+erzaehler: Über der Wäscherei leuchtet: HEY  O EK.
+nilay/verlegen: Das soll HEY TOMEK heißen! Aber mir fehlen das T und das M!
+nilay: Und jetzt steht er draußen und liest es. Was mach ich denn jetzt?
+* Geh raus zu ihm!
+    ~ v.nilay += 3
+    -> schild_raus
+* Warte hier. Ich rede mit ihm.
+    ~ v.nilay += 4
+    -> schild_ich
+* (das Licht am Schild ausmachen) [er erfährt nichts]
+    ~ nilay_rat = 0
+    ~ v.nilay += 2
+    erzaehler: Es wird dunkel. Draußen sagt jemand "Hm" und geht weg.
+    nilay: Danke. ...Glaub ich.
+    -> ende
+* (laut lachen) [das verletzt sie sehr]
+    ~ v.nilay -= 20
+    ~ paar = 2
+    ~ nilay_gelacht = 1
+    erzaehler: Erst lacht sie mit. Dann merkt sie, dass du über sie lachst.
+    erzaehler: Sie nimmt die Buchstaben ab. Tomek ist schon weg.
+    -> ende
+
+== schild_raus
+nilay: Und was sag ich?
+* Sag einfach Hallo.
+    -> schild_draussen
+* Sag gar nichts. Er redet ja auch nicht.
+    ~ v.nilay += 2
+    -> schild_draussen
+* Sag, das Schild ist kaputt. [er geht wieder]
+    ~ v.nilay -= 3
+    erzaehler: Sie sagt es ihm. Tomek sagt "Hm" und geht nach Hause.
+    nilay/traurig: Na toll. Hat ja super geklappt.
+    ~ nilay_rat = 0
+    -> ende
+
+== schild_draussen
+erzaehler: Sie geht raus. Tomek steht vor ihr.
+nilay/verlegen: Dreißig Grad.
+erzaehler: Tomek zieht zwei Blechbuchstaben aus der Jacke.
+tomek/verlegen: Dir fehlen zwei.
+erzaehler: Es sind ein T und ein M.
+~ paar = 1
+~ nilay_weg = 2
+~ v.nilay += 10
+-> ende
+
+== schild_ich
+erzaehler: Tomek steht draußen und liest das Schild.
+tomek: Was steht da?
+* Da steht "Hey Tomek". Es fehlen zwei Buchstaben. [die Wahrheit]
+    ~ paar = 1
+    ~ nilay_weg = 2
+    ~ v.nilay += 8
+    tomek/staunen: Hm.
+    erzaehler: Er geht weg. Kurz danach ist er wieder da, mit T und M.
+    -> ende
+* Nichts. Das Schild ist kaputt. [er geht wieder]
+    ~ nilay_rat = 0
+    tomek: Ah.
+    erzaehler: Am nächsten Morgen liegt ein neues Stromkabel vor Nilays Tür. Ohne Zettel.
+    -> ende
+* Nilay übt nur Buchstaben. [er geht wieder]
+    ~ nilay_rat = 0
+    tomek: Hm. Schön.
+    erzaehler: Er rückt noch das K gerade. Dann geht er.
+    -> ende
+
+# Weg 4: die Lüge
+== luege_auf
+! thema Deine Lüge über Tomek
+~ nilay_tag = tag
+nilay/skeptisch: Du hast gesagt, Tomek hat eine Freundin. Ich hab ihn heute nach ihr gefragt.
+nilay: Er hat gesagt: "Welche Freundin?"
+nilay/wuetend: Also, Hundertzwölf. Warum hast du mich angelogen?
+* Ich wollte dich für mich haben. Das war falsch. [ehrlich]
+    ~ v.nilay -= 18
+    -> luege_ehrlich
+* Ich fand es lustig. [sie redet nie wieder mit dir]
+    ~ v.nilay -= 40
+    ~ paar = 2
+    ~ nilay_zu = 2
+    nilay/wuetend: Lustig? Ich hab ihm gesagt, er soll woanders waschen!
+    ! ding kopfhoerer
+    erzaehler: Sie setzt die Kopfhörer auf. Sie will dich nicht mehr hören.
+    -> ende
+* Das hat mir jemand erzählt. [noch eine Lüge]
+    ~ v.nilay -= 25
+    ~ paar = 2
+    ~ nilay_zu = 1
+    ~ nilay_zu_bis = tag+3
+    nilay/wuetend: Wer denn? Ich kenn hier alle! Geh jetzt.
+    -> ende
+
+== luege_ehrlich
+nilay/traurig: Wenigstens sagst du es. Gemein war es trotzdem.
+* Tomek mag dich. Er macht seine Jacke extra schmutzig. [die Wahrheit]
+    ~ paar = 1
+    ~ nilay_weg = 4
+    ~ v.nilay += 4
+    ~ nilay_zu = 1
+    ~ nilay_zu_bis = tag+2
+    nilay/wuetend: Ich bin sauer auf dich! Und ich muss jetzt zu Tomek! Beides gleichzeitig!
+    -> ende
+* Es tut mir leid. Ich mach es wieder gut.
+    ~ nilay_rat = 5
+    ~ nilay_rat_tag = tag
+    nilay: Dann hilf mir mal wirklich. Komm wieder, wenn dir was einfällt.
+    -> ende
+* Du hättest ihn ja selbst fragen können. [sie wird sauer]
+    ~ v.nilay -= 12
+    ~ nilay_zu = 1
+    ~ nilay_zu_bis = tag+3
+    nilay/wuetend: Hab ich ja jetzt! Und du kannst gehen!
+    -> ende
+
+# Tomek weiß es auf die gemeine Art
+== blamiert
+! thema Tomek kommt nicht mehr
+~ nilay_blamiert = 1
+~ nilay_tag = tag
+nilay/traurig: Tomek hat seine Jacke abgeholt. Er wäscht jetzt selbst.
+nilay: Er sagt, jemand lacht über mich. Wegen ihm. Darum bleibt er weg.
+nilay: Wer lacht denn über mich?
+* Ich war das. Es tut mir leid. [ehrlich]
+    ~ v.nilay -= 15
+    nilay/wuetend: Du? Dir hab ich doch alles erzählt!
+    -> blamiert_zwei
+* Keine Ahnung. [gelogen]
+    ~ v.nilay -= 20
+    ~ paar = 2
+    ~ nilay_zu = 1
+    ~ nilay_zu_bis = tag+3
+    nilay/wuetend: Doch, du weißt es. Ich seh das. Geh bitte.
+    -> ende
+* Dann ist er ein Feigling. [das macht es schlimmer]
+    ~ v.nilay -= 12
+    ~ paar = 2
+    nilay/traurig: Er wollte nur nett sein. Geh bitte.
+    -> ende
+
+== blamiert_zwei
+* Ich geh zu Tomek und nehm es zurück. [danach mit Tomek reden]
+    ~ nilay_zurueck = 1
+    nilay: Mach das. Und stell dir vor, ich steh daneben.
+    -> ende
+* Mehr als entschuldigen kann ich nicht. [die beiden bleiben getrennt]
+    ~ paar = 2
+    ~ nilay_zu = 1
+    ~ nilay_zu_bis = tag+2
+    nilay/traurig: Doch. Könntest du. Aber lass.
+    -> ende
+
+# Ausgang gut
+== zusammen
+! thema Nilay und Tomek sind zusammen
+~ nilay_paar = 1
+~ nilay_tag = tag
+~ nilay_geheimnis = 1
+~ v.nilay += 8
+nilay/froh: Hundertzwölf! Tomek und ich sind zusammen!
+{nilay_elif>=1} nilay/verlegen: Ja, ich mochte Elif. Aber dann stand Tomek vor mir.
+{nilay_weg==1} nilay: Wir haben die letzte Schraube gesucht. Er hatte sie die GANZE Zeit in der Tasche!
+{nilay_weg==2} nilay: Guck mal nach oben! Da steht jetzt richtig HEY TOMEK!
+{nilay_weg==3 | nilay_weg==0} nilay: Er hat mir eine Klinke an die Tür geschraubt. Er war vier Stunden hier!
+{nilay_weg==4} nilay: Ich bin noch sauer auf dich. Aber Tomek hat gelacht! Endlich!
+{ding_kassette==1} ! geben kassette
+{ding_kassette==1} nilay: Und die Kassette nehm ich wieder. Die spiel ich ihm selbst vor.
+nilay: Ich hab zwanzig Minuten über Waschpulver geredet. Er fand das gut!
+* Ich freu mich für euch.
+    ~ v.nilay += 4
+    nilay/verlegen: "Euch"! Oh Mann. Sag das noch mal!
+* Bekomme ich etwas dafür? [sie macht dir Toast]
+    ~ v.nilay += 2
+    nilay/froh: Toast! Mit allem. Also mit Butter.
+    ! essen
+* Und was sagt er?
+    ~ v.nilay += 3
+    nilay/verlegen: "Passt." Und dann hat er meine Hand genommen.
+~ nilay_kopfhoerer = 2
+! ding kopfhoerer
+nilay: Er hat sogar meine Kopfhörer repariert! Jetzt hör ich wieder was!
+-> ende
+
+# Ausgang schlecht
+== kaputt
+! thema Mit Tomek ist es vorbei
+~ nilay_paar = 2
+~ nilay_tag = tag
+wenn dreh==3 & !nilay_geheimnis -> kaputt_drei
+{nilay_gelacht==1} nilay: Das Schild hängt wieder normal. Nur WÄSCHEREI, ganz langweilig.
+nilay/muede: Tomek kommt nicht mehr. Er wäscht jetzt selbst, in einem Eimer.
+nilay/traurig: Ich mochte ihn wirklich. Aber das ist wohl vorbei.
+{ding_kassette==1} ! geben kassette
+{ding_kassette==1} nilay: Gib mir die Kassette wieder. Die braucht er jetzt nicht mehr.
+* Das ist auch meine Schuld.
+    ~ v.nilay += 3
+    nilay: Ein bisschen, ja. Danke, dass du es sagst.
+* Ich bleib bei dir und helfe. [dauert 1 Stunde]
+    ~ v.nilay += 5
+    ! handgriff sortieren Leg die Socken zu Paaren zusammen
+    ! zeit 1
+    nilay: Danke. Reden will ich nicht. Aber Socken gehen immer.
+* Es gibt noch andere Männer.
+    ~ v.nilay -= 4
+    nilay/skeptisch: Ja. Einer hat seit drei Wochen seine Unterhosen hier liegen. Soll ich den nehmen?
+-> ende
+== kaputt_drei
+nilay: Tomek bringt seine Jacke nicht mehr. Ich glaub, er war traurig wegen mir.
+nilay: Ich mag ihn ja. Aber eben nicht so.
+* Du hast nichts falsch gemacht.
+    ~ v.nilay += 4
+    nilay: Danke. Sagst du das noch mal, wenn ich nachts wach liege?
+* Rede mit ihm.
+    ~ v.nilay += 2
+    nilay: Mach ich. Ohne Wäsche und ohne Witze.
+-> ende
+
+== versoehnen
+! thema Nilay redet wieder mit dir
+~ nilay_zu = 0
+~ nilay_tag = tag
+nilay/skeptisch: Ich war sauer auf dich. Aber sauer sein ist anstrengend.
+* Ich war gemein. Es tut mir leid. [ihr vertragt euch]
+    ~ v.nilay += 10
+    nilay: Ja, warst du. Okay. Hilf mir mal mit dem Laken.
+    erzaehler: Ihr faltet zusammen. Bei der dritten Ecke muss sie lachen.
+* Schön, dass du wieder redest.
+    ~ v.nilay += 4
+    nilay: Ich rede immer. Nur eben nicht mit dir.
+* Das wurde auch Zeit. [sie wird wieder sauer]
+    ~ v.nilay -= 8
+    ~ nilay_zu = 1
+    ~ nilay_zu_bis = tag+2
+    nilay/wuetend: Wow. Dann noch mal zwei Tage!
+    -> ende
+-> thema_kurz
+
+== bar1
+nilay: Kleidung kannst du kaufen. Reden will ich nicht.
+-> bar_wahl
+== bar2
+! ding kopfhoerer
+erzaehler: Nilay hat die Kopfhörer auf. Sie tut so, als wärst du nicht da.
+-> bar_wahl
+== bar3
+nilay: Hier wird gewaschen. Sonst nichts.
+-> bar_wahl
+== bar_wahl
+* Ich will nur Kleidung kaufen.
+    ! kleidung
+    -> ende
+* {bilder>0 & nilay_zu==1 & nilay_gabe!=tag} (ihr ein Bild schenken) [sie verzeiht dir schneller]
+    ! schenken
+    wenn ergebnis==0 -> ende
+    ~ nilay_gabe = tag
+    ~ v.nilay += 6
+    ~ nilay_zu_bis = nilay_zu_bis-1
+    erzaehler: Sie sagt nichts. Aber sie hängt das Bild auf.
+    -> ende
+* {weg==1 & kapitel==6 & !dabei_nilay} Hilfst du uns beim Farbwerk? [sie will erst Hilfe]
+    nilay: Für dich nicht. Für das Farbwerk vielleicht.
+    -> dabei_hilf
+* (gehen)
+    -> ende
+
+# ---------------------------------------------------------------- Kapitel 6: Tante Selma
+== tante
+! thema Was wird aus der Wäscherei?
+~ nilay_tante = 1
+~ nilay_tag = tag
+nilay: Tante Selma hat angerufen. Sie bleibt für immer in Izmir.
+nilay: Jetzt soll ich sagen, ob ich die Wäscherei will. Sonst verkauft sie an Frau Sandmann.
+nilay/verlegen: Aber das Theater in Haldenfeld sucht jemanden für den Ton. Das wär auch was für mich.
+nilay: Was meinst du?
+* Geh ans Theater. Du liebst Geräusche.
+    ~ nilay_neigung += 1
+    ~ v.nilay += 5
+    nilay/staunen: Ich hab zweiundachtzig Kassetten voll. Das ist schon viel, oder?
+* Bleib hier. Wir brauchen dich.
+    ~ nilay_neigung -= 1
+    ~ v.nilay += 3
+    nilay/verlegen: Das ist lieb. Und ein bisschen gemein.
+* Mach doch beides.
+    ~ nilay_neigung = 5
+    ~ v.nilay += 6
+    nilay: Nachts waschen, tags Theater? Und wann schlaf ich?
+nilay: Ich denk ein paar Tage nach. Dann sag ich ihr Bescheid.
+-> ende
+
+== tante_zwei
+! thema Nilay hat sich entschieden
+~ nilay_tag = tag
+nilay: Ich hab Tante Selma angerufen. Ich hab mich entschieden!
+wenn nilay_neigung>=5 -> tante_beides
+wenn nilay_neigung>=1 -> tante_geht
+-> tante_bleibt
+== tante_bleibt
+~ nilay_bleibt = 1
+nilay/froh: Ich behalte die Wäscherei! Aber montags ist zu.
+* Glückwunsch, Chefin!
+    ~ v.nilay += 5
+    nilay/verlegen: Chefin! Oh Gott, das bin ja ich!
+* Und das Theater?
+    ~ v.nilay += 1
+    nilay: Da frag ich nächstes Jahr noch mal. Das läuft nicht weg.
+-> ende
+== tante_geht
+~ nilay_bleibt = 2
+nilay/froh: Ich geh ans Theater! Im Herbst fang ich an.
+* Du wirst das super machen.
+    ~ v.nilay += 6
+    nilay/froh: Ich fang mit Kabeln an. Aber es werden die schönsten Kabel der Welt!
+* Und die Wäscherei?
+    ~ v.nilay += 1
+    nilay: Ich such jemanden, der sie mag. Frau Sandmann bekommt sie nicht.
+{paar==1} nilay: Tomek hat gefragt, ob es dort Türen gibt. Ja, sehr viele!
+-> ende
+== tante_beides
+~ nilay_bleibt = 3
+nilay/froh: Ich mach beides! Drei Nächte Wäscherei, zwei Tage Theater.
+nilay: Und donnerstags schlaf ich. Den ganzen Donnerstag!
+* Das wird anstrengend.
+    ~ v.nilay += 3
+    nilay: Ist es jetzt auch schon. Aber dann ist es meins.
+* Donnerstags lass ich dich schlafen.
+    ~ v.nilay += 5
+    nilay/froh: Das ist das Netteste, was man mir sagen kann!
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 7: Die erste Trommel
+== trommel
+! thema Nachtblau aus der alten Trommel
+~ nilay_tag = tag
+nilay: Komm mit nach hinten. Ich hab was für dich!
+! rein waschraum
+erzaehler: Hinter dem Kessel steht eine alte Waschtrommel. Innen ist sie ganz blau.
+nilay: Hier wurden früher die blauen Kittel vom Farbwerk gewaschen. Die Farbe klebt immer noch drin.
+nilay: Kratz sie raus. Du kannst sie zum Malen haben!
+! handgriff wischen Kratz das Blau aus der Trommel
+{ergebnis==1} ~ v.nilay += 6
+{ergebnis==1} nilay/froh: Ein halbes Glas! Und du bist blau bis zum Ellenbogen!
+{ergebnis!=1} ~ v.nilay += 2
+{ergebnis!=1} nilay: Warte, ich mach das. Ich hab dafür extra einen Eislöffel.
+! farbe nachtblau
+* Danke! Das ist ein tolles Blau.
+    ~ v.nilay += 3
+    nilay: Ist wie nachts um drei. Meine liebste Uhrzeit.
+* Vermisst du die Zeit damals?
+    ~ v.nilay += 3
+    nilay: Ich war ja noch klein. Einmal hab ich mich in der Trommel versteckt!
+! raus
+-> ende
+
+== schluessel
+! thema Ein Schlüssel für dich
+~ nilay_schluessel = 1
+~ nilay_tag = tag
+! ding schluessel
+nilay/verlegen: Hier, nimm. Das ist der zweite Schlüssel für die Wäscherei.
+nilay: Wenn dir nachts kalt ist, leg dich neben Maschine neun.
+* Danke, Nilay.
+    ~ v.nilay += 3
+    nilay/verlegen: Jaja. Geh, bevor ich heule.
+* Du vertraust mir?
+    ~ v.nilay += 3
+    nilay: Ja. Deinem Mantel hab ich ja auch vertraut.
+* Und wenn ich eine Maschine klaue?
+    ~ v.nilay += 3
+    nilay/froh: Dann nimm Maschine sechs! Bitte!
+-> ende
+
+# ---------------------------------------------------------------- Das Farbwerk: Abriss, die drei Wege, der Abend danach
+== abriss
+! thema Das Farbwerk soll weg
+~ nilay_abriss = 1
+~ nilay_tag = tag
+nilay/staunen: Hast du gehört? Frau Sandmann will das Farbwerk abreißen!
+nilay: Sie will dort Wohnungen bauen. Wer soll die bezahlen? Ich nicht!
+* Was denkst du darüber?
+    ~ v.nilay += 3
+    nilay: Neue Leute, neue Wäsche. Aber das Werk ist doch unser Werk!
+* Vielleicht ist das ganz gut.
+    ~ v.nilay -= 2
+    nilay/skeptisch: Gut für wen? Dann wird auch die Miete hier teurer.
+* Ich frag die anderen, was sie wissen.
+    ~ v.nilay += 4
+    nilay: Frag Herrn Adomeit am Tor. Der bewacht doch was, wenn du mich fragst.
+-> ende
+
+== weg1
+! thema Das Farbwerk bleibt
+~ nilay_meinung = 1
+~ nilay_tag = tag
+~ v.nilay += 5
+nilay/froh: Ihr wollt das Farbwerk retten! Frau Brzoska hat es mir erzählt!
+wenn kapitel==6 & !dabei_nilay -> dabei
+nilay: Ich find das toll. Und ich wasch euch die Vorhänge!
+-> ende
+
+== dabei
+wenn v.nilay>=30 -> dabei_ja
+nilay: Ich würd ja mitmachen. Aber ich ersticke in Arbeit!
+-> dabei_hilf
+== dabei_hilf
+nilay: Da stehen noch fünf Körbe Wäsche. Wenn die sortiert sind, hab ich Zeit.
+* Ich sortiere sie. [dann macht sie beim Farbwerk mit]
+    ! rein waschraum
+    ! handgriff sortieren Sortier fünf Körbe Wäsche
+    wenn ergebnis==1 -> dabei_fertig
+    nilay: Oje, das ist noch nicht fertig. Versuch es später noch mal, ja?
+    ! raus
+    -> ende
+* Später vielleicht.
+    nilay: Okay. Die Körbe warten. Ich leider auch.
+    -> ende
+== dabei_fertig
+! raus
+-> dabei_ja
+== dabei_ja
+~ dabei_nilay = 1
+~ v.nilay += 4
+nilay/froh: Ich bin dabei! Ich mach die Musik beim Aufräumen!
+nilay: Und ich bring Handtücher mit. Ich hab ungefähr neunhundert.
+-> ende
+
+== weg2
+! thema Du hilfst Frau Sandmann
+~ nilay_meinung = 1
+~ nilay_tag = tag
+nilay/skeptisch: Du arbeitest jetzt für Frau Sandmann? Echt?
+* Ich brauch das Geld.
+    ~ v.nilay += 1
+    nilay: Das versteh ich. Wirklich. Schön find ich es trotzdem nicht.
+* Sie ist gar nicht so schlimm.
+    ~ v.nilay -= 2
+    nilay: Vielleicht. Aber sie will auch meinen Laden.
+* Bist du mir böse?
+    ~ v.nilay += 3
+    nilay: Nein. Aber vergiss uns nicht, wenn du berühmt bist.
+nilay: Und falls du einen feinen Anzug trägst: Ich bügel ihn dir.
+-> ende
+
+== weg3
+! thema Ihr malt nachts Wände an
+~ nilay_meinung = 1
+~ nilay_tag = tag
+~ v.nilay += 3
+nilay/staunen: Du malst nachts heimlich Wände an? Mit Wuttkes Leuten?
+* Ja. Verrat uns nicht.
+    ~ v.nilay += 3
+    nilay: Ich? Nie! Ich sag, es war Maschine sechs.
+* Willst du mitmachen?
+    ~ v.nilay += 2
+    nilay: Ich muss waschen. Aber ich lass das Licht an, dann seht ihr was.
+* Findest du das schlecht?
+    ~ v.nilay += 2
+    nilay/froh: Nee! Ich find es super. Ich hab nur Angst um dich.
+nilay: Bring mir danach deine Hose. Frische Farbe krieg ich noch raus.
+-> ende
+
+== abend
+! thema Nach der Ausstellung
+~ nilay_abend = 1
+~ nilay_tag = tag
+~ v.nilay += 5
+nilay/froh: Hundertzwölf! Deine Ausstellung war so schön!
+nilay: Ich hab geheult. Dreimal! Und einmal vor Lachen.
+* Welches Bild mochtest du am liebsten?
+    ~ v.nilay += 3
+    nilay: Das ganz links. Da stand der Kuchen davor, aber das Bild war auch gut.
+* Danke, dass du da warst.
+    ~ v.nilay += 3
+    nilay/verlegen: Klar war ich da. Ich hab dafür zwölf Maschinen ausgemacht!
+nilay: Und morgen malst du weiter, ja? Hör jetzt bloß nicht auf.
+-> ende
+
+== wieder
+! thema Kennen wir uns?
+~ nilay_wieder = 1
+~ nilay_tag = tag
+nilay/skeptisch: Komische Frage. Haben wir das alles schon mal erlebt?
+nilay: Manchmal weiß ich, was du sagst, bevor du es sagst.
+* Ja. Ich war schon mal hier.
+    ~ v.nilay += 4
+    nilay/staunen: Dachte ich mir! War ich beim letzten Mal auch so nett?
+* Du schläfst zu wenig.
+    ~ v.nilay += 3
+    nilay/froh: DAS wusste ich auch, dass du das sagst!
+-> thema
+
+# ---------------------------------------------------------------- Ab Tag 15: kleine neue Gespräche, jeden Tag eins
+== neu
+~ nilay_neu += 1
+~ nilay_tag = tag
+wenn nilay_neu==1 -> neu_handschuh
+wenn nilay_neu==2 -> neu_sechs
+wenn nilay_neu==3 -> neu_kundin
+wenn nilay_neu==4 -> neu_schlaf
+wenn nilay_neu==5 -> neu_konzert
+-> neu_zettel
+
+== neu_handschuh
+! thema Der Kinderhandschuh
+nilay/froh: Das Kind ist gekommen! Das mit dem einen Handschuh!
+nilay: Der Handschuh passt nicht mehr. Aber der Kleine hat ihn sofort erkannt!
+* Und was macht er jetzt damit?
+    ~ v.nilay += 3
+    nilay: Der Handschuh wohnt jetzt bei seinem Teddy. Als Mütze.
+* Gut, dass du ihn aufgehoben hast.
+    ~ v.nilay += 4
+    nilay/froh: Ja! Das erzähl ich Tante Selma. Jede Woche.
+-> thema
+
+== neu_sechs
+! thema Maschine sechs ist kaputt
+nilay/wuetend: Maschine sechs steht still! Sie macht nur noch "klonk"!
+* Ich schau mal rein. [du reparierst sie]
+    ! rein waschraum
+    ! handgriff schrauben Schraub Maschine sechs wieder zusammen
+    {ergebnis==1} ~ v.nilay += 6
+    {ergebnis==1} erzaehler: Hinter der Klappe liegen vierzehn Socken. Alle links.
+    {ergebnis==1} nilay/froh: Ich WUSSTE es! Sie frisst Socken!
+    {ergebnis!=1} nilay: Lass sie. Sie will heute einfach nicht.
+    ! raus
+* Vielleicht braucht sie Urlaub.
+    ~ v.nilay += 2
+    nilay: Die? Die soll erst mal arbeiten!
+-> thema
+
+== neu_kundin
+! thema Jemand fragt nach dir
+nilay: Eine Kundin hat gefragt, wer hier in der Straße Bilder malt!
+nilay: Was soll ich ihr über dich sagen?
+* Die Wahrheit: Ich hab unter der Brücke geschlafen.
+    ~ v.nilay += 4
+    nilay: Mach ich. Ich sag aber dazu, dass du gut bist.
+* Sag ihr, ich bin berühmt.
+    ~ v.nilay += 3
+    nilay/froh: Super! Ich sag, du kommst aus Paris. Kannst du Französisch?
+* Sag ihr lieber nichts.
+    ~ v.nilay += 1
+    nilay: Zu spät. Ich hab schon eine halbe Stunde von dir erzählt.
+-> thema
+
+== neu_schlaf
+! thema Nilay kann nicht schlafen
+nilay/muede: Ich kann tags nicht schlafen. Es ist zu hell und zu leise.
+{atelier!=1} nilay: Wie machst du das unter der Brücke, mit den Zügen?
+{atelier==1} nilay: Wie hast du das damals unter der Brücke gemacht?
+* Ich zähle die Wagen.
+    ~ v.nilay += 3
+    nilay: Ich zähl jetzt Socken. Aber da fehlt immer eine, und dann bin ich wach.
+* Hör dir deine Maschinen auf Kassette an.
+    ~ v.nilay += 5
+    nilay/staunen: Zum Einschlafen! Warum bin ich da nicht selbst drauf gekommen?
+* Gar nicht. Ich male dann.
+    ~ v.nilay += 3
+    nilay: Dann winken wir uns nachts mal zu. Ich mit dem Handtuch.
+-> thema
+
+== neu_konzert
+! thema Das Waschmaschinen-Konzert
+nilay/froh: Heute gibt es ein Konzert! Zwölf Maschinen, und ich bin die Dirigentin!
+nilay: Mir fehlt nur jemand für Maschine vier. Kannst du?
+* Ja! Ich spiele mit. [du drückst im Takt]
+    ! rein waschraum
+    ! handgriff takt Drück im Takt auf den Schleuderknopf
+    {ergebnis==1} ~ v.nilay += 7
+    {ergebnis==1} erzaehler: Drei Kunden klatschen. Einer hat nur Socken an, der wartet noch.
+    {ergebnis!=1} ~ v.nilay += 3
+    {ergebnis!=1} erzaehler: Es klingt wie ein Unfall. Ein Kunde klatscht trotzdem.
+    nilay/froh: Das war das beste Konzert meines Lebens!
+    ! raus
+* Ich höre lieber zu.
+    ~ v.nilay += 3
+    nilay: Auch gut! Publikum ist wichtig!
+-> thema
+
+== neu_zettel
+! thema Das Geheimnis vom Mantel
+! ding mantel
+nilay: Hundertzwölf! Ich weiß jetzt, warum keiner deinen Mantel abgeholt hat!
+nilay: Im Regal lag noch ein Zettel dazu. Der war hinter das Brett gerutscht.
+ich: Und was steht drauf?
+nilay: "Bitte nicht aufheben. Für den Nächsten, dem kalt ist."
+* Er hat ihn mit Absicht dagelassen.
+    ~ v.nilay += 6
+    nilay/staunen: Ja. Und ich such ihn drei Monate lang!
+* (nichts sagen)
+    ~ v.nilay += 6
+    erzaehler: Ihr steht eine Weile da. Maschine vier rumpelt leise dazu.
+nilay: So ein Fach hab ich jetzt auch. Da liegen schon drei warme Pullover.
+-> thema
+
+# ---------------------------------------------------------------- selbst versuchen
+== korb
+~ nilay_korb = 1
+nilay/staunen: Oh.
+nilay/verlegen: Du bist toll! Aber ich bin nicht verliebt in dich.
+* Alles gut. Ich wollte es nur sagen.
+    ~ v.nilay += 5
+    nilay/staunen: Du hast das einfach gesagt! Wie macht man das?
+* War nur Spaß.
+    nilay: Haha. ...War es nicht, oder? Ist okay.
+* Dann eben nicht. [sie ist enttäuscht]
+    ~ v.nilay -= 5
+    nilay/traurig: Schade. Bis eben war es schön.
+{nilay_geheimnis==1} nilay: Und du weißt ja, wen ich mag.
+-> thema_kurz
+
+# ---------------------------------------------------------------- Helfen: einmal am Tag
+== helfen
+~ nilay_hilfe_tag = tag
+-> hilf_sortieren | hilf_naehen | hilf_neun | hilf_fleck
+
+== hilf_sortieren
+nilay: Super! Der Wäscheberg ist schon wieder höher als ich.
+! rein waschraum
+! handgriff sortieren Sortier die Wäsche nach Farbe
+{ergebnis==1} nilay/froh: Fertig! Sonst brauch ich dafür die halbe Nacht!
+-> helfen_ende
+== hilf_naehen
+! ding jacke
+nilay: Hier ist die Naht auf. Kannst du nähen? Ich nähe wie eine Ente.
+! rein waschraum
+! handgriff naehen Näh die offene Naht zu
+{ergebnis==1} nilay/staunen: Das hält ja! Ich sag einfach, das war ich.
+-> helfen_ende
+== hilf_neun
+nilay: Maschine neun wackelt. Kannst du die Schrauben festziehen?
+! rein waschraum
+! handgriff schrauben Zieh die Schrauben an Maschine neun fest
+{ergebnis==1} nilay/froh: Sie steht still! Heiß ist sie immer noch, aber das mag ich.
+-> helfen_ende
+== hilf_fleck
+nilay: Auf dem Tischtuch hier ist Kaffee, Wein und Ketchup. Schaffst du das?
+! rein waschraum
+! handgriff wischen Reib die Flecken aus dem Tischtuch
+{ergebnis==1} nilay/froh: Alles weg! Das war eine wilde Hochzeit, sag ich dir.
+-> helfen_ende
+
+== helfen_ende
+{ergebnis==1} ~ v.nilay += 4
+{ergebnis!=1} nilay: Lass liegen, ich mach das später. Danke fürs Versuchen!
+{ergebnis==1 & pleite==1} nilay: Hier, ein Toast. Wer arbeitet, muss essen.
+{ergebnis==1 & pleite==1} ! essen
+! raus
+-> thema_kurz
+
+# ---------------------------------------------------------------- Plaudern und Themen
+== plausch
+wenn nilay_kassette==1 & ding_kassette==1 & tomek_kassette!=1 & nilay_erinnert!=tag -> p_kassette
+wenn regen & (nilay_regen==0 | tag>nilay_regen+3) -> p_regen
+wenn wagen==1 & !nilay_wagen -> p_wagen
+wenn haus_gerettet==1 & !nilay_haus -> p_haus
+wenn brzoska_fort==1 & !nilay_haus -> p_haus_weg
+wenn pleite & nilay_toast!=tag & v.nilay>=8 -> p_toast
+wenn v.nilay<=-12 -> kalt1 | kalt2
+wenn paar==1 -> p1 | w1 | p3 | w2 | p5 | w3 | p7
+wenn nilay_vier==1 -> p1 | p2 | p3 | p4 | p5 | p6 | p7
+-> p1 | p2 | p3 | p5 | p6
+
+== p1
+nilay: Hallo Hundertzwölf! Fass Maschine zwei nicht an, die kitzelt. Also mit Strom.
+-> thema
+== p2
+nilay: Rate mal, was heute in der Wäsche war! Ein Gebiss! Jetzt ist es blitzsauber.
+-> thema
+== p3
+nilay: Ich hatte heute vier Kannen Kaffee. Jetzt zuckt mein Auge.
+-> thema
+== p4
+nilay: Hör mal, Maschine vier hat einen neuen Takt! Da ist ein Turnschuh drin.
+-> thema
+== p5
+nilay/muede: Ist noch heute oder schon morgen? Nachts weiß ich das nie.
+-> thema
+== p6
+nilay: Neu im Regal: ein feiner Anzug mit Sand in den Taschen. Bestimmt eine Hochzeit am Strand!
+-> thema
+== p7
+nilay: Herr Wuttke hat ein Hemd gebracht. Und mir dafür eine Quittung geschrieben. Er mir!
+-> thema
+== w1
+nilay/froh: Tomek hat mir ein Regal gebaut! Aus einer Tür, die Klinke ist noch dran.
+-> thema
+== w2
+nilay/froh: Tomek hat heute einen ganzen Satz gesagt! Ich musste mich hinsetzen.
+-> thema
+== w3
+nilay: Ich hab Tomek gezeigt, wie man Laken faltet. Er hat gesagt: "Nee."
+-> thema
+== p_kassette
+~ nilay_erinnert = tag
+nilay/verlegen: Hast du Tomek die Kassette schon gegeben? Nein? Oh Gott, ist das spannend!
+nilay: Er ist auf dem Schrottplatz, die Straße rechts runter.
+-> thema
+== p_regen
+~ nilay_regen = tag
+nilay: Du bist ja ganz nass! Komm, wärm dich an Maschine neun auf.
+-> thema
+== p_wagen
+~ nilay_wagen = 1
+~ v.nilay += 3
+nilay/staunen: Du hast Tomeks Wagen gekauft! Darf ich mal mitfahren? Bitte!
+-> thema
+== p_haus
+~ nilay_haus = 1
+~ v.nilay += 4
+nilay/froh: Frau Brzoska darf in ihrem Haus bleiben! Sie hat mir vor Freude eine Pfandflasche geschenkt!
+-> thema
+== p_haus_weg
+~ nilay_haus = 1
+nilay/traurig: Frau Brzoska musste ausziehen. Ihre Wohnung ist leer.
+nilay: Ich hab ihr noch die Gardinen gewaschen. Mehr ist mir nicht eingefallen.
+-> thema
+== p_toast
+~ nilay_toast = tag
+nilay: Du hast heute noch nichts gegessen, oder? Hier, ein Toast. Keine Widerrede!
+! essen
+-> thema
+== kalt1
+nilay: Hallo. Willst du was waschen?
+-> thema
+== kalt2
+nilay/skeptisch: Ach, du. Was willst du?
+-> thema
+
+== thema
+* {bilder>0} Willst du ein Bild sehen?
+    -> bild
+* Hast du Kleidung für mich? [Laden]
+    ! kleidung
+    -> kleid1 | kleid2 | kleid3
+* {weg==1 & kapitel==6 & !dabei_nilay} Machst du beim Farbwerk mit?
+    -> dabei
+* {auftrag_nilay==0 & nilay_vier==1 & v.nilay>=12 & !(weg==1 & kapitel==6 & !dabei_nilay)} Soll ich dir Maschine vier malen? [Auftrag, 22 €]
+    -> auftrag
+* {nilay_hilfe_tag!=tag} Kann ich dir helfen? [du packst mit an]
+    -> helfen
+* Ich will dich was fragen.
+    -> fragen
+* Ich muss los.
+    -> ende
+
+== kleid1
+nilay: Guck in die Taschen! Was du findest, gehört dir.
+-> thema_kurz
+== kleid2
+erzaehler: Sie hängt den Rest zurück ins Regal. Nach Nummern, nicht nach Größe.
+-> thema_kurz
+== kleid3
+nilay: Bleib damit weg von Maschine drei. Die reißt alles kaputt.
+-> thema_kurz
+
+== thema_kurz
+* Ich will dich noch was fragen.
+    -> fragen
+* Bis dann, Nilay.
+    -> ende
+
+== bild
+* {auftrag_nilay==1 | auftrag_nilay==2} Hier ist das Bild von Maschine vier. [Auftrag abgeben]
+    -> abliefern
+* Möchtest du eins kaufen?
+    -> zeigen
+* Ich schenk dir eins. [du bekommst kein Geld]
+    -> schenken
+* Doch lieber nicht.
+    -> thema_kurz
+
+== zeigen
+nilay: Zeig! Warte, meine Hände sind nass. So. Zeig!
+! zeigen
+wenn ergebnis==1 -> zeigen_ja
+wenn ergebnis==2 -> geschenk
+wenn ergebnis==3 -> zeigen_sauer
+nilay: Heute nicht. In meiner Trinkgelddose ist nur noch ein Knopf.
+-> thema_kurz
+== zeigen_ja
+~ nilay_gabe = tag
+nilay/froh: Das hänge ich über Maschine vier! Da wackelt es dann mit.
+-> ende
+== zeigen_sauer
+~ v.nilay -= 4
+nilay/wuetend: So viel? Dafür bügel ich hundert Unterhosen!
+-> ende
+
+== schenken
+! schenken
+wenn ergebnis==0 -> thema_kurz
+-> geschenk
+== geschenk
+wenn nilay_gabe==tag -> geschenk_zweit
+~ nilay_gabe = tag
+-> geschenk1 | geschenk2 | geschenk3
+== geschenk1
+nilay/verlegen: Für mich? Einfach so? Warte, dann bekommst du ein Handtuch! Ein gutes!
+-> ende
+== geschenk2
+nilay/froh: Das kommt an die Wand! Dafür nehm ich die Preisliste ab.
+-> ende
+== geschenk3
+nilay/verlegen: Hör auf, sonst heul ich in die Wäsche. ...Nein, hör nicht auf!
+-> ende
+== geschenk_zweit
+nilay: Noch eins? Du musst auch mal was verkaufen, Hundertzwölf!
+-> ende
+
+== auftrag
+! thema Ein Bild von Maschine vier
+nilay/staunen: Du willst Maschine vier malen? Oh ja, bitte!
+nilay: Mal sie nachts beim Schleudern. Blau, dunkel und wild!
+nilay: Du bekommst zweiundzwanzig Euro dafür.
+* Mach ich. [Auftrag annehmen]
+    ! auftrag nilay
+    ~ v.nilay += 3
+    nilay/froh: Juhu! Mir muss beim Hingucken schwindlig werden!
+    -> ende
+* Mach ich. Darf ich sie erst ansehen? [Auftrag, dauert 1 Stunde]
+    ! auftrag nilay
+    ~ v.nilay += 5
+    ! rein waschraum
+    ! zeit 1
+    erzaehler: Du guckst eine Stunde lang Maschine vier zu. Danach dreht sich alles.
+    ! raus
+    -> ende
+* Gerade nicht.
+    nilay: Kein Stress. Sie läuft ja nicht weg. Doch, einmal schon.
+    -> ende
+
+== abliefern
+nilay: Oh, ich bin so aufgeregt! Wegen einer Waschmaschine! Zeig!
+~ nilay_vorher = geld
+! abliefern nilay
+wenn ergebnis==1 -> abliefern_ja
+wenn ergebnis==2 -> abliefern_weg
+nilay/verlegen: Schön. Aber Maschine vier ist das nicht. Sie steht ja ganz still!
+nilay: Mach es blauer, dunkler und wilder.
+* Okay, ich mach es wilder.
+    ~ v.nilay += 1
+    nilay: Ja! So wild, dass mir der Kaffee umkippt!
+* Ich bin keine Waschmaschine.
+    ~ v.nilay += 1
+    nilay/froh: Das sagt Maschine neun auch immer.
+-> ende
+== abliefern_ja
+# Das Spiel zahlt nach Bildwert, hier kommt der Rest bis zum versprochenen Lohn dazu
+{geld<nilay_vorher+22} ~ geld += nilay_vorher+22-geld
+nilay/froh: Das IST Maschine vier! Man kann sie richtig hören!
+nilay: Hier, zweiundzwanzig Euro. Alles Trinkgeld, darum ist es so schwer.
+-> ende
+== abliefern_weg
+nilay: Doch nicht? Okay. Aber bring es bald, ich platze!
+-> ende
+
+# Höchstens vier Antworten: je Platz schließt eine Bedingung die andere aus
+== fragen
+* {!nilay_f_leute} Wie sind die Leute hier so?
+    -> f_leute
+* {!nilay_f_nacht & nilay_f_leute==1} Warum arbeitest du nachts?
+    -> f_nacht
+* {nilay_f_leute==1 & nilay_f_nacht==1} Was liegt heute im Regal?
+    -> theorie1 | theorie2 | theorie3 | theorie4 | theorie5
+* {nilay_geheimnis==1 & paar==0 & nilay_rat>0} Wie läuft es mit Tomek?
+    -> f_sache
+* {kennt_juri==1 & !nilay_f_juri & v.nilay>=8} Darf Juri abends bei dir warten? [du hilfst Juri]
+    -> f_juri
+* {!nilay_korb & paar==0 & v.nilay>=15 & nilay_rat!=1 & nilay_rat!=2 & !(kennt_juri==1 & !nilay_f_juri)} Nilay, ich mag dich. Sehr. [du sagst es ihr]
+    -> korb
+* Schon gut. Bis dann.
+    -> ende
+
+== f_leute
+~ nilay_f_leute = 1
+nilay: Ich kenn alle an ihrer Wäsche! Herr Wuttke bügelt seine Taschentücher.
+nilay: Bei Herrn Adomeit sind immer Hundehaare dran. Und Kiki hat grüne Flecken.
+* Und was sagt meine Wäsche?
+    ~ v.nilay += 3
+    nilay/froh: Welche Wäsche? Du bist ein Sack Kohle mit Ärmeln!
+* Woher kommen Kikis grüne Flecken?
+    ~ v.nilay += 1
+    nilay: Sie sagt, das ist Spinat. Ich frag lieber nicht.
+-> thema_kurz
+
+== f_nacht
+~ nilay_f_nacht = 1
+nilay: Nachts ist der Strom billiger. Und es ist gut, wenn in der Straße ein Licht brennt.
+* Ich seh dein Licht von der Brücke aus.
+    ~ v.nilay += 6
+    nilay/verlegen: Echt? Dann lass ich es ab jetzt immer an.
+* Hast du keine Angst?
+    ~ v.nilay += 2
+    nilay: Vor Wuttkes Leuten? Nein, ich wasch doch deren Unterhosen!
+* Das klingt einsam.
+    ~ v.nilay += 1
+    nilay: Manchmal. Aber ich hab zwölf Maschinen, und jetzt kommst du ja.
+-> thema_kurz
+
+== f_sache
+wenn nilay_schraube_frage==0 & nilay_schrauben==1 & (tomek_schraube==1 | tomek_jacke==1) -> f_schraube
+wenn nilay_rat==4 -> f_sache_luege
+wenn nilay_rat==3 -> f_sache_lassen
+wenn nilay_rat==5 & !nilay_kassette & ding_kassette!=1 & tomek_kassette!=1 & tomek_weiss_es==0 -> f_sache_kassette
+nilay/verlegen: Er hat mir heute gewinkt! Ich hab zurückgewinkt, mit einer fremden Unterhose.
+-> thema_kurz
+== f_sache_kassette
+nilay: Ich trau mich immer noch nicht. Hast du eine Idee?
+* Gib mir etwas für ihn mit. [du bringst es zu Tomek]
+    -> kassette_geben
+* Leider nein.
+    -> thema_kurz
+== f_sache_luege
+nilay/traurig: Gar nicht. Er hat ja eine Freundin, hast du gesagt.
+* Das war gelogen. Er hat keine. [ehrlich, sie wird sauer]
+    ~ nilay_rat_tag = tag
+    ~ v.nilay -= 12
+    -> luege_ehrlich
+* Ja. So ist es. [du lügst weiter]
+    -> thema_kurz
+== f_sache_lassen
+nilay: Ich lass ihn in Ruhe, wie du gesagt hast. Das ist richtig anstrengend!
+* Dann lass es nicht. Trau dich! [sie versucht es]
+    ~ v.nilay += 4
+    -> rat_wahl
+* Du machst das gut.
+    -> thema_kurz
+
+== f_schraube
+nilay/traurig: Schlecht. Er denkt, ich hab seine letzte Schraube verloren.
+* Tomek hat sie selbst. Er will wiederkommen! [die Wahrheit]
+    ~ nilay_schraube_frage = 1
+    ~ paar = 1
+    ~ nilay_weg = 1
+    ~ v.nilay += 10
+    -> schrauben_ja
+* Das wird schon. [du sagst ihr nichts]
+    -> thema_kurz
+
+== f_juri
+~ nilay_f_juri = 1
+~ juri_waescherei = 1
+~ v.nilay += 6
+nilay/froh: Klar! Er kann im Korb mit den warmen Handtüchern sitzen.
+nilay: Sag ihm das. Aber er soll Maschine sechs nicht ärgern!
+-> thema_kurz
+
+== theorie1
+nilay: Ein Bademantel mit einem Buch in der Tasche. Der Mann liest bestimmt in der Badewanne!
+-> thema_kurz
+== theorie2
+nilay: Eine einzelne Socke. Entweder gehört sie einem Piraten, oder Maschine sechs lügt.
+-> thema_kurz
+== theorie3
+nilay: Nichts von Frau Sandmann. Ich glaub, die zieht alles nur einmal an.
+-> thema_kurz
+== theorie4
+nilay: Ein Kittel vom Farbwerk! Der liegt hier seit neun Jahren.
+-> thema_kurz
+== theorie5
+nilay: Heute rate ich mal bei dir! Du hattest früher gelbe Vorhänge, oder?
+-> thema_kurz
+
+# ---------------------------------------------------------------- Sprüche
+%% bild_liebt
+Stopp! Das nimmst du nicht wieder mit. Das bleibt hier!
+Oh! Das kribbelt im Bauch. Wie wenn Maschine vier losgeht!
+Ich muss mich kurz hinsetzen. Ist das schön!
+%% bild_mag
+Das mag ich! Ich weiß nur noch nicht, warum.
+Ja! Das ist wie Wäsche, die noch warm ist.
+Schön! Wirklich. Das sag ich nicht nur so.
+%% bild_egal
+Hm. Es ist auf jeden Fall ein Bild.
+Das passt ins Wartezimmer beim Arzt.
+Ich guck das an und denk an Socken. Tut mir leid.
+%% bild_nichts
+Nee. Das gefällt mir gar nicht.
+Kann man das noch mal waschen?
+Oh. Geht es dir gut?
+%% bild_faul
+Das sind zwei Striche. Auf jedem Waschzettel ist mehr drauf!
+Hat dein Telefon geklingelt, als du angefangen hast?
+%% bild_gekritzel
+So sieht es im Flusensieb aus. Ganz genau so!
+Ist dir der Stift weggerutscht?
+%% bild_kopie
+Das kenn ich schon! Das hast du mir schon mal gezeigt.
+Zweimal das Gleiche? Ich hab zwölf gleiche Maschinen, das reicht mir.
+%% zug_dunkel
+Ganz schön dunkel. Wie nachts um drei.
+So dunkel! Da rede ich gleich leiser.
+%% zug_hell
+Uff, ist das hell! Ich seh sonst nur Nacht.
+So weiß wie frische Handtücher!
+%% zug_bunt
+So bunt! Wie Wäsche, die keiner sortiert hat. Toll!
+Alle Farben auf einmal! Das trau ich mich bei Wäsche nie.
+%% zug_ruhig
+Pssst. Das ist schön ruhig.
+So ruhig! Wie mein freier Tag.
+%% zug_wild
+Wild! Wie eine Maschine beim Schleudern!
+Mir wird schwindlig. Mach mehr davon!
+%% zug_detail
+So viele kleine Striche! Wie lange hast du da gesessen?
+Das guck ich mir nachher mit der Lupe an.
+%% zug_leer
+Da ist viel leer. Ist das Absicht?
+Fast nichts drauf. Wie im Laden um fünf Uhr morgens.
+%% zug_rot
+So viel Rot! Das halt ich weg von den weißen Laken.
+Rot färbt ab. Auch auf die Laune!
+%% zug_gelb
+Das ist genau das Gelb von Tomeks Jacke. Also, von irgendeiner Jacke.
+Gelb! Mag ich. Einfach so, ohne Grund.
+%% zug_gruen
+Wie Grasflecken! Die gehen mit Gallseife raus.
+So grün! Hat Kiki dir geholfen?
+%% zug_blau
+Da ist mein Blau drin! Schön tief.
+Blau! So sah hier früher das Waschwasser aus.
+%% zug_violett
+Rot und Blau in einer Maschine! Beim Waschen schlimm, hier super.
+Violett! Wie das Häuschen von Herrn Adomeit.
+%% handel_angebot
+{preis} Euro! Und ich wasch dir den Mantel.
+Warte, ich zähl mein Trinkgeld. {preis} Euro!
+{preis} Euro? Sag schnell ja!
+%% handel_ja
+Ja! Hand drauf! Oh, meine ist nass.
+Gekauft! Ich hab Kunst gekauft! Ich!
+%% handel_nein
+Nee, so viel hab ich nicht.
+Das ist zu teuer für mich. Leider!
+%% handel_beleidigt
+Wie viel?! Dafür krieg ich eine neue Waschmaschine!
+Haha! ...Oh. Du meinst das ernst. Nee!
+%% handel_billiger
+Billiger? Du machst das falsch rum! Aber gut, gern!
+Echt? Dann nehm ich es. Mit schlechtem Gewissen!
+%% handel_geschenk
+Geschenkt? Ich darf das behalten?
+Danke, Hundertzwölf! Du bist komisch. Danke!
+%% handel_zuarm
+Ich hab gerade nur vier Euro. Und einen Knopf.
+Ich bin auch pleite. Wir sind ein tolles Team.
+%% vorbei
+Hallo, Hundertzwölf!
+Vorsicht, hier ist es nass!
+Ich wink dir! Mit einem Handtuch!
+Hey! Dein Mantel muss mal gewaschen werden!
+%% betteln
+Steh auf, dir wird doch kalt! Komm rein ins Warme.
+Hier, zwei Euro. Die waren in einer Hosentasche.
+Du sitzt auf dem kältesten Stein der Straße!
+%% regen
+Regen! Jetzt ist die ganze Straße in der Wäsche.
+Alles wieder nass! Ich mach den Trockner an.
+Komm, stell dich bei mir unter!

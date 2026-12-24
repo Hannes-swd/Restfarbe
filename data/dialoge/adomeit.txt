@@ -1,0 +1,1243 @@
+# Heinz Adomeit, 63, Pförtner, bewacht seit neun Jahren ein leeres Werk. Siezt.
+# Kurze, höfliche Sätze. Genaue Uhrzeiten. Trägt alles ins Buch ein. Verbessert sich manchmal selbst ("Das heißt, ...").
+# Die Hündin Sicherung nennt er "die Kollegin". Was ihm peinlich ist, schiebt er ihr unter.
+#
+# Eigene Schalter: adomeit_tag, adomeit_buch, adomeit_bund (Schlüssel sortiert), adomeit_violett (Geschichte vom Pförtnerhaus), adomeit_fehler (Gehalt ist ein Irrtum),
+# adomeit_vertrag (1 man hat Brzoskas Mietvertrag), adomeit_ausweise, adomeit_schluessel (Druckluft der Sirene), adomeit_belogen,
+# adomeit_acht (er weiß von den acht Minuten), adomeit_fenster (1 er geht zu ihrem Fenster), adomeit_uhr (1 die Uhr läuft wieder, 2 er hat aufgegeben),
+# adomeit_verraten (1 Sandmann hat sein Gehalt gestoppt), adomeit_angestellt (1 Sandmann hat ihn richtig angestellt), adomeit_halle (Rundgang innen)
+# Etappe 2: werk_adomeit, dabei_adomeit, adomeit_dabei_gefragt, adomeit_weg (hat auf die Entscheidung reagiert), adomeit_abend, adomeit_runde, adomeit_sirene,
+# adomeit_spaet (Zähler der späten Gespräche), adomeit_kasse (nur dreh 2: 1 zurückgeben, 2 selbst brauchen, 3 fürs Werk), adomeit_brief (nur dreh 3: alter Brief an Brzoska),
+# adomeit_hallenschluessel (weg 2: 1 du bringst Sandmann den Schlüssel, 2 abgegeben, setzt sandmann.txt), adomeit_wandbild (nur dreh 3: man hat das Wandbild gesehen), adomeit_kessel (man weiß vom Kessel)
+@auftrag violett>=0.35 ruhig>=0.4 symmetrie>=0.3 | Das Werktor von vorn, in Violett. Genau in der Mitte, links wie rechts. Ein ruhiges Bild.
+
+@einstieg
+  wenn !kennt_adomeit -> erste
+  wenn adomeit_verraten==1 & !adomeit_ohne -> entlassen
+  wenn adomeit_angestellt==1 & !adomeit_neu -> angestellt
+  wenn kapitel>=5 & weg==0 & !werk_adomeit -> werk
+  wenn tag==adomeit_tag -> plausch
+  wenn adomeit_fenster==1 & adomeit_uhr==0 & (brzoska_heinz==1 | tag>adomeit_tag+1) -> uhr_laeuft
+  wenn abend_fertig==1 & !adomeit_abend -> abend
+  wenn weg==1 & kapitel==6 & !dabei_adomeit & !adomeit_dabei_gefragt -> dabei
+  wenn weg>=1 & !adomeit_weg & !(weg==1 & kapitel<7) -> weg_reaktion
+  wenn !adomeit_buch -> buch
+  wenn !adomeit_bund -> bund
+  wenn !adomeit_violett & (v.adomeit>=6 | (v.adomeit>=0 & gespraeche_adomeit>=6)) -> violett
+  wenn !adomeit_fehler & (v.adomeit>=14 | (v.adomeit>=0 & gespraeche_adomeit>=12)) -> fehler
+  wenn !adomeit_liebe & v.adomeit>=20 -> liebe
+  wenn !hat_violett9 & adomeit_violett==1 & v.adomeit>=30 -> glas
+  wenn wuttke_schichtende==1 & adomeit_schluessel==1 & !adomeit_sirene -> sirene_danach
+  wenn v.adomeit>=60 & !adomeit_halle -> halle
+  wenn tag>=15 & adomeit_spaet<5 & v.adomeit>=0 -> spaet
+  sonst -> plausch
+
+# ---------------------------------------------------------------- Kapitel 1: Am Tor
+== erste
+! thema Der Pförtner am Tor
+~ kennt_adomeit = 1
+~ adomeit_tag = tag
+erzaehler: Vor dem alten Farbwerk steht ein Mann in Uniform. Neben ihm sitzt ein sehr kurzer Hund.
+adomeit: Halt! Das heißt, guten Tag. Hier darf niemand rein.
+ich: Das Werk ist doch leer.
+adomeit: Richtig. Und ich passe auf, dass es leer bleibt.
+* Ich wollte gar nicht rein.
+    ~ v.adomeit += 3
+    adomeit/verlegen: Ach so. Schade. Es kommt sonst nie jemand.
+* Wie heißt der Hund?
+    ~ v.adomeit += 7
+    adomeit/froh: Sicherung. Sie arbeitet hier, deshalb sage ich "die Kollegin".
+    adomeit: Sie kam vor sechs Jahren durch ein Loch im Zaun. Sie blieb darin stecken.
+* Was muss ich tun, damit ich rein darf?
+    ~ v.adomeit += 6
+    adomeit/staunen: Das hat noch nie jemand gefragt. Es gibt dafür ein Formular. Ich suche es.
+* Und wer hält mich auf? Der Dackel? [er ist gekränkt]
+    ~ v.adomeit -= 4
+    adomeit: Das ist kein Dackel. Das ist eine Mischung aus mehreren guten Hunden.
+adomeit: Adomeit mein Name. Ich bin der Pförtner, Tag und Nacht.
+adomeit: Kommen Sie ruhig wieder vorbei. Rein dienstlich, natürlich.
+wenn runde>=1 -> wieder
+-> ende
+
+== wieder
+~ adomeit_runde = 1
+adomeit/staunen: Moment. Kennen wir uns? Die Kollegin wedelt sonst nie bei Fremden.
+* Ja. Von früher.
+    ~ v.adomeit += 4
+    adomeit: Dann steht es bestimmt im Buch. Ich finde nur die Seite nicht.
+* Nein. Ich habe wohl so ein Gesicht.
+    ~ v.adomeit += 2
+    adomeit: Mag sein. Aber die Kollegin irrt sich selten.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 2: Das Besucherbuch und die Schlüssel
+== buch
+! thema Das Besucherbuch
+~ adomeit_buch = 1
+~ adomeit_tag = tag
+adomeit: Guten Tag. Würden Sie sich bitte ins Besucherbuch eintragen?
+adomeit: Name, Uhrzeit, und warum Sie hier sind.
+erzaehler: Der letzte Eintrag ist sechs Jahre alt: "Sicherung. Kam durch den Zaun."
+* Ich schreibe: "Wollte Guten Tag sagen." [er freut sich]
+    ~ v.adomeit += 8
+    erzaehler: Er liest es. Dann putzt er seine Brille und liest es noch einmal.
+    adomeit/froh: Das ist der schönste Grund im ganzen Buch.
+* Ich schreibe: "Mir ist kalt." [er gibt dir etwas]
+    ~ v.adomeit += 6
+    ! ding kanne
+    adomeit: Dann brauchen Sie heißen Tee. Und mein zweites Butterbrot.
+    ! essen
+    ! ding weg
+* Ich schreibe: "Napoleon." [ein Scherz]
+    ~ v.adomeit += 4
+    adomeit: Napoleon. Willkommen. Bitte lassen Sie das Pferd draußen.
+    erzaehler: Er verzieht keine Miene. Aber der Hund wedelt.
+* Ich schreibe nirgends meinen Namen rein. [er ist enttäuscht]
+    ~ v.adomeit -= 2
+    adomeit: Das ist Ihr Recht. Dann schreibe ich: "Jemand war da."
+adomeit: Früher war das Buch jede Woche voll. Hier haben vierhundert Leute gearbeitet.
+* Was wurde hier gemacht?
+    ~ v.adomeit += 2
+    adomeit: Farbe. Für das ganze Land. Jede Halle hatte ihre eigene.
+* Warum passen Sie noch auf? Es ist doch zu.
+    ~ v.adomeit += 2
+    adomeit: Niemand hat gesagt, dass ich aufhören soll. Also bin ich noch da.
+-> thema
+
+== bund
+! thema Ein Haufen Schlüssel
+~ adomeit_bund = 1
+~ adomeit_tag = tag
+adomeit/verlegen: Es gab einen Unfall. Die Kollegin wollte eine Fliege fangen.
+adomeit: Jetzt liegen alle Schlüssel auf dem Boden. Kommen Sie bitte mit rein.
+! rein pforte
+! ding schluessel
+adomeit: Jeder Schlüssel hat ein farbiges Band. Rot gehört zu Halle Rot, und so weiter.
+* Ich sortiere sie Ihnen. [du hilfst ihm]
+    -> bund_tun
+* Dafür habe ich keine Zeit.
+    ~ v.adomeit -= 1
+    adomeit: Selbstverständlich. Ich habe ja selbst genug davon.
+    ! raus
+    -> ende
+
+== bund_tun
+! handgriff sortieren Ordne die Schlüssel nach Farbe
+wenn ergebnis==0 -> bund_halb
+~ v.adomeit += 9
+adomeit/staunen: Alle richtig! Früher hatte ich dafür einen Lehrling. Der hat immer geweint.
+adomeit: Sehen Sie den Haken ganz unten? Der ist für Gäste. Er war immer leer.
+! ding weg
+erzaehler: Er schreibt deinen Namen auf ein Schild. Er hängt es an den Haken.
+! raus
+-> ende
+== bund_halb
+~ v.adomeit += 3
+adomeit: Das genügt schon. Den Rest mache ich heute Nacht. Dann habe ich etwas vor.
+! raus
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 3: Das violette Haus
+== violett
+! thema Warum das Pförtnerhaus violett ist
+~ adomeit_violett = 1
+~ adomeit_tag = tag
+ich: Warum ist Ihr Häuschen eigentlich violett?
+adomeit: Das war ein Unfall. Wir wollten achthundert Liter Blau machen.
+adomeit: Dann war in Halle Rot ein Hahn offen. Rot lief ins Blau. Und alles wurde violett.
+* Wer hat den Hahn offen gelassen?
+    ~ v.adomeit += 3
+    adomeit/verlegen: Das weiß ich genau. Aber ich verrate es nicht. Es war eine sehr nette Person.
+* Was macht man mit so viel Violett?
+    ~ v.adomeit += 4
+    adomeit: Niemand wollte es kaufen. Also haben wir mein Haus damit gestrichen. Und den Zaun.
+* Es ist die schönste Farbe der Straße. [er freut sich]
+    ~ v.adomeit += 7
+    adomeit/froh: Finden Sie auch? Ich sitze seit dreißig Jahren darin. Mir gefällt es jeden Tag.
+* Sieht aus wie ein blauer Fleck.
+    ~ v.adomeit += 1
+    adomeit: Das hat mein Chef auch gesagt. Mit Blumen davor geht es.
+adomeit: Die Farbe heißt "Violett 9". Verkauft wurde davon genau nichts.
+-> thema
+
+# ---------------------------------------------------------------- Kapitel 4: Das falsche Gehalt
+== fehler
+! thema Sein Gehalt ist ein Irrtum
+~ adomeit_fehler = 1
+~ adomeit_tag = tag
+adomeit: Darf ich Ihnen ein Geheimnis sagen? Bis jetzt weiß es nur der Hund.
+adomeit: Das Werk ist seit neun Jahren zu. Aber ich bekomme immer noch jeden Monat Gehalt.
+* Wer bezahlt Sie denn?
+    ~ v.adomeit += 3
+    -> fehler_zwei
+* Dann sagen Sie es bloß keinem!
+    ~ v.adomeit += 3
+    -> fehler_zwei
+* Sie nehmen Geld, das Ihnen nicht gehört? [er schämt sich]
+    ~ v.adomeit -= 2
+    -> fehler_zwei
+
+== fehler_zwei
+adomeit: Jemand hat vergessen, die Zahlung zu stoppen. Ich habe neun Briefe hingeschickt.
+adomeit/traurig: Nie kam eine Antwort. Ich bin also ein Fehler in einem Computer. Ein Fehler mit Mütze.
+wenn dreh==2 -> kasse
+* Sie sind der pünktlichste Fehler, den ich kenne. [er lacht]
+    ~ v.adomeit += 7
+    adomeit/froh: Das schreibe ich mir auf! Lieber nicht. Es soll ja keiner lesen.
+* Sie arbeiten doch auch dafür.
+    ~ v.adomeit += 6
+    adomeit: Jede Nacht zwei Runden. Wenn schon ein Fehler, dann ein ordentlicher.
+* Und wenn es jemand merkt?
+    ~ v.adomeit += 2
+    adomeit: Dann gehe ich. Meine Tasche steht seit Jahren gepackt hinter der Tür.
+* Ich verrate es keinem. [du versprichst es]
+    ~ v.adomeit += 5
+    adomeit: Danke. Frau Sandmann fragt schon nach alten Akten. Das ist die im hellen Mantel.
+-> ende
+
+# dreh 2: er hat das Geld nie ausgegeben
+== kasse
+! rein pforte
+! ding geld
+erzaehler: Er macht eine alte Keksdose auf. Sie ist voll mit Geldscheinen.
+adomeit: Das ist die Hälfte von jedem Gehalt. Ich habe mich nie getraut, sie auszugeben.
+adomeit: Was soll ich damit machen? Bitte sagen Sie es ehrlich.
+* Geben Sie es zurück. [er will das tun]
+    ~ adomeit_kasse = 1
+    ~ v.adomeit += 4
+    adomeit: Ja. Dann schlafe ich besser. Ich muss nur noch herausfinden, an wen.
+* Kaufen Sie sich etwas Schönes. [er denkt an sich]
+    ~ adomeit_kasse = 2
+    ~ v.adomeit += 6
+    adomeit/verlegen: Etwas Schönes. Vielleicht einen Stuhl, der nicht wackelt.
+* Heben Sie es für das Werk auf. [er spart es]
+    ~ adomeit_kasse = 3
+    ~ v.adomeit += 7
+    adomeit/froh: Für das Werk! Falls hier noch einmal jemand Farbe braucht.
+! ding weg
+erzaehler: Er macht die Dose zu. Obendrauf legt er den Hundekuchen.
+! raus
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 5: Die Uhr
+== liebe
+! thema Die Uhr über dem Tor
+~ adomeit_liebe = 1
+~ adomeit_tag = tag
+erzaehler: Die große Uhr über dem Tor steht still. Sie zeigt immer zehn nach vier.
+* Können Sie die Uhr nicht reparieren?
+    ~ v.adomeit += 3
+    -> liebe_zwei
+* Hat um zehn nach vier das Werk zugemacht?
+    ~ v.adomeit += 3
+    adomeit: Nein. Das denken alle. Ich lasse sie das denken.
+    -> liebe_zwei
+* Die Uhr nervt mich jeden Tag.
+    ~ v.adomeit += 1
+    -> liebe_zwei
+
+== liebe_zwei
+adomeit: Die Uhr ist gar nicht kaputt. Ich habe sie selbst angehalten.
+adomeit/verlegen: Es geht um eine Frau. Um Frau Brzoska, drüben aus dem Mietshaus.
+adomeit: Um vier war Feierabend. Alle gingen sofort. Nur sie kam immer erst zehn nach vier.
+adomeit: Dann habe ich für sie die Mütze gehoben. Einundzwanzig Jahre lang, jeden Tag.
+* Und was haben Sie zu ihr gesagt?
+    -> liebe_drei
+* So lange? Und nie ein Wort?
+    -> liebe_drei
+* (den Hund streicheln und zuhören)
+    ~ v.adomeit += 4
+    -> liebe_drei
+
+== liebe_drei
+adomeit: Einmal sagte ich "Guten Morgen". Da hat sie zu mir geschaut statt auf ihren Hahn.
+adomeit: Danach waren achthundert Liter Blau violett. Seitdem hebe ich nur noch die Mütze.
+wenn dreh==3 -> liebe_brief
+* Sie wohnt doch gleich da vorne!
+    ~ v.adomeit += 4
+    adomeit: Vierhundertzwölf Schritte. Ich habe sie gezählt. Gegangen bin ich sie nie.
+* Dann hat sie den Hahn offen gelassen!
+    ~ v.adomeit += 4
+    adomeit: Das haben Sie gesagt. In meinem Bericht steht: "Rohr undicht."
+* Sagen Sie ihr, dass Sie sie mögen.
+    ~ v.adomeit += 3
+    adomeit: Nach all den Jahren? Wie fängt man da an? "Entschuldigung, ich bin spät dran"?
+* Das ist aber traurig.
+    ~ v.adomeit += 1
+    adomeit: Finden Sie? Ich habe mich jeden Tag auf zehn nach vier gefreut.
+-> liebe_ende
+== liebe_ende
+adomeit: Bitte sagen Sie ihr nichts von mir. Außer sie fragt nach der Uhr.
+-> ende
+
+# dreh 3: es gibt einen alten Brief
+== liebe_brief
+! ding brief
+adomeit/verlegen: Ich habe ihr damals einen Brief geschrieben. Hier. Ich habe ihn nie abgegeben.
+~ adomeit_brief = 1
+* Was steht drin?
+    ~ v.adomeit += 4
+    adomeit: Zwei Seiten über das Wetter. Und unten: "Ich freue mich immer, wenn Sie kommen."
+* Geben Sie ihn ihr doch jetzt.
+    ~ v.adomeit += 3
+    adomeit: Der Brief ist zwanzig Jahre alt. Das Wetter darin stimmt nicht mehr.
+* Werfen Sie ihn weg. [er ist verletzt]
+    ~ v.adomeit -= 4
+    adomeit/traurig: Das wollte ich schon oft. Die Kollegin hat ihn immer zurückgebracht.
+! ding weg
+-> liebe_ende
+
+== acht_minuten
+! thema Nachricht von Frau Brzoska
+~ adomeit_acht = 1
+~ adomeit_tag = tag
+ich: Ich soll Ihnen etwas sagen. Von Frau Brzoska.
+erzaehler: Er stellt sich ganz gerade hin. Der Hund auch.
+* Sie sagt: Händewaschen dauert nur zwei Minuten. [die Wahrheit]
+    ~ v.adomeit += 14
+    -> acht_rechnen
+* Sie sagt: Lassen Sie sie in Ruhe. [gelogen, das tut ihm weh]
+    ~ v.adomeit -= 6
+    ~ adomeit_uhr = 2
+    ~ adomeit_betrogen = 1
+    adomeit/traurig: Ach so. Dann weiß ich Bescheid. Danke, dass Sie es mir gesagt haben.
+    erzaehler: Er schreibt nichts ins Buch. Zum ersten Mal.
+    -> ende
+* Sie hat über Sie gelacht. [gelogen, sehr gemein]
+    ~ v.adomeit -= 10
+    ~ adomeit_uhr = 2
+    ~ adomeit_betrogen = 1
+    adomeit/traurig: Gelacht. Über den Hund auch? Der kann doch nichts dafür.
+    erzaehler: Er nimmt die Leiter weg, die unter der Uhr stand.
+    -> ende
+* Ach, nur einen schönen Gruß. [du sagst es später]
+    ~ adomeit_acht = 0
+    ~ v.adomeit += 2
+    adomeit/froh: Einen Gruß! Das ist der erste in diesem Jahr.
+    -> ende
+
+== acht_rechnen
+adomeit: Zwei Minuten? Aber sie kam immer zehn Minuten nach allen anderen.
+erzaehler: Er rechnet mit den Fingern. Dann rechnet er noch einmal.
+adomeit/staunen: Dann hat sie jeden Tag acht Minuten gewartet. Bis wir allein waren.
+adomeit: Sie hat auf mich gewartet!
+* Ja. Und was machen Sie jetzt?
+    ~ v.adomeit += 3
+    -> acht_jetzt
+* (seine Mütze aufheben, sie ist runtergefallen)
+    ~ v.adomeit += 6
+    -> acht_jetzt
+
+== acht_jetzt
+* Gehen Sie heute zu ihr. Um zehn nach vier! [er traut sich]
+    ~ adomeit_fenster = 1
+    ~ v.adomeit += 6
+    adomeit: Heute noch! Was bringt man da mit? Ich nehme Tee.
+    -> ende
+* {brzoska_heinz_ok==1} Sie ist um zehn nach vier am Fenster. [er traut sich]
+    ~ adomeit_fenster = 1
+    ~ v.adomeit += 8
+    adomeit/froh: Um zehn nach vier! Dann hat sie es auch nicht vergessen.
+    -> ende
+* Lassen Sie sich Zeit. [er überlegt selbst]
+    ~ v.adomeit += 1
+    adomeit: Nein. Zeit hatte ich mehr als genug. Ich gehe hin.
+    ~ adomeit_fenster = 1
+    -> ende
+
+== uhr_laeuft
+! thema Die Uhr soll wieder gehen
+~ adomeit_tag = tag
+~ v.adomeit += 10
+adomeit/froh: Ich war bei ihr! Ich stand am Fenster. Und dann gab es Linsensuppe.
+{adomeit_brief==1} adomeit: Ich habe ihr meinen alten Brief vorgelesen. Beide Seiten.
+{adomeit_brief==1} adomeit/verlegen: Beim Wetter ist sie eingeschlafen. Beim letzten Satz war sie wach.
+{adomeit_brief!=1} adomeit: Ich hatte vierzehn Sätze geübt. Sie sagte nur: "Na endlich, Heinz."
+adomeit: Jetzt soll die Uhr wieder laufen. Der große Zeiger ist aber locker.
+! ding uhr
+* Ich halte die Leiter und schraube. [du reparierst die Uhr]
+    -> uhr_schrauben
+* Das schaffen Sie allein.
+    adomeit: Gut. Dann hält die Kollegin die Leiter.
+    -> uhr_fertig
+
+== uhr_schrauben
+! handgriff schrauben Schraub den großen Zeiger fest
+wenn ergebnis==0 -> uhr_fertig
+~ v.adomeit += 6
+adomeit: Sehr gut. Sie haben ruhige Hände.
+-> uhr_fertig
+== uhr_fertig
+~ adomeit_uhr = 1
+! ding weg
+erzaehler: Es knackt. Dann tickt es. Der Zeiger springt auf elf nach vier.
+adomeit/staunen: Elf nach vier. So spät war es hier seit Jahren nicht mehr.
+* Und wer passt jetzt auf das Tor auf?
+    adomeit: Nachmittags die Kollegin. Ich habe ihr ein Schild umgehängt.
+* Ich freue mich für Sie.
+    ~ v.adomeit += 3
+    adomeit/froh: Danke. Ich mich auch. Das ist noch etwas ungewohnt.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 6: Das Glas
+== glas
+! thema Ein Glas mit violetter Farbe
+~ adomeit_tag = tag
+adomeit: Ich habe etwas für Sie. Kommen Sie kurz mit rein.
+! rein pforte
+erzaehler: Er holt ein Marmeladenglas aus dem Schrank. Darin ist violette Farbe.
+adomeit: Das ist der letzte Rest von Violett 9. Er gehört jetzt Ihnen.
+* Das kann ich nicht annehmen.
+    ~ v.adomeit += 4
+    adomeit: Doch. Bei mir steht es nur neben der Marmelade. Einmal habe ich es fast gegessen.
+* Danke! Ich male etwas Schönes damit.
+    ~ v.adomeit += 5
+    adomeit/froh: Malen Sie, was Sie mögen. Ich schaue es mir dann lange an.
+* Hängen Sie nicht daran?
+    ~ v.adomeit += 3
+    adomeit: Sehr. Aber Farbe im Schrank hilft niemandem.
+! farbe violett9
+erzaehler: Der Hund schnuppert am Glas und niest. Jetzt hat er eine violette Nase.
+! raus
+-> ende
+
+== halle
+! thema Zum ersten Mal in Halle Rot
+~ adomeit_halle = 1
+~ adomeit_tag = tag
+adomeit/froh: Ich habe das Formular gefunden! Sie dürfen jetzt offiziell ins Werk.
+! ding schluessel
+adomeit: Ich zeige Ihnen Halle Rot. Dort wurde früher das Rot gemischt.
+! ding weg
+! rein halle
+erzaehler: Drei Schlösser, eine Kette. Dann seid ihr drin. Die Halle ist riesig.
+adomeit: Hier klebt noch überall Farbe. Man sieht es nur nicht, die Fenster sind schmutzig.
+* Ich putze ein Fenster. [du machst Licht]
+    -> halle_putzen
+* (einmal laut rufen)
+    ~ v.adomeit += 4
+    erzaehler: Du rufst. Es kommt fünfmal zurück. Der Hund bellt mit.
+    adomeit/froh: Das mache ich dienstags auch.
+    -> halle_ende
+== halle_putzen
+! handgriff wischen Wisch das große Fenster frei
+wenn ergebnis==0 -> halle_ende
+~ v.adomeit += 7
+erzaehler: Licht fällt herein. Die Wände sind rot! Unter dem Staub leuchtet alles.
+adomeit/staunen: So hat es ausgesehen. Jeden Morgen um sechs.
+-> halle_ende
+== halle_ende
+wenn dreh==3 & !adomeit_wandbild -> halle_bild
+-> halle_aus
+== halle_bild
+~ adomeit_wandbild = 1
+erzaehler: Hinten an der Wand ist ein kleines Bild. Eine Frau mit rotem Schirm.
+adomeit: Das hat eine Arbeiterin gemalt, in den Pausen. Sie hieß Marianne. Ich habe es nie überstrichen.
+-> halle_aus
+== halle_aus
+adomeit: Alle denken, hier könnte jemand etwas klauen. Aber ich bewache die Farben.
+* Das sollten mehr Leute sehen.
+    ~ v.adomeit += 5
+    adomeit: Das denke ich auch oft. Aber es hat nie jemand gefragt.
+* Danke, dass Sie es mir zeigen.
+    ~ v.adomeit += 5
+    adomeit/froh: Ich trage ein: "Besuch in Halle Rot." Das wollte ich schon lange mal schreiben.
+! raus
+-> ende
+
+# ---------------------------------------------------------------- Etappe 2: Wem gehört das Werk
+== werk
+! thema Was wird aus dem Farbwerk?
+~ werk_adomeit = 1
+~ adomeit_tag = tag
+ich: Frau Sandmann will das Werk abreißen. Wissen Sie das schon?
+adomeit/traurig: Ja. Der Bagger ist schon bestellt.
+wenn dreh==2 -> werk_kinder
+wenn dreh==3 -> werk_brzoska
+adomeit: Dann muss ich Ihnen jetzt etwas gestehen. Unter Halle Rot steht noch ein Kessel.
+! ding schluessel
+adomeit: Er ist voll mit Farbe. Es ist die letzte aus dem Werk. Ich habe das nie gemeldet.
+~ adomeit_kessel = 1
+* Warum haben Sie nichts gesagt?
+    ~ v.adomeit += 4
+    adomeit: Sie hätten ihn leer gemacht und verkauft. Und dann wäre wirklich Schluss gewesen.
+* Damit könnte man die ganze Straße bunt machen!
+    ~ v.adomeit += 6
+    adomeit/staunen: Die ganze Straße. Daran habe ich noch nie gedacht.
+* Sie haben neun Jahre lang gelogen? [er schämt sich]
+    ~ v.adomeit -= 2
+    adomeit/verlegen: Nicht gelogen. Es hat nur nie jemand gefragt.
+! ding weg
+adomeit: Vielleicht sage ich es bald allen. Ich übe schon den ersten Satz.
+-> werk_ende
+
+== werk_kinder
+adomeit: Und noch etwas ist seltsam. Aus Halle Rot verschwindet Farbe. Drei Eimer schon!
+adomeit: Auf dem Boden sind Spuren. Kleine Schuhe, große Schuhe und Hundepfoten.
+* Farbe? Ich dachte, das Werk ist leer.
+    ~ v.adomeit += 4
+    adomeit/verlegen: Fast leer. Mehr darf ich nicht sagen. Noch nicht.
+* Das waren bestimmt Kinder.
+    ~ v.adomeit += 5
+    adomeit: Das glaube ich auch. Darum schreibe ich ins Buch: "Farbe ist verdunstet."
+-> werk_ende
+
+== werk_brzoska
+adomeit: Unter der Halle steht noch ein Kessel mit Farbe. Mehr sage ich dazu nicht.
+~ adomeit_kessel = 1
+* Warum denn nicht?
+    ~ v.adomeit += 3
+    adomeit: Es ist nicht meine Geschichte. Es ist die von Frau Brzoska.
+* Haben Sie etwas falsch gemacht?
+    ~ v.adomeit += 1
+    adomeit: Nein. Aber jemand anders schämt sich seit neun Jahren. Ganz ohne Grund.
+-> werk_ende
+
+== werk_ende
+adomeit: Ich bin nur der Pförtner. Aber ich finde, das Werk gehört allen von hier.
+adomeit: Abends ab sieben treffen sich alle im Hinterhof. Sagen Sie dort, was Sie denken.
+* Und was wünschen Sie sich?
+    ~ v.adomeit += 4
+    adomeit: Dass jemand durch das Tor kommt. Und ich sage: "Bitte sehr, es ist offen."
+* Ich überlege es mir.
+    adomeit: Tun Sie das. Ich bin hier. Das wissen Sie ja.
+-> ende
+
+# ---------------------------------------------------------------- Etappe 2: Weg 1, macht er mit?
+== dabei
+! thema Macht Adomeit mit?
+~ adomeit_dabei_gefragt = 1
+~ adomeit_tag = tag
+ich: Wir wollen das Werk behalten. Alle Nachbarn zusammen. Machen Sie mit?
+wenn v.adomeit>=30 -> dabei_ja
+adomeit: Ich würde gern. Aber das große Tor klemmt. Es war neun Jahre lang zu.
+adomeit/verlegen: Was sage ich den Leuten, wenn es nicht aufgeht?
+* Dann reparieren wir es. Jetzt gleich. [du hilfst ihm, er macht mit]
+    -> dabei_tor
+* Dann ein andermal. [er wartet auf dich]
+    adomeit: Gut. Ich laufe Ihnen nicht weg. Das kann ich beweisen.
+    -> ende
+
+== dabei_tor
+! handgriff schrauben Schraub das rostige Tor wieder gerade
+wenn ergebnis==0 -> dabei_klemmt
+~ v.adomeit += 10
+erzaehler: Es quietscht laut. Dann geht das Tor auf, zum ersten Mal seit neun Jahren.
+-> dabei_ja
+== dabei_klemmt
+adomeit: Es klemmt noch. Kommen Sie einfach wieder, dann versuchen wir es noch mal.
+-> ende
+
+== dabei_ja
+~ dabei_adomeit = 1
+~ adomeit_weg = 1
+~ v.adomeit += 5
+adomeit/froh: Ich mache mit. Ich schließe jeden Morgen auf. Darauf warte ich seit neun Jahren.
+{adomeit_kasse==3} ! ding geld
+{adomeit_kasse==3} adomeit: Und hier ist Geld aus der Keksdose. Dreißig Euro für neue Farbe.
+{adomeit_kasse==3} ~ geld += 30
+* Und was macht die Kollegin?
+    ~ v.adomeit += 3
+    adomeit: Sie begrüßt die Gäste. Und sie prüft, ob jemand Wurst dabei hat.
+* Danke. Ohne Sie geht es nicht.
+    ~ v.adomeit += 4
+    adomeit/verlegen: Das hat noch nie jemand zu mir gesagt. Darf ich es ins Buch schreiben?
+! ding weg
+-> ende
+
+# ---------------------------------------------------------------- Etappe 2: Reaktion auf die Entscheidung
+== weg_reaktion
+~ adomeit_weg = 1
+~ adomeit_tag = tag
+wenn weg==2 -> weg_zwei
+wenn weg==3 -> weg_drei
+! thema Das Tor ist offen
+adomeit/froh: Gestern standen elf Leute vor dem Tor. Und ich durfte aufschließen!
+* Und? Wie war das?
+    ~ v.adomeit += 4
+    adomeit: Laut. Einer hat mir die Hand gegeben. Ich habe die Mütze gehoben, elfmal.
+* Haben alle ins Buch geschrieben?
+    ~ v.adomeit += 4
+    adomeit: Alle. Ich brauche ein neues Buch. Das ist ein herrliches Problem.
+-> ende
+
+== weg_zwei
+! thema Der Schlüssel für Frau Sandmann
+adomeit/traurig: Sie arbeiten jetzt mit Frau Sandmann. Ich habe es gehört.
+* Halle Rot bleibt dafür stehen. Als Galerie.
+    ~ v.adomeit += 3
+    adomeit: Das ist mehr, als ich gehofft habe. Die anderen Hallen werden mir fehlen.
+* Ich brauche das Geld.
+    ~ v.adomeit += 1
+    adomeit: Das verstehe ich. Ich habe auch neun Jahre Geld genommen.
+* Das ist meine Sache. [er ist verletzt]
+    ~ v.adomeit -= 5
+    adomeit: Natürlich. Ich bin nur der Pförtner.
+adomeit: Bitte bringen Sie ihr den Schlüssel von Halle Rot. Ich kann es nicht selbst.
+~ adomeit_hallenschluessel = 1
+! bekommen schluessel
+erzaehler: Der Schlüssel ist ganz warm. Er hat ihn wohl schon lange in der Hand.
+-> ende
+
+== weg_drei
+! thema Farbe an den Wänden, nachts
+adomeit: Ich habe gehört, dass jemand nachts Wände bemalen will. Das ist verboten.
+* Verraten Sie uns? [du vertraust ihm]
+    ~ v.adomeit += 5
+    adomeit: Ich habe schon ins Buch geschrieben: "Nichts gesehen." Für die ganze Woche.
+* Davon weiß ich nichts.
+    ~ v.adomeit += 3
+    adomeit: Ich auch nicht. Aber ziehen Sie etwas Dunkles an. Nur so ein Rat.
+adomeit: Die Kollegin und ich gehen nachts nur noch hinten herum. Vorne ist also frei.
+-> ende
+
+== abend
+! thema Nach dem großen Abend
+~ adomeit_abend = 1
+~ adomeit_tag = tag
+~ v.adomeit += 5
+adomeit/froh: So viele Leute in Halle Rot! Ich habe noch nie so oft "Bitte sehr" gesagt.
+* Was hat Ihnen am besten gefallen?
+    ~ v.adomeit += 3
+    adomeit: Dass die Leute nicht gehen wollten. Früher rannten um vier immer alle raus.
+* Und jetzt? Ist wieder Ruhe?
+    ~ v.adomeit += 2
+    adomeit: Nein. Heute früh stand schon wieder jemand am Tor. Um 7 Uhr 04!
+-> ende
+
+# ---------------------------------------------------------------- Vertrag, Ausweise, Sirene
+== vertrag
+! thema Der alte Mietvertrag
+ich: Frau Brzoska soll aus ihrer Wohnung raus. Gibt es ihren alten Vertrag noch?
+adomeit: Raus? Frau Brzoska? Kommen Sie mit, sofort!
+! rein pforte
+adomeit: Der Vertrag liegt hinten im Regal. Das Licht ist kaputt. Sie haben bessere Augen.
+! handgriff tasten Such im dunklen Regal nach dem Vertrag
+{ergebnis==1} ~ v.adomeit += 4
+{ergebnis==0} adomeit: Lassen Sie mich mal. Hier! Er lag unter dem Hund.
+! zeit 1
+! ding mietvertrag
+adomeit: Da steht es: Wer dreißig Jahre im Werk war, darf für immer wohnen bleiben.
+adomeit/froh: Sie war einunddreißig Jahre hier!
+~ adomeit_vertrag = 1
+~ v.adomeit += 6
+* Dann kann sie keiner rauswerfen!
+    ~ v.adomeit += 3
+    adomeit: Nein. Der Chef hat das unterschrieben, ohne es zu lesen. Ich habe nichts gesagt.
+* Dürfen Sie mir den Vertrag geben?
+    ~ v.adomeit += 4
+    adomeit: Nein.
+    erzaehler: Er drückt ihn dir trotzdem in die Hand.
+* Das wussten Sie auswendig?
+    ~ v.adomeit += 4
+    adomeit/verlegen: Nachts liest man viel. Manche Seiten auch öfter.
+! ding weg
+! bekommen mietvertrag
+adomeit: Zeigen Sie ihn Frau Brzoska oder Frau Sandmann. Und passen Sie gut darauf auf.
+! raus
+-> ende
+
+== ausweise
+! thema Fotos von der letzten Schicht
+ich: Haben Sie noch Fotos von der letzten Schicht in Halle 9?
+adomeit: Nur auf den Werksausweisen. Die hätte ich längst wegwerfen müssen.
+* Also sind sie weg?
+    ~ v.adomeit += 4
+    adomeit: Offiziell ja. In Wirklichkeit liegen sie in meiner Schublade.
+    -> ausweise_da
+* Jemand malt die Leute an eine Wand. [die Wahrheit]
+    ~ v.adomeit += 6
+    adomeit: An eine Wand? Damit man sie nicht vergisst? Das ist eine gute Idee.
+    -> ausweise_da
+* Ich komme von der Versicherung. [gelogen]
+    -> ausweise_luege
+
+== ausweise_luege
+adomeit/skeptisch: Von der Versicherung. In diesem Mantel.
+* {v.adomeit>=10} Entschuldigung. Es ist für ein Wandbild. [die Wahrheit]
+    ~ v.adomeit += 1
+    adomeit: Sehen Sie. Das klingt doch gleich viel besser.
+    -> ausweise_da
+* Doch, wirklich! [er glaubt dir nicht mehr]
+    ~ v.adomeit -= 6
+    ~ adomeit_belogen = 1
+    erzaehler: Er schaut den Hund an. Der Hund schaut dich an.
+    adomeit: Die Kollegin glaubt Ihnen nicht. Kommen Sie wieder, wenn Sie ehrlich sind.
+    -> ende
+* {v.adomeit<10} Schon gut. War ein Versuch.
+    ~ v.adomeit -= 1
+    -> thema_kurz
+
+== ausweise_da
+~ adomeit_ausweise = 1
+~ kiki_gesichter = 2
+! ding foto
+erzaehler: Er gibt dir vierzehn kleine Ausweise mit Fotos. Alle sind einzeln eingewickelt.
+adomeit: Bitte nicht nass machen. Es sind die letzten Bilder von ihnen.
+-> ende
+
+== schluessel
+! thema Der Schlüssel für die Sirene
+ich: Ich brauche einen Schlüssel von Ihnen. Den für die alte Werkssirene.
+adomeit: Wofür? Und wer schickt Sie?
+* Wuttke schickt mich. [die Wahrheit]
+    ~ v.adomeit += 1
+    -> schluessel_wuttke
+* Niemand. Ich wollte sie nur mal hören. [gelogen]
+    ~ v.adomeit -= 4
+    ~ adomeit_belogen = 1
+    adomeit/skeptisch: Der Hund legt die Ohren an. Also stimmt das nicht.
+    -> schluessel_nochmal
+* Die letzte Schicht soll endlich Feierabend haben.
+    ~ v.adomeit += 5
+    -> schluessel_wuttke
+
+== schluessel_nochmal
+* Na gut. Wuttke will die letzte Schicht beenden.
+    ~ v.adomeit += 2
+    -> schluessel_wuttke
+* Dann eben nicht. [ohne Schlüssel gehen]
+    -> thema_kurz
+
+== schluessel_wuttke
+adomeit: Als das Werk zumachte, sollte Herr Wuttke allen die Kündigung vorlesen.
+adomeit: In der Mitte hat er aufgehört und ist weggelaufen. Ich musste weiterlesen.
+adomeit/wuetend: Vierhundert Namen. Ich kannte jeden davon.
+* Das wusste ich nicht. Das tut mir leid.
+    ~ v.adomeit += 6
+    -> schluessel_ja
+* Er kann seitdem nachts nicht schlafen.
+    ~ v.adomeit += 3
+    adomeit/staunen: Er auch nicht? Ich dachte, das geht nur mir so.
+    -> schluessel_ja
+* Dann soll er sich bei Ihnen entschuldigen.
+    ~ v.adomeit += 4
+    adomeit: Das wäre schön. Es darf auch ein Zettel sein.
+    -> schluessel_ja
+* {geld>=3} (dem Hund eine Wurst geben) [kostet 3 €]
+    ~ geld -= 3
+    ~ v.adomeit += 3
+    adomeit: Das ist Bestechung! Und es wirkt leider sofort.
+    -> schluessel_ja
+
+== schluessel_ja
+adomeit: Also gut. Die Schicht soll zu Ende gehen. Aber erst prüfen wir die Pumpe.
+! rein pforte
+! handgriff takt Pump Luft in die alte Leitung
+{ergebnis==1} ~ v.adomeit += 4
+{ergebnis==1} adomeit/froh: Der Druck ist da! Das alte Ding lebt noch.
+{ergebnis==0} adomeit: Den Rest pumpe ich heute Nacht. Ich bin ja wach.
+~ adomeit_schluessel = 1
+! bekommen schluessel
+adomeit: Hier, der mit dem weißen Band. Bitte pfeifen Sie lang. Ich höre dann zu.
+! raus
+-> ende
+
+== sirene_danach
+! thema Die Sirene war zu hören
+~ adomeit_sirene = 1
+~ adomeit_tag = tag
+~ v.adomeit += 5
+adomeit: Ich habe die Sirene gehört. Bis hierher. Ich habe die Mütze abgenommen.
+{ding_schluessel==1 & adomeit_hallenschluessel!=1} ich: Hier ist Ihr Schlüssel zurück.
+{ding_schluessel==1 & adomeit_hallenschluessel!=1} ! geben schluessel
+adomeit: Und heute Morgen lag ein Zettel an der Tür. Von Herrn Wuttke.
+adomeit/froh: Darauf steht: "Es tut mir leid." Mit Stempel.
+* Verzeihen Sie ihm?
+    ~ v.adomeit += 3
+    adomeit: Ich habe ihm heute zugenickt. Morgen hebe ich vielleicht die Mütze.
+* Wie haben Sie geschlafen?
+    ~ v.adomeit += 3
+    adomeit: Sieben Stunden. Die Kollegin dachte, ich bin krank.
+-> ende
+
+# ---------------------------------------------------------------- Sandmann weiß vom Gehalt
+== entlassen
+! thema Adomeit bekommt kein Geld mehr
+~ adomeit_ohne = 1
+~ adomeit_tag = tag
+erzaehler: Neben der Tür steht eine gepackte Tasche.
+adomeit/traurig: Ich bekomme kein Gehalt mehr. Frau Sandmann hat es gestern gestoppt.
+adomeit: Jemand muss ihr davon erzählt haben.
+* Das war ich. [du gibst es zu]
+    ~ v.adomeit -= 18
+    adomeit: Das habe ich mir gedacht. Nur Sie und der Hund haben es gewusst.
+    adomeit: Es war ja auch richtig. Trotzdem tut es weh.
+* Das ist gemein von ihr! [du sagst nicht, dass du es warst]
+    ~ v.adomeit -= 4
+    adomeit: Nein. Sie hat nur einen Fehler gefunden. Ich bin der Fehler.
+    ~ adomeit_belogen = 1
+* Und Sie stehen trotzdem hier?
+    ~ v.adomeit += 1
+    adomeit: Es hat nur jemand das Geld gestoppt. Niemand hat gesagt, ich soll gehen.
+* {geld>=10} (zehn Euro für Hundefutter geben) [kostet 10 €]
+    ~ geld -= 10
+    ~ v.adomeit += 6
+    adomeit/verlegen: Ich darf nichts annehmen. Die Kollegin schon. Sie sagt Danke.
+adomeit: Ich bleibe. Ohne Geld bin ich dann eben ein Gast mit Uniform.
+-> ende
+
+== angestellt
+! thema Eine echte Stelle für Adomeit
+~ adomeit_neu = 1
+~ adomeit_tag = tag
+~ v.adomeit += 10
+ich: Ich habe etwas für Sie. Von Frau Sandmann.
+{ding_visitenkarte==1} ! geben visitenkarte
+! ding visitenkarte
+erzaehler: Er liest die Rückseite: "Herr Adomeit ist ab heute fest angestellt. Sandmann."
+adomeit/staunen: Fest angestellt? Ich? Mit Absicht?
+* Ja. Sie sind kein Fehler mehr.
+    ~ v.adomeit += 5
+    adomeit/froh: Dann packe ich die Tasche aus. Der Schlafanzug darin ist neun Jahre alt.
+* Und die Kollegin?
+    ~ v.adomeit += 6
+    adomeit/froh: Hier unten steht: "Hund auch." Sie bekommt ihr eigenes Schild!
+-> ende
+
+# ---------------------------------------------------------------- Späte Gespräche (ab Tag 15, jeden Tag höchstens eins)
+== spaet
+~ adomeit_tag = tag
+~ adomeit_spaet += 1
+wenn adomeit_spaet==1 -> sp_leine
+wenn adomeit_spaet==2 -> sp_foto
+wenn adomeit_spaet==3 -> sp_geburtstag
+wenn adomeit_spaet==4 -> sp_eintrag
+-> sp_urlaub
+
+== sp_leine
+! thema Die Hundeleine ist gerissen
+! ding hundeleine
+adomeit: Die Leine ist gerissen. Die Kollegin hat eine Ente gesehen.
+adomeit/verlegen: Ich kann alles bewachen. Aber nähen kann ich nicht.
+* Geben Sie her, ich nähe das. [du hilfst ihm]
+    -> sp_leine_tun
+* Nehmen Sie doch eine Schnur.
+    adomeit: Eine Schnur. Im Dienst. Na gut, es sieht ja keiner.
+    -> ende
+== sp_leine_tun
+! handgriff naehen Näh die Hundeleine zusammen
+wenn ergebnis==0 -> sp_leine_halb
+~ v.adomeit += 7
+adomeit/froh: Das hält! Damit könnte man ein Pferd führen.
+erzaehler: Der Hund sieht die Leine an. Dann sieht er zum Kanal. Dann seufzt er.
+-> ende
+== sp_leine_halb
+~ v.adomeit += 2
+adomeit: Fast. Den Rest macht ein Knoten. Danke für die Mühe.
+-> ende
+
+== sp_foto
+! thema Ein Foto, auf dem er fehlt
+! ding foto
+adomeit: Schauen Sie. Das sind alle Leute vom Werk, am letzten Sommerfest.
+ich: Wo sind Sie?
+adomeit/traurig: Ich habe das Foto gemacht. Darum bin ich nicht drauf.
+* Ich male Sie dazu. [er freut sich]
+    ~ v.adomeit += 8
+    erzaehler: Du malst einen kleinen Mann mit Mütze an den Rand. Und einen Hund.
+    adomeit/froh: Da bin ich ja. Den Hund gab es noch gar nicht. Lassen Sie ihn trotzdem.
+* Einer muss das Foto ja machen.
+    ~ v.adomeit += 2
+    adomeit: Ja. Und alle schauen mich an. So kann man es auch sehen.
+-> ende
+
+== sp_geburtstag
+! thema Sicherung hat Geburtstag
+adomeit/froh: Heute ist ein besonderer Tag. Die Kollegin hat Geburtstag!
+adomeit: Das heißt, heute kam sie damals durch den Zaun. Das zählt.
+* {geld>=3} (ihr eine Wurst schenken) [kostet 3 €]
+    ~ geld -= 3
+    ~ v.adomeit += 6
+    erzaehler: Die Wurst ist weg, bevor du "Alles Gute" sagen kannst.
+* (ein Lied für sie singen)
+    ~ v.adomeit += 5
+    erzaehler: Du singst. Der Hund heult mit. Adomeit singt sehr leise auch.
+* Alles Gute, Sicherung.
+    ~ v.adomeit += 3
+    erzaehler: Ihr eines Ohr steht oben. Jetzt steht das andere auch kurz oben.
+-> ende
+
+== sp_eintrag
+! thema Jemand hat ins Buch geschrieben
+adomeit/staunen: Jemand hat heimlich ins Besucherbuch geschrieben. "Schön, dass Sie da sind."
+adomeit: Ohne Namen! Ich habe schon alle Schriften verglichen. Waren Sie das?
+* Nein. Aber ich finde das auch.
+    ~ v.adomeit += 7
+    adomeit/verlegen: Dann schreibe ich darunter: "Zwei Personen dieser Meinung."
+* Ja, das war ich. [gelogen]
+    ~ v.adomeit += 2
+    adomeit: Sie machen das S anders. Aber es ist nett, dass Sie es sagen.
+* Vielleicht war es Frau Brzoska?
+    ~ v.adomeit += 4
+    adomeit/verlegen: Meinen Sie? Das S ist ziemlich rund. Ich schaue noch mal nach.
+-> ende
+
+== sp_urlaub
+! thema Adomeit will Urlaub machen
+adomeit: Ich habe nachgezählt. Ich hatte seit neun Jahren keinen Urlaub.
+adomeit: Morgen nehme ich einen Tag frei. Was macht man da so?
+* Fahren Sie ans Meer.
+    ~ v.adomeit += 4
+    adomeit: Zu weit. Aber der Kanal ist ja auch Wasser. Ich nehme den Klappstuhl mit.
+* Schlafen Sie einfach aus.
+    ~ v.adomeit += 4
+    adomeit: Bis halb sieben! Man lebt nur einmal.
+* Setzen Sie sich zu mir, wenn ich male.
+    ~ v.adomeit += 7
+    adomeit/froh: Sehr gern. Ich bin auch ganz still. Das kann ich am besten.
+-> ende
+
+# ---------------------------------------------------------------- Plaudern
+== plausch
+wenn regen & (adomeit_regen==0 | tag>adomeit_regen+3) -> p_regen
+wenn wagen==1 & !adomeit_wagen -> p_wagen
+wenn haus_gerettet==1 & !adomeit_haus -> p_haus
+wenn brzoska_fort==1 & !adomeit_haus -> p_haus_weg
+wenn adomeit_uhr==1 -> u1 | p2 | u2 | p4 | u3 | p5
+wenn v.adomeit<=-10 -> kalt1 | kalt2
+-> p1 | p2 | p3 | p4 | p5 | p6
+== p1
+adomeit: Guten Tag. Heute ist noch nichts passiert. Außer Ihnen.
+-> thema
+== p2
+adomeit: Die Kollegin hat heute einen Igel getroffen. Beide standen eine Stunde lang ganz still.
+-> thema
+== p3
+adomeit: Gestern ist eine Dose über die Straße gerollt. Das war das Spannendste am ganzen Tag.
+-> thema
+== p4
+adomeit: Die Kollegin fragt, ob Ihnen kalt ist. Mich interessiert es übrigens auch.
+-> thema
+== p5
+adomeit: Ich habe heute eine Halle gelüftet. Es roch nach Farbe. Ich blieb etwas länger.
+-> thema
+== p6
+adomeit/froh: Gut, dass Sie kommen. Ich habe heute nur mit dem Hund gesprochen.
+-> thema
+== u1
+adomeit/froh: Die Uhr geht zwei Minuten vor. Das darf sie. Sie hat viel aufzuholen.
+-> thema
+== u2
+adomeit: Frau Brzoska sagt, ich soll beim Essen die Mütze abnehmen. Jetzt habe ich kalte Ohren.
+-> thema
+== u3
+adomeit: Die Kollegin wird dick. Ich glaube, Frau Brzoska gibt ihr heimlich Wurst.
+-> thema
+== p_regen
+~ adomeit_regen = tag
+adomeit: Kommen Sie unter mein Dach, es regnet. Zwei Leute und ein Hund passen genau.
+-> thema
+== p_wagen
+~ adomeit_wagen = 1
+~ v.adomeit += 3
+adomeit/staunen: Ihr Wagen! Das ist ja der alte Kantinenwagen vom Werk.
+adomeit/froh: Daraus gab es jeden Mittag Erbsensuppe. Schön, dass er wieder fährt.
+-> thema
+== p_haus
+~ adomeit_haus = 1
+~ v.adomeit += 5
+{adomeit_vertrag==1} adomeit/froh: Frau Brzoska darf bleiben! Wegen unserem alten Vertrag!
+{adomeit_vertrag!=1} adomeit/froh: Frau Brzoska darf in ihrer Wohnung bleiben! Haben Sie das gehört?
+adomeit: Ich bin vor Freude die Runde zweimal gelaufen.
+-> thema
+== p_haus_weg
+~ adomeit_haus = 1
+adomeit/traurig: Frau Brzoska musste ausziehen. Ich habe den Lastwagen gesehen.
+adomeit/traurig: Ich hätte die Schranke zumachen können. Daran denke ich jede Nacht.
+-> thema
+== kalt1
+adomeit: Guten Tag. Bitte bleiben Sie da vorne stehen.
+-> thema
+== kalt2
+adomeit: Die Kollegin knurrt sonst nie. Heute knurrt sie. Ich verstehe sie.
+-> thema
+
+== thema
+* {bilder>0} Ich möchte Ihnen ein Bild zeigen.
+    -> bild
+* {auftrag_adomeit==0 & adomeit_violett==1 & v.adomeit>=14} Soll ich etwas für Sie malen?
+    -> auftrag
+* {brzoska_acht==1 & !adomeit_acht & adomeit_liebe==1 & adomeit_tag!=tag & adomeit_uhr==0} Ich habe eine Nachricht von Frau Brzoska.
+    -> acht_minuten
+* {weg==1 & kapitel==6 & !dabei_adomeit & adomeit_dabei_gefragt==1} Machen Sie beim Werk mit?
+    -> dabei
+* Ich habe eine Frage.
+    -> fragen
+* Ich muss weiter.
+    -> tschuess
+== tschuess
+-> tsch1 | tsch2 | tsch3
+== tsch1
+adomeit: Kommen Sie gut an. Egal wo.
+-> ende
+== tsch2
+erzaehler: Er hebt kurz die Mütze.
+-> ende
+== tsch3
+adomeit: Die Kollegin bringt Sie noch bis zur Laterne.
+-> ende
+
+== thema_kurz
+* Ich habe noch eine Frage.
+    -> fragen
+* Danke, Herr Adomeit. Bis bald.
+    -> ende
+
+== bild
+* {auftrag_adomeit==1 | auftrag_adomeit==2} Hier ist Ihr Bild vom Tor. [Auftrag abgeben]
+    -> abliefern
+* Möchten Sie eins kaufen? [er macht ein Angebot]
+    -> zeigen
+* Ich schenke Ihnen eins. [kostet nichts, er freut sich]
+    -> schenken
+* Doch nicht.
+    -> thema_kurz
+
+== zeigen
+adomeit: Ein Bild! Einen Moment, ich hole die gute Brille. Und die Kollegin.
+! zeigen
+wenn ergebnis==1 -> zeigen_ja
+wenn ergebnis==2 -> geschenk
+wenn ergebnis==3 -> zeigen_sauer
+adomeit: Heute kaufe ich nichts. Aber zeigen Sie mir gern wieder eins. Jederzeit.
+-> thema_kurz
+== zeigen_ja
+~ adomeit_gabe = tag
+adomeit/froh: Das hängt ab heute über meinem Stuhl. Da war vorher nur ein Feuerlöscher.
+-> ende
+== zeigen_sauer
+~ v.adomeit -= 4
+adomeit/wuetend: Ich bin nur Pförtner. Aber ich merke, wenn mich jemand nicht ernst nimmt.
+-> ende
+== schenken
+! schenken
+wenn ergebnis==0 -> thema_kurz
+-> geschenk
+== geschenk
+wenn adomeit_gabe==tag -> geschenk_zweit
+~ adomeit_gabe = tag
+-> geschenk1 | geschenk2 | geschenk3
+== geschenk1
+adomeit/verlegen: Eigentlich darf ich keine Geschenke annehmen. Es schaut gerade keiner. Danke!
+-> ende
+== geschenk2
+adomeit/froh: Ich hänge es ganz tief auf. Dann sieht die Kollegin es auch.
+-> ende
+== geschenk3
+adomeit: Warten Sie, ich habe auch etwas für Sie. Ein Butterbrot, ganz frisch.
+! essen
+-> ende
+== geschenk_zweit
+adomeit/froh: Schon das zweite heute! Bald brauche ich ein größeres Haus.
+-> ende
+
+== auftrag
+! thema Ein Bild vom Werktor
+adomeit/staunen: Für mich? Ja! Bitte malen Sie das Werktor, von vorn.
+adomeit: In Violett. Links soll es aussehen wie rechts. Und es soll ein ruhiges Bild sein.
+adomeit: Ich zahle achtundzwanzig Euro.
+* Mache ich gern. [Auftrag annehmen, 28 €]
+    ! auftrag adomeit
+    ~ v.adomeit += 3
+    adomeit/froh: Wunderbar. Lassen Sie sich Zeit. Das Tor läuft nicht weg.
+    -> ende
+* Soll der Hund mit drauf? [Auftrag annehmen, 28 €]
+    ! auftrag adomeit
+    ~ v.adomeit += 6
+    adomeit/froh: Ich wollte nicht danach fragen. Aber ja! Bitte genau in die Mitte.
+    -> ende
+* Ein Tor ist doch langweilig. [Auftrag ablehnen]
+    ~ v.adomeit -= 3
+    adomeit: Für Sie vielleicht. Ich schaue es seit dreißig Jahren gern an.
+    -> thema_kurz
+
+== abliefern
+adomeit: Das Bild vom Tor! Zeigen Sie bitte. Ich bin etwas aufgeregt.
+~ adomeit_vorher = geld
+! abliefern adomeit
+wenn ergebnis==1 -> abliefern_ja
+wenn ergebnis==2 -> ende
+adomeit: Es ist noch nicht ganz richtig. Ich wünsche mir viel Violett.
+adomeit: Es soll ruhig sein. Und links so aussehen wie rechts.
+* Ich mache es noch mal.
+    ~ v.adomeit += 2
+    adomeit: Danke. Ich habe Zeit. Davon habe ich am meisten.
+* Sie sind aber genau.
+    adomeit: Ja. Das ist mein Beruf.
+-> ende
+== abliefern_ja
+# Das Spiel zahlt nach Bildwert, hier kommt der Rest bis zum versprochenen Lohn dazu
+{geld<adomeit_vorher+28} ~ geld += adomeit_vorher+28-geld
+erzaehler: Er hält das Bild hoch und vergleicht es mit dem echten Tor. Der Hund vergleicht mit.
+adomeit/froh: Es stimmt genau. Hier sind achtundzwanzig Euro.
+adomeit: Das Tor kann man mir wegnehmen. Dieses Bild nicht.
+-> ende
+
+== fragen
+wenn !(brief_gelesen==1 & haus_gerettet==0 & !adomeit_vertrag & brzoska_fort==0) & !(kiki_gesichter==1 & !adomeit_ausweise) & !(wuttke_sirene==1 & !adomeit_schluessel) -> fragen_mehr
+* {brief_gelesen==1 & haus_gerettet==0 & !adomeit_vertrag & brzoska_fort==0} Frau Brzoska braucht Hilfe. [ihr sucht etwas, 1 Stunde]
+    -> vertrag
+* {kiki_gesichter==1 & !adomeit_ausweise} Ich suche Fotos der letzten Schicht.
+    -> ausweise
+* {wuttke_sirene==1 & !adomeit_schluessel} Ich brauche den Schlüssel für die Sirene.
+    -> schluessel
+* Etwas anderes.
+    -> fragen_mehr
+== fragen_mehr
+* {adomeit_betrogen==1} Ich habe Sie angelogen. Wegen Frau Brzoska. [du gibst es zu]
+    -> betrogen_beichte
+* {!adomeit_f_wuttke & kennt_wuttke==1 & (wuttke_sirene!=1 | adomeit_schluessel==1)} Mögen Sie Herrn Wuttke nicht?
+    -> f_wuttke
+* {!adomeit_f_juri & kennt_juri==1 & v.adomeit>=6 & (wuttke_sirene!=1 | adomeit_schluessel==1) & (adomeit_f_wuttke==1 | kennt_wuttke!=1)} Kennen Sie den kleinen Juri?
+    -> f_juri
+* Was war heute los?
+    -> v1 | v2 | v3 | v4 | v5
+* Nichts. Schönen Dienst noch.
+    -> ende
+
+== betrogen_beichte
+! thema Du hast ihn angelogen
+~ adomeit_betrogen = 0
+~ adomeit_uhr = 0
+~ adomeit_acht = 0
+~ v.adomeit -= 8
+~ adomeit_tag = tag-1
+adomeit/staunen: Angelogen? Und was hat Frau Brzoska wirklich gesagt?
+* Das sage ich Ihnen jetzt.
+    -> acht_minuten
+* Ich sage es Ihnen ein andermal.
+    adomeit: Bitte warten Sie nicht zu lange. Ich bin dreiundsechzig.
+    -> ende
+
+== f_wuttke
+~ adomeit_f_wuttke = 1
+adomeit: Nein. Er grüßt mich immer. Aber ich hebe die Mütze nicht.
+* Was hat er Ihnen getan?
+    ~ v.adomeit += 2
+    adomeit: Er hat mich einmal allein gelassen. Am schlimmsten Tag im Werk.
+* Ist er gefährlich?
+    adomeit: Nein. Er ist nur sehr müde. Schon seit Jahren.
+-> thema_kurz
+== f_juri
+~ adomeit_f_juri = 1
+~ juri_pforte = 1
+~ v.adomeit += 5
+adomeit: Der Junge mit dem großen Ranzen. Abends wartet er ganz allein auf seine Mutter.
+adomeit: Bei mir ist geheizt. Sagen Sie ihm bitte, ich brauche abends einen Helfer.
+-> thema_kurz
+
+== v1
+adomeit: Um 9 Uhr 14 kam eine Taube. Um 9 Uhr 15 kam sie noch mal. Sie hatte wohl etwas vergessen.
+-> thema_kurz
+== v2
+{sandmann_plan!=1} adomeit: Die Frau im hellen Mantel war da. Sie wollte wissen, wie groß das Werk ist.
+{sandmann_plan==1} adomeit: Frau Sandmann war da. In eine Halle will sie eine Sauna bauen. Eine Sauna!
+-> thema_kurz
+== v3
+adomeit: Um 11 Uhr 30 hatte die Kollegin Mittagspause. Um 11 Uhr 31 war der Napf leer.
+-> thema_kurz
+== v4
+adomeit: Nachts war ein Geräusch in Halle 7. Ich bin gleich hin. Es war mein eigener Magen.
+-> thema_kurz
+== v5
+adomeit: Der Automat hat heute Kaffee ausgegeben. Es war aber nie Kaffee drin.
+-> thema_kurz
+
+# ---------------------------------------------------------------- Sprüche
+%% bild_liebt
+Das ist wunderschön. Sehen Sie, sogar der Hund sitzt still.
+Dieses Bild bewache ich persönlich. Tag und Nacht.
+Entschuldigung. Ich habe gerade vergessen, dass ich im Dienst bin.
+%% bild_mag
+Ein sehr ordentliches Bild. Und trotzdem gar nicht steif.
+Das würde ich mir auch nachts um drei noch gern ansehen.
+Das gefällt mir. Ich sage das in Uniform, also gilt es.
+%% bild_egal
+Daran ist nichts falsch. Aber es packt mich auch nicht.
+Ganz nett. Der Hund schaut leider schon woanders hin.
+Ich habe es gesehen. Mehr kann ich dazu nicht sagen.
+%% bild_nichts
+Darf ich ehrlich sein? Es gefällt mir nicht.
+Der Hund ist weggegangen. Er ist da ehrlicher als ich.
+Ich sehe Papier. Ein Bild sehe ich noch nicht.
+%% bild_faul
+Das sind nur zwei Striche. Da fehlt doch noch etwas.
+Sie haben gerade erst angefangen, oder?
+%% bild_gekritzel
+So sieht es aus, wenn der Hund im Beet gräbt.
+Ich erkenne leider nichts. Halte ich es richtig herum?
+%% bild_kopie
+Dieses Bild kenne ich schon. Ich merke mir so etwas.
+Das haben Sie doch schon einmal gemalt.
+%% zug_dunkel
+So dunkel ist es auf meiner Nachtrunde auch.
+Sehr dunkel. Da möchte ich gleich meine Lampe holen.
+%% zug_hell
+So hell! Um diese Zeit schlafe ich sonst.
+Schönes Licht. Das hätte ich gern im Pförtnerhaus.
+%% zug_bunt
+So bunt war es früher zum Feierabend. Jede Halle kam in ihrer Farbe raus.
+So viele Farben! Der Hund weiß gar nicht, wohin er schauen soll.
+%% zug_ruhig
+Schön ruhig. So mag ich meinen Dienst.
+Da passiert nichts. Das ist sehr angenehm.
+%% zug_wild
+Oh, da ist viel los. Ich halte mal den Hund fest.
+Sehr wild! Bei so etwas hätte ich früher Alarm gegeben.
+%% zug_detail
+So genau gemalt! Ich entdecke immer noch etwas Neues.
+Sie haben nichts vergessen. Das gefällt mir sehr.
+%% zug_leer
+Viel Platz und Ruhe. Wie in meinen Hallen.
+Es ist recht leer. Aber leere Dinge mag ich ja.
+%% zug_rot
+Das ist das Rot aus Halle Rot. Ich erkenne es sofort.
+Dieses Rot hatte Frau Brzoska immer an den Händen.
+%% zug_gelb
+In Halle Gelb haben alle gepfiffen. Immer dasselbe Lied.
+Gelb wie die Linie am Tor. Bitte dahinter stehen bleiben.
+%% zug_gruen
+Grün wie der Kanal. Der Hund will sofort hinein.
+Dieses Grün lief früher heimlich in den Kanal. Das sage ich nur Ihnen.
+%% zug_blau
+So blau ist der Himmel auf meiner letzten Runde. Kurz bevor es hell wird.
+Schönes Blau. Zum Glück ist kein Rot hineingelaufen.
+%% zug_violett
+Das ist ja mein Violett! Entschuldigung, ich muss mir kurz die Nase putzen.
+Violett wie mein Haus. Jetzt gibt es schon zwei schöne Sachen damit.
+%% handel_angebot
+Ich kann Ihnen {preis} Euro geben. Der Hund nickt auch.
+Wären {preis} Euro in Ordnung? Ich kaufe zum ersten Mal ein Bild.
+{preis} Euro. Bitte sagen Sie Ja.
+%% handel_ja
+Einverstanden! Ich schreibe es sofort ins Buch.
+Abgemacht. Dafür hebe ich die Mütze.
+%% handel_nein
+So viel habe ich leider nicht. Ich bin nur Pförtner.
+Das ist mir zu teuer. Ich hätte es gern genommen.
+%% handel_beleidigt
+Das ist viel zu viel. Und das wissen Sie auch.
+Jetzt legt der Hund die Ohren an. Beide!
+%% handel_billiger
+Günstiger? Das ist sehr freundlich von Ihnen.
+Sie kommen mir entgegen? Dann nehme ich es gern.
+%% handel_geschenk
+Umsonst? Darf ich das wirklich behalten?
+Ein Geschenk! Das kommt mit Uhrzeit ins Buch.
+%% handel_zuarm
+Ich habe gerade kein Geld. Nur noch das für Hundefutter.
+Heute ist mein Geldbeutel leer. Bitte kommen Sie wieder.
+%% vorbei
+Guten Tag. Alles ruhig hier.
+Sicherung, nicht am Mantel ziehen! Entschuldigung.
+Bleiben Sie ruhig kurz stehen.
+Nichts passiert heute. Schade.
+%% betteln
+Hier, ein Becher Tee. Er ist noch heiß.
+Der Hund setzt sich zu Ihnen. Dann geben die Leute mehr.
+Sitzen Sie nicht auf dem kalten Stein. Ich hole einen Stuhl.
+%% regen
+Es regnet. Der Hund geht heute keine Runde.
+In Halle 6 regnet es durch. Ich habe einen Eimer hingestellt.
+Nehmen Sie meinen Schirm. Er hat nur ein Loch.

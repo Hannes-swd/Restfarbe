@@ -1,0 +1,1227 @@
+# Kiki (Kirsten Wuttke), 19, Nichte von Wuttke, trägt ihm abends die Lampe. Duzt.
+# Sprache: kurz, frech, trocken. Eigenheiten: Sie gibt einem Punkte ("Du stehst bei 30 von 100") und fragt "Beweis?".
+# Sie streitet die Farbe an ihren Schuhen ab und gibt nie direkt zu, dass sie jemanden mag.
+# Sie sprüht nachts an die Kanalmauer die letzte Schicht vom Farbwerk: vierzehn Leute, noch ohne Gesichter.
+#
+# Eigene Schalter: kiki_tag, kiki_test, kiki_mauer (man hat die Wand gesehen), kiki_gesichter (1 sie braucht Gesichter, 2 man hat sie),
+# kiki_wand (1 fertig), kiki_lehre (1 man weiß es, 2 man hat es Wuttke gesagt, 3 Wuttke will fragen, 4 geklärt),
+# kiki_schrubbt, kiki_nie (1 redet nie wieder), kiki_erpresst, kiki_gedeckt (man hat bei Wuttke für sie gelogen), kiki_herz (hat TOMEK+NILAY gesprüht)
+# Neu: kiki_kessel (dreh 2: sie hat vom Kessel erzählt), kiki_frau (dreh 3: 1 sie sucht die Frau mit dem Hahn, 2 man hat es ihr gesagt, 3 man hat geschwiegen), kiki_hilfe_tag,
+# kiki_abriss, kiki_meinung (hat auf den Weg reagiert), dabei_kiki, kiki_abend, kiki_neu (Gespräche ab Tag 15), kiki_wieder (runde), kiki_name (ihr Zeichen)
+@auftrag gruen>=0.35 wild>=0.4 ruhig<0.6 | Ein Bild in Grün. Laut und wild, auf keinen Fall ordentlich.
+
+@einstieg
+  wenn !kennt_kiki -> erste
+  wenn kiki_nie==1 -> nie1 | nie2 | nie3
+  wenn kiki_verraten==1 & !kiki_schrubbt -> verraten
+  wenn kiki_verraten==1 & wuttke_kiki_frei==1 & kiki_schrubbt==1 -> frei
+  wenn kiki_verraten==1 & kiki_schrubbt==1 -> schrubben1 | schrubben2 | schrubben3
+  wenn kiki_gedeckt==1 -> gedeckt
+  wenn weg==1 & !kiki_meinung -> weg1
+  wenn weg==2 & !kiki_meinung -> weg2
+  wenn weg==3 & !kiki_meinung -> weg3
+  wenn abend_fertig==1 & !kiki_abend -> abend
+  wenn kiki_frau==1 & werk_brzoska==1 & tag!=kiki_tag -> frau
+  wenn dreh==2 & kapitel>=5 & !kiki_kessel & weg==0 -> kessel
+  wenn tag==kiki_tag -> plausch
+  wenn !kiki_test -> test
+  wenn kapitel==5 & weg==0 & dreh!=2 & !kiki_abriss -> abriss
+  wenn !kiki_ertappt & (phase>=2 | v.kiki>=14) -> ertappt
+  wenn kiki_ertappt==1 & !kiki_mauer & v.kiki>=8 -> mauer
+  wenn kiki_gesichter==2 & !kiki_wand -> fertig
+  wenn kiki_wand==1 & wuttke_wand==1 & !kiki_onkel -> onkel
+  wenn !hat_kanalgruen & v.kiki>=30 -> gruen
+  wenn !kiki_lehre & v.kiki>=22 -> lehre
+  wenn (kiki_lehre==2 | kiki_lehre==3) & !kiki_lehre_folge -> lehre_folge
+  wenn v.kiki>=60 & !kiki_dose -> dose
+  wenn runde>=1 & !kiki_wieder & v.kiki>=20 -> wieder
+  wenn tag>=15 & kiki_neu<6 & v.kiki>=0 -> neu
+  sonst -> plausch
+
+# ---------------------------------------------------------------- Kapitel 1: Hände
+== erste
+! thema Das Mädchen mit der Lampe
+~ kennt_kiki = 1
+~ kiki_tag = tag
+! ding lampe
+erzaehler: Ein Mädchen mit Kapuze leuchtet dir mit einer großen Lampe ins Gesicht.
+kiki: Zeig mal deine Hände.
+{runde>=1} kiki/skeptisch: Moment. Dich kenn ich doch. ...Nee. Oder?
+* (die Hände zeigen)
+    ~ v.kiki += 5
+    kiki: Kohle und Kreide. Du malst also. Gut.
+* Warum?
+    ~ v.kiki += 2
+    kiki: Weil ich neugierig bin. Aha, Kohle! Du malst.
+* Zeig du mir erst deine.
+    ~ v.kiki += 7
+    erzaehler: Sie steckt ihre Hände schnell in die Taschen.
+    kiki/froh: Schlau! Dafür gibt es zwei Punkte. Von hundert.
+* Bist du von der Polizei?
+    ~ v.kiki += 1
+    kiki: Schlimmer. Ich bin die Nichte vom Chef hier.
+! ding weg
+kiki: Ich bin Kiki. Mein Onkel ist Dennis Wuttke, der Chef der Nachtschicht.
+kiki: Er kassiert hier Geld, und ich halte ihm abends die Lampe. Toller Job.
+* Du hast grüne Farbe am Schuh.
+    ~ v.kiki += 3
+    kiki/skeptisch: Hab ich nicht. Beweis?
+    ich: Da. Ein Fleck, so groß wie eine Pflaume.
+    kiki: Dann ist es eben eine Pflaume.
+* Dein Onkel macht mir Angst.
+    ~ v.kiki += 2
+    kiki: Der bügelt seine Taschentücher. DAS ist unheimlich.
+* Und was machst du sonst so?
+    ~ v.kiki += 2
+    kiki/skeptisch: Nichts. Gar nichts. Warum fragst du?
+kiki: Ich gebe jedem Punkte. Du hast drei von hundert, das ist nicht schlecht.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 2: Die Prüfung
+== test
+! thema Kikis drei Fragen
+~ kiki_test = 1
+~ kiki_tag = tag
+kiki: Prüfung! Drei Fragen. Dann weiß ich, ob ich dich mag.
+kiki: Frage eins. Was ist schlimmer: ein hässliches Bild oder ein langweiliges?
+* Ein langweiliges.
+    ~ v.kiki += 4
+    kiki/froh: Richtig! Hässlich merkt man sich wenigstens.
+* Ein hässliches.
+    ~ v.kiki -= 1
+    kiki: Falsch. Du magst bestimmt auch beige Vorhänge.
+* Eins, das man nur für Geld malt.
+    ~ v.kiki += 1
+    kiki: Oh, wie edel. Hast du heute schon gegessen?
+kiki: Frage zwei. Hinten am Kanal hat jemand Leute an die Mauer gesprüht. Wie findest du das?
+* Toll. Ich muss ständig daran denken.
+    ~ v.kiki += 7
+    kiki/staunen: Echt? Ständig? ...Ich frag nur so.
+* Gut. Aber es ist nicht fertig.
+    ~ v.kiki += 6
+    kiki: Vielleicht hatte die Person keine Zeit. Nur so eine Idee.
+* Das ist Schmiererei. [das mag sie nicht]
+    ~ v.kiki -= 6
+    kiki/skeptisch: Aha. Zwei Punkte weg.
+* Welche Mauer?
+    ~ v.kiki -= 1
+    kiki: Die riesige. Direkt hinter Halle 9. Mach mal die Augen auf.
+-> test_drei
+
+== test_drei
+kiki: Frage drei. Mein Onkel will wissen, wer die Mauer besprüht. Was sagst du ihm?
+* Nichts.
+    ~ v.kiki += 6
+    kiki/froh: Kurz und gut. Mag ich.
+* Kommt drauf an, was er zahlt. [das mag sie nicht]
+    ~ v.kiki -= 5
+    kiki/skeptisch: Wenigstens ehrlich. Ich merk mir das.
+* Dass du es warst.
+    ~ v.kiki += 2
+    kiki: Haha. Beweis? Na also.
+    erzaehler: Sie versteckt schnell ihre grünen Schuhe.
+* Er soll sich die Mauer mal richtig ansehen.
+    ~ v.kiki += 7
+    kiki/staunen: Der sieht nur seine Zettel an. Aber der Satz ist gut.
+kiki: Fertig! Du hast acht Punkte. Oder neun. Ich hab nicht mitgeschrieben.
+-> thema
+
+# ---------------------------------------------------------------- Kapitel 3: Ertappt
+== ertappt
+! thema Kiki sprüht heimlich
+~ kiki_ertappt = 1
+~ kiki_tag = tag
+! ding spraydose
+erzaehler: Es zischt. Dann rollt dir eine grüne Spraydose vor die Füße.
+kiki/staunen: Das ist... Deo.
+* Das riecht aber nach Farbe.
+    ~ v.kiki += 3
+    kiki: Es ist ein sehr buntes Deo.
+    -> ertappt_wahl
+* (die Dose aufheben und ihr geben)
+    ~ v.kiki += 10
+    kiki/verlegen: Oh. ...Danke.
+    -> ertappt_wahl
+* Du hast die Leute an die Mauer gesprüht!
+    ~ v.kiki += 2
+    kiki/wuetend: Psst! Nicht so laut!
+    -> ertappt_wahl
+* Das wird deinen Onkel interessieren. [sie wird wütend]
+    ~ v.kiki -= 8
+    kiki/wuetend: Wag es!
+    -> ertappt_wahl
+
+== ertappt_wahl
+kiki: Na gut. Ich sprühe die Mauer an. Mein Onkel darf das nicht wissen!
+kiki: Seine Leute gehen hier nachts vorbei. Dazwischen hab ich immer nur elf Minuten.
+kiki: Und du? Verrätst du mich?
+* Nein. Ich hab nichts gesehen.
+    ~ v.kiki += 8
+    kiki/froh: Gut. Es ist ja auch wirklich dunkel hier.
+    -> ende
+* Nein. Ich helf dir sogar. [du hältst die Lampe]
+    ~ v.kiki += 8
+    -> ertappt_licht
+* Nein. Aber die Beine auf deinem Bild sind zu kurz.
+    ~ v.kiki += 9
+    kiki/wuetend: Sind sie nicht! ...Doch. Mist. Sind sie.
+    -> ende
+* Gib mir zehn Euro, dann sag ich nichts. [+10 €, sie ist sehr verletzt]
+    -> ertappt_erpresst
+
+== ertappt_licht
+! ding lampe
+erzaehler: Du leuchtest, sie sprüht. Sie ist unglaublich schnell.
+kiki: Da kommt wer! LICHT AUS!
+kiki: Mist, mir ist die Dose runtergefallen. Such sie, bevor die da sind!
+! handgriff tasten Such im Dunkeln die Spraydose
+{ergebnis==1} ~ v.kiki += 7
+{ergebnis==1} kiki/froh: Du hast sie! Dafür gibt es dreißig Punkte!
+{ergebnis!=1} ~ v.kiki += 3
+{ergebnis!=1} kiki: Lass liegen und duck dich! ...Puh. Sie sind weg.
+! zeit 1
+-> ende
+
+== ertappt_erpresst
+~ kiki_erpresst = 1
+~ v.kiki -= 25
+~ geld += 10
+! ding geld
+erzaehler: Sie gibt dir einen zerknitterten Zehner.
+kiki/traurig: Hier. Schade. Ich wollte dir gerade mein bestes Bild zeigen.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 4: Die Mauer
+== mauer
+! thema Kikis großes Bild
+~ kiki_mauer = 1
+~ kiki_tag = tag
+kiki: Komm mit. Ich zeig dir mein Bild. Aber geh zehn Schritte hinter mir!
+{kiki_schrubbt>=1} kiki: Ich hab alles neu gesprüht. Zwei Nächte, drei Dosen.
+erzaehler: Hinter Halle 9 sind vierzehn Leute auf die Mauer gesprüht. Keiner hat ein Gesicht.
+* Wer sind die?
+    ~ v.kiki += 3
+    -> mauer_wer
+* (jeden genau ansehen)
+    ~ v.kiki += 7
+    kiki/verlegen: Du guckst ja richtig hin. Der dritte von links ist mein bester.
+    -> mauer_wer
+* Warum haben sie keine Gesichter?
+    ~ v.kiki += 4
+    -> mauer_wer
+
+== mauer_wer
+kiki: Das ist die letzte Schicht vom Farbwerk. An dem Abend, als es zugemacht hat.
+kiki: Ich war klein und saß auf der Treppe. Da kamen sie alle raus.
+kiki/traurig: Mein Onkel war auch dabei. Früher hat er viel gelacht.
+kiki: Ich weiß nicht mehr, wie das aussah.
+{dreh==3} kiki: Eine Frau stand allein da und hat geweint. Sie hatte den Griff von einem Wasserhahn.
+{dreh==3} kiki: Ich weiß nicht, wer das war. Weißt du es?
+{dreh==3} ~ kiki_frau = 1
+~ kiki_gesichter = 1
+* Ich finde heraus, wie sie aussahen. [Aufgabe: Gesichter besorgen]
+    ~ v.kiki += 5
+    kiki/staunen: Echt? Das würdest du machen?
+* Frag doch deinen Onkel.
+    ~ v.kiki += 1
+    kiki: Super Idee. Dann weiß er, dass ich sprühe.
+* Lass sie so. Ohne Gesicht ist es stark.
+    ~ v.kiki += 3
+    kiki: Nein. Ich will sie richtig malen. Sie sollen nicht vergessen werden.
+kiki: Frau Brzoska kannte alle. Und Herr Adomeit hat bestimmt noch Fotos.
+kiki: Aber sag keinem, dass es für mich ist!
+-> ende
+
+== fertig
+! thema Die vierzehn Gesichter
+~ kiki_tag = tag
+kiki: Du grinst so. Hast du was für mich?
+{adomeit_ausweise==1} ! ding foto
+{adomeit_ausweise==1} ich: Fotos! Von allen vierzehn. Die sind von Herrn Adomeit.
+{adomeit_ausweise!=1} ! ding papier
+{adomeit_ausweise!=1} ich: Ich hab alle vierzehn gezeichnet. Frau Brzoska hat sie mir beschrieben.
+kiki/staunen: Oh. Da ist mein Onkel. Guck, wie der lacht!
+* Er sieht aus wie du.
+    ~ v.kiki += 10
+    kiki/verlegen: Quatsch. ...Echt?
+* Komm, wir malen sie fertig! [du hilfst ihr]
+    ~ v.kiki += 10
+    kiki/froh: "Wir"? Na gut. Wir.
+* Und was bekomme ich dafür?
+    ~ v.kiki -= 2
+    kiki: Einer auf dem Bild bekommt deine Ohren. Das muss reichen.
+-> fertig_nacht
+
+== fertig_nacht
+! thema Die Mauer wird fertig
+! ding lampe
+kiki: Du hältst die Lampe. Wenn jemand kommt, machst du sie sofort aus!
+! handgriff takt Mach die Lampe aus, wenn jemand kommt
+~ kiki_wand = 1
+~ v.kiki += 6
+{ergebnis==1} ~ v.kiki += 6
+{ergebnis==1} kiki/froh: Keiner hat uns gesehen! Du bist richtig gut!
+{ergebnis!=1} kiki: Knapp! Einer hat uns gesehen. Er hat gewinkt und ist weitergegangen.
+! zeit 2
+erzaehler: Nach zwei Stunden ist die Mauer fertig. Vierzehn Leute schauen über den Kanal.
+kiki/muede: Meine Finger kleben zusammen, und ich hab Hunger. Das war der beste Abend überhaupt.
+-> ende
+
+== onkel
+! thema Wuttke hat die Mauer gesehen
+~ kiki_onkel = 1
+~ kiki_tag = tag
+~ v.kiki += 6
+kiki/staunen: Mein Onkel war an der Mauer! Eine halbe Stunde lang!
+kiki: Er hat sich selbst erkannt. Und dann hat er einen Zettel drangemacht.
+! ding quittung
+kiki: Da steht: "Genehmigt."
+* Das ist bei ihm eine Umarmung.
+    ~ v.kiki += 4
+    kiki/froh: Mit Stempel! Er hat es GESTEMPELT!
+* Redet ihr jetzt mehr miteinander?
+    ~ v.kiki += 3
+    kiki: Ein bisschen. Er hat gesagt, er sieht auf dem Bild zu nett aus.
+* Jetzt ist es ja gar nicht mehr verboten. Schade!
+    ~ v.kiki += 5
+    kiki: Mist, stimmt! Ich brauch eine neue Mauer.
+-> thema
+
+# ---------------------------------------------------------------- Kapitel 5: Die Lehrstelle
+== lehre
+! thema Kikis Brief
+~ kiki_lehre = 1
+~ kiki_tag = tag
+kiki: Komm kurz mit rein. Ich muss dir was zeigen.
+! rein halle9
+! ding brief
+kiki: Ich hab eine Lehrstelle! In Haldenfeld. Ich darf dort Autos lackieren.
+kiki/froh: Den ganzen Tag sprühen. Mit Geld, und keiner jagt mich weg!
+kiki/traurig: Aber mein Onkel will, dass ich später seinen Job mache. Er hat mir schon ein Klemmbrett gekauft.
+* Geh nach Haldenfeld. Es ist dein Leben.
+    ~ v.kiki += 6
+    kiki: Ja. Aber wer hält ihm dann die Lampe?
+* Sag es ihm einfach.
+    ~ v.kiki += 3
+    kiki: Einfach? Bei uns sagt nie einer was. Wir schreiben Zettel.
+* Nur Autos? Wird das nicht langweilig?
+    ~ v.kiki += 4
+    kiki: Die Reste darf ich mitnehmen. Ganze Eimer voll Farbe!
+* Soll ich es ihm sagen?
+    ~ v.kiki -= 1
+    kiki/skeptisch: Bitte nicht. Das ist meine Sache.
+kiki: Ende des Monats muss ich unterschreiben. Mir ist ganz schlecht.
+! raus
+-> ende
+
+== lehre_folge
+~ kiki_lehre_folge = 1
+~ kiki_tag = tag
+wenn kiki_lehre==3 -> lehre_gefragt
+! thema Wuttke weiß von der Lehrstelle
+~ kiki_lehre = 4
+kiki/wuetend: Du hast meinem Onkel von der Lehrstelle erzählt!
+kiki: Ich hab gesagt, das ist meine Sache!
+* Einer musste es ihm sagen.
+    ~ v.kiki -= 2
+    kiki/wuetend: Ja! Ich!
+* Es tut mir leid. [ehrlich]
+    ~ v.kiki += 7
+    kiki: Okay. ...Er hat mir Arbeitshandschuhe gekauft. In meiner Größe!
+* Und? Was hat er gesagt?
+    ~ v.kiki += 3
+    kiki/verlegen: Er war stolz. Glaub ich. Er sah aus, als hätte er Zahnweh.
+-> ende
+
+== lehre_gefragt
+! thema Wuttke hat Kiki gefragt
+~ kiki_lehre = 4
+~ v.kiki += 10
+kiki/staunen: Mein Onkel hat mich gefragt, was ICH will! Zum ersten Mal!
+kiki: Die Frage stand auf einem Zettel. Da hab ich ihm von der Lehrstelle erzählt.
+! ding papier
+kiki/froh: Er hat den Zettel umgedreht. Hinten stand schon: "Das klingt gut."
+* Er hat das vorher geübt!
+    ~ v.kiki += 3
+    kiki: Bestimmt vor dem Spiegel. Mit Uhr.
+* Dann gehst du nach Haldenfeld?
+    ~ v.kiki += 3
+    kiki/froh: Ja, im September! Das Klemmbrett nehm ich mit, zum Farbenmischen.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 6: Grün
+== gruen
+! thema Farbe aus dem Kanal
+~ kiki_tag = tag
+kiki: Ich hab was für dich! Echtes Kanalgrün, noch aus dem Farbwerk.
+kiki: Es liegt unten im Schlamm. Ich hab dir eine Dose abgefüllt.
+kiki/verlegen: Und dann ist sie mir wieder reingefallen. Hol sie bitte raus, mein Arm ist zu kurz.
+! handgriff tasten Such die Dose im Kanalschlamm
+{ergebnis==1} ~ v.kiki += 6
+{ergebnis==1} kiki/froh: Da ist sie! Iih, du riechst wie ein Fisch!
+{ergebnis!=1} ~ v.kiki += 1
+{ergebnis!=1} kiki: Warte, ich mach das. ...Hab sie! Jetzt riechen wir beide.
+! farbe kanalgruen
+* Danke, Kiki. Wirklich.
+    ~ v.kiki += 4
+    kiki/verlegen: Uäh, Gefühle. Geh mal zwei Meter weg.
+* Du bist für mich in den Kanal gestiegen?
+    ~ v.kiki += 5
+    kiki/verlegen: Für die Farbe! Du standst nur zufällig daneben.
+* Ist das giftig?
+    ~ v.kiki += 2
+    kiki: Meine Schuhe leben noch. Die stinken nur.
+-> ende
+
+== dose
+! thema Kiki mag dich
+~ kiki_dose = 1
+~ kiki_tag = tag
+kiki: Du hast jetzt siebenundneunzig Punkte. Von hundert.
+ich: Und die letzten drei?
+kiki: Die bekommt keiner. Sonst strengt man sich ja nicht mehr an.
+* Warum so viele?
+    ~ v.kiki += 3
+    kiki: Du hast nie gefragt, ob ich das darf. Das fragen sonst alle.
+* Ich mag dich auch, Kiki.
+    ~ v.kiki += 4
+    kiki/verlegen: Das hab ich nicht gesagt! ...Hab ich das gesagt?
+! ding spraydose
+kiki/froh: Irgendwann zeig ich dir, wie man sprüht. An einer richtig großen Wand!
+-> ende
+
+# ---------------------------------------------------------------- Verraten
+== verraten
+! thema Du hast Kiki verraten
+~ kiki_schrubbt = 1
+~ kiki_tag = tag
+~ kiki_ertappt = 1
+erzaehler: Kiki muss ihr Bild von der Mauer schrubben. Drei Leute sind schon weg.
+kiki/traurig: Du hast mich verraten. Für vierzig Euro.
+* Ich hab das Geld gebraucht.
+    ~ v.kiki -= 5
+    kiki/traurig: Ich hätte dir vierzig Euro gegeben. Du hättest nur fragen müssen.
+    -> ende
+* Es tut mir leid. [ehrlich]
+    ~ v.kiki += 4
+    kiki/traurig: Sag das denen an der Mauer. Ach nee, die sind ja weg.
+    -> ende
+* Ich helf dir beim Schrubben. [dauert 1 Stunde]
+    ! handgriff wischen Schrubb mit Kiki die Mauer
+    ~ v.kiki += 8
+    ! zeit 1
+    erzaehler: Sie sagt eine Stunde lang nichts. Dann schiebt sie dir den Eimer näher hin.
+    -> ende
+* Das war ich nicht. [gelogen, sie redet nie wieder mit dir]
+    ~ v.kiki -= 20
+    ~ kiki_nie = 1
+    ! ding quittung
+    erzaehler: Sie zeigt dir den Zettel von Wuttke. Da steht deine Unterschrift.
+    kiki/wuetend: Beweis. Geh weg.
+    -> ende
+
+== schrubben1
+erzaehler: Kiki schrubbt ihr Bild ab. Sie macht es ganz langsam.
+-> schrubben_wahl
+== schrubben2
+kiki/wuetend: Ach, du. Wen verrätst du heute?
+-> schrubben_wahl
+== schrubben3
+erzaehler: Auf dem Boden ist eine kleine Kreidefigur. Sie sitzt auf Geld und sieht aus wie du.
+-> schrubben_wahl
+== schrubben_wahl
+* {!((weg==1 | weg==3) & kapitel==6 & !dabei_kiki)} Ich rede mit deinem Onkel. [danach mit Wuttke reden]
+    kiki/skeptisch: Das glaub ich erst, wenn ich nicht mehr schrubben muss.
+    -> ende
+* {(weg==1 | weg==3) & kapitel==6 & !dabei_kiki} Wir brauchen dich im Farbwerk. [sie will erst Hilfe]
+    -> dabei_hilf
+* {bilder>0 & kiki_gabe!=tag} (ihr ein Bild schenken) [ein kleiner Trost]
+    ! schenken
+    wenn ergebnis==0 -> ende
+    ~ kiki_gabe = tag
+    ~ v.kiki += 4
+    kiki: Super. Damit kann ich den Boden wischen.
+    erzaehler: Sie wischt nicht damit. Sie steckt es unter die Jacke.
+    -> ende
+* {kiki_hilfe_tag!=tag} (eine Stunde mitschrubben) [du hilfst ihr]
+    ~ kiki_hilfe_tag = tag
+    ! handgriff wischen Schrubb mit Kiki die Mauer
+    ! zeit 1
+    ~ v.kiki += 4
+    kiki: Links ist noch was. ...Danke. Aber bild dir nichts ein.
+    -> ende
+* (gehen)
+    -> ende
+
+== frei
+! thema Kiki muss nicht mehr schrubben
+~ kiki_verraten = 2
+~ kiki_tag = tag
+~ kiki_schrubbt = 2
+~ v.kiki += 30
+kiki/staunen: Ich muss nicht mehr schrubben! Mein Onkel sagt, die Sache ist erledigt.
+kiki/skeptisch: Warst du das?
+* Ja. Ich wollte es wieder gutmachen.
+    ~ v.kiki += 8
+    kiki: Okay. Du stehst wieder bei null Punkten. Ab da geht es nur nach oben.
+* Keine Ahnung, was du meinst.
+    ~ v.kiki += 6
+    kiki: Du lügst echt schlecht. Diesmal find ich es nett.
+* Dann ist ja alles wieder gut.
+    ~ v.kiki -= 3
+    kiki/skeptisch: Nein. Mein halbes Bild ist weg. Aber setz dich.
+erzaehler: Sie macht dir auf dem Geländer ein bisschen Platz.
+-> ende
+
+== nie1
+erzaehler: Kiki sieht dich und dreht sich weg.
+-> nie_wahl
+== nie2
+erzaehler: Kiki macht die Lampe aus. Jetzt siehst du sie nicht mehr.
+-> nie_wahl
+== nie3
+kiki: Minus hundert Punkte.
+-> nie_wahl
+== nie_wahl
+* {(weg==1 | weg==3) & kapitel==6 & !dabei_kiki} Wir brauchen dich im Farbwerk. [sie will erst Hilfe]
+    -> dabei_hilf
+* (gehen)
+    -> ende
+
+== gedeckt
+! thema Du hast für Kiki gelogen
+~ kiki_gedeckt = 2
+~ kiki_tag = tag
+kiki/staunen: Du hast meinem Onkel gesagt, DU hast die Mauer besprüht?
+kiki: Er glaubt dir kein Wort. Aber er fand es anständig von dir.
+* Ich wollte nicht, dass du Ärger bekommst.
+    ~ v.kiki += 6
+    kiki/verlegen: Du hast jetzt fünfundvierzig Punkte. Red nicht drüber.
+* Dafür schuldest du mir was!
+    ~ v.kiki += 5
+    kiki: Na gut. Ich mal dir mal eine Garage an.
+* Ich glaube, er weiß, dass du es warst.
+    ~ v.kiki += 4
+    kiki: Ja. Er wartet, dass ich es sage. Und ich warte, dass er fragt.
+-> ende
+
+# ---------------------------------------------------------------- Das Farbwerk: Kessel, Abriss, die drei Wege, der Abend danach
+# dreh 2: Juri und Kiki haben den Kessel gefunden
+== kessel
+! thema Ein Fund unter dem Farbwerk
+~ kiki_kessel = 1
+~ kiki_tag = tag
+~ v.kiki += 4
+kiki: Psst, komm her! Juri und ich haben unter dem Farbwerk was gefunden!
+kiki/staunen: Da steht ein riesiger Kessel. Und der ist noch voll mit Farbe!
+* Wie seid ihr da reingekommen?
+    ~ v.kiki += 3
+    kiki: Durch ein Gitter hinter Halle Rot. Juri passt durch, und er macht mir dann auf.
+* Wer weiß noch davon?
+    ~ v.kiki += 3
+    kiki: Nur wir drei. Und Herr Adomeit, glaub ich.
+* Seid ihr verrückt? Das ist gefährlich!
+    ~ v.kiki -= 1
+    kiki: Ja, ja. Ich hab auf Juri aufgepasst. Er auch auf mich.
+kiki: Frau Sandmann will das Werk abreißen. Dann ist der Kessel weg!
+kiki: Frag mal Herrn Adomeit danach. Er bewacht das Werk, der muss was wissen.
+-> ende
+
+# dreh 3: Frau Brzoska war die Frau mit dem Griff
+== frau
+! thema Die Frau mit dem Griff
+~ kiki_tag = tag
+kiki: Ich denk immer noch an die Frau, die damals geweint hat. Die mit dem Griff.
+* Das war Frau Brzoska. Sie hat den Kessel zugedreht. [die Wahrheit]
+    ~ kiki_frau = 2
+    ~ v.kiki += 8
+    kiki/staunen: Frau Brzoska? Die nette Frau mit der Suppe?
+    kiki: Dann mal ich sie in die Mitte. Damit sie nicht mehr allein dasteht.
+* Ich weiß es. Aber sie soll es dir selbst sagen.
+    ~ kiki_frau = 3
+    ~ v.kiki += 5
+    kiki/skeptisch: Hm. Du kannst ja wirklich was für dich behalten. Fünf Punkte.
+-> ende
+
+== abriss
+! thema Das Farbwerk soll weg
+~ kiki_abriss = 1
+~ kiki_tag = tag
+kiki/wuetend: Frau Sandmann will das Farbwerk abreißen! Einfach weg damit!
+{dreh==3 & kiki_frau==1} kiki: Dann find ich nie raus, wer die Frau mit dem Griff war.
+kiki: Mein Onkel redet nur noch davon. Was sollen wir machen?
+* Wir müssen das verhindern!
+    ~ v.kiki += 4
+    kiki: Gut. Ich hab noch drei Dosen und sehr schlechte Laune.
+* Frag die Älteren. Die kennen das Werk.
+    ~ v.kiki += 3
+    kiki: Mach du das. Frau Brzoska gibt dir bestimmt Suppe dazu.
+* Vielleicht sind neue Wohnungen gar nicht so schlecht.
+    ~ v.kiki -= 3
+    kiki/skeptisch: Für wen denn? Für uns bestimmt nicht.
+-> ende
+
+== weg1
+! thema Das Farbwerk bleibt
+~ kiki_meinung = 1
+~ kiki_tag = tag
+~ v.kiki += 3
+kiki/froh: Ihr wollt das Farbwerk behalten? Alle zusammen? Mutig!
+wenn kapitel==6 & !dabei_kiki -> dabei
+kiki: Aber keine Reden, ja? Sonst schlaf ich ein.
+-> ende
+
+== weg2
+! thema Du hilfst Frau Sandmann
+~ kiki_meinung = 1
+~ kiki_tag = tag
+~ v.kiki -= 4
+kiki/wuetend: Du arbeitest jetzt für Frau Sandmann? Zwanzig Punkte weg!
+* Ich will auch mal Geld verdienen.
+    ~ v.kiki += 2
+    kiki: Ja, versteh ich ja. Leider.
+* Vielleicht kann ich sie umstimmen.
+    ~ v.kiki += 4
+    kiki/skeptisch: Dann mach das. Ich seh mir das genau an.
+* Du bist nur neidisch. [sie wird sauer]
+    ~ v.kiki -= 5
+    kiki/wuetend: Auf eine Samtjacke? Haha. Nein.
+kiki: Lass wenigstens meine Mauer in Ruhe. Versprich mir das.
+-> ende
+
+== weg3
+! thema Nachts Wände anmalen
+~ kiki_meinung = 1
+~ kiki_tag = tag
+~ v.kiki += 6
+kiki/froh: Du willst nachts mit uns Wände anmalen? Echt jetzt?
+kiki: Dafür gibt es zehn Punkte! Nein, zwölf!
+wenn kapitel==6 & !dabei_kiki -> dabei
+kiki: Zieh dunkle Sachen an. Und feste Schuhe, die weg können.
+-> ende
+
+== dabei
+wenn v.kiki>=30 -> dabei_ja
+kiki: Ich weiß nicht. Kann ich mich auf dich verlassen?
+-> dabei_hilf
+== dabei_hilf
+kiki: Meine Dosen sind alle durcheinander. Wenn du die sortierst, mach ich mit.
+* Mach ich. [dann ist Kiki dabei]
+    ! rein halle9
+    ! ding spraydose
+    ! handgriff sortieren Sortier Kikis Spraydosen nach Farbe
+    wenn ergebnis==1 -> dabei_fertig
+    kiki: Grün ist kein Blau. Versuch es später noch mal.
+    ! raus
+    -> ende
+* Später.
+    kiki: Dann eben später.
+    -> ende
+== dabei_fertig
+! raus
+-> dabei_ja
+== dabei_ja
+~ dabei_kiki = 1
+~ v.kiki += 4
+{weg==1} kiki: Okay, ich bin dabei. Ich mal euch die Tore an!
+{weg==3} kiki: Okay, ich bin dabei. Ich zeig dir, wie man schnell sprüht.
+{kiki_nie==1 | kiki_verraten==1} kiki/skeptisch: Aber das heißt nicht, dass wir Freunde sind!
+-> ende
+
+== abend
+! thema Nach der Ausstellung
+~ kiki_abend = 1
+~ kiki_tag = tag
+~ v.kiki += 5
+kiki: Ich war bei deiner Ausstellung. Nur kurz. Also drei Stunden.
+* Und? Wie viele Punkte bekomme ich?
+    ~ v.kiki += 4
+    kiki/verlegen: Achtundneunzig. Aber sag es keinem!
+* Hat es dir gefallen?
+    ~ v.kiki += 3
+    kiki: Mein Onkel hat geweint. Ich nicht. Ich hatte Farbe im Auge.
+* Danke, dass du da warst.
+    ~ v.kiki += 3
+    kiki/verlegen: Es gab Kuchen. Nur darum.
+kiki/froh: Was malst du als Nächstes? Ich wüsste da eine Wand.
+-> ende
+
+== wieder
+! thema Kennen wir uns?
+~ kiki_wieder = 1
+~ kiki_tag = tag
+kiki/skeptisch: Sag mal. Hatten wir dieses Gespräch schon mal?
+* Ja. In einem anderen Leben.
+    ~ v.kiki += 4
+    kiki: Beweis? ...Egal. Ich glaub dir das sogar.
+* Nein, nie.
+    ~ v.kiki += 2
+    kiki: Komisch. Ich wollte dir gerade sofort zwanzig Punkte geben.
+-> thema
+
+# ---------------------------------------------------------------- Ab Tag 15: kleine neue Gespräche, jeden Tag eins
+== neu
+~ kiki_neu += 1
+~ kiki_tag = tag
+wenn kiki_neu==1 -> neu_stuhl
+wenn kiki_neu==2 -> neu_lampe
+wenn kiki_neu==3 -> neu_name
+wenn kiki_neu==4 -> neu_mutter
+wenn kiki_neu==5 -> neu_mertens
+-> neu_auch
+
+== neu_stuhl
+! thema Ein Stuhl im Kanal
+kiki: Im Kanal schwimmt seit Tagen ein Stuhl. Ich hab ihn Bernd genannt.
+kiki: Hilfst du mir, ihn rauszuholen?
+* Klar, retten wir Bernd! [du ziehst ihn raus]
+    ! handgriff takt Zieh am Seil, wenn der Stuhl kommt
+    {ergebnis==1} ~ v.kiki += 6
+    {ergebnis==1} kiki/froh: Bernd ist gerettet! Er wackelt. Aber wer nicht?
+    {ergebnis!=1} ~ v.kiki += 2
+    {ergebnis!=1} kiki: Er will nicht raus. Dann ist Bernd eben ein Boot.
+* Lass ihn schwimmen.
+    ~ v.kiki += 2
+    kiki: Vielleicht hast du recht. Er wirkt glücklich.
+-> thema
+
+== neu_lampe
+! thema Die Lampe ist kaputt
+! ding lampe
+kiki: Die Lampe von meinem Onkel ist mir runtergefallen. Er darf das nicht merken!
+* Gib her, ich reparier sie. [du hilfst ihr]
+    ! handgriff schrauben Schraub die Lampe wieder zusammen
+    {ergebnis==1} ~ v.kiki += 6
+    {ergebnis==1} kiki/froh: Sie geht wieder! Sogar heller! Jetzt merkt er es erst recht.
+    {ergebnis!=1} ~ v.kiki += 1
+    {ergebnis!=1} kiki: Egal. Ich sag, das war ein Vogel.
+* Sag ihm die Wahrheit.
+    ~ v.kiki += 3
+    kiki: Hm. Vielleicht schimpft er gar nicht. Vielleicht schreibt er nur ein Protokoll.
+-> thema
+
+== neu_name
+! thema Kiki sucht ein Zeichen
+kiki: Ich brauch ein Zeichen für meine Bilder. Was soll ich darunter sprühen?
+* Eine kleine Lampe.
+    ~ v.kiki += 5
+    ~ kiki_name = 1
+    kiki/froh: Oh, die ist gut! Ab heute bin ich die Lampe.
+* Einen grünen Schuh.
+    ~ v.kiki += 5
+    ~ kiki_name = 2
+    kiki: Ich HAB keine grünen Schuhe! ...Okay. Der Schuh ist super.
+* Deinen Namen. Damit jeder weiß, wer es war.
+    ~ v.kiki += 4
+    ~ kiki_name = 3
+    kiki/staunen: Mein Name? Da hätte ich Angst. Dann mach ich es vielleicht.
+-> thema
+
+== neu_mutter
+! thema Kikis Mutter ruft an
+kiki: Meine Mutter hat angerufen. Sie arbeitet weit weg, seit zehn Jahren.
+kiki/verlegen: Sie kommt nächste Woche. Ich weiß gar nicht, was man da redet.
+* Zeig ihr deine Bilder.
+    ~ v.kiki += 5
+    kiki: Dann muss ich nicht reden. Das ist schlau.
+* Freust du dich?
+    ~ v.kiki += 3
+    kiki: Ein bisschen. Mein Onkel putzt seit drei Tagen. Der freut sich auch.
+* Bist du sauer auf sie?
+    ~ v.kiki += 4
+    kiki/traurig: Ja. Und ich hab ihr trotzdem Kuchen gekauft.
+-> thema
+
+== neu_mertens
+! thema Ein Fan
+kiki/staunen: Mertens aus der Nachtschicht hat mir ein Bild gezeigt. Selbst gemalt!
+kiki: Es ist ein Pferd oder ein Sofa. Er war so stolz.
+* Was hast du ihm gesagt?
+    ~ v.kiki += 3
+    kiki: "Schönes Tier." Das passt immer.
+* Er malt wegen dir!
+    ~ v.kiki += 5
+    kiki/verlegen: Quatsch. ...Meinst du? Ich hab ihm eine Dose Grün geschenkt.
+-> thema
+
+== neu_auch
+! thema Zwei Wörter unter der Brücke
+kiki: Unter der Brücke steht "ICH AUCH" an der Wand. Schon seit Jahren.
+kiki/staunen: Ich weiß jetzt, wer das war. Mein Onkel!
+* Wirklich? Wuttke?
+    ~ v.kiki += 3
+    kiki: Ja! Es ist seine Schrift. Mit Datum, natürlich.
+* Was meint er damit?
+    ~ v.kiki += 4
+    kiki: Oben drüber stand früher: "Ich vermisse das Werk."
+kiki/verlegen: Ich hab was dazugesprüht. "UND ICH." Ganz klein.
+-> thema
+
+# ---------------------------------------------------------------- Nilays Geheimnis ausplaudern
+== petzen
+ich: Nilay mag Tomek. Das hat sie mir verraten.
+kiki/skeptisch: Und du erzählst es gleich mir? Was erzählst du dann über mich?
+* Vergiss, dass ich was gesagt hab.
+    ~ v.kiki += 2
+    kiki: Was denn gesagt? ...Siehst du, so geht das.
+    -> thema_kurz
+* Ich dachte, du kannst helfen.
+    ~ v.kiki += 1
+    kiki: Ich? Ich kann nur leuchten und weglaufen.
+    -> thema_kurz
+* Sprüh ihnen doch ein Herz ans Tor! [alle würden es erfahren]
+    ~ v.kiki -= 6
+    -> petzen_herz
+
+== petzen_herz
+kiki/skeptisch: Dann weiß es die ganze Straße. Willst du das wirklich?
+* Ja. Das wird lustig! [Tomek und Nilay werden verletzt]
+    ~ kiki_herz = 1
+    ~ tomek_weiss_es = 2
+    ~ v.kiki -= 8
+    ~ v.tomek -= 6
+    kiki: Okay. Aber es war deine Idee, nicht meine.
+    erzaehler: Am nächsten Morgen steht TOMEK + NILAY am Schrottplatz. Alle lachen.
+    -> ende
+* Nein. Du hast recht.
+    ~ v.kiki += 5
+    kiki/froh: Gut. Zwei Punkte für dich.
+    -> thema_kurz
+
+# ---------------------------------------------------------------- Helfen: einmal am Tag
+== helfen
+~ kiki_hilfe_tag = tag
+wenn kiki_ertappt==1 -> hilf_dose | hilf_lampe | hilf_sortieren | hilf_kapuze
+-> hilf_lampe | hilf_kapuze | hilf_schuh
+
+== hilf_lampe
+! ding lampe
+kiki: Die Lampe wackelt. Schraub sie mal fest, ich hab nur zwei linke Hände.
+! handgriff schrauben Schraub Kikis Lampe fest
+{ergebnis==1} kiki: Hält! Mein Onkel wird denken, ich war das. Super.
+-> helfen_ende
+== hilf_kapuze
+! ding jacke
+kiki: Meine Jacke ist gerissen. Am Zaun. Frag nicht, an welchem.
+! handgriff naehen Näh den Riss in Kikis Jacke zu
+{ergebnis==1} kiki/staunen: Du kannst nähen? Das sieht ja besser aus als vorher.
+-> helfen_ende
+== hilf_schuh
+kiki: Da ist was an meinem Schuh. Keine Farbe! Machst du das weg?
+! handgriff wischen Reib das Grün von Kikis Schuh
+{ergebnis==1} kiki: Weg. Es war Spinat. Nur, dass du es weißt.
+-> helfen_ende
+== hilf_dose
+! ding spraydose
+kiki: Ich hab gestern Nacht eine Dose verloren. Irgendwo da hinten im Dunkeln.
+! handgriff tasten Such im Dunkeln nach der Spraydose
+{ergebnis==1} kiki/froh: Du hast sie! Du hast Augen wie eine Katze.
+-> helfen_ende
+== hilf_sortieren
+kiki: Mein Dosenversteck ist ein einziges Chaos. Sortierst du mit?
+! rein halle9
+! handgriff sortieren Sortier die Spraydosen nach Farbe
+{ergebnis==1} ~ v.kiki += 4
+{ergebnis==1} kiki: Ordentlich! Das ist fast schon unheimlich.
+{ergebnis!=1} kiki: Lass gut sein. Ein Punkt fürs Versuchen.
+! raus
+-> thema_kurz
+
+== helfen_ende
+{ergebnis==1} ~ v.kiki += 4
+{ergebnis!=1} kiki: Lass gut sein. Ein Punkt fürs Versuchen.
+-> thema_kurz
+
+# ---------------------------------------------------------------- Plaudern und Themen
+== plausch
+wenn regen & (kiki_regen==0 | tag>kiki_regen+3) -> p_regen
+wenn wagen==1 & !kiki_wagen -> p_wagen
+wenn sandmann_plakat==1 & !kiki_plakat -> p_plakat
+wenn wuttke_schichtende==1 & !kiki_sirene -> p_sirene
+wenn v.kiki<=-12 -> kalt1 | kalt2 | kalt3
+wenn kiki_onkel==1 -> p1 | p7 | p2 | e1 | p5 | e3 | p8
+wenn kiki_ertappt==1 & v.kiki>=10 -> p1 | e1 | p2 | e2 | p3 | e3 | p5 | e4 | p6
+-> p1 | p2 | p3 | p4 | p5 | p6
+== p1
+kiki: Du schon wieder. Na gut, ich hab gerade nichts Besseres zu tun.
+-> thema
+== p2
+kiki: Von vierzehn Laternen gehen hier noch vier. Mein Onkel führt eine Liste.
+-> thema
+== p3
+kiki: Das am Schuh ist keine Farbe. Das ist Moos.
+-> thema
+== p4
+kiki: Mir ist langweilig. Sag was Lustiges.
+-> thema
+== p5
+kiki: Ich hab gerade einem Fisch zugeguckt. Er hatte mehr vor als ich.
+-> thema
+== p6
+kiki: Der grüne Fleck am Ärmel? Das ist Eis. Pistazie.
+-> thema
+== p7
+kiki/froh: Mein Onkel zeigt jetzt allen meine Mauer. Er macht Führungen. Mit Anmeldung!
+-> thema
+== p8
+kiki: Ich darf jetzt sprühen. Mein Onkel hat mir dafür einen Stundenplan gemacht.
+-> thema
+== e1
+kiki/froh: Neuer Rekord! Ein ganzer Mensch in neun Minuten. Gesprüht, mein ich.
+-> thema
+== e2
+kiki: Gestern hat Mertens das Grün an meinen Schuhen gesehen. Er hat nur gesagt: "Schön."
+-> thema
+== e3
+kiki/muede: Ich hab heute Nacht dreimal den Himmel gesprüht. Er sieht immer noch aus wie Suppe.
+-> thema
+== e4
+kiki: Riech mal. Riech ich nach Farbe? Ich muss gleich zu meinem Onkel.
+-> thema
+== p_regen
+~ kiki_regen = tag
+kiki: Regen. Na toll. Da hält keine Farbe. Hab ich gehört.
+-> thema
+== p_wagen
+~ kiki_wagen = 1
+~ v.kiki += 2
+kiki/froh: Du hast jetzt einen Wagen! Der braucht aber noch Farbe.
+-> thema
+== p_plakat
+! thema Dein Bild für Frau Sandmann
+~ kiki_plakat = 1
+kiki/wuetend: Du hast für Frau Sandmann das große Plakat gemalt! Und darauf ist kein einziger Mensch!
+* Sie hat neunzig Euro bezahlt.
+    ~ v.kiki -= 5
+    kiki/traurig: Und ich male hier Menschen für null Euro.
+* Ich hab extra Platz gelassen. Für jemanden mit Spraydose.
+    ~ v.kiki += 5
+    kiki/froh: Ach so! Das ist ja richtig nett von dir!
+* Es ist nur Werbung.
+    ~ v.kiki -= 2
+    kiki/skeptisch: Ja. Genau das ist ja das Problem.
+-> thema
+== p_sirene
+~ kiki_sirene = 1
+~ v.kiki += 8
+kiki/staunen: Mein Onkel schläft! Nachts! Zum ersten Mal seit Jahren!
+kiki/froh: Ich muss keine Lampe mehr halten. Ich kann den ganzen Abend malen!
+-> thema
+== kalt1
+kiki: Ach. Du.
+-> thema
+== kalt2
+kiki/skeptisch: Was willst du?
+-> thema
+== kalt3
+kiki: Reden kostet heute zehn Euro. War ein Witz. Vielleicht.
+-> thema
+
+== thema
+* {bilder>0} Willst du ein Bild sehen?
+    -> bild
+* {(weg==1 | weg==3) & kapitel==6 & !dabei_kiki} Machst du beim Farbwerk mit?
+    -> dabei
+* {auftrag_kiki==0 & v.kiki>=14 & !((weg==1 | weg==3) & kapitel==6 & !dabei_kiki)} Soll ich dir ein Bild malen? [Auftrag, 25 €]
+    -> auftrag
+* {kiki_hilfe_tag!=tag} Kann ich dir helfen? [du packst mit an]
+    -> helfen
+* Ich will dich was fragen.
+    -> fragen
+* Ich muss los.
+    -> tschuess
+== tschuess
+{v.kiki>=20} -> tsch1 | tsch2 | tsch3
+-> ende
+== tsch1
+kiki: Pass auf die Nachtschicht auf. Wenn ich dich sehe, leuchte ich woandershin.
+-> ende
+== tsch2
+kiki: Tschüss. Komm nicht zu spät wieder. Also, mir egal.
+-> ende
+== tsch3
+kiki: Hey. ...Ach, nichts. Tschüss.
+-> ende
+
+== thema_kurz
+* Ich will dich noch was fragen.
+    -> fragen
+* Bis dann.
+    -> ende
+
+== bild
+* {auftrag_kiki==1 | auftrag_kiki==2} Hier ist dein grünes Bild. [Auftrag abgeben]
+    -> abliefern
+* Möchtest du eins kaufen?
+    -> zeigen
+* Ich schenk dir eins. [du bekommst kein Geld]
+    -> schenken
+* Doch lieber nicht.
+    -> thema_kurz
+
+== zeigen
+kiki: Zeig her. Aber ich sag dir ehrlich, wie ich es finde.
+! zeigen
+wenn ergebnis==1 -> zeigen_ja
+wenn ergebnis==2 -> geschenk
+wenn ergebnis==3 -> zeigen_sauer
+kiki: Nee, heute nicht. Lampe halten bringt kaum Geld.
+-> thema_kurz
+== zeigen_ja
+~ kiki_gabe = tag
+kiki: Wenn jemand fragt: Das hab ich im Müll gefunden. In einem sehr guten Müll.
+-> ende
+== zeigen_sauer
+~ v.kiki -= 4
+kiki/wuetend: So teuer? Mein Onkel nimmt nur fünf Euro, und der ist der Böse hier!
+-> ende
+== schenken
+! schenken
+wenn ergebnis==0 -> thema_kurz
+-> geschenk
+== geschenk
+wenn kiki_gabe==tag -> geschenk_zweit
+~ kiki_gabe = tag
+-> geschenk1 | geschenk2 | geschenk3
+== geschenk1
+kiki/verlegen: Für mich? Was soll ich denn damit?
+erzaehler: Sie steckt es ganz vorsichtig unter ihre Jacke.
+-> ende
+== geschenk2
+kiki/froh: Vier Punkte! Einen zieh ich ab, weil du so grinst.
+-> ende
+== geschenk3
+kiki/verlegen: Ich hab nichts zum Zurückschenken. ...Drei Punkte vielleicht?
+-> ende
+== geschenk_zweit
+kiki: Zwei Bilder an einem Tag? Du willst doch was von mir.
+-> ende
+
+== auftrag
+! thema Ein Bild für Kiki
+kiki/staunen: Du willst was für mich malen? Okay!
+kiki: Es soll grün sein, laut und wild. Auf keinen Fall ordentlich!
+kiki: Mein Onkel soll davor stehen und seinen Stift fallen lassen.
+* Mach ich. [Auftrag annehmen]
+    ! auftrag kiki
+    ~ v.kiki += 3
+    kiki: Du bekommst fünfundzwanzig Euro. Dafür hab ich drei Wochen die Lampe gehalten.
+    -> ende
+* Unordentlich ist schwer für mich. [Auftrag annehmen]
+    ! auftrag kiki
+    ~ v.kiki += 4
+    kiki/froh: Mal mit links. Oder wütend. Am besten beides. Fünfundzwanzig Euro!
+    -> ende
+* Nur, wenn du vorher bezahlst. [sie sagt Nein]
+    ~ v.kiki -= 3
+    kiki/skeptisch: Dann nicht. Frag mich später noch mal, in nett.
+    -> ende
+
+== abliefern
+kiki: Moment, ich mach die Augen zu. ...So. Zeig!
+~ kiki_vorher = geld
+! abliefern kiki
+wenn ergebnis==1 -> abliefern_ja
+wenn ergebnis==2 -> ende
+kiki/skeptisch: Hm. Das ist mir zu brav.
+kiki: Mach es grüner und wilder. Wenn es dir peinlich wird, ist es fast fertig.
+* Okay, ich versuch es noch mal.
+    ~ v.kiki += 2
+    -> ende
+* Du hast keine Ahnung.
+    ~ v.kiki += 1
+    kiki: Doch. Leider. Darum bin ich ja so beliebt.
+    -> ende
+== abliefern_ja
+# Das Spiel zahlt nach Bildwert, hier kommt der Rest bis zum versprochenen Lohn dazu
+{geld<kiki_vorher+25} ~ geld += kiki_vorher+25-geld
+erzaehler: Kiki sagt nichts. Das gab es noch nie.
+kiki/staunen: Das ist ja der Hammer.
+kiki/froh: Hier, fünfundzwanzig Euro! Ich häng das neben den Schreibtisch von meinem Onkel.
+-> ende
+
+# Höchstens vier Antworten: je Platz schließt eine Bedingung die andere aus
+== fragen
+* {nilay_geheimnis==1 & paar==0 & tomek_weiss_es==0 & kiki_gesichter!=1} Weißt du, wer Tomek mag? [du verrätst Nilays Geheimnis]
+    -> petzen
+* {kiki_gesichter==1} Wie finde ich die Gesichter für deine Mauer?
+    -> f_gesichter
+* {!kiki_f_onkel} Wie ist das so, mit Wuttke als Onkel?
+    -> f_onkel
+* {!kiki_f_name & kiki_f_onkel==1} Heißt du wirklich Kirsten?
+    -> f_name
+* {kiki_f_name==1 & kiki_f_onkel==1} Und sonst so?
+    -> f_mehr
+* Was gibt es Neues am Kanal?
+    -> kanal1 | kanal2 | kanal3 | kanal4
+* Schon gut.
+    -> ende
+
+== f_mehr
+* {!kiki_f_streife & kiki_ertappt==1} Wie komme ich nachts an der Nachtschicht vorbei?
+    -> f_streife
+* {!kiki_f_sandmann & kennt_sandmann==1} Was will Frau Sandmann hier?
+    -> f_sandmann
+* Wie viele Punkte hab ich gerade?
+    -> f_punkte
+* Schon gut.
+    -> ende
+
+== f_punkte
+{v.kiki<10} kiki: Wenige. Aber mehr als der Kanal.
+{v.kiki>=10 & v.kiki<40} kiki: So dreißig. Mach dir nichts draus, die meisten haben zwei.
+{v.kiki>=40} kiki/verlegen: Viele. Mehr sag ich nicht.
+-> thema_kurz
+== f_gesichter
+kiki: Herr Adomeit am Werktor hat bestimmt noch alte Fotos. Frag ihn mal.
+kiki: Oder Frau Brzoska. Sie vergisst kein Gesicht.
+-> thema_kurz
+== f_onkel
+~ kiki_f_onkel = 1
+kiki: Meine Mutter arbeitet weit weg. Darum wohne ich bei ihm.
+! ding papier
+kiki: Er macht mir jeden Tag Brote. Mit einem Zettel dran: "Käse. Für Kirsten."
+* Das klingt nett.
+    ~ v.kiki += 2
+    kiki: Ist er ja auch! Aber nachts haben die Leute Angst vor ihm.
+* Schreibt er auch mal was anderes?
+    ~ v.kiki += 4
+    kiki/froh: An meinem Geburtstag stand da: "Käse!" Mit Ausrufezeichen.
+* Und du hilfst ihm beim Kassieren.
+    ~ v.kiki += 1
+    kiki/traurig: Ja. Das weiß ich selbst.
+-> thema_kurz
+== f_name
+~ kiki_f_name = 1
+kiki/wuetend: Wer hat dir das verraten? Mein Onkel, oder?
+* Kirsten ist doch ein schöner Name.
+    ~ v.kiki -= 3
+    kiki: Für eine Zahnärztin vielleicht.
+* Welcher Name? Ich hab nichts gehört.
+    ~ v.kiki += 5
+    kiki/froh: Sehr gut. Drei Punkte.
+* Ab jetzt nenn ich dich Kirsten. [sie wird sauer]
+    ~ v.kiki -= 5
+    kiki: Und ich nenn dich Pfütze.
+-> thema_kurz
+== f_streife
+~ kiki_f_streife = 1
+~ v.kiki += 3
+kiki: Versteck dich hinter einer Tonne oder einem Container. Und beweg dich nicht.
+kiki: Wenn ich huste, kommt jemand. Ich hab nämlich nie Husten.
+-> thema_kurz
+== f_sandmann
+~ kiki_f_sandmann = 1
+kiki: Sie will hier alles kaufen und neu bauen. Halle 9 hat sie schon ausgemessen.
+kiki/wuetend: Und vor meiner Mauer hat sie gesagt: "Interessant. Muss weg."
+-> thema_kurz
+== kanal1
+kiki: Im Kanal liegt ein Fahrrad. Letzte Woche lag es noch weiter links.
+-> thema_kurz
+== kanal2
+kiki: Früher war das Wasser jeden Tag bunt, vom Farbwerk. Montag grün, Freitag rot.
+-> thema_kurz
+== kanal3
+kiki: Unter der Brücke steht "ICH AUCH" an der Wand. Ich wüsste gern, wer das war.
+-> thema_kurz
+== kanal4
+kiki: Nachts angelt hier ein Mann ohne Haken. Er will die Fische nur mal kennenlernen.
+-> thema_kurz
+
+# ---------------------------------------------------------------- Sprüche
+%% bild_liebt
+Das ist unfair gut. Warum hab ICH das nicht gemacht?
+Fünfzig Punkte! Und nein, ich hab mich nicht versprochen.
+Das müsste riesig sein! Auf einer ganzen Hauswand!
+%% bild_mag
+Doch. Ja. Das ist gut. Sag es keinem.
+Die Ecke links unten ist toll. Der Rest geht auch.
+Zwölf Punkte. Das ist viel bei mir.
+%% bild_egal
+So was hängt beim Zahnarzt.
+Ja. Das ist ein Bild. Mehr fällt mir nicht ein.
+Ich hab es angeguckt. Jetzt bin ich fertig.
+%% bild_nichts
+Autsch. Hast du das schon jemandem gezeigt?
+Minus drei Punkte. Und ich hab heute gute Laune.
+Wirf es in den Kanal. Nein, der Kanal kann nichts dafür.
+%% bild_faul
+Zwei Striche? Ich mach in elf Minuten einen ganzen Menschen.
+Warst du zu faul für den dritten Strich?
+%% bild_gekritzel
+Schnell ist gut. Aber das ist nur schnell.
+Das ist Kritzelei. Ich kenn mich da aus.
+%% bild_kopie
+Das hab ich schon mal gesehen. Von dir!
+Zweimal dasselbe Bild? Langweilig.
+%% zug_dunkel
+Schön dunkel. Da findet einen keiner.
+So dunkel! Genau meine Uhrzeit.
+%% zug_hell
+Ganz schön hell. Da würde man mich sofort sehen.
+Hell wie die Lampe von meinem Onkel. Aua.
+%% zug_bunt
+Alle Farben auf einmal! Respekt.
+Schön bunt. Mein Onkel bekommt davon Kopfweh.
+%% zug_ruhig
+Schläft das Bild?
+Ganz schön still. Gleich hustet jemand.
+%% zug_wild
+Ja! Endlich mal was Wildes!
+Das Bild rennt ja fast weg! Gut so.
+%% zug_detail
+So viele kleine Striche! Und keiner hat dich verjagt?
+Von nah ist es toll. Von weit weg seh ich nichts davon.
+%% zug_leer
+Fast leer. Mutig oder faul?
+Da ist noch viel Platz auf der Mauer. Also, auf der Pappe.
+%% zug_rot
+Rot! Das sieht man sofort. Zum Sprühen zu gefährlich.
+So rot! Das würde Frau Brzoska gefallen.
+%% zug_gelb
+Gelb ist schwer. Du kannst es.
+Gelb wie Tomeks Jacke. Den sieht man auch nachts.
+%% zug_gruen
+Kanalgrün! Die beste Farbe der Welt!
+Schönes Grün. Nein, ich hab damit nichts zu tun!
+%% zug_blau
+Blau wie Mitternacht. Da bin ich meistens unterwegs.
+Kaltes Blau. Aber gut kalt.
+%% zug_violett
+Violett? Grün wäre besser. Aber es steht dir.
+Violett wie das Häuschen von Herrn Adomeit.
+%% handel_angebot
+{preis} Euro. Und du hast mich nie gesehen.
+{preis} Euro. Mehr hab ich nicht im Schuh.
+Ich geb dir {preis} Euro. Sag einfach ja.
+%% handel_ja
+Gekauft! Schnell, bevor ich nachdenke.
+Abgemacht. Guck nicht so froh.
+%% handel_nein
+Nee. So viel hat hier keiner.
+Zu teuer. Dafür krieg ich zwölf Dosen Farbe. Also, Deo.
+%% handel_beleidigt
+Seh ich aus wie Frau Sandmann?
+Spinnst du? Zehn Punkte weg!
+%% handel_billiger
+Du machst es billiger? Handeln musst du noch lernen.
+Okay! Ich hab gewonnen!
+%% handel_geschenk
+Umsonst? Wo ist der Haken? Kein Haken? ...Danke.
+Danke. Dafür gibt es Punkte.
+%% handel_zuarm
+Ich hab nur einen Euro. Und der ist grün.
+Ich bin pleite. Mein Onkel zahlt erst am Freitag.
+%% vorbei
+Zeig mal deine Hände!
+Na, Pfütze?
+Mach deine Schuhe zu!
+Ich hab dich nicht gesehen. Und du mich auch nicht.
+%% betteln
+Setz dich weiter vorne hin. Da kommen mehr Leute vorbei.
+Hier, ein Euro. Der war in meinem Schuh.
+Guck trauriger. Nein, das war zu viel.
+%% regen
+Kapuze auf, Problem gelöst.
+Bei Regen gehen die von der Nachtschicht schneller. Nur so als Tipp.
+Alles nass. Heute hält keine Farbe an der Wand.

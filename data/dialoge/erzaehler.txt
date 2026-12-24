@@ -1,0 +1,110 @@
+# Erzähler: wenige, kurze Sätze. Spricht dich mit "du" an und weiß nicht alles.
+# ausfahrt_wahl: 1 man fährt wirklich über die Brücke, 0 man bleibt noch
+@extern anfang nacht_1 nacht_2 nacht_3 nacht_4 nacht_5 nacht_6 nacht_7 nacht_8 nacht_9 nacht_10 wagen_gekauft erwischt_weglaufen ausfahrt_zu ausfahrt_offen
+
+# kommt direkt nach der Einleitung: der erste Morgen
+== anfang
+erzaehler: Du hast neben der Tonne geschlafen. Über dir fährt ein Zug, und es ist Morgen.
+ich/muede: Es war kein Traum. Na gut.
+erzaehler: In der Tasche sind noch Kohle, Kalk und ein Stück Brot. An der Wand lehnt ein leerer Karton.
+* Da mal ich was drauf.
+    erzaehler: Die Kiste da drüben ist dein Tisch. Dort hast du das beste Licht.
+* Erst mal das Brot. [macht satt]
+    ! essen
+    erzaehler: Es ist hart. Du kaust und guckst dabei schon auf den Karton.
+* Noch eine Stunde schlafen. [eine Stunde vergeht]
+    ! zeit 1
+    erzaehler: Es kommen noch zwei Züge. Hier schläft man nur zwischen den Zügen.
+-> ende
+
+== nacht_1
+erzaehler: Du legst dich mit den Füßen zur Tonne. Es tropft von der Brücke.
+{geld<5} ich/muede: Morgen sprech ich jemanden an. Ein Satz, das schaff ich.
+{geld>=5} ich/muede: In meiner Tasche klimpert Geld. Das ist neu.
+-> ende
+== nacht_2
+erzaehler: In der Wäscherei ist noch Licht. Von hier sieht es ganz klein aus.
+ich: Da ist noch jemand wach. Gut.
+-> ende
+== nacht_3
+{bilder>0} erzaehler: Deine Bilder stehen an der Wand. Eins hast du umgedreht, damit es dich anguckt.
+{bilder<=0} erzaehler: Heute steht kein Bild an der Wand. Sie sieht sehr leer aus.
+ich/muede: Morgen mal ich ein neues.
+-> ende
+== nacht_4
+erzaehler: Du liegst wach und malst im Kopf weiter. Morgen hast du die Hälfte vergessen.
+{v.brzoska+v.nilay+v.tomek>=60} ich/froh: Heute hat mich jemand quer über die Straße gegrüßt.
+{v.brzoska+v.nilay+v.tomek<60} ich/muede: Heute haben mich sieben Leute angeguckt. Einer hat genickt.
+-> ende
+== nacht_5
+erzaehler: Es ist kalt. Du ziehst den Mantel bis über die Nase.
+{kennt_nilay==1} ich: Er riecht immer noch ein bisschen nach Weichspüler.
+{kennt_nilay!=1} ich: Er riecht nach jemandem, den ich nicht kenne.
+-> ende
+== nacht_6
+erzaehler: Ein Güterzug fährt vorbei. Du zählst die Wagen und schläfst bei zwanzig ein.
+{atelier==1} ich/froh: Jetzt wackelt meine eigene Decke. Das ist etwas anderes.
+{atelier!=1} ich/muede: Einundzwanzig hör ich nie.
+-> ende
+== nacht_7
+{adomeit_uhr==1} erzaehler: Die Uhr am Werktor schlägt. Sie geht wieder, und sie geht zu schnell.
+{adomeit_uhr!=1} erzaehler: Die Uhr am Werktor zeigt zehn nach vier. Das zeigt sie immer.
+ich/muede: Zeit zu schlafen ist es so oder so.
+-> ende
+== nacht_8
+erzaehler: Du hast Farbe an den Händen. Sie geht mit kaltem Wasser nicht ab.
+{verkauft>=5} ich: Fünf Leute haben jetzt ein Bild von mir. Ob sie gerade draufgucken?
+{verkauft<5} ich: Dann schlaf ich eben bunt.
+-> ende
+== nacht_9
+erzaehler: Hinten am Werk läuft jemand mit einer Lampe. Ein kurzer Hund läuft mit.
+{kennt_adomeit==1} ich: Zwei Runden, jede Nacht. Dann kann ich ja schlafen.
+{kennt_adomeit!=1} ich: Wer passt denn auf ein leeres Werk auf?
+-> ende
+== nacht_10
+erzaehler: Du denkst daran, warum du hier ausgestiegen bist.
+{versprechen==1} ich: Nur ein Bild, vor dem einer stehen bleibt. Das muss doch gehen.
+{versprechen==2 & atelier!=1} ich: Eine Tür. Erst mal würde mir eine Klinke reichen.
+{versprechen==2 & atelier==1} ich/froh: Ich hab eine Tür. Ich hab heute dreimal abgeschlossen.
+{versprechen==3} ich: Meine Schwester mag Blau. Oder mochte sie Grün?
+{versprechen==0} ich/muede: Und dann fällt mir ein, dass ich ja noch hier bin.
+-> ende
+
+== wagen_gekauft
+erzaehler: Vier Räder, eine Klappe, ein Dach. Das ist jetzt dein Laden.
+erzaehler: Du steigst ein und machst die Klappe zu. Dann wieder auf, dann wieder zu.
+ich/froh: Von hier aus verkauf ich ab jetzt meine Bilder.
+-> ende
+
+== erwischt_weglaufen
+erzaehler: Du rennst weg. Hinter dir ruft Wuttke: "Bitte Vorsicht, da ist es glatt!"
+erzaehler: Es ist glatt. Du liegst auf dem Pflaster.
+~ v.wuttke -= 3
+* (liegen bleiben) [Wuttke hilft dir auf]
+    ~ v.wuttke += 1
+    erzaehler: Er gibt dir die Hand. Und einen Zettel: "Sturz, 1 Stück, selbst verschuldet."
+* (weiterrennen)
+    erzaehler: Du humpelst hinter eine Tonne. Hinter dir schreibt jemand deine Fußspuren auf.
+-> ende
+
+== ausfahrt_zu
+{wagen==0} erzaehler: Hinter der Brücke liegt die Stadt. Der Weg ist lang, und es gibt keinen Gehweg.
+{wagen==0} ich: Dafür brauch ich einen Wagen.
+{wagen!=0} erzaehler: Die Schranke ist unten. Ein Zettel hängt dran: "Noch nicht. Komme gleich wieder."
+{wagen!=0} ich: Dann noch nicht. Ich hab hier eh noch zu tun.
+-> ende
+
+== ausfahrt_offen
+erzaehler: Die Schranke ist offen. Dahinter führt die Brücke aus Unterwerk hinaus.
+{v.brzoska>=60 & brzoska_weg!=1} erzaehler: Hinten am Fenster schüttelt jemand ein Kissen aus. Vielleicht winkt sie auch.
+{v.tomek>=60} erzaehler: Das linke Rad quietscht. Tomek hört das und weiß, dass du es bist.
+* Ich fahr nur mal gucken. [du fährst über die Brücke]
+    ~ ausfahrt_wahl = 1
+    erzaehler: Du fährst los. Der Wagen quietscht vor Freude, oder weil links die Bremse klemmt.
+* Ich komm wieder! [du fährst über die Brücke]
+    ~ ausfahrt_wahl = 1
+    erzaehler: Du rufst es laut. Eine Ente im Kanal hat es gehört.
+* Noch nicht. [du bleibst hier]
+    ~ ausfahrt_wahl = 0
+    erzaehler: Du bremst. Die Straße hinter dir ist noch da.
+-> ende

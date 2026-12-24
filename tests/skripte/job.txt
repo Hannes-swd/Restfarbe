@@ -1,0 +1,26 @@
+neu
+farben
+tag 5
+zeit 11
+zonen 1
+brett
+geh 64
+warte 1
+bild q_j_vor.png
+taste E
+warte 1
+bild q_j_griff.png
+schirm 1
+setze kennt_nilay 1
+mal 0
+leihe nilay
+raum waschraum
+warte 1
+bild q_j_leih.png
+person sandmann 244
+person tomek 244
+person nilay 244
+handel sandmann
+warte 1
+bild q_j_handel.png
+melde

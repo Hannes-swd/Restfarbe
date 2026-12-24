@@ -1,0 +1,1210 @@
+# Dr. Valerie Sandmann, 52, kauft Hallen und Häuser auf. Bauingenieurin. Siezt.
+# Klare, genaue Sätze. Misst und zählt alles. Sagt unangenehme Dinge offen, auch über sich selbst. Trockener Humor, nie gemein.
+# Wohnt seit sechs Jahren in Hotels. Gekaufte Bilder stehen im Lager, weil sie keine eigene Wand hat.
+#
+# Eigene Schalter: sandmann_tag, sandmann_lager, sandmann_brief (man hat sie auf Brzoska angesprochen), sandmann_suppe (1 eingeladen, 2 war da),
+# sandmann_pfoertner (Frage nach Adomeit gestellt), sandmann_licht (sie schläft heimlich im dritten Stock), sandmann_wand (1 sie hat eine eigene Wand),
+# sandmann_plakat (1 das Auftragsbild hängt am Bauzaun), sandmann_augen (man hat Brzoskas Augen verraten), sandmann_schluessel (man hat gesagt, dass Brzoska noch kommt)
+# Etappe 2: werk_sandmann, sandmann_weg (hat auf die Entscheidung reagiert), sandmann_abend, sandmann_runde, sandmann_spaet (Zähler der späten Gespräche),
+# sandmann_wandbild (nur dreh 3: 1 man hat ihr vom Bild ihrer Schwester erzählt), sandmann_platz (1 Brzoskaplatz, 2 Farbplatz, 3 Hundeplatz)
+@auftrag hell>=0.45 ruhig>=0.35 dunkel<0.4 | Das Viertel, wie es sein könnte: hell, ruhig, freundlich. Ohne Menschen.
+
+@einstieg
+  wenn !kennt_sandmann -> erste
+  wenn sandmann_suppe==1 & tag>sandmann_tag -> suppe_danach
+  wenn brzoska_fort==1 & haus_gerettet==0 & !sandmann_raeumung -> raeumung
+  wenn adomeit_hallenschluessel==1 & ding_schluessel==1 -> uebergabe
+  wenn kapitel>=5 & weg==0 & !werk_sandmann -> werk
+  wenn tag==sandmann_tag -> plausch
+  wenn abend_fertig==1 & !sandmann_abend -> abend
+  wenn weg>=1 & !sandmann_weg -> weg_reaktion
+  wenn !sandmann_plan -> plan
+  wenn dreh==3 & werk_sandmann==1 & adomeit_wandbild==1 & !sandmann_wandbild -> wandbild
+  wenn adomeit_fehler==1 & !sandmann_pfoertner -> pfoertner
+  wenn !sandmann_lager & verkauft>=3 -> lager
+  wenn !sandmann_lager & v.sandmann>=10 -> lager
+  wenn haus_gerettet==1 & !sandmann_haus -> haus_danach
+  wenn !sandmann_licht & v.sandmann>=26 -> licht
+  wenn sandmann_licht==1 & !sandmann_wand & v.sandmann>=45 -> nagel
+  wenn tag>=15 & sandmann_spaet<5 & v.sandmann>=0 -> spaet
+  sonst -> plausch
+
+# ---------------------------------------------------------------- Kapitel 1: Die Frau im hellen Mantel
+== erste
+! thema Die Frau im hellen Mantel
+~ kennt_sandmann = 1
+~ sandmann_tag = tag
+erzaehler: Eine Frau in einem sehr sauberen Mantel misst die Hauswand. Du stehst genau davor.
+sandmann: Guten Tag. Gehen Sie bitte einen Schritt nach links? Sie stehen in meiner Messung.
+* (einen Schritt zur Seite gehen)
+    ~ v.sandmann += 3
+    sandmann: Danke. Elf Meter vierzig. Mit Ihnen davor war die Wand kürzer.
+* Ich stehe hier ganz gut.
+    ~ v.sandmann += 4
+    sandmann: Auch gut. Dann messe ich um Sie herum.
+* Warum messen Sie das?
+    ~ v.sandmann += 5
+    sandmann: Ich will wissen, was hier steht. Erst messen, dann planen.
+* Was ist die Wand wert, mit mir davor?
+    ~ v.sandmann += 7
+    erzaehler: Sie sieht zum ersten Mal von ihrem Messgerät auf.
+    sandmann/froh: Etwas weniger. Aber die Leute würden eher stehen bleiben.
+! ding visitenkarte
+sandmann: Doktor Sandmann. Ich kaufe alte Häuser und baue sie um. Und Sie malen?
+! ding weg
+* Ja. Und ich verkaufe die Bilder auch.
+    ~ v.sandmann += 2
+    sandmann: Zeigen Sie mir mal eins. Wenn es gut ist, zahle ich gut.
+* Sie kaufen hier alles auf, sagen die Leute.
+    ~ v.sandmann += 2
+    sandmann: Das stimmt. Vorher wollte es keiner haben.
+* Hier wohnen aber Leute!
+    ~ v.sandmann += 3
+    sandmann: Ich weiß. In einundvierzig Wohnungen. Ich habe sie gezählt.
+sandmann: Wir sehen uns bestimmt öfter. Ich habe hier noch viel zu messen.
+wenn runde>=1 -> wieder
+-> ende
+
+== wieder
+~ sandmann_runde = 1
+sandmann/skeptisch: Einen Moment. Kennen wir uns? Ich habe Ihre Größe schon einmal gemessen.
+* Ja, bestimmt.
+    ~ v.sandmann += 3
+    sandmann: Seltsam. In meinen Zahlen stehen Sie. In meinem Kalender nicht.
+* Nein, das wüsste ich.
+    ~ v.sandmann += 2
+    sandmann: Dann ist es ein Messfehler. Die mache ich sonst nie.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 2: Ihr Plan
+== plan
+! thema Was Frau Sandmann hier bauen will
+~ sandmann_plan = 1
+~ sandmann_tag = tag
+! ding bauplan
+sandmann: Sehen Sie sich meinen Plan an. Aus dem alten Farbwerk werden Wohnungen.
+sandmann: Das Mietshaus kommt weg. Dort baue ich neu, mit Aufzug und Heizung.
+* Und was wird aus den Leuten im Mietshaus?
+    ~ v.sandmann += 3
+    sandmann: Sie müssen ausziehen. Sie bekommen einen Brief und Geld für den Umzug.
+* Das neue Haus sieht aber hässlich aus.
+    ~ v.sandmann += 4
+    sandmann: Ja. Aber es regnet nicht hinein. Beim alten schon.
+* Kann ich da mitverdienen?
+    ~ v.sandmann += 1
+    sandmann/skeptisch: Haben Sie zwei Millionen? Nein? Dann malen Sie lieber.
+* Waren Sie mal drin im Werk? Da ist noch alles voller Farbe.
+    ~ v.sandmann += 6
+    sandmann/staunen: Nein! Es gehört mir. Aber der Pförtner lässt mich nicht hinein.
+sandmann: Wenn ich nichts tue, fällt hier alles zusammen. Das habe ich schon oft gesehen.
+* Vielleicht haben Sie sogar recht.
+    ~ v.sandmann += 3
+    sandmann: Habe ich. Beliebt macht es mich trotzdem nicht.
+* Fragen Sie doch mal die Leute, was sie wollen.
+    ~ v.sandmann += 4
+    sandmann: Dafür ist im Plan eine halbe Seite frei. Sie ist noch leer. Das stört mich.
+* Sie haben kein Herz. [sie nimmt es hin]
+    ~ v.sandmann -= 1
+    sandmann: Das schreibt man mir auch in Briefen. Meistens mit mehr Fehlern.
+! ding weg
+-> thema
+
+# ---------------------------------------------------------------- Kapitel 3: Bilder im Lager
+== lager
+! thema Wo ihre Bilder hängen
+~ sandmann_lager = 1
+~ sandmann_tag = tag
+sandmann: Sie wollen mich etwas fragen. Ich sehe es Ihnen an.
+* Wo hängen Sie die Bilder auf, die Sie kaufen?
+    -> lager_zwei
+* Haben Sie viele Bilder?
+    -> lager_zwei
+
+== lager_zwei
+sandmann: Meine Bilder hängen nirgends. Sie stehen in einem Lager am Flughafen.
+ich: Und wer schaut sie da an?
+sandmann: Niemand. Es ist dunkel dort.
+* Warum hängen Sie sie nicht zu Hause auf?
+    ~ v.sandmann += 5
+    sandmann: Ich habe kein Zuhause. Ich wohne seit sechs Jahren im Hotel.
+* Das ist aber traurig.
+    ~ v.sandmann += 4
+    sandmann: Finden Sie? Im Hotel ist immer aufgeräumt. Mehr fällt mir dazu nicht ein.
+* Dann verkaufe ich Ihnen nichts mehr. [das beeindruckt sie]
+    ~ v.sandmann += 6
+    erzaehler: Sie schweigt. Das hat wohl noch nie jemand zu ihr gesagt.
+    sandmann: Wo müsste ein Bild hängen, damit Sie es mir geben?
+* Egal. Hauptsache, Sie zahlen.
+    ~ v.sandmann -= 1
+    sandmann: So habe ich auch lange gedacht.
+sandmann: Mir gehören zweihundertzwölf Wände. An keiner hängt ein Bild von mir.
+-> thema_kurz
+
+# ---------------------------------------------------------------- Kapitel 4: Frau Brzoska
+== brief
+! thema Frau Brzoskas Wohnung
+~ sandmann_brief = 1
+ich: Sie wollen Frau Brzoska aus ihrer Wohnung werfen.
+sandmann: Ich habe ihr drei Briefe geschrieben. Sie hat nie geantwortet. Also ist sie einverstanden.
+* Sie hat die Briefe nicht gelesen.
+    ~ v.sandmann += 2
+    sandmann/staunen: Keinen einzigen? Das wusste ich nicht.
+    -> brief_wege
+* Sie schreiben ihren Namen falsch. Brzoska, mit s!
+    ~ v.sandmann += 6
+    erzaehler: Sie sieht in ihre Mappe. Dort steht "Brozka". Sie streicht es durch.
+    sandmann/verlegen: Das ist mir peinlich. Ich mache sonst keine Fehler.
+    -> brief_wege
+* Sie wohnt seit fünfundvierzig Jahren da!
+    ~ v.sandmann += 1
+    sandmann: Ja. Und das Dach ist genauso alt. Beides steht in meinen Akten.
+    -> brief_wege
+
+== brief_wege
+* {adomeit_vertrag==1} (ihr den alten Mietvertrag geben) [rettet die Wohnung]
+    -> brief_vertrag
+* {!sandmann_suppe & v.sandmann>=6 & brzoska_fort==0} Kommen Sie zu ihr zum Essen. [die beiden lernen sich kennen]
+    -> einladung
+* {!sandmann_augen & adomeit_vertrag!=1} Ich weiß etwas über sie. Was zahlen Sie? [du verrätst sie]
+    -> brief_augen
+* {adomeit_vertrag==1 & kennt_wuttke==1 & wuttke_schichtende!=1 & !sandmann_drohung} Wuttkes Männer setzen sich ins Treppenhaus. [du drohst ihr]
+    ~ sandmann_drohung = 1
+    ~ v.sandmann -= 1
+    sandmann: Mit drei Männern habe ich gerechnet. Bei vier werde ich nervös.
+    -> thema_kurz
+* Lassen Sie sie doch bitte dort wohnen.
+    ~ v.sandmann += 2
+    sandmann: Ich brauche einen guten Grund. Einen, den ich der Bank zeigen kann.
+    sandmann: Einen alten Vertrag zum Beispiel. So etwas hebt höchstens der Pförtner auf.
+    -> thema_kurz
+
+== brief_vertrag
+! geben mietvertrag
+! ding mietvertrag
+erzaehler: Sie liest den Vertrag. Dann hält sie ihn gegen das Licht und liest ihn noch einmal.
+sandmann/staunen: "Darf für immer wohnen bleiben." Wer unterschreibt denn so etwas?
+ich: Der Chef vom Farbwerk. Er hat es nicht gelesen.
+~ haus_gerettet = 1
+~ haus_durch = 1
+~ v.sandmann += 6
+~ sandmann_tag = tag
+sandmann: Dann bleibt Frau Brzoska in ihrer Wohnung. Und das Mietshaus bleibt stehen.
+! ding weg
+* Das tut mir gar nicht leid.
+    ~ v.sandmann += 4
+    sandmann: Muss es auch nicht. Gut gefunden. Ich hätte es selbst finden müssen.
+* Bauen Sie doch einfach drum herum.
+    ~ v.sandmann += 6
+    sandmann: Um eine Frau mit Kissen am Fenster? Das geht. Vielleicht wird es sogar schön.
+* Gehen Sie jetzt vor Gericht?
+    ~ v.sandmann += 1
+    sandmann: Nein. Der Vertrag gilt. Ich halte mich an Verträge.
+sandmann: Ich gehe heute noch zu ihr und sage es ihr. Mit dem richtigen Namen.
+-> ende
+
+== brief_augen
+! thema Du verkaufst ein Geheimnis
+sandmann/skeptisch: Sie verkaufen Bilder und Nachbarn?
+* Sie sieht fast nichts und kann nicht lesen. [30 €, du verrätst sie]
+    ~ sandmann_augen = 1
+    ~ v.sandmann -= 6
+    ~ v.brzoska -= 12
+    ~ geld += 30
+    {brzoska_frist>0} ~ brzoska_frist += 5
+    ! ding geld
+    erzaehler: Sie legt dreißig Euro hin. Sie sieht dich dabei nicht an.
+    sandmann: Dann gelten meine Briefe nicht. Ich muss neu schreiben, in großer Schrift.
+    sandmann: Sie hat jetzt fünf Tage mehr Zeit. Das wollten Sie wohl nicht.
+    -> ende
+* Vergessen Sie es. Das geht Sie nichts an. [du verrätst nichts]
+    ~ v.sandmann += 5
+    sandmann: Gut. Sonst hätte ich nie wieder ein Bild von Ihnen gekauft.
+    -> thema_kurz
+
+== einladung
+! thema Einladung zum Suppenessen
+sandmann/staunen: Ich soll bei ihr essen? Ich habe ihr doch gekündigt.
+* Sie kocht sowieso immer für vier.
+    ~ v.sandmann += 4
+    -> einladung_ja
+* {brzoska_einladung==1} Sie hat selbst gesagt, Sie sollen kommen.
+    ~ v.sandmann += 6
+    -> einladung_ja
+* Haben Sie Angst vor ihr?
+    ~ v.sandmann += 3
+    sandmann: Ja. Und vor Baugruben habe ich keine.
+    -> einladung_ja
+* Schon gut, das war eine blöde Idee. [keine Einladung]
+    sandmann: Nein, blöd war sie nicht. Nur neu für mich.
+    -> thema_kurz
+
+== einladung_ja
+~ sandmann_suppe = 1
+~ sandmann_tag = tag
+{brzoska_frist>0 & brzoska_frist<=tag+1} ~ brzoska_frist = tag+2
+sandmann: Gut, ich gehe hin. Was bringt man da mit? Ich bringe sonst nur Verträge mit.
+* Bringen Sie Salz mit.
+    ~ v.sandmann += 4
+    erzaehler: Sie schreibt "Salz" in ihre Mappe. Und unterstreicht es zweimal.
+* Bringen Sie Hunger mit.
+    ~ v.sandmann += 3
+    sandmann: Den habe ich seit Dienstag.
+* Nichts. Setzen Sie sich einfach hin.
+    ~ v.sandmann += 4
+    sandmann: Einfach hinsetzen. Das habe ich lange nicht gemacht.
+-> ende
+
+== suppe_danach
+! thema Sie war bei Frau Brzoska essen
+~ sandmann_suppe = 2
+~ sandmann_tag = tag
+erzaehler: Auf ihrem hellen Mantel ist ein oranger Suppenfleck.
+wenn haus_gerettet==1 | brzoska_fort==1 -> suppe_nur
+sandmann: Ich war bei Frau Brzoska. Es gab Suppe. Zwei Teller, ob ich wollte oder nicht.
+* Und? Wie war es?
+    ~ v.sandmann += 5
+    -> suppe_ergebnis
+* Sie haben da einen Fleck. Darf ich? [du putzt den Mantel]
+    -> suppe_fleck
+* Fühlen Sie sich jetzt besser?
+    ~ v.sandmann += 1
+    sandmann: Nein. Aber satt.
+    -> suppe_ergebnis
+
+== suppe_fleck
+! handgriff wischen Reib den Suppenfleck weg
+wenn ergebnis==0 -> suppe_fleck_bleibt
+~ v.sandmann += 7
+sandmann: Danke, er ist weg. Komisch. Jetzt fehlt er mir fast.
+-> suppe_ergebnis
+== suppe_fleck_bleibt
+~ v.sandmann += 4
+sandmann: Lassen Sie ihn. Dann vergesse ich den Abend nicht.
+-> suppe_ergebnis
+
+== suppe_ergebnis
+~ haus_gerettet = 1
+~ haus_durch = 2
+~ v.sandmann += 10
+sandmann: Ich habe heute Nacht meinen Plan geändert. Das Mietshaus bleibt stehen.
+sandmann: Alle dürfen bleiben. Und das Haus bekommt endlich eine richtige Heizung.
+* Das ist toll! Warum so plötzlich?
+    ~ v.sandmann += 4
+    ! ding suppe
+    sandmann: Sie gab mir einen Topf Suppe mit. "Für zu Hause", hat sie gesagt.
+    sandmann/verlegen: Dann saß ich damit im Hotel. Ohne Herd.
+* Und was sagt die Bank dazu?
+    ~ v.sandmann += 5
+    sandmann/froh: Ich sagte: "Es gibt ein Hindernis im Boden." Das Hindernis heißt Brzoska.
+-> ende
+
+== suppe_nur
+{brzoska_fort==1} sandmann/traurig: Ich war zum Essen dort. Aber die Wohnung war schon leer geräumt.
+{brzoska_fort==1} sandmann: Frau Brzoska saß auf einem Hocker. Sie hat mir trotzdem Brot angeboten.
+{brzoska_fort!=1} sandmann: Ich war bei Frau Brzoska essen. Es ging um nichts. Nur um Suppe.
+{brzoska_fort!=1} sandmann/verlegen: Ich wusste erst gar nicht, wohin mit meiner Mappe.
+~ v.sandmann += 10
+* {brzoska_fort==1} Lassen Sie sie zurückkommen. Noch geht es. [rettet die Wohnung]
+    ~ haus_gerettet = 1
+    ~ haus_durch = 2
+    ~ v.sandmann += 8
+    erzaehler: Sie nimmt sofort das Telefon.
+    sandmann: "Bringen Sie alle Kartons zurück. Ja, alle. Und die Stehlampe."
+* So etwas nennt man Besuch.
+    ~ v.sandmann += 4
+    sandmann: Ich habe es als "Termin" aufgeschrieben. Es war aber viel länger.
+* Dazu fällt mir nichts ein.
+    sandmann: Mir auch nicht. Das passiert mir selten.
+-> ende
+
+== raeumung
+! thema Die leere Wohnung
+~ sandmann_raeumung = 1
+~ sandmann_tag = tag
+sandmann: Frau Brzoska ist ausgezogen. Trotzdem liegt jeden Tag ein Kissen in ihrem Fenster.
+sandmann: Kommt sie heimlich zurück? Wissen Sie etwas darüber?
+* Nein. Vielleicht zieht es da. [du schützt sie]
+    ~ v.sandmann += 5
+    erzaehler: Sie sieht dich lange an. Dann schreibt sie auf: "Kissen wegen Zugluft."
+* Ja. Sie will nur aus dem Fenster schauen. [die Wahrheit]
+    ~ v.sandmann += 6
+    sandmann/traurig: Sie fährt jeden Tag vier Kilometer. Für ein Fenster.
+    sandmann: Ich brauche den Schlüssel erst im Frühjahr. Sagen Sie ihr nicht, dass ich es weiß.
+* Ja. Tauschen Sie das Schloss aus. [du verrätst sie, sie kommt nie wieder]
+    ~ sandmann_schluessel = 1
+    ~ brzoska_weg = 1
+    ~ brzoska_ausgezogen = 1
+    ~ v.sandmann -= 10
+    sandmann: Das darf ich. Aber schön ist das nicht von Ihnen.
+    erzaehler: Am Abend ist das Fenster leer.
+-> ende
+
+== haus_danach
+! thema Das Mietshaus bleibt
+~ sandmann_haus = 1
+~ sandmann_tag = tag
+~ v.sandmann += 4
+{haus_durch==3} sandmann: Drei Männer von Herrn Wuttke saßen in meinem Treppenhaus und spielten Karten.
+{haus_durch==3} sandmann: Ich habe mitgespielt und verloren. Das Mietshaus bleibt stehen.
+{haus_durch!=3} sandmann: Das Mietshaus bleibt also stehen. Ich fahre jetzt jeden Morgen daran vorbei.
+{haus_durch!=3} sandmann/verlegen: Es liegt gar nicht auf meinem Weg.
+* Sie werden ja richtig nett!
+    ~ v.sandmann += 2
+    sandmann: Bitte erzählen Sie das nicht weiter. Sonst wird alles teurer.
+* Und was wird aus dem Rest?
+    ~ v.sandmann += 3
+    sandmann: Das weiß ich noch nicht. Ich frage jetzt die Leute. Drei habe ich schon.
+* {haus_durch==3} Spielen Sie noch mal. Der mit den großen Ohren zählt nie mit.
+    ~ v.sandmann += 5
+    sandmann/froh: Das ist der beste Hinweis, den ich hier bekommen habe.
+-> thema_kurz
+
+# ---------------------------------------------------------------- Kapitel 5: Der Pförtner
+== pfoertner
+! thema Wer bekommt da Geld?
+~ sandmann_pfoertner = 1
+~ sandmann_tag = tag
+sandmann: Das Werk ist seit neun Jahren zu. Trotzdem bekommt jemand jeden Monat Gehalt.
+sandmann: Wissen Sie, wer das ist?
+* Der Pförtner. Das ist ein Irrtum. [er verliert sein Geld]
+    ~ adomeit_verraten = 1
+    ~ v.sandmann += 2
+    sandmann: Danke. Dann stoppe ich das heute.
+    erzaehler: Sie tippt kurz auf ihr Telefon. Es dauert drei Sekunden.
+* Keine Ahnung. [du verrätst nichts]
+    ~ v.sandmann -= 1
+    sandmann: Das kam sehr schnell. Gut, ich suche selbst weiter.
+    ~ sandmann_pfoertner = 2
+* Der Pförtner. Er arbeitet dafür. Stellen Sie ihn richtig ein! [du hilfst ihm]
+    ~ v.sandmann += 5
+    -> pfoertner_wert
+* Was zahlen Sie, wenn ich es sage? [25 €, er verliert sein Geld]
+    ~ adomeit_verraten = 1
+    ~ geld += 25
+    ~ v.sandmann -= 2
+    ! ding geld
+    sandmann: Fünfundzwanzig Euro. Der Pförtner also. Und über Sie weiß ich jetzt auch etwas.
+-> ende
+
+== pfoertner_wert
+! thema Eine Stelle für Adomeit?
+sandmann: Warum soll ich ihn einstellen? Das Werk ist doch leer.
+* Da drin ist noch alles voller Farbe. Weil er aufpasst. [gutes Argument]
+    ~ v.sandmann += 6
+    sandmann/staunen: Die alten Farben sind noch da? Man hat mir gesagt, alles sei zerstört!
+    -> pfoertner_ja
+* Ohne ihn schaut nachts keiner nach dem Rechten. [gutes Argument]
+    ~ v.sandmann += 5
+    sandmann: Das stimmt. Eine Firma kostet das Dreifache. Und sie bringt keinen Hund mit.
+    -> pfoertner_ja
+* Er hat sonst nichts. [Mitleid]
+    ~ v.sandmann += 1
+    sandmann: Das ist traurig. Aber es ist kein Grund für einen Vertrag.
+    sandmann: Ich lasse sein Gehalt erst mal weiterlaufen. Fragen Sie mich später noch mal.
+    ~ sandmann_pfoertner = 2
+    -> ende
+
+== pfoertner_ja
+~ adomeit_angestellt = 1
+! ding visitenkarte
+erzaehler: Sie schreibt etwas auf die Rückseite ihrer Karte.
+sandmann: Hier. Er ist ab heute fest angestellt. Bringen Sie ihm das bitte.
+! ding weg
+! bekommen visitenkarte
+* Warum sagen Sie es ihm nicht selbst?
+    ~ v.sandmann += 2
+    sandmann: Weil er sich dann bedankt. Damit kann ich nicht gut umgehen.
+* Mache ich gern.
+    ~ v.sandmann += 2
+    sandmann: Moment, geben Sie noch mal her. Ich schreibe noch den Hund dazu.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 6: Der dritte Stock
+== licht
+! thema Hausschuhe auf der Straße
+~ sandmann_licht = 1
+~ sandmann_tag = tag
+erzaehler: Frau Sandmann kommt aus dem Mietshaus. Sie trägt Hausschuhe aus dem Hotel.
+sandmann/verlegen: Sie haben mich nicht gesehen.
+* Schlafen Sie etwa da oben?
+    ~ v.sandmann += 5
+    -> licht_zwei
+* Schöne Schuhe.
+    ~ v.sandmann += 5
+    sandmann: Aus dem Hotel. Ich habe einundsiebzig Paar.
+    -> licht_zwei
+* (in den Himmel schauen) Schönes Wetter heute.
+    ~ v.sandmann += 7
+    sandmann/froh: Das ist sehr nett von Ihnen. Es nieselt.
+    -> licht_zwei
+
+== licht_zwei
+sandmann: Im dritten Stock ist eine Wohnung leer. Da schlafe ich manchmal. Auf einer Matratze.
+sandmann: Ich wollte nur prüfen, wie laut es ist. Es ist laut. Und ich schlafe wunderbar.
+* Dann ziehen Sie doch richtig ein. [sie denkt darüber nach]
+    ~ v.sandmann += 6
+    sandmann/staunen: Einziehen? Ich kaufe Häuser. Ich wohne nicht darin.
+    ich: Fangen Sie doch mal damit an.
+* Das sind eben Menschen, die man da hört.
+    ~ v.sandmann += 4
+    sandmann: Ja. Im Hotel hört man nur den Aufzug.
+* Zahlen Sie denn Miete?
+    ~ v.sandmann += 5
+    sandmann/froh: An mich selbst. Ich muss mir bald eine Mahnung schreiben.
+-> ende
+
+== nagel
+! thema Ihr erster eigener Nagel
+~ sandmann_wand = 1
+~ sandmann_tag = tag
+~ v.sandmann += 10
+! ding nagel
+sandmann: Ich habe etwas gekauft. Einen Nagel.
+sandmann: Ich ziehe in den dritten Stock. Ich möchte dort ein Bild aufhängen.
+sandmann/verlegen: Ich kann Brücken bauen. Aber ich habe noch nie einen Nagel eingeschlagen.
+* Ich zeige es Ihnen. Hier, an dem Brett. [du hilfst ihr]
+    -> nagel_schlag
+* Das schaffen Sie schon.
+    sandmann: Ich habe es geschafft, eine Brücke zu bauen. Also gut.
+    -> nagel_bild
+
+== nagel_schlag
+! handgriff takt Schlag den Nagel ins Brett
+wenn ergebnis==0 -> nagel_krumm
+~ v.sandmann += 7
+sandmann/froh: So geht das? Gerade halten und nicht zögern. Das gefällt mir.
+-> nagel_bild
+== nagel_krumm
+~ v.sandmann += 3
+sandmann/froh: Krumm. Das beruhigt mich. Dann darf meiner auch krumm werden.
+-> nagel_bild
+
+== nagel_bild
+! ding weg
+wenn bilder<=0 -> nagel_ohne
+sandmann: Jetzt brauche ich ein Bild. Eins, das nicht ins Lager muss.
+! zeigen
+wenn ergebnis==1 | ergebnis==2 -> nagel_da
+-> nagel_ohne
+== nagel_ohne
+sandmann: Dann hängt da erst mal nur der Nagel. Ich finde, das ist ein Anfang.
+-> ende
+== nagel_da
+erzaehler: Sie trägt das Bild selbst über die Straße. Ganz vorsichtig, mit beiden Armen.
+sandmann/froh: Ich gehe jetzt nach Hause. Das wollte ich mal laut sagen.
+-> ende
+
+# ---------------------------------------------------------------- Etappe 2: Wem gehört das Werk
+== werk
+! thema Warum das Farbwerk weg soll
+~ werk_sandmann = 1
+~ sandmann_plan = 1
+~ sandmann_tag = tag
+ich: Was haben Sie mit dem Farbwerk vor?
+! ding bauplan
+sandmann: Ich reiße es ab. Schon bald. Dann baue ich dort hundertzwanzig Wohnungen.
+sandmann: Ich weiß, das hört hier keiner gern. Aber ich habe einen Grund.
+wenn dreh==2 -> werk_schulden
+wenn dreh==3 -> werk_schwester
+sandmann: Mein Vater hat dort gearbeitet. In Halle Rot. Als Kind habe ich ihn abgeholt.
+sandmann/traurig: Eines Tages fiel ein Stück vom Dach herunter. Er konnte nie wieder arbeiten.
+sandmann: Das Dach wurde nie richtig repariert. Ich will nicht, dass es noch jemanden trifft.
+* Das tut mir leid.
+    ~ v.sandmann += 5
+    sandmann: Danke. Deshalb messe ich alles zweimal.
+* Dann reparieren Sie doch das Dach!
+    ~ v.sandmann += 6
+    sandmann/staunen: Das geht auch. Es ist teuer. Aber es geht.
+* Das ist kein Grund, alles abzureißen. [sie ist verletzt]
+    ~ v.sandmann -= 1
+    sandmann: Für Sie nicht. Für mich schon.
+-> werk_ende
+
+== werk_schulden
+sandmann: Ich habe mir für das alles viel Geld geliehen. Vier Millionen Euro.
+sandmann/muede: Wenn ich nicht bald baue, nimmt mir die Bank alles weg. Auch das Mietshaus.
+sandmann: Die Bank fragt dann niemanden. Ich frage wenigstens noch.
+* Sie haben also auch Schulden.
+    ~ v.sandmann += 5
+    sandmann: Ja. Nur mit besserem Mantel.
+* Vielleicht kann man mit dem Werk anders Geld verdienen.
+    ~ v.sandmann += 6
+    sandmann: Rechnen Sie es mir vor. Ich höre bei Zahlen immer zu.
+* Das ist Ihr Problem, nicht unseres. [sie ist verletzt]
+    ~ v.sandmann -= 1
+    sandmann: Wenn die Bank kommt, ist es Ihres. Das ist keine Drohung.
+-> werk_ende
+
+== werk_schwester
+sandmann: Meine Schwester Marianne hat dort gearbeitet. In den Pausen hat sie gemalt.
+sandmann: Irgendwo im Werk ist ein Bild von ihr, direkt auf der Wand. Sie lebt nicht mehr.
+sandmann/traurig: Das Dach fällt bald ein. Darum muss das Werk weg. Aber vorher will ich das Bild finden.
+* Was ist auf dem Bild?
+    ~ v.sandmann += 5
+    sandmann: Eine Frau mit einem roten Schirm. Das hat sie mir am Telefon erzählt.
+* Reden Sie mit dem Pförtner. Er kennt jede Wand.
+    ~ v.sandmann += 6
+    sandmann/verlegen: Ich habe ihm nie gesagt, was ich suche. Ich sagte: "Es gehört mir."
+* Und dann reißen Sie es trotzdem ab? [sie ist verletzt]
+    ~ v.sandmann -= 1
+    sandmann: Ich nehme die Wand mit. Den Rest kann ich nicht retten. Das dachte ich bisher.
+-> werk_ende
+
+== werk_ende
+! ding weg
+sandmann: Ein leeres Werk hilft keinem. Hundertzwanzig warme Wohnungen schon.
+sandmann: Abends ab sieben reden alle im Hinterhof darüber. Ich komme auch.
+* Ich denke darüber nach.
+    ~ v.sandmann += 3
+    sandmann: Mehr verlange ich nicht. Die meisten schreien gleich.
+* Ich bin gegen Ihren Plan. [du sagst es ehrlich]
+    ~ v.sandmann += 2
+    sandmann: Das ist klar gesagt. Ich mag klare Sätze.
+* Gibt es dabei etwas für mich zu tun?
+    ~ v.sandmann += 2
+    sandmann: Vielleicht. Eine Halle könnte stehen bleiben. Zum Beispiel für Ihre Bilder.
+-> ende
+
+== wandbild
+! thema Das Bild ihrer Schwester
+~ sandmann_wandbild = 1
+~ sandmann_tag = tag
+~ v.sandmann += 10
+ich: Ich war in Halle Rot. Das Bild ist noch da. Die Frau mit dem roten Schirm.
+erzaehler: Ihr fällt das Messgerät aus der Hand. Sie hebt es nicht auf.
+sandmann/staunen: Es ist noch da? Ganz?
+* Ja. Der Pförtner hat darauf aufgepasst.
+    ~ v.sandmann += 5
+    sandmann/traurig: Neun Jahre lang. Und ich habe mich über ihn geärgert.
+* Gehen Sie hin. Sagen Sie ihm, wer Marianne war.
+    ~ v.sandmann += 6
+    sandmann: Ja. Und diesmal frage ich, ob ich rein darf.
+-> ende
+
+# ---------------------------------------------------------------- Etappe 2: Reaktion auf die Entscheidung
+== weg_reaktion
+~ sandmann_weg = 1
+~ sandmann_plan = 1
+~ sandmann_tag = tag
+wenn weg==2 -> weg_zwei
+wenn weg==3 -> weg_drei
+! thema Ihr wollt das Werk behalten
+sandmann: Sie wollen das Werk also behalten. Mit allen Nachbarn. Und ohne Geld.
+* Ja. Und wir schaffen das.
+    ~ v.sandmann += 4
+    sandmann: Vielleicht. Ich warte mit dem Bagger, bis Sie Ihren Abend gemacht haben.
+* Sind Sie jetzt böse auf mich?
+    ~ v.sandmann += 4
+    sandmann: Nein. Ich verliere ungern. Aber ich verliere lieber gegen jemanden, der etwas tut.
+* Helfen Sie uns doch! [du fragst, ob sie mitmacht]
+    ~ v.sandmann += 4
+    -> dabei
+-> ende
+
+== dabei
+! thema Hilft Frau Sandmann mit?
+wenn v.sandmann>=50 -> dabei_ja
+sandmann: Vielleicht. Aber erst muss ich wissen, ob die Mauer hält. Halten Sie das Messgerät?
+* Klar, ich helfe Ihnen beim Messen. [danach macht sie mit]
+    -> dabei_messen
+* Jetzt nicht. [sie macht noch nicht mit]
+    sandmann: Gut. Die Mauer steht morgen auch noch. Vermutlich.
+    -> ende
+== dabei_messen
+! handgriff takt Drück, wenn der Zeiger in der Mitte ist
+wenn ergebnis==0 -> dabei_daneben
+~ v.sandmann += 6
+sandmann/froh: Sie hält. Sogar besser als meine neuen Häuser. Das bleibt unter uns.
+-> dabei_ja
+== dabei_daneben
+sandmann: Das war daneben. Versuchen wir es später noch mal.
+-> ende
+== dabei_ja
+~ dabei_sandmann = 1
+~ v.sandmann += 4
+sandmann: Ich mache mit. Ich prüfe alle Balken. Dann fällt keinem etwas auf den Kopf.
+* Danke! Und Ihre Wohnungen?
+    ~ v.sandmann += 2
+    sandmann: Es gibt noch andere Grundstücke. Eine zweite Halle Rot gibt es nicht.
+* Das hätte ich nie gedacht.
+    ~ v.sandmann += 2
+    sandmann/verlegen: Ich auch nicht. Bitte schnell, bevor ich es ausrechne.
+-> ende
+
+== weg_zwei
+! thema Wir arbeiten jetzt zusammen
+~ v.sandmann += 6
+sandmann/froh: Willkommen. Ab heute bin ich Ihre Galeristin. Ich verkaufe, Sie malen.
+sandmann: Halle Rot bleibt stehen. Sie wird unsere Galerie. Auf die anderen Hallen kommen Wohnungen.
+* Was muss ich tun?
+    ~ v.sandmann += 2
+    -> galerie_rat
+* Die Nachbarn sind sauer auf mich.
+    ~ v.sandmann += 3
+    sandmann: Ja. Das geht mir seit zwanzig Jahren so. Laden Sie sie trotzdem ein.
+    -> galerie_rat
+* Aber Frau Brzoska bleibt wohnen, ja?
+    ~ v.sandmann += 4
+    {haus_gerettet==1} sandmann: Ja. Das steht fest. Ich habe es ihr versprochen.
+    {haus_gerettet!=1} sandmann: Das ist eine andere Akte. Aber ich lege sie nach oben.
+    -> galerie_rat
+
+== galerie_rat
+sandmann: Verkaufen Sie mir drei gute Bilder. Und tragen Sie zur Eröffnung eine Samtjacke.
+sandmann: Kleidung gibt es in der Wäscherei. Die Leute schauen erst auf die Jacke, dann auf das Bild.
+-> ende
+
+== weg_drei
+! thema Jemand bemalt ihre Wände
+sandmann: Nachts malt jemand Wände an. Erst am Kanal, und bald wohl überall.
+* Wie frech! Wer macht denn so was?
+    ~ v.sandmann += 4
+    sandmann: Jemand mit Farbe am Ärmel. So wie Sie.
+* Gefällt es Ihnen?
+    ~ v.sandmann += 6
+    sandmann/verlegen: Ich stand eine Stunde davor. Ich habe vergessen zu messen.
+* Rufen Sie jetzt die Polizei?
+    ~ v.sandmann += 2
+    sandmann: Ich müsste. Leider finde ich die Nummer nicht. Schon den dritten Tag.
+sandmann: Eine bemalte Wand reißt man nicht so leicht ab. Das wissen Sie genau, oder?
+-> ende
+
+== uebergabe
+! thema Der Schlüssel von Halle Rot
+~ adomeit_hallenschluessel = 2
+~ sandmann_tag = tag
+ich: Der ist von Herrn Adomeit. Für Halle Rot.
+! geben schluessel
+! ding schluessel
+sandmann/staunen: Er gibt mir den Schlüssel? Neun Jahre lang hat er immer Nein gesagt.
+* Es fällt ihm sehr schwer.
+    ~ v.sandmann += 4
+    sandmann: Dann soll er selbst aufschließen, jeden Morgen. Das ist jetzt seine Aufgabe.
+    ~ v.adomeit += 6
+* Passen Sie gut darauf auf.
+    ~ v.sandmann += 3
+    sandmann: Ich verliere nie etwas. Diesen Schlüssel binde ich mir trotzdem fest.
+-> ende
+
+== abend
+! thema Nach dem großen Abend
+~ sandmann_abend = 1
+~ sandmann_tag = tag
+~ v.sandmann += 5
+sandmann: Ich denke noch an den Abend in Halle Rot. Ich blieb viel länger, als ich wollte.
+* Warum sind Sie geblieben?
+    ~ v.sandmann += 4
+    sandmann/froh: Jemand hat mir einen Teller in die Hand gedrückt. Damit kann man nicht gehen.
+* Bleibt die Halle jetzt stehen?
+    ~ v.sandmann += 3
+    sandmann: Ja. Den Bagger habe ich abbestellt. Er wollte trotzdem wissen, wie es war.
+-> ende
+
+# ---------------------------------------------------------------- Späte Gespräche (ab Tag 15, jeden Tag höchstens eins)
+== spaet
+~ sandmann_tag = tag
+~ sandmann_spaet += 1
+wenn sandmann_spaet==1 -> sp_knopf
+wenn sandmann_spaet==2 -> sp_platz
+wenn sandmann_spaet==3 -> sp_bruecke
+wenn sandmann_spaet==4 -> sp_zeichnen
+-> sp_feierabend
+
+== sp_knopf
+! thema Ein Knopf ist ab
+! ding mantel
+sandmann: Mir ist ein Knopf abgegangen. Im Hotel gibt man den Mantel ab und fragt nicht.
+sandmann/verlegen: Hier muss man das wohl selbst machen. Können Sie nähen?
+* Ja. Halten Sie still. [du nähst den Knopf an]
+    -> sp_knopf_tun
+* Fragen Sie Nilay in der Wäscherei.
+    ~ v.sandmann += 1
+    sandmann: Gute Idee. Sie redet schnell. Vielleicht näht sie auch schnell.
+    -> ende
+== sp_knopf_tun
+! handgriff naehen Näh den Knopf an
+wenn ergebnis==0 -> sp_knopf_halb
+~ v.sandmann += 7
+sandmann/staunen: Er sitzt fester als die anderen. Sie haben Talent für kleine Dinge.
+-> ende
+== sp_knopf_halb
+~ v.sandmann += 3
+sandmann: Er hängt etwas schief. Ich lasse ihn so. Dann weiß ich, woher er kommt.
+-> ende
+
+== sp_platz
+! thema Ein Name für den Platz
+! ding bauplan
+sandmann: Der Platz vor dem Werktor braucht einen Namen. Meine Leute sagen "Plaza Pigment".
+sandmann: Ich finde das furchtbar. Was sagen Sie?
+* Brzoskaplatz. [so heißt er dann]
+    ~ sandmann_platz = 1
+    ~ v.sandmann += 6
+    sandmann/froh: Mit s! Das schreibe ich selbst auf das Schild.
+* Farbplatz. [so heißt er dann]
+    ~ sandmann_platz = 2
+    ~ v.sandmann += 5
+    sandmann: Kurz und wahr. Das kann sich sogar meine Bank merken.
+* Hundeplatz, wegen Sicherung. [so heißt er dann]
+    ~ sandmann_platz = 3
+    ~ v.sandmann += 6
+    sandmann/froh: Der Hund ist öfter dort als alle anderen. Das ist ein gutes Argument.
+-> ende
+
+== sp_bruecke
+! thema Ihre erste Brücke
+! ding foto
+sandmann: Das ist meine erste Brücke. Da war ich siebenundzwanzig.
+sandmann: Damals habe ich für andere gebaut. Heute baue ich für die Bank.
+* Fehlt Ihnen das?
+    ~ v.sandmann += 5
+    sandmann: Ja. Eine Brücke fragt nie, was sie kostet. Man geht einfach hinüber.
+* Bauen Sie hier doch eine! Über den Kanal.
+    ~ v.sandmann += 7
+    erzaehler: Sie sieht zum Kanal. Dann holt sie einen Stift heraus.
+    sandmann/froh: Zwölf Meter. Das wäre gar nicht schwer.
+* Hält sie noch?
+    ~ v.sandmann += 4
+    sandmann: Ja. Ich fahre einmal im Jahr hin und sehe nach.
+-> ende
+
+== sp_zeichnen
+! thema Frau Sandmann hat etwas gemalt
+! ding papier
+sandmann/verlegen: Ich habe gestern gezeichnet. Ohne Lineal. Seien Sie bitte ehrlich.
+erzaehler: Es ist ein Tier. Oder ein Koffer mit Beinen.
+* Ist das der Hund Sicherung? [nett geraten]
+    ~ v.sandmann += 7
+    sandmann/froh: Sie haben ihn erkannt! Dann ist es ein Bild.
+* Das ist nicht gut. Aber malen Sie weiter. [ehrlich]
+    ~ v.sandmann += 6
+    sandmann: Danke. Sonst sagen mir alle, was ich hören will.
+* Ich gebe Ihnen fünf Cent dafür. [frech]
+    ~ v.sandmann += 4
+    sandmann/froh: Jetzt weiß ich, wie Sie sich bei mir fühlen.
+-> ende
+
+== sp_feierabend
+! thema Frau Sandmann macht Feierabend
+sandmann: Ich bin für heute fertig. Einfach fertig. Das ist mir noch nie passiert.
+* Setzen Sie sich zu mir. [ihr macht eine Pause]
+    ~ v.sandmann += 7
+    erzaehler: Sie setzt sich auf die Bordsteinkante, im hellen Mantel. Ihr seht der Straße zu.
+    sandmann: Sieben Leute sind vorbeigegangen. Ich kannte drei. Das ist mein Rekord.
+* Gehen Sie nach Hause.
+    ~ v.sandmann += 4
+    {sandmann_wand==1} sandmann/froh: Nach Hause. In den dritten Stock. Ja, das mache ich.
+    {sandmann_wand!=1} sandmann: Ins Hotel, meinen Sie. Der Mann am Empfang kennt meinen Namen.
+* Dann arbeiten Sie eben weiter.
+    ~ v.sandmann += 1
+    sandmann: Das wäre leicht. Heute versuche ich das Schwere.
+-> ende
+
+# ---------------------------------------------------------------- Plaudern
+== plausch
+wenn regen & (sandmann_regen==0 | tag>sandmann_regen+3) -> p_regen
+wenn wagen==1 & !sandmann_wagen -> p_wagen
+wenn auftrag_sandmann==3 & sandmann_plakat==1 & !sandmann_plakat_gesagt -> p_plakat
+wenn weg==2 -> g1 | p2 | g2 | p4 | g3
+wenn sandmann_wand==1 -> w1 | p2 | w2 | p4 | w3
+wenn v.sandmann<=-6 | (v.sandmann<=12 & (sandmann_augen==1 | sandmann_schluessel==1)) -> kalt1 | kalt2
+-> p1 | p2 | p3 | p4 | p5 | p6
+== p1
+sandmann: Guten Tag. Wussten Sie, dass hier jede Wand schief ist? Wirklich jede.
+-> thema
+== p2
+erzaehler: Sie telefoniert. "Nein. Ja, aber nein." Dann legt sie auf.
+sandmann: Reden wir bitte über etwas ohne Zahlen.
+-> thema
+== p3
+sandmann: Ein Junge hat mich gefragt, ob ich eine Hexe bin. Ich sagte: "Ich bin Ingenieurin."
+-> thema
+== p4
+sandmann: Der Automat am Werk hat mir Kaffee gegeben. Ich hatte auf "Rostbraun" gedrückt.
+-> thema
+== p5
+sandmann: Sie stehen heute ein Stück weiter rechts als sonst. Ist etwas passiert?
+-> thema
+== p6
+sandmann: Der Pförtner hat mich wieder nicht ins Werk gelassen. Aber er war sehr höflich dabei.
+-> thema
+== g1
+sandmann/froh: Gut, dass Sie da sind. Eine Kundin hat nach Ihnen gefragt. Mit Namen!
+-> thema
+== g2
+sandmann: Als Ihre Galeristin sage ich: Schlafen Sie genug. Müde Bilder verkaufen sich schlecht.
+-> thema
+== g3
+sandmann: Jemand wollte Ihr Bild passend zum Sofa. Ich habe ihm ein anderes Sofa empfohlen.
+-> thema
+== w1
+sandmann/froh: Heute hat mich ein Nachbar gegrüßt. Einfach so. Ich habe zurückgegrüßt.
+-> thema
+== w2
+sandmann: In meiner Wohnung tropft der Wasserhahn. Ich rief den Vermieter an. Das bin ich.
+-> thema
+== w3
+{brzoska_fort==0 & brzoska_weg==0} sandmann: Frau Brzoska klopft mit dem Besen, wenn die Suppe fertig ist. Ich höre es oben.
+{brzoska_fort==1 | brzoska_weg==1} sandmann: Unten ist es sehr still, seit Frau Brzoska weg ist. Das war mein Fehler.
+-> thema
+== p_regen
+~ sandmann_regen = tag
+sandmann: Sehen Sie die Dachrinne? Das Wasser läuft daneben. Das merkt man nur bei Regen.
+-> thema
+== p_wagen
+~ sandmann_wagen = 1
+~ v.sandmann += 3
+sandmann/staunen: Sie haben jetzt einen Laden auf Rädern! Ganz ohne Miete. Das ist klug.
+-> thema
+== p_plakat
+! thema Ihr Bild hängt am Bauzaun
+~ sandmann_plakat_gesagt = 1
+! ding plakat
+sandmann: Ihr Bild hängt jetzt groß am Bauzaun. Darunter steht: "Hier wird es schön."
+sandmann: Jemand hat mit Kreide dazugeschrieben: "Und wo sind wir?"
+* Ich wische die Kreide weg. [du putzt das Plakat]
+    -> p_plakat_wischen
+* Lassen Sie den Satz stehen. [sie hört auf dich]
+    ~ v.sandmann += 5
+    sandmann: Das hatte ich vor. Er ist das Beste an dem ganzen Zaun.
+* Das habe ich mich beim Malen auch gefragt.
+    ~ v.sandmann += 3
+    sandmann: Ich wollte ein Bild ohne Menschen. Jetzt fehlen sie mir auch.
+* Egal. Das Geld war gut.
+    ~ v.sandmann += 1
+    sandmann: Ja. Das sage ich mir auch immer, wenn ich vorbeifahre.
+! ding weg
+-> thema
+== p_plakat_wischen
+! handgriff wischen Wisch die Kreide vom Plakat
+! ding weg
+~ v.sandmann += 2
+{ergebnis==1} sandmann: Sauber. Aber jetzt sieht es aus, als hätte keiner etwas zu sagen.
+{ergebnis==0} sandmann: Hören Sie ruhig auf. Der Satz soll wohl stehen bleiben.
+-> thema
+== kalt1
+sandmann: Machen Sie es bitte kurz. Ich habe wenig Zeit für Sie.
+-> thema
+== kalt2
+sandmann/skeptisch: Was verkaufen Sie heute? Ein Bild oder einen Nachbarn?
+-> thema
+
+== thema
+* {bilder>0} Ich möchte Ihnen ein Bild zeigen.
+    -> bild
+* {auftrag_sandmann==0 & sandmann_plan==1} Soll ich etwas für Sie malen?
+    -> auftrag
+* {brief_gelesen>=1 & haus_gerettet==0 & brzoska_fort==0 & sandmann_suppe!=1} Es geht um Frau Brzoskas Wohnung.
+    -> thema_haus
+* {weg==1 & kapitel==6 & !dabei_sandmann} Helfen Sie uns beim Farbwerk?
+    -> dabei
+* {weg==2 & kapitel==6} Was braucht unsere Galerie noch?
+    -> galerie_rat
+* Ich habe eine Frage.
+    -> fragen
+* Ich muss weiter.
+    -> tschuess
+== thema_haus
+wenn sandmann_brief==1 -> brief_nochmal
+-> brief
+== brief_nochmal
+! thema Frau Brzoskas Wohnung
+sandmann: Frau Brzoska soll weiter ausziehen. Haben Sie einen Grund, der dagegen spricht?
+-> brief_wege
+== tschuess
+-> tsch1 | tsch2 | tsch3
+== tsch1
+sandmann: Auf Wiedersehen. Vorsicht, die dritte Platte wackelt.
+-> ende
+== tsch2
+sandmann: Gut. Ich muss auch noch vier Fenster messen.
+-> ende
+== tsch3
+erzaehler: Sie nickt. Dann misst sie die Stelle, an der du gestanden hast.
+-> ende
+
+== thema_kurz
+* Ich habe noch eine Frage.
+    -> fragen
+* Auf Wiedersehen.
+    -> ende
+
+== bild
+* {auftrag_sandmann==1 | auftrag_sandmann==2} Hier ist Ihr helles Viertel. [Auftrag abgeben]
+    -> abliefern
+* Möchten Sie eins kaufen? [sie macht ein Angebot]
+    -> zeigen
+* Ich schenke Ihnen eins. [kostet nichts, sie freut sich]
+    -> schenken
+* Doch nicht.
+    -> thema_kurz
+
+== zeigen
+{weg==2} sandmann: Für die Galerie nehme ich nur gute Bilder. Zeigen Sie her.
+{weg!=2} sandmann: Zeigen Sie es mir bitte. Und erklären Sie nichts dazu.
+! zeigen
+wenn ergebnis==1 -> zeigen_ja
+wenn ergebnis==2 -> geschenk
+wenn ergebnis==3 -> zeigen_sauer
+sandmann: Heute kaufe ich nichts. Morgen vielleicht.
+-> thema_kurz
+== zeigen_ja
+~ sandmann_gabe = tag
+{weg==2} sandmann/froh: Das kommt in die Galerie. An die große Wand, gleich vorne.
+{weg!=2 & sandmann_wand!=1} sandmann: Es kommt in mein Lager. Dort ist es sicher. Nur etwas einsam.
+{weg!=2 & sandmann_wand==1} sandmann/froh: Das kommt nicht ins Lager. Das hänge ich in meiner Wohnung auf.
+-> ende
+== zeigen_sauer
+~ v.sandmann -= 4
+sandmann/wuetend: Ich zahle gern viel. Aber ich lasse mich nicht gern übers Ohr hauen.
+-> ende
+== schenken
+! schenken
+wenn ergebnis==0 -> thema_kurz
+-> geschenk
+== geschenk
+wenn sandmann_gabe==tag -> geschenk_zweit
+~ sandmann_gabe = tag
+-> geschenk1 | geschenk2 | geschenk3
+== geschenk1
+sandmann/verlegen: Ein Geschenk? Mir schenkt sonst niemand etwas. Danke.
+-> ende
+== geschenk2
+sandmann/verlegen: Sie haben so wenig und schenken mir etwas. Das verstehe ich nicht. Aber danke.
+-> ende
+== geschenk3
+erzaehler: Sie legt es vorsichtig in ihre Mappe. Dafür wirft sie einen Bauplan weg.
+-> ende
+== geschenk_zweit
+sandmann: Schon wieder ein Geschenk? So werden Sie nie reich.
+-> ende
+
+== auftrag
+! thema Ein Bild für den Bauzaun
+sandmann: Ja. Ich brauche ein Bild für den Bauzaun. Es soll zeigen, wie schön es hier wird.
+sandmann: Bitte hell, ruhig und freundlich. Und ohne Menschen. Ich zahle neunzig Euro.
+* Mache ich. [Auftrag annehmen, 90 €]
+    ! auftrag sandmann
+    ~ v.sandmann += 2
+    sandmann: Gut. Die Leute sollen im Auto langsamer fahren und hinsehen.
+    -> ende
+* Ein Viertel ohne Menschen? Das ist doch ein Parkplatz.
+    ~ v.sandmann += 5
+    sandmann: Das ist ein guter Einwand. Neunzig Euro sind aber auch gut.
+    -> auftrag_doch
+* Ich male keine Werbung. [Auftrag ablehnen]
+    ~ v.sandmann += 3
+    sandmann: Das respektiere ich. Es ist teuer, aber ich respektiere es.
+    -> thema_kurz
+== auftrag_doch
+* Na gut, ich male es. [Auftrag annehmen, 90 €]
+    ! auftrag sandmann
+    sandmann: Schön. Ich bin gespannt.
+    -> ende
+* Nein, danke. [Auftrag ablehnen]
+    ~ v.sandmann += 2
+    -> thema_kurz
+
+== abliefern
+sandmann: Mein Bild für den Bauzaun? Zeigen Sie bitte.
+~ sandmann_vorher = geld
+! abliefern sandmann
+wenn ergebnis==1 -> abliefern_ja
+wenn ergebnis==2 -> ende
+sandmann: Das passt noch nicht. Ich brauche es heller und ruhiger.
+* Ich mache es heller.
+    ~ v.sandmann += 1
+    sandmann: Danke. Nehmen Sie sich die Zeit.
+    -> ende
+* Hier ist eben nicht alles hell.
+    ~ v.sandmann += 4
+    sandmann: Ich weiß. Ich laufe jeden Tag hier durch. Darum möchte ich ja das Bild.
+    -> ende
+== abliefern_ja
+# Das Spiel zahlt nach Bildwert, hier kommt der Rest bis zum versprochenen Lohn dazu
+{geld<sandmann_vorher+90} ~ geld += sandmann_vorher+90-geld
+~ sandmann_plakat = 1
+sandmann/froh: Sehr gut! Genau so. Hier sind neunzig Euro.
+erzaehler: Sie sieht das Bild an, dann die Straße. Dann wieder das Bild.
+-> ende
+
+== fragen
+wenn !(sandmann_pfoertner==2 & adomeit_angestellt!=1 & adomeit_verraten!=1) & !(nilay_tante==1 & !sandmann_f_waescherei) & !(kennt_kiki==1 & !sandmann_f_mauer) -> fragen_mehr
+* {sandmann_pfoertner==2 & adomeit_angestellt!=1 & adomeit_verraten!=1} Stellen Sie den Pförtner ein? [du hilfst Adomeit]
+    -> pfoertner_wert
+* {nilay_tante==1 & !sandmann_f_waescherei} Wollen Sie auch die Wäscherei kaufen?
+    -> f_waescherei
+* {kennt_kiki==1 & !sandmann_f_mauer} Was halten Sie von der bemalten Mauer am Kanal?
+    -> f_mauer
+* Etwas anderes.
+    -> fragen_mehr
+== fragen_mehr
+* {!sandmann_f_ohrringe} Was sind das für Ohrringe?
+    -> f_ohrringe
+* {!sandmann_f_warum & sandmann_plan==1 & sandmann_f_ohrringe==1} Warum bauen Sie gerade hier?
+    -> f_warum
+* Woran arbeiten Sie gerade?
+    -> a1 | a2 | a3 | a4
+* Ach, nichts.
+    -> ende
+
+== f_ohrringe
+~ sandmann_f_ohrringe = 1
+sandmann: Das sind Metallringe von meiner ersten Brücke. Zwei Stück waren übrig.
+* Übrig? Ist das nicht gefährlich?
+    ~ v.sandmann += 6
+    sandmann/froh: Das hat der Prüfer auch gefragt. Die Brücke steht noch.
+* Sie sehen teuer aus.
+    ~ v.sandmann += 2
+    sandmann: Elf Cent das Stück. Man muss sie nur ernst genug tragen.
+-> thema_kurz
+== f_warum
+~ sandmann_f_warum = 1
+sandmann: Weil es sonst keiner tut. Früher habe ich alte Häuser nur geprüft.
+sandmann: Ich schrieb immer: "Bitte reparieren." Keiner tat es, und sie fielen um.
+sandmann: Also kaufe ich sie jetzt selbst.
+* Und wer hört auf die Leute darin?
+    ~ v.sandmann += 4
+    sandmann: Gute Frage. Bisher vor allem Sie.
+* Das ist ja fast nett.
+    ~ v.sandmann += 3
+    sandmann: Fast. Bei Brücken wäre das zu wenig.
+-> thema_kurz
+== f_waescherei
+~ sandmann_f_waescherei = 1
+sandmann: Ich wollte. Nilays Tante hat Nein gesagt. Ich hatte ungefragt die Wand angefasst.
+* Das macht man ja auch nicht.
+    ~ v.sandmann += 4
+    sandmann: Stimmt. Seitdem frage ich vorher. Auch bei Wänden.
+* Gut so.
+    ~ v.sandmann += 1
+    sandmann: Sie sind wenigstens ehrlich zu mir.
+-> thema_kurz
+== f_mauer
+~ sandmann_f_mauer = 1
+{kiki_wand==1} sandmann: Vierzehn Gesichter. Ich stand zwanzig Minuten davor. Die Mauer bleibt stehen.
+{kiki_wand==1} ~ v.kiki += 5
+{kiki_wand!=1} sandmann: Das Bild ist nicht fertig. Den Leuten darauf fehlen die Gesichter.
+{kiki_wand!=1} sandmann: Wissen Sie, wer da malt? Sagen Sie: Die Mauer bleibt noch bis Herbst.
+* Ich richte es aus.
+    ~ v.sandmann += 4
+    sandmann: Danke. Ich frage auch nicht, wem.
+* Keine Ahnung, wer das ist.
+    ~ v.sandmann += 2
+    sandmann: Natürlich. Sie haben nur zufällig dasselbe Grün am Ärmel.
+-> thema_kurz
+
+== a1
+sandmann: An einer langen Liste mit Zahlen. Ein Frühstück kommt darin nicht vor.
+-> thema_kurz
+== a2
+sandmann: An einer Tür. Sie ist vier Zentimeter zu schmal. Das kostet mich drei Monate.
+-> thema_kurz
+== a3
+{sandmann_platz==0} sandmann: An einem Namen für den Platz am Tor. Mir fällt nur "Platz" ein.
+{sandmann_platz==1} sandmann: Am Schild für den Brzoskaplatz. Ich prüfe jeden Buchstaben dreimal.
+{sandmann_platz==2} sandmann: Am Schild für den Farbplatz. Es wird bunt. Ich habe es erlaubt.
+{sandmann_platz==3} sandmann: Am Schild für den Hundeplatz. Der Hund hat schon daran geschnuppert.
+-> thema_kurz
+== a4
+{adomeit_uhr==1} sandmann: Ich stelle meine Uhr nach der am Tor. Sie geht falsch. Aber alle gehen danach.
+{adomeit_uhr!=1} sandmann: An der Uhr am Tor. Ich schickte einen Handwerker. Der Pförtner schickte ihn weg.
+-> thema_kurz
+
+# ---------------------------------------------------------------- Sprüche
+%% bild_liebt
+Das ist großartig. Dafür will ich eine eigene Wand haben.
+Sagen Sie jetzt nichts. Ich möchte nur schauen.
+Das ist richtig gut. So etwas sage ich sehr selten.
+%% bild_mag
+Das ist gut gebaut. Alles steht an der richtigen Stelle.
+Ein gutes Bild. Ich würde davor stehen bleiben.
+Das gefällt mir. Es ist klar und trotzdem warm.
+%% bild_egal
+Das ist in Ordnung. Es würde in einem Hotelflur hängen.
+Ordentlich gemacht. Aber morgen habe ich es vergessen.
+Ganz nett. Es fehlt etwas, das mich überrascht.
+%% bild_nichts
+Das gefällt mir nicht. Ich sage es lieber gleich.
+Das Bild steht noch nicht. Fangen Sie noch einmal an.
+Nein. Das können Sie besser.
+%% bild_faul
+Das sind zwei Striche. Dafür zahle ich nichts.
+Das hat keine Minute gedauert, oder? Man sieht es.
+%% bild_gekritzel
+Viel Bewegung. Aber ich weiß nicht, wohin.
+So sehen meine Baupläne aus, wenn ein Kind sie findet.
+%% bild_kopie
+Das kenne ich schon. Ich möchte etwas Neues sehen.
+Zweimal dasselbe Bild. Bei Häusern mache ich das auch, bei Kunst nicht.
+%% zug_dunkel
+Sehr dunkel. Hier fehlt mir ein Fenster.
+So dunkel ist es hier, wenn die Lampen ausfallen.
+%% zug_hell
+Schön hell. So sollte jedes Zimmer sein.
+So viel Licht! Da möchte man sofort einziehen.
+%% zug_bunt
+So viele Farben auf einmal. Das ist mutig.
+Meine Berater wollen immer Beige. Das hier ist besser.
+%% zug_ruhig
+Sehr ruhig. Ich habe gerade mal durchgeatmet.
+Das beruhigt mich. Das schafft sonst nur mein Taschenrechner.
+%% zug_wild
+Das ist ganz schön wild. Und es hält trotzdem zusammen.
+Als Haus würde ich das verbieten. Als Bild gefällt es mir.
+%% zug_detail
+Sie haben sehr genau hingesehen. Das mag ich.
+Ich habe nachgezählt. Es fehlt nichts.
+%% zug_leer
+Viel freier Platz. Ich will ihn ausnahmsweise nicht bebauen.
+Sehr leer. Das muss man sich erst mal trauen.
+%% zug_rot
+Dieses Rot habe ich noch in keinem Baumarkt gesehen.
+So ein Rot! Und meine Leute wollten alles beige streichen.
+%% zug_gelb
+Das ist das Gelb vom Schrottplatz. Man sieht es bis zur Brücke.
+Gelb wie eine Warnung. Ich passe schon auf.
+%% zug_gruen
+Grün wie der Kanal. Auf Ihrem Bild riecht er besser.
+Grün. Auf meinen Plänen sind das immer Bäume.
+%% zug_blau
+So blau ist es morgens um vier im Hotel. Ich kenne das gut.
+Ein kühles Blau. Es passt zu mir, fürchte ich.
+%% zug_violett
+Violett wie das Pförtnerhaus. Das wollte ich nie abreißen.
+Violett ist mutig. Mir gefällt das.
+%% handel_angebot
+Ich biete Ihnen {preis} Euro. Das ist ein fairer Preis.
+{preis} Euro. Ich habe genau gerechnet.
+Es ist mir {preis} Euro wert. Einverstanden?
+%% handel_ja
+Einverstanden. So schnell geht es sonst nie.
+Gut, abgemacht. Danke.
+%% handel_nein
+Nein. Ich habe das Geld. Aber das Bild ist es nicht wert.
+Das ist zu viel. Machen Sie mir einen besseren Preis.
+%% handel_beleidigt
+Mein Mantel ist teuer. Aber dumm bin ich nicht.
+Dieser Preis ist frech. Und das wissen Sie.
+%% handel_billiger
+Sie gehen mit dem Preis runter? Verkaufen Sie sich nicht zu billig.
+Weniger, als ich zahlen wollte? Das erlebe ich selten.
+%% handel_geschenk
+Umsonst? Ich suche noch den Haken. Es gibt keinen? Danke.
+Sie schenken es mir? Damit hatte ich nicht gerechnet.
+%% handel_zuarm
+Ich habe kein Bargeld mehr dabei. Morgen wieder.
+Heute habe ich schon ein Haus gekauft. Mein Geldbeutel ist leer.
+%% vorbei
+Vorsicht, die Platte wackelt.
+Guten Tag. Sie stehen gut da.
+Nicht an diese Wand lehnen, bitte.
+Elf Meter vierzig. Stimmt immer noch.
+%% betteln
+Wie viel fehlt Ihnen? Sagen Sie mir eine genaue Zahl.
+Hier, nehmen Sie. Und sitzen Sie nicht unter diesem Dach, es bröckelt.
+Hier ist etwas Geld. Reden fällt mir schwerer.
+%% regen
+Regen. Jetzt sehe ich endlich, welches Dach undicht ist.
+Der Mantel hält das aus. Die Dachrinne nicht.
+Kommen Sie hier rüber. Da tropft es weniger.

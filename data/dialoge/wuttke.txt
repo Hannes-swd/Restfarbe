@@ -1,0 +1,1439 @@
+# Dennis Wuttke, 47, früher Schichtmeister im Farbwerk, heute Chef der "Nachtschicht" (vierzehn alte Kollegen). Siezt immer.
+# Sehr höflich, schreibt alles auf, gibt für alles eine Quittung. Kurze, ordentliche Sätze.
+# Sagt auch morgens "Guten Abend": Für ihn läuft seine letzte Schicht noch, seit neun Jahren. Droht nie. Kann nicht schlafen.
+# Seine Nichte heißt für ihn Kirsten, alle anderen sagen Kiki.
+# Kein Auftrag. Einstieg der Streife: Knoten "kontrolle".
+#
+# Eigene Schalter: wuttke_tag, wuttke_plan, wuttke_sprayer (1 nach Namen gefragt, 2 erledigt), wuttke_schlaf, wuttke_sirene (1 Horn und Schlüssel gesucht),
+# wuttke_schichtende (1 Schicht ist abgepfiffen: keine Gebühr, keine Streife mehr), wuttke_danach, wuttke_luecke (Ausrede "kein Stand" benutzt),
+# wuttke_haus (1 schützt Brzoskas Haus), wuttke_gefallen (1 man schuldet einen Gefallen, 2 erledigt), wuttke_klinken (1 Tomeks Klinken zurück),
+# wuttke_verdacht (so oft den Mann mit Hut erfunden), wuttke_kiki_frei (Kiki muss nicht mehr schrubben)
+# Neu: dabei_wuttke (1 hilft bei weg 1 oder 3), wuttke_dabei_tag, wuttke_meinung, wuttke_werk, wuttke_abend, wuttke_lampe, wuttke_kittel, wuttke_spaet (Zähler)
+# dreh: warum er die Nachtschicht führt. 1 keiner hat die Schicht beendet. 2 damit keiner von den Männern allein ist. 3 er wusste es vorher und hat geschwiegen
+@extern kontrolle
+
+@einstieg
+  wenn !kennt_wuttke -> erste
+  wenn wuttke_schichtende==1 & !wuttke_danach & tag>wuttke_tag -> danach
+  wenn abend_fertig==1 & !wuttke_abend -> nach_abend
+  wenn weg>=1 & !wuttke_meinung -> meinung
+  wenn (weg==1 | weg==3) & kapitel==6 & !dabei_wuttke & wuttke_dabei_tag!=tag -> dabei
+  wenn kiki_wand==1 & !wuttke_wand & tag>wuttke_tag -> wand
+  wenn wuttke_schichtende==1 & tag>=15 & wuttke_spaet<6 & tag>wuttke_tag -> spaet
+  wenn wuttke_schichtende==1 -> plausch
+  wenn wuttke_sirene==1 & tomek_horn==1 & adomeit_schluessel==1 -> schichtende
+  wenn wuttke_gefallen==1 & tag>wuttke_tag -> gefallen
+  wenn tag==wuttke_tag -> plausch
+  wenn !wuttke_plan -> plan
+  wenn !wuttke_sprayer & kiki_verraten==0 -> sprayer
+  wenn !wuttke_lampe -> lampe
+  wenn !wuttke_schlaf & (v.wuttke>=12 | wuttke_schlaf_tipp==1) -> schlaf
+  wenn !wuttke_kittel & v.wuttke>=20 -> kittel
+  wenn kapitel>=5 & weg==0 & !wuttke_werk -> werk_frage
+  wenn tag>=15 & wuttke_spaet<6 & v.wuttke>=0 -> spaet
+  sonst -> plausch
+
+# ---------------------------------------------------------------- Kapitel 1: Die Standgebühr
+== erste
+! thema Der Mann mit den Quittungen
+~ kennt_wuttke = 1
+~ wuttke_tag = tag
+! ding lampe
+erzaehler: Ein breiter Mann mit Schnauzer leuchtet dir vor die Füße.
+wuttke: Guten Abend. Mein Name ist Wuttke, ich passe hier auf die Straße auf.
+{phase<=1} erzaehler: Es ist heller Tag.
+{runde>=1} wuttke/skeptisch: Habe ich Sie schon einmal aufgeschrieben? Ihr Gesicht kommt mir bekannt vor.
+wuttke: Wer hier Bilder verkauft, zahlt fünf Euro am Tag. Das ist die Standgebühr.
+! ding quittung
+wuttke: Sie bekommen dafür eine Quittung. Alles ganz ordentlich.
+* Und wofür zahle ich?
+    ~ v.wuttke += 3
+    wuttke: Dafür, dass nichts passiert.
+    wuttke/froh: Bisher ist auch nie etwas passiert.
+* Und wenn ich nicht zahle?
+    ~ v.wuttke -= 1
+    wuttke: Dann nehme ich ein Bild mit. Das tue ich ungern.
+* Das ist Schutzgeld! [er ist beleidigt]
+    ~ v.wuttke -= 5
+    wuttke/verlegen: Ich bitte Sie. Schutzgeld hat keine Quittung.
+* Sie haben ein schönes Klemmbrett. [er freut sich]
+    ~ v.wuttke += 6
+    wuttke/staunen: Das ist echtes Buchenholz! Das merkt sonst keiner.
+wuttke: Heute ist es umsonst. Ab morgen dann bitte fünf Euro.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 2: Der Plan
+== plan
+! thema Wer ist die Nachtschicht?
+~ wuttke_plan = 1
+~ wuttke_tag = tag
+wuttke: Guten Abend. Kommen Sie kurz mit, ich zeige Ihnen unsere Halle.
+! rein halle9
+erzaehler: Vierzehn Stühle, eine Kaffeemaschine. An der Wand hängt ein alter Arbeitsplan.
+! ding papier
+wuttke: Das ist die Nachtschicht. Wir haben alle zusammen im Farbwerk gearbeitet.
+* Der Plan ist ja neun Jahre alt!
+    ~ v.wuttke += 3
+    wuttke: Es kam nie ein neuer. Also gilt er noch.
+* Wer sind die vierzehn Leute?
+    ~ v.wuttke += 5
+    wuttke/froh: Kowalke, Mertens, die Brüder Senf und die anderen. Keiner hat je gefehlt.
+* {brzoska_f_dennis==1} Frau Brzoska hat Ihnen das Farberühren beigebracht.
+    ~ v.wuttke += 8
+    wuttke/verlegen: Das stimmt. Sagen Sie ihr bitte, ich kleckere nicht mehr.
+* Das ist also Ihre Bande. [er ist beleidigt]
+    ~ v.wuttke -= 5
+    wuttke: Meine Kollegen, bitte.
+wuttke: Dann hat das Werk zugemacht. Alle waren nachts wach und hatten nichts zu tun.
+wuttke: Darum laufen wir nachts durch die Straße und passen auf.
+* Und dafür nehmen Sie den Leuten Geld ab.
+    ~ v.wuttke -= 2
+    wuttke/verlegen: Der Kaffee kostet etwas. Und die Batterien.
+* Sie haben einfach weitergearbeitet.
+    ~ v.wuttke += 5
+    wuttke: Ja. Es hat niemand gesagt, dass wir aufhören sollen.
+* Schlafen Sie denn nie?
+    ~ v.wuttke += 2
+    wuttke/muede: Selten.
+! raus
+-> thema
+
+# ---------------------------------------------------------------- Die Lampe
+== lampe
+! thema Wuttkes Lampe ist kaputt
+~ wuttke_lampe = 1
+~ wuttke_tag = tag
+! ding lampe
+wuttke: Guten Abend. Meine Lampe flackert, eine Schraube ist lose.
+wuttke: Meine Hände zittern etwas. Zu viel Kaffee.
+* Geben Sie her, ich mach das. [du hilfst ihm]
+    -> lampe_bauen
+* Kaufen Sie sich doch eine neue.
+    ~ v.wuttke -= 1
+    wuttke: Die ist noch vom Farbwerk. So eine gibt es nicht mehr.
+    -> thema
+* Dann ist es eben mal dunkel.
+    ~ v.wuttke -= 2
+    wuttke: Dann stolpert jemand. Und dann muss ich ein Formular ausfüllen.
+    -> thema
+== lampe_bauen
+! handgriff schrauben Schraub Wuttkes Lampe fest
+wenn ergebnis==0 -> lampe_nein
+~ v.wuttke += 8
+wuttke/froh: Sie leuchtet wieder! Ich danke Ihnen sehr.
+wuttke: Ich schreibe Ihnen dafür eine Quittung. Darauf steht "Danke".
+~ standgebuehr = 1
+wuttke: Heute müssen Sie auch nichts zahlen.
+-> thema
+== lampe_nein
+~ v.wuttke += 2
+wuttke: Lassen Sie nur. Kowalke hat Klebeband.
+-> thema
+
+# ---------------------------------------------------------------- Kapitel 3: Wer sprüht am Kanal?
+== sprayer
+! thema Wer sprüht am Kanal?
+~ wuttke_sprayer = 1
+~ wuttke_tag = tag
+! blick 68
+wuttke: Jemand sprüht nachts Farbe an die Mauer am Kanal. Ohne zu fragen.
+! blick zurueck
+wuttke: Ich zahle vierzig Euro, wenn Sie mir sagen, wer es ist.
+wenn kiki_ertappt==1 -> sprayer_kiki
+* Ich habe niemanden gesehen.
+    ~ v.wuttke += 1
+    wuttke: Schade. Halten Sie bitte die Augen offen.
+    -> thema
+* Das war ich. [gelogen, du nimmst die Schuld]
+    -> gestehen
+* Ein Mann mit Hut. [gelogen, +40 €]
+    -> sprayer_hut
+* Lassen Sie die Mauer doch bunt sein.
+    ~ v.wuttke -= 2
+    wuttke: Bunt ist erlaubt. Aber man muss vorher fragen.
+    -> thema
+
+== sprayer_kiki
+* Das ist Kiki. Ihre Nichte. [+40 €, Kiki bekommt Ärger]
+    -> verrat
+* Ich weiß es nicht. [gelogen, du schützt Kiki]
+    ~ v.wuttke -= 1
+    ~ wuttke_sprayer = 2
+    wuttke/skeptisch: Sie sind doch oft nachts draußen. Nun gut, ich glaube Ihnen.
+    -> thema
+* Das war ich. [gelogen, du nimmst die Schuld]
+    -> gestehen
+* Ein Mann mit Hut. [gelogen, +40 €]
+    -> sprayer_hut
+
+== sprayer_hut
+~ wuttke_verdacht += 1
+~ wuttke_sprayer = 2
+~ geld += 40
+~ v.wuttke += 2
+! ding hut
+wuttke: Ein Mann mit Hut. Danke, hier sind vierzig Euro.
+erzaehler: Am nächsten Tag trägt in der ganzen Straße keiner mehr einen Hut.
+-> ende
+
+== gestehen
+~ wuttke_sprayer = 2
+wuttke/skeptisch: Sie? Zeigen Sie mir bitte Ihre Hände.
+erzaehler: An deinen Händen ist Kohle und Kreide. Aber keine Sprühfarbe.
+wuttke: Sie schützen jemanden. Das ist gelogen, aber es ist anständig.
+~ v.wuttke += 4
+{kiki_ertappt==1} ~ v.kiki += 12
+{kiki_ertappt==1} ~ kiki_gedeckt = 1
+wuttke: Ich frage nicht weiter.
+-> ende
+
+== verrat
+! thema Du hast Kiki verraten
+~ kiki_verraten = 1
+~ wuttke_sprayer = 2
+~ wuttke_gefallen = 0
+~ geld += 40
+~ v.wuttke += 5
+~ v.kiki -= 70
+erzaehler: Er macht die Lampe aus. Dann macht er sie wieder an.
+wuttke/traurig: Meine Kirsten? Sie trägt mir jeden Abend die Lampe.
+wuttke: Hier sind Ihre vierzig Euro. Kirsten muss die Mauer jetzt sauber schrubben.
+erzaehler: Du hast das Geld in der Hand. Es fühlt sich nicht gut an.
+-> ende
+
+# Kiki freikaufen
+== fuer_kiki
+! thema Kiki muss die Mauer schrubben
+wuttke/traurig: Kirsten schrubbt jede Nacht die Mauer. Sie redet nicht mehr mit mir.
+* Ich war es. Kiki hat nur geleuchtet. [gelogen, um ihr zu helfen]
+    ~ wuttke_kiki_frei = 1
+    ~ v.wuttke -= 4
+    wuttke/skeptisch: Neulich haben Sie etwas anderes gesagt.
+    -> fuer_kiki_strafe
+* {geld>=40} Ich gebe Ihnen die 40 Euro zurück. Lassen Sie Kiki gehen. [kostet 40 €]
+    ~ geld -= 40
+    ~ wuttke_kiki_frei = 1
+    ~ v.wuttke += 3
+    wuttke: Gut. Ich stecke das Geld in einen Umschlag.
+    erzaehler: Er schreibt "Farbe für Kirsten" darauf.
+    -> ende
+* Haben Sie mal geguckt, was sie da malt?
+    ~ v.wuttke += 2
+    wuttke/verlegen: Vierzehn Leute ohne Gesicht. Ich glaube, das sind wir.
+    -> thema
+* Ach, schon gut.
+    -> thema
+
+== fuer_kiki_strafe
+wuttke: Wenn Sie es waren, dann schrubben bitte Sie. Handschuhe habe ich da.
+* Gut, ich schrubbe. [dauert 3 Stunden]
+    -> fuer_kiki_schrubben
+* {geld>=15} Kann ich stattdessen zahlen? [kostet 15 €]
+    ~ geld -= 15
+    wuttke: Fünfzehn Euro. Kirsten darf nach Hause.
+    -> ende
+* Nein. Kiki war es doch. [Kiki muss weiterschrubben]
+    ~ wuttke_kiki_frei = 0
+    ~ v.wuttke -= 6
+    wuttke/muede: Entscheiden Sie sich bitte. Ich schreibe das alles mit.
+    -> ende
+== fuer_kiki_schrubben
+! handgriff wischen Schrubb die Mauer am Kanal
+! zeit 3
+~ v.wuttke += 5
+~ v.kiki += 10
+erzaehler: Nach zwei Stunden steht Kiki neben dir. Sie schrubbt mit und sagt nichts.
+wuttke: Das genügt. Sie beide gehen jetzt bitte nach Hause.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 4: Schlaf
+== schlaf
+! thema Wuttke kann nicht schlafen
+~ wuttke_schlaf = 1
+~ wuttke_tag = tag
+! ding papier
+erzaehler: Wuttke schreibt auf ein leeres Blatt. In seinem Stift ist gar keine Tinte.
+* Wann haben Sie zuletzt geschlafen?
+    ~ v.wuttke += 6
+    -> schlaf_zwei
+* Geht es Ihnen gut?
+    ~ v.wuttke += 5
+    wuttke: Ja, danke. Nein, ich bin sehr müde.
+    -> schlaf_zwei
+* Sie sehen furchtbar aus.
+    ~ v.wuttke += 3
+    wuttke: Vielen Dank für den Hinweis.
+    -> schlaf_zwei
+* (leise vorbeigehen)
+    wuttke/muede: Ich höre Sie. Ich höre nachts alles.
+    -> schlaf_zwei
+
+== schlaf_zwei
+wuttke/muede: Ich schlafe zwei Stunden in der Nacht. Seit neun Jahren.
+wenn dreh==2 -> schlaf_allein
+wenn dreh==3 -> schlaf_schuld
+wuttke: Am letzten Tag kam ein Brief: Das Farbwerk macht zu. Ich musste ihn vorlesen.
+wuttke/traurig: Ich habe nur die Hälfte geschafft. Dann bin ich weggelaufen.
+wuttke: Und keiner hat die Sirene gedrückt. Eine Schicht endet aber erst mit der Sirene.
+* Dann läuft Ihre Schicht also noch.
+    ~ v.wuttke += 8
+    wuttke/staunen: Sie verstehen das! Sonst versteht das keiner.
+* Das ist neun Jahre her!
+    ~ v.wuttke += 1
+    wuttke: Ich weiß. Das sind sehr viele Überstunden.
+* Gehen Sie mal zum Arzt.
+    ~ v.wuttke -= 2
+    wuttke: Der sagt, ich soll früher ins Bett gehen.
+-> schlaf_drei
+
+# dreh 2: er passt auf, dass keiner der Männer allein ist
+== schlaf_allein
+wuttke: Das Farbwerk hat zugemacht. In der Nacht danach stand Kowalke am Kanal.
+wuttke/traurig: Ganz allein, viel zu nah am Wasser. Ich habe ihn nach Hause gebracht.
+wuttke: Seitdem gehen wir jede Nacht zusammen. Damit keiner allein ist.
+* Sie haben ihm das Leben gerettet.
+    ~ v.wuttke += 8
+    wuttke/verlegen: Ich habe ihm nur Kaffee gegeben. Und einen Dienstplan.
+* Und wer passt auf Sie auf?
+    ~ v.wuttke += 8
+    wuttke/staunen: Dafür gibt es niemanden. Das habe ich vergessen.
+* Und dafür müssen alle hier zahlen?
+    ~ v.wuttke -= 1
+    wuttke: Der Kaffee, ja. Darauf bin ich nicht stolz.
+-> schlaf_drei
+
+# dreh 3: er wusste es vorher und hat nichts gesagt
+== schlaf_schuld
+wuttke: Ich muss Ihnen etwas sagen. Ich habe es damals vorher gewusst.
+wuttke/traurig: Eine Woche lang wusste ich, dass das Farbwerk zumacht. Ich habe geschwiegen.
+wuttke: Meine Männer haben jeden Abend gesagt: "Bis morgen, Chef." Und ich habe genickt.
+* Warum haben Sie nichts gesagt?
+    ~ v.wuttke += 4
+    wuttke: Die Leitung hatte es verboten. Und ich war feige.
+* Wissen Ihre Männer das?
+    ~ v.wuttke += 6
+    wuttke: Nein, ich habe es nie erzählt. Darum passe ich jede Nacht auf sie auf.
+* Das war schlimm von Ihnen. [ehrlich]
+    ~ v.wuttke += 3
+    wuttke: Ja. Danke, dass Sie es sagen.
+-> schlaf_drei
+
+== schlaf_drei
+* Und wenn wir die Sirene noch mal anmachen? [neue Aufgabe]
+    ~ wuttke_sirene = 1
+    ~ v.wuttke += 10
+    -> sirene_idee
+* Hören Sie doch einfach auf damit.
+    ~ v.wuttke += 1
+    wuttke: Das habe ich probiert. Ich stand am Fenster und habe Laternen gezählt.
+    -> ende
+* Ruhen Sie sich aus, Herr Wuttke.
+    ~ v.wuttke += 4
+    wuttke/froh: Das hat lange niemand zu mir gesagt.
+    -> ende
+
+== sirene_idee
+! thema Die Sirene für den Feierabend
+wuttke/staunen: Die alte Werkssirene? Dann wäre die letzte Schicht endlich vorbei.
+wuttke: Dafür brauchen wir zwei Sachen. Das Horn liegt wohl bei Tomek im Schrott.
+wuttke: Und den Schlüssel hat Adomeit am Werktor. Aber mir gibt er ihn nicht.
+* Ich hole beides. [zu Tomek und zu Adomeit gehen]
+    ~ v.wuttke += 5
+    wuttke/froh: Das würden Sie tun? Ich weiß gar nicht, welches Formular da passt.
+* Was habe ich davon?
+    wuttke: Nach dem Feierabend gibt es keine Standgebühr mehr. Nie wieder.
+* Es war nur eine Idee.
+    wuttke: Eine gute. Ich habe sie aufgeschrieben.
+-> ende
+
+== sirene_stand
+! thema Die Sirene für den Feierabend
+{tomek_horn!=1} wuttke: Das Horn fehlt noch. Fragen Sie bitte Tomek auf dem Schrottplatz.
+{tomek_horn==1} wuttke/froh: Das Horn haben Sie schon. Sehr gut.
+{adomeit_schluessel!=1} wuttke: Der Schlüssel fehlt noch. Den hat Adomeit am Werktor.
+{adomeit_schluessel!=1} wuttke: Sagen Sie ihm die Wahrheit. Sein Hund merkt Lügen.
+{adomeit_schluessel==1} wuttke/staunen: Sie haben den Schlüssel? Adomeit hat ihn wirklich hergegeben?
+-> thema_kurz
+
+# ---------------------------------------------------------------- Kapitel 5: Schichtende
+== schichtende
+! thema Der letzte Feierabend
+~ wuttke_tag = tag
+~ wuttke_schichtende = 1
+~ v.wuttke += 25
+! blick 20
+erzaehler: Alle vierzehn Männer stehen vor dem Farbwerk. Einer hat sich extra gekämmt.
+! blick zurueck
+! ding horn
+ich: Ich habe das Horn und den Schlüssel.
+{ding_horn==1} ! geben horn
+! handgriff schrauben Schraub das Horn an die Sirene
+! ding weg
+wenn dreh==3 -> schichtende_wahrheit
+-> schichtende_wer
+
+# dreh 3: erst die Wahrheit, dann die Sirene
+== schichtende_wahrheit
+wuttke/verlegen: Bevor wir drücken: Ich habe es damals eine Woche vorher gewusst.
+wuttke/traurig: Ich habe euch nichts gesagt. Es tut mir leid.
+erzaehler: Lange sagt keiner etwas. Dann hustet Mertens.
+erzaehler: "Das wussten wir, Dennis", sagt er. "Du hast die ganze Woche nicht gesungen."
+wuttke/staunen: Ihr wusstet das? Neun Jahre lang?
+erzaehler: "Wir dachten, du brauchst uns", sagt Kowalke.
+-> schichtende_wer
+
+== schichtende_wer
+wuttke: Jetzt muss nur noch jemand auf den Knopf drücken.
+* Machen Sie das. Sie sind der Chef.
+    ~ v.wuttke += 5
+    erzaehler: Er legt sein Klemmbrett auf den Boden. Dann drückt er.
+    -> schichtende_ton
+* Ich mach das. [du drückst die Sirene]
+    ~ v.wuttke += 3
+    ! handgriff takt Drück die Sirene im richtigen Moment
+    {ergebnis==0} erzaehler: Der Knopf klemmt. Wuttke legt seine Hand auf deine und drückt mit.
+    -> schichtende_ton
+* {kennt_brzoska==1 & brzoska_weg!=1} Frau Brzoska soll drücken. Sie war am längsten da.
+    ~ v.wuttke += 8
+    ~ v.brzoska += 8
+    brzoska: Ich? Na, dann geht mal zur Seite.
+    -> schichtende_ton
+
+== schichtende_ton
+erzaehler: Es dröhnt so laut, dass die Zähne wackeln. Ein Hund heult mit.
+erzaehler: Dann ist es still.
+wuttke: Feierabend.
+{dreh!=2} erzaehler: Alle geben sich die Hand. Dann gehen sie nach Hause.
+{dreh==2} erzaehler: Alle geben sich die Hand. Dann gehen sie nach Hause, immer zu zweit.
+{dreh==2} wuttke/froh: Sehen Sie? Keiner geht allein.
+wuttke/muede: Ich glaube, ich lege mich kurz hin.
+-> ende
+
+== danach
+! thema Wuttke hat geschlafen
+~ wuttke_danach = 1
+~ wuttke_tag = tag
+~ v.wuttke += 6
+erzaehler: Wuttke hat noch den Abdruck vom Kissen im Gesicht.
+wuttke/froh: Guten Morgen! Ich habe elf Stunden geschlafen!
+* Das haben Sie sich verdient.
+    ~ v.wuttke += 4
+    wuttke: Es war hell, und da waren Vögel. Machen die das jeden Morgen?
+* Und was machen Sie jetzt?
+    ~ v.wuttke += 3
+    wuttke: Das weiß ich noch nicht. Ist das nicht wunderbar?
+* Bekomme ich mein Geld zurück? [+15 €]
+    ~ geld += 15
+    wuttke: Natürlich. Fünfzehn Euro, ich habe sie schon abgezählt.
+-> danach_was
+
+== danach_was
+{tomek_schulden==1} wuttke: Ich habe Tomeks Quittungen geprüft. Er hat zu viel gezahlt, er bekommt Geld zurück.
+{tomek_schulden==1} ~ tomek_schulden = 3
+{tomek_verraten==1 & !wuttke_klinken} wuttke/verlegen: Bringen Sie Tomek bitte seine Türklinken zurück? Ich schäme mich.
+{tomek_verraten==1} ~ wuttke_klinken = 1
+{kiki_verraten==1} wuttke: Kirsten muss auch nicht mehr schrubben. Ich habe mich entschuldigt.
+{kiki_verraten==1} ~ wuttke_kiki_frei = 1
+wuttke: Montags helfe ich jetzt Leuten mit ihrer Post. Ich mag ja Formulare.
+{brzoska_weg!=1} wuttke/froh: Frau Brzoska war die Erste. Sie sagt, ich lese zu leise.
+* Das passt gut zu Ihnen.
+    ~ v.wuttke += 5
+    wuttke/froh: Es kostet nichts. Eine Quittung gibt es trotzdem.
+* Sie haben den Leuten jahrelang Geld abgenommen.
+    ~ v.wuttke += 2
+    wuttke: Das stimmt, und ich habe alles aufgeschrieben. Ich zahle es zurück, Stück für Stück.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 6: Das Bild an der Mauer
+== wand
+! thema Das Bild an der Kanalmauer
+~ wuttke_wand = 1
+~ wuttke_tag = tag
+! blick 68
+erzaehler: An der Mauer sind vierzehn Leute gemalt, so groß wie in echt. Vorne lacht Wuttke.
+! blick zurueck
+wuttke/staunen: Das bin ich. Mit meinen Männern.
+wuttke: So habe ich früher gelacht. Das hatte ich vergessen.
+* Das hat Kiki gemalt. Für Sie. [die Wahrheit]
+    ~ v.wuttke += 8
+    ~ v.kiki += 6
+    ~ wuttke_wand_weiss = 1
+    wuttke/traurig: Kirsten? Sie war zehn, als das Werk zumachte.
+    wuttke: Sie hat gefragt, ob ich jetzt mehr zu Hause bin. Ich bin trotzdem gegangen.
+* Und? Ist das erlaubt?
+    ~ v.wuttke += 6
+    erzaehler: Er schreibt einen Zettel und klebt ihn an die Mauer. "Erlaubt", steht darauf.
+* Soll ich Sie davor zeichnen?
+    ~ v.wuttke += 3
+    wuttke/verlegen: Lieber nicht. Ich habe gerade etwas im Auge.
+wuttke: Das bleibt so. Hier wird nichts weggeschrubbt.
+-> thema_kurz
+
+# ---------------------------------------------------------------- Der alte Kittel
+== kittel
+! thema Wuttkes alter Kittel ist gerissen
+~ wuttke_kittel = 1
+~ wuttke_tag = tag
+wuttke/verlegen: Eine private Frage. Können Sie nähen?
+! ding jacke
+wuttke: Das ist mein Arbeitskittel vom Farbwerk. Der Ärmel ist gerissen.
+* Klar, geben Sie her. [du hilfst ihm]
+    -> kittel_naehen
+* Bringen Sie ihn in die Wäscherei zu Nilay.
+    ~ v.wuttke += 2
+    wuttke: Eine gute Idee. Sie redet nur so schnell, ich komme beim Schreiben nicht mit.
+    -> thema
+* Werfen Sie ihn doch weg. [das kränkt ihn]
+    ~ v.wuttke -= 4
+    wuttke: Nein. Eher werfe ich mich weg.
+    -> thema
+== kittel_naehen
+! handgriff naehen Näh den Ärmel wieder an
+wenn ergebnis==0 -> kittel_nein
+~ v.wuttke += 10
+wuttke/froh: Er passt noch! Sehen Sie mal, hier steht mein Name.
+wuttke: Sie sind heute mein Gast. Kaffee und ein Brötchen, ohne Quittung.
+! essen
+-> thema
+== kittel_nein
+~ v.wuttke += 3
+wuttke: Eine halbe Naht ist besser als keine. Danke.
+-> thema
+
+# ---------------------------------------------------------------- Brzoskas Haus
+== haus
+! thema Hilfe für Frau Brzoskas Haus
+ich: Frau Brzoska soll aus ihrem Haus raus. Frau Sandmann will es leer haben.
+wuttke: Ich könnte drei Männer ins Treppenhaus setzen. Dann räumt da keiner etwas aus.
+* Was kostet das?
+    -> haus_preis
+* Für Frau Brzoska machen Sie das umsonst. [klappt nur, wenn er sie mag]
+    -> haus_ehre
+* Nein danke, lieber nicht.
+    ~ v.wuttke -= 2
+    wuttke: Wie Sie möchten. Das Angebot steht.
+    -> thema_kurz
+
+== haus_preis
+wuttke: Sechzig Euro. Oder Sie schulden mir einen Gefallen.
+* {geld>=60} Hier sind sechzig Euro. [kostet 60 €, das Haus ist sicher]
+    ~ geld -= 60
+    -> haus_ja
+* Dann schulde ich Ihnen einen Gefallen. [er fragt später etwas]
+    ~ wuttke_gefallen = 1
+    -> haus_ja
+* Das ist mir zu teuer.
+    wuttke: Überlegen Sie es sich. Aber nicht zu lange.
+    -> thema_kurz
+
+== haus_ehre
+wenn v.wuttke>=25 | brzoska_f_dennis==1 -> haus_ehre_ja
+wuttke: Umsonst geht leider nicht. Meine Männer brauchen Kaffee.
+-> haus_preis
+== haus_ehre_ja
+wuttke/verlegen: Sie hat mir alles beigebracht. Da war ich sechzehn.
+wuttke: Sie haben recht. Von ihr nehme ich kein Geld.
+-> haus_ja
+
+== haus_ja
+~ wuttke_haus = 1
+~ haus_gerettet = 1
+~ haus_durch = 3
+~ wuttke_tag = tag
+wuttke: Dann machen wir das so. Ab heute Abend sitzen drei Männer im Treppenhaus.
+wuttke: Sie spielen dort Karten. Frau Brzoska kann ruhig schlafen.
+-> ende
+
+== gefallen
+! thema Wuttke will seinen Gefallen
+~ wuttke_gefallen = 2
+~ wuttke_tag = tag
+wuttke: Guten Abend. Sie schulden mir noch einen Gefallen, wegen Frau Brzoskas Haus.
+wenn kiki_verraten>=1 -> gefallen_klein
+wuttke: Sagen Sie mir bitte: Wer sprüht an der Mauer am Kanal?
+* {kiki_ertappt==1} Das ist Kiki. [Kiki bekommt Ärger]
+    -> verrat
+* Das war ich. [gelogen, du nimmst die Schuld]
+    -> gestehen
+* {geld>=60} Hier sind sechzig Euro. Den Namen sage ich nicht. [kostet 60 €]
+    ~ geld -= 60
+    ~ v.wuttke += 4
+    ~ wuttke_sprayer = 2
+    {kiki_ertappt==1} ~ v.kiki += 6
+    wuttke: Das ist auch eine Antwort. Ich frage nicht mehr.
+    -> ende
+* Das sage ich Ihnen nicht. [er ist sauer]
+    ~ v.wuttke -= 15
+    wuttke/skeptisch: Wir hatten etwas ausgemacht. Dann nehme ich heute fünf Euro mehr.
+    {geld>=5} ~ geld -= 5
+    -> ende
+
+== gefallen_klein
+wuttke/traurig: Ich wollte einen Namen wissen. Aber den habe ich ja schon.
+wuttke: Wir sind quitt.
+-> ende
+
+# ---------------------------------------------------------------- Tomeks Schulden
+== tomek_wahl
+wenn tomek_verraten==1 -> klinken_kauf
+-> zielinski
+
+== zielinski
+! thema Tomeks Schulden
+{dreh!=2 & dreh!=3} wuttke: Tomek hat sich dreihundert Euro geliehen. Für Türklinken.
+{dreh==2} wuttke: Tomeks Vater hat sich dreihundert Euro geliehen. Jetzt zahlt der Sohn.
+{dreh==3} wuttke: Es geht um dreihundert Euro Miete. Ich hole sie für Frau Sandmann ab.
+wuttke: Hundertzwanzig Euro fehlen noch.
+* {tomek_quittungen==1} Zählen Sie bitte diese Quittungen nach. [du zeigst ihm den Karton]
+    -> karton
+* {geld>=120} Ich bezahle das für ihn. [kostet 120 €, Tomek ist frei]
+    ~ geld -= 120
+    ~ tomek_schulden = 2
+    ~ v.wuttke += 6
+    wuttke/staunen: Für jemand anderen? Dafür habe ich gar keinen Zettel.
+    erzaehler: Er malt mit dem Lineal einen neuen. Oben schreibt er "Freunde" hin.
+    -> ende
+* Tomek versteckt einen Motor. Und am Zaun hängt Messing. [du verrätst Tomek]
+    -> zielinski_verrat
+* Schon gut.
+    -> thema_kurz
+
+== karton
+! ding quittung
+wuttke: Meine Quittungen. Einen Moment bitte.
+! handgriff sortieren Sortier Tomeks Quittungen
+erzaehler: Ihr legt sie in eine Reihe. Wuttke zählt zweimal.
+wuttke: Siebzehn mal zwanzig Euro. Das sind 340.
+wuttke/wuetend: Es waren nur 300! Das ist MEIN Fehler!
+{dreh==2} wuttke/traurig: Sein Vater war ein guter Mann. Und ich nehme dem Sohn zu viel ab.
+{dreh==3} wuttke: Ich gehe damit zu Frau Sandmann. Heute noch.
+{ding_quittung==1} ! geben quittung
+* Sie haben ihm vierzig Euro zu viel abgenommen.
+    ~ v.wuttke += 6
+    wuttke/verlegen: Ja. Das ist mir sehr peinlich.
+* Das kann mal passieren.
+    ~ v.wuttke += 2
+    wuttke: Mir nicht. Ordnung ist das Einzige, was ich kann.
+* Das erzähle ich allen! [er schämt sich]
+    ~ v.wuttke -= 3
+    wuttke: Bitte nicht. Ich bringe es sofort in Ordnung.
+~ tomek_schulden = 3
+wuttke: Tomek muss nichts mehr zahlen. Er bekommt vierzig Euro und eine Entschuldigung.
+-> ende
+
+== zielinski_verrat
+wuttke: Messing am Zaun. Das könnten meine Männer abholen.
+erzaehler: Er schreibt es auf. Er sieht dich dabei nicht an.
+wuttke: Ist das Ihr Ernst?
+* Ja. Holen Sie es. [+30 €, Tomek verliert seine Klinken]
+    ~ tomek_verraten = 1
+    ~ tomek_schulden = 2
+    ~ geld += 30
+    ~ v.tomek -= 60
+    ~ v.wuttke += 2
+    wuttke: Dann sind seine Schulden bezahlt. Hier sind dreißig Euro für Sie.
+    -> ende
+* Nein! Streichen Sie das. [du nimmst es zurück]
+    ~ v.wuttke += 3
+    wuttke/froh: Gern. Ich hatte extra langsam geschrieben.
+    -> thema_kurz
+
+== klinken_kauf
+! thema Tomeks Türklinken zurückholen
+! ding klinke
+wuttke: Tomeks Türklinken stehen in unserer Halle. Alle zweihundertvierzehn.
+* {tomek_quittungen==1} Tomek hat 40 Euro zu viel bezahlt. Zählen Sie nach! [Klinken zurück]
+    ~ wuttke_klinken = 1
+    ~ v.wuttke += 4
+    wuttke/verlegen: Sie haben recht. Er hatte gar keine Schulden mehr.
+    wuttke: Nehmen Sie alles mit. Bringen Sie es ihm bitte schnell.
+    {ding_quittung==1} ! geben quittung
+    -> ende
+* {geld>=50} Ich kaufe sie Ihnen ab. [kostet 50 €, Klinken zurück]
+    ~ geld -= 50
+    ~ wuttke_klinken = 1
+    ~ v.wuttke += 2
+    wuttke: Einverstanden. Kowalke hilft Ihnen beim Tragen.
+    -> ende
+* Ich komme noch mal wieder.
+    -> thema_kurz
+
+# ---------------------------------------------------------------- Kikis Lehrstelle
+== kiki_wahl
+wenn kiki_verraten==1 -> fuer_kiki
+-> lehrstelle
+
+== lehrstelle
+! thema Was wird aus Kiki?
+wuttke: Kirsten soll einmal meine Arbeit machen. Ich habe ihr schon ein Klemmbrett bestellt.
+* Sie will Autos lackieren. Sie hat eine Lehrstelle! [du verrätst ihr Geheimnis]
+    ~ kiki_lehre = 2
+    ~ v.wuttke += 3
+    ~ v.kiki -= 8
+    wuttke/staunen: Lackieren? Sie wird fürs Sprühen bezahlt?
+    wuttke/froh: Mit Vertrag! Und mit Urlaub!
+* Fragen Sie sie doch mal, was SIE will. [er redet mit ihr]
+    ~ v.wuttke += 5
+    ~ kiki_lehre = 3
+    wuttke/verlegen: Fragen? Das habe ich nie getan.
+    wuttke: Ich schreibe es mir auf. "Kirsten fragen."
+* Da freut sie sich bestimmt. [gelogen]
+    ~ v.wuttke += 1
+    erzaehler: Er nickt zufrieden. Du denkst an Kiki mit einem Klemmbrett und seufzt.
+-> thema_kurz
+
+# ---------------------------------------------------------------- Das Farbwerk, der Weg, der Abend
+== werk_frage
+! thema Das Farbwerk soll weg
+~ wuttke_werk = 1
+~ wuttke_tag = tag
+wuttke/traurig: Frau Sandmann will das Farbwerk abreißen. Ich habe es gelesen.
+wuttke: Dreimal. Es stand jedes Mal dasselbe da.
+* Was sagen Ihre Männer dazu?
+    ~ v.wuttke += 3
+    wuttke: Sie sagen nichts. Sie trinken den Kaffee schneller.
+* Wollen Sie, dass es stehen bleibt?
+    ~ v.wuttke += 5
+    wuttke: Ja. Dort waren meine besten Jahre.
+* Es ist doch nur ein leeres Haus.
+    ~ v.wuttke -= 3
+    wuttke: Dann bin ich auch nur ein leerer Mann.
+-> thema
+
+== meinung
+~ wuttke_meinung = 1
+wenn weg==2 -> meinung_geld
+wenn weg==3 -> meinung_nacht
+! thema Das Farbwerk soll bleiben
+wuttke: Ich habe gehört, Sie wollen das Farbwerk behalten. Mit allen Nachbarn.
+wuttke/froh: Das finde ich richtig. Ich habe es sogar unterstrichen.
+wenn kapitel==6 & !dabei_wuttke -> dabei
+-> thema
+== meinung_geld
+! thema Du arbeitest mit Frau Sandmann
+wuttke: Sie arbeiten jetzt mit Frau Sandmann. Das ist Ihr gutes Recht.
+* Sind Sie enttäuscht?
+    ~ v.wuttke += 2
+    wuttke/traurig: Ja. Aber ich bin es höflich.
+* Ich brauche das Geld.
+    ~ v.wuttke += 1
+    wuttke: Das verstehe ich. Ich nehme ja selbst welches.
+* Und Sie haben ja nie Geld genommen, was? [frech]
+    ~ v.wuttke -= 2
+    wuttke/verlegen: Das saß. Ich schreibe es mir auf.
+wuttke: Lassen Sie sich alles schriftlich geben. Immer schriftlich.
+-> thema
+== meinung_nacht
+! thema Du malst mit der Nachtschicht
+wuttke: Sie wollen nachts Wände bemalen. Mit uns, ganz heimlich.
+wuttke/verlegen: Ich habe noch nie etwas Verbotenes getan. Nicht ohne Quittung.
+wenn kapitel==6 & !dabei_wuttke -> dabei
+-> thema
+
+== dabei
+~ wuttke_dabei_tag = tag
+wenn weg==3 -> dabei_nacht
+! thema Hilft Wuttke beim Farbwerk?
+ich: Wir räumen Halle Rot auf. Helfen Sie mit?
+wenn v.wuttke>=25 -> dabei_ja
+-> dabei_erst
+== dabei_nacht
+! thema Hilft Wuttke beim Malen?
+ich: Wir malen nachts die Wände an. Machen Sie mit?
+wenn v.wuttke>=25 -> dabei_ja
+-> dabei_erst
+== dabei_erst
+wuttke/skeptisch: Ich habe leider keine Zeit. Neun Jahre Quittungen, alle durcheinander.
+* Ich sortiere sie mit Ihnen. [dann hilft er dir]
+    -> dabei_sortieren
+* Dann ein andermal.
+    wuttke: Gern. Fragen Sie mich noch einmal.
+    -> ende
+== dabei_sortieren
+! rein halle9
+! handgriff sortieren Sortier Wuttkes Quittungen nach Farbe
+wenn ergebnis==1 -> dabei_sortiert
+wuttke: Es ist zu viel für einen Tag. Kommen Sie bitte wieder.
+! raus
+-> ende
+== dabei_sortiert
+~ v.wuttke += 8
+wuttke/staunen: Alles ist sortiert! Das habe ich in neun Jahren nicht geschafft.
+! raus
+-> dabei_ja
+== dabei_ja
+~ dabei_wuttke = 1
+~ v.wuttke += 4
+{weg==1} wuttke/froh: Ich komme, und alle vierzehn Männer auch. Mit Besen.
+{weg==1} wuttke: Ich mache sofort einen Plan. Endlich einen neuen!
+{weg==3} wuttke: Ich halte die Lampe. Und wenn jemand kommt, stelle ich viele Fragen.
+{weg==3} wuttke/froh: Ich trage uns ein als "Reinigung". Das merkt keiner.
+-> ende
+
+== nach_abend
+! thema Nach dem großen Abend
+~ wuttke_abend = 1
+~ wuttke_tag = tag
+wuttke/froh: Ihre Ausstellung war sehr schön. Ich habe die Besucher gezählt.
+{weg==1} wuttke: Und das Farbwerk steht noch. Ich bin danach einmal ganz herumgegangen.
+{weg==2} wuttke: Es gab kleine Brote auf Tabletts. Mertens hat elf gegessen.
+{weg==3} wuttke: Alle haben gefragt, wer die Wände bemalt hat. Ich habe nur gegrinst.
+* Wie viele waren es?
+    ~ v.wuttke += 4
+    wuttke: Zweihundertelf. Und ein Hund, den habe ich extra aufgeschrieben.
+* Danke für Ihre Hilfe.
+    ~ v.wuttke += 5
+    wuttke/verlegen: Ich danke Ihnen. Das meine ich ohne Formular.
+* Welches Bild mochten Sie am liebsten?
+    ~ v.wuttke += 4
+    wuttke: Das hinten links. Meine Nichte musste mich davon wegziehen.
+-> thema
+
+# ---------------------------------------------------------------- Späte Gespräche (ab Tag 15, jedes einmal)
+== spaet
+~ wuttke_spaet += 1
+~ wuttke_tag = tag
+wenn wuttke_spaet==1 -> spaet_katze
+wenn wuttke_spaet==2 -> spaet_laterne
+wenn wuttke_spaet==3 -> spaet_geschenk
+wenn wuttke_spaet==4 -> spaet_stift
+wenn wuttke_spaet==5 -> spaet_witz
+-> spaet_mertens
+
+== spaet_katze
+! thema Eine Katze läuft Wuttke nach
+wuttke: Eine Katze läuft mir seit drei Tagen nach. Sie braucht einen Namen, für das Protokoll.
+* Quittung.
+    ~ v.wuttke += 5
+    wuttke/froh: Quittung, sehr gut! Dann habe ich immer eine dabei.
+* Frau Meier.
+    ~ v.wuttke += 4
+    wuttke: Das klingt anständig. Ich werde sie siezen.
+* Geben Sie ihr lieber was zu essen.
+    ~ v.wuttke += 5
+    wuttke/verlegen: Sie bekommt längst mein Wurstbrot. Jeden Abend, um zehn.
+-> thema
+
+== spaet_laterne
+! thema Eine Laterne ist kaputt
+wuttke: Hier stehen vierzehn Laternen. Nur vier davon brennen.
+wuttke: Ich habe eine neue Birne gekauft. Hilft mir jemand mit der Leiter?
+* Ich schraub sie rein. [du hilfst ihm]
+    -> spaet_laterne_bauen
+* Das ist doch Aufgabe der Stadt.
+    ~ v.wuttke += 1
+    wuttke: Der habe ich geschrieben. Vierzig Mal.
+    -> thema
+== spaet_laterne_bauen
+! ding lampe
+! handgriff schrauben Schraub die Birne in die Laterne
+wenn ergebnis==0 -> spaet_laterne_nein
+~ v.wuttke += 8
+erzaehler: Die Laterne geht an. Oben hinter einem Fenster klatscht jemand.
+wuttke/froh: Fünf! Es sind jetzt fünf!
+-> thema
+== spaet_laterne_nein
+~ v.wuttke += 2
+wuttke: Kommen Sie lieber runter. Kowalke ist größer.
+-> thema
+
+== spaet_geschenk
+! thema Ein Geschenk für Kiki
+wuttke: Kirsten hat bald Geburtstag. Ich weiß nicht, was ich ihr schenken soll.
+* Farbe. Viele Dosen. [Kiki freut sich]
+    ~ v.wuttke += 5
+    ~ v.kiki += 3
+    ! ding spraydose
+    wuttke/verlegen: Ich soll Sprühdosen kaufen? Dann aber mit Sonnenbrille.
+* Zeit. Gehen Sie mit ihr ein Eis essen. [Kiki freut sich]
+    ~ v.wuttke += 6
+    ~ v.kiki += 3
+    wuttke/staunen: Nur sitzen und reden, ohne etwas aufzuschreiben? Ich versuche es.
+* Ein Klemmbrett.
+    ~ v.wuttke += 1
+    wuttke/froh: Das dachte ich auch!
+    erzaehler: Du ahnst, dass das kein guter Rat war.
+-> thema
+
+== spaet_stift
+! thema Wuttkes Stift ist weg
+wuttke/traurig: Mein Stift ist mir hingefallen. Hier ist es so dunkel, ich finde ihn nicht.
+* Ich such mit. [du hilfst ihm]
+    -> spaet_stift_suchen
+* Nehmen Sie meine Kohle. [du schenkst ihm ein Stück]
+    ~ v.wuttke += 5
+    wuttke/froh: Damit sieht jede Quittung aus wie Kunst.
+    -> thema
+* Dann schreiben Sie eben mal nichts auf.
+    ~ v.wuttke += 3
+    wuttke/staunen: Einfach so? Und wer weiß dann, dass heute war?
+    -> thema
+== spaet_stift_suchen
+! handgriff tasten Such den Stift im Dunkeln
+wenn ergebnis==0 -> spaet_stift_nein
+~ v.wuttke += 7
+wuttke/froh: Da ist er! Den habe ich zum ersten Arbeitstag bekommen.
+-> thema
+== spaet_stift_nein
+~ v.wuttke += 2
+wuttke: Lassen Sie nur. Bei Tageslicht liegt er bestimmt direkt vor mir.
+-> thema
+
+== spaet_witz
+! thema Wuttke hat einen Witz gelernt
+wuttke: Meine Nichte sagt, ich bin zu ernst. Ich habe jetzt einen Witz gelernt.
+wuttke: Was sagt ein großer Stift zum kleinen Stift?
+* Ich weiß es nicht. Was denn?
+    ~ v.wuttke += 5
+    wuttke/froh: "Wachs mal, Stift!" Wachsmalstift. Verstehen Sie?
+    erzaehler: Er lacht so sehr, dass er sich festhalten muss.
+* "Wachs mal, Stift." Den kenne ich.
+    ~ v.wuttke += 3
+    wuttke/staunen: Sie kennen ihn? Er stand doch in einem ganz alten Heft!
+* (schon mal lachen)
+    ~ v.wuttke += 4
+    wuttke/verlegen: Ich war noch gar nicht fertig. Aber danke.
+-> thema
+
+== spaet_mertens
+! thema Mertens hat Geburtstag
+wuttke: Mein Kollege Mertens wird heute sechzig.
+wuttke: Es gibt Kuchen in Halle 9. Kommen Sie mit?
+* Gern! [ihr feiert, dauert 1 Stunde]
+    -> spaet_mertens_feier
+* Ich habe leider keine Zeit.
+    ~ v.wuttke += 1
+    wuttke: Schade. Ich hebe Ihnen ein Stück auf.
+    -> thema
+* {bilder>0} Ich schenke ihm ein Bild. [ein Bild ist weg]
+    ! bild_weg
+    ~ v.wuttke += 8
+    wuttke/staunen: Mertens wird weinen. Er sagt dann immer, es sind die Zwiebeln.
+    -> thema
+== spaet_mertens_feier
+! rein halle9
+! zeit 1
+! essen
+~ v.wuttke += 7
+erzaehler: Vierzehn große Männer singen ganz leise, wegen der Nachbarn.
+wuttke/froh: Sehen Sie? Keiner fehlt.
+! raus
+-> thema
+
+# ---------------------------------------------------------------- Die Streife
+== kontrolle
+wenn wuttke_schichtende==1 -> spazier1 | spazier2
+! thema Kontrolle: Standgebühr, fünf Euro
+wenn !kennt_wuttke -> kontrolle_fremd
+wenn standgebuehr==1 -> bezahlt1 | bezahlt2 | bezahlt3 | bezahlt4
+wenn v.wuttke>=40 -> freund1 | freund2 | freund3
+-> kontrolle1 | kontrolle2 | kontrolle3
+
+== spazier1
+wuttke: Nicht erschrecken. Wir gehen nur spazieren.
+-> ende
+== spazier2
+wuttke/froh: Guten Abend! Es ist wirklich Abend, ich habe nachgesehen.
+-> ende
+
+== kontrolle_fremd
+~ kennt_wuttke = 1
+! ding lampe
+erzaehler: Drei Männer leuchten dich mit Taschenlampen an.
+wuttke: Guten Abend. Mein Name ist Wuttke, wir passen hier auf die Straße auf.
+wuttke: Wer hier Bilder verkauft, zahlt fünf Euro am Tag. Das ist die Standgebühr.
+-> kontrolle_wahl
+== kontrolle1
+wuttke: Guten Abend. Sie haben heute noch nicht bezahlt, fünf Euro bitte.
+-> kontrolle_wahl
+== kontrolle2
+erzaehler: Du hast nur kurz geniest. Schon steht Wuttke da.
+wuttke: Gesundheit. Fünf Euro Standgebühr bitte.
+-> kontrolle_wahl
+== kontrolle3
+wuttke: Guten Abend, schön, Sie zu sehen. Fünf Euro Standgebühr bitte.
+-> kontrolle_wahl
+
+== bezahlt1
+wuttke: Guten Abend. Ah, Sie haben heute schon bezahlt.
+{kiki_verraten!=1} erzaehler: Kiki hält die Lampe und gähnt. An ihrem Ärmel ist grüne Farbe.
+wuttke: Dann gute Geschäfte. Und ziehen Sie den Kragen hoch, es ist kalt.
+-> ende
+== bezahlt2
+wuttke: Sie schon wieder. Alles bezahlt, alles gut.
+-> ende
+== bezahlt3
+! ding quittung
+erzaehler: Du hältst die Quittung hoch, und er nickt. Es ist fast wie Winken.
+-> ende
+== bezahlt4
+wuttke: Bezahlt und gestempelt. Wenn alle so wären, hätte ich nachts Zeit zum Lesen.
+-> ende
+
+== freund1
+~ standgebuehr = 1
+wuttke/froh: Ach, Sie sind das! Für Sie kostet es heute nichts.
+-> ende
+== freund2
+~ standgebuehr = 1
+wuttke/froh: Für Sie ist es heute umsonst. Möchten Sie einen Kaffee?
+-> ende
+== freund3
+~ standgebuehr = 1
+wuttke/verlegen: Ihre fünf Euro habe ich heute selbst bezahlt. Bitte sagen Sie es keinem.
+-> ende
+
+== kontrolle_wahl
+* {geld>=5} Hier sind fünf Euro. [kostet 5 €, für heute ist Ruhe]
+    ! quittung
+    wenn ergebnis==1 -> kontrolle_quittung
+    -> kontrolle_leer
+* Ich verkaufe heute gar nichts. [Ausrede]
+    -> ausrede
+* {bilder>0} Nehmen Sie ein Bild statt Geld. [ein Bild ist weg]
+    -> kontrolle_bild
+* {geld<5} Ich habe keine fünf Euro.
+    -> kontrolle_leer
+* Nein. Ich zahle nicht. [er nimmt ein Bild mit und ist sauer]
+    -> weigern
+
+== kontrolle_quittung
+~ standgebuehr = 1
+~ v.wuttke += 2
+! ding quittung
+-> quittung1 | quittung2 | quittung3
+== quittung1
+wuttke: Bitte sehr, Ihre Quittung. Heben Sie sie gut auf.
+-> ende
+== quittung2
+erzaehler: Er stempelt auf dem Rücken von Kowalke. Kowalke bückt sich schon von allein.
+wuttke: Vielen Dank. Und eine gute Nacht.
+-> ende
+== quittung3
+wuttke: Das ist Quittung Nummer 6211. Bei Nummer 7777 gibt es ein Bonbon.
+-> ende
+
+== kontrolle_leer
+wuttke/skeptisch: Kein Geld? Drehen Sie bitte die Taschen um.
+erzaehler: Heraus fallen Kreide, ein Knopf und ein Stück Brot. Das Brot gibt er dir zurück.
+* Das ist alles, was ich habe. [ehrlich]
+    ~ v.wuttke += 3
+    ~ standgebuehr = 1
+    wuttke/muede: Ja. Das sehe ich.
+    wuttke: Dann zahlen Sie heute nichts. Essen Sie bitte das Brot.
+    -> ende
+* Morgen zahle ich.
+    ~ v.wuttke += 1
+    wuttke: Gut, morgen fünf Euro. Ich schreibe es auf.
+    -> ende
+* {bilder>0} Dann nehmen Sie ein Bild. [ein Bild ist weg]
+    -> kontrolle_bild
+* Nehmen Sie doch den Knopf.
+    ~ v.wuttke += 2
+    ~ standgebuehr = 1
+    wuttke: Vier Löcher, sehr ordentlich. Den nehme ich.
+    erzaehler: Du bekommst eine Quittung über einen Knopf.
+    -> ende
+
+== kontrolle_bild
+wuttke: Ein Bild? Welches darf ich denn nehmen?
+* Suchen Sie sich eins aus. [ein Bild ist weg, er freut sich]
+    ! bild_weg
+    ~ standgebuehr = 1
+    ~ v.wuttke += 5
+    -> kontrolle_bild_ja
+* (ihm das schlechteste geben) [ein Bild ist weg, er merkt es]
+    ! bild_weg
+    ~ standgebuehr = 1
+    ~ v.wuttke -= 2
+    wuttke/skeptisch: Das ist nicht Ihr bestes. Aber gut, für heute ist bezahlt.
+    -> ende
+* Halt, doch lieber nicht.
+    ~ v.wuttke -= 1
+    wuttke: Dann bitte fünf Euro.
+    -> kontrolle_wahl
+
+== kontrolle_bild_ja
+{wuttke_bild!=1} wuttke/verlegen: Das hängen wir in Halle 9 über den Tisch. Da war es bisher so kahl.
+{wuttke_bild==1} wuttke/froh: Meine Männer fragen schon nach dem nächsten Bild von Ihnen.
+~ wuttke_bild = 1
+wuttke: Für heute ist bezahlt.
+-> ende
+
+== ausrede
+wenn wuttke_luecke==1 -> ausrede_zwei
+wuttke/skeptisch: Sie haben aber Bilder dabei. Und Sie zeigen sie allen Leuten.
+* Aber ich habe keinen Stand. Also keine Standgebühr!
+    ~ wuttke_luecke = 1
+    ~ v.wuttke += 4
+    erzaehler: Er blättert lange in seinen Regeln.
+    wuttke/staunen: Das stimmt. Heute müssen Sie nichts zahlen.
+    -> ende
+* Die Bilder müssen nur mal an die frische Luft.
+    ~ v.wuttke += 2
+    wuttke: Das glaube ich nicht, aber es war nett gesagt. Heute zahlen Sie nichts.
+    -> ende
+* Die gehören einem Mann mit Hut. [gelogen]
+    ~ wuttke_verdacht += 1
+    ~ v.wuttke -= 3
+    -> ausrede_hut
+
+== ausrede_hut
+wenn wuttke_verdacht>=2 -> ausrede_hut_zwei
+wuttke/skeptisch: Ein Mann mit Hut. Und wann kommt er wieder?
+* Gleich! [er wartet mit dir, 1 Stunde]
+    wuttke: Gut, dann warten wir.
+    ! zeit 1
+    erzaehler: Ihr wartet eine Stunde und trinkt Kaffee. Dann geht er.
+    -> ende
+* {geld>=5} Schon gut. Hier sind die fünf Euro. [kostet 5 €]
+    ! quittung
+    wenn ergebnis==1 -> kontrolle_quittung
+    -> ende
+* Das weiß man bei dem nie. [ein Bild ist weg]
+    ! bild_weg
+    ~ standgebuehr = 1
+    wuttke: Dann nehme ich ein Bild mit. Er kann es bei mir abholen.
+    -> ende
+== ausrede_hut_zwei
+~ v.wuttke -= 5
+wuttke/skeptisch: Schon wieder der Mann mit Hut. Ich glaube, den gibt es gar nicht.
+! bild_weg
+~ standgebuehr = 1
+wuttke: Ich nehme heute ein Bild mit. Bitte lügen Sie mich nicht an.
+-> ende
+
+== ausrede_zwei
+wuttke: Ich habe die Regel geändert. Jetzt zahlt man auch ohne Stand.
+* {geld>=5} Na gut, hier sind fünf Euro. [kostet 5 €]
+    ! quittung
+    wenn ergebnis==1 -> kontrolle_quittung
+    -> ende
+* Achtung, hinter Ihnen! (weglaufen)
+    ~ v.wuttke -= 1
+    wuttke: Wo? Kowalke, sehen Sie etwas?
+    erzaehler: Als er sich wieder umdreht, bist du um die Ecke.
+    -> ende
+* Trotzdem zahle ich nicht. [er nimmt ein Bild mit und ist sauer]
+    -> weigern
+
+== weigern
+~ v.wuttke -= 6
+~ wuttke_weigern += 1
+wenn wuttke_weigern>=3 -> weigern_drei
+~ wuttke_nahm = bilder
+wenn wuttke_nahm<=0 -> weigern_leer
+wuttke: Das ist schade. Dann muss ich ein Bild mitnehmen.
+! bild_weg
+~ standgebuehr = 1
+erzaehler: Er trägt es ganz vorsichtig weg. Du bekommst eine Quittung: "1 Bild".
+-> ende
+== weigern_leer
+wuttke: Das ist schade. Sie haben auch gar kein Bild dabei.
+wuttke: Dann schreibe ich auf: "Wollte nicht." Gute Nacht.
+-> ende
+== weigern_drei
+~ wuttke_weigern = 0
+wuttke: Sie wollen wieder nicht zahlen? Dann bleibe ich einfach hier stehen.
+! zeit 1
+erzaehler: Er steht eine Stunde neben dir. Alle Kunden gehen auf die andere Straßenseite.
+wuttke: So. Einen schönen Abend noch.
+-> ende
+
+# ---------------------------------------------------------------- Plaudern und Themen
+== plausch
+wenn wuttke_schichtende==1 -> n1 | n2 | n3 | n4
+wenn regen & (wuttke_regen==0 | tag>wuttke_regen+3) -> p_regen
+wenn wagen==1 & !wuttke_wagen -> p_wagen
+wenn kiki_verraten==1 & !wuttke_kiki_leid -> p_kiki
+wenn v.wuttke<=-15 -> kalt1 | kalt2
+-> p1 | p2 | p3 | p4 | p5 | p6
+== p1
+wuttke: Guten Abend. Was kann ich für Sie tun?
+-> thema
+== p2
+wuttke: Guten Abend. Haben Sie zufällig einen schwarzen Stift?
+-> thema
+== p3
+wuttke: Heute Nacht kam nur eine Katze vorbei. Ich habe sie aufgeschrieben.
+-> thema
+== p4
+wuttke: Kowalke hat heute den Kaffee gekocht. Seien Sie froh, dass Sie keinen haben.
+-> thema
+== p5
+wuttke: Guten Abend. Sie sehen aus, als wollten Sie etwas fragen.
+-> thema
+== p6
+wuttke: Ich habe die Laternen gezählt. Vierzehn Stück, wie gestern.
+-> thema
+== n1
+wuttke: Guten Morgen. Ich übe das noch.
+-> thema
+== n2
+wuttke/froh: Ich habe in der Sonne gefrühstückt! Das Ei war ganz gelb.
+-> thema
+== n3
+wuttke: Heute habe ich vier Leuten ihre Post erklärt. Eine Rechnung war ein Liebesbrief.
+-> thema
+== n4
+wuttke: Kowalke hat angerufen. Er kann nicht glauben, dass er frei hat.
+-> thema
+== p_regen
+~ wuttke_regen = tag
+wuttke: Es regnet. Die Gebühr bleibt gleich, aber ich sage heute "leider" dazu.
+-> thema
+== p_wagen
+~ wuttke_wagen = 1
+~ v.wuttke += 4
+wuttke/staunen: Das ist ja der Wagen aus dem Farbwerk! Da gab es immer Bockwurst.
+wuttke: Ich habe dort jeden Tag gegessen. Passen Sie gut auf ihn auf.
+-> thema
+== p_kiki
+~ wuttke_kiki_leid = 1
+wuttke/muede: Jetzt trägt Mertens meine Lampe. Er leuchtet mir immer nur auf die Schuhe.
+wuttke/traurig: Kirsten konnte das besser. Aber sie redet nicht mehr mit mir.
+-> thema
+== kalt1
+wuttke: Guten Abend. Ich ärgere mich über Sie, aber ich bleibe höflich.
+-> thema
+== kalt2
+wuttke/skeptisch: Ich schreibe sehr oft Ihren Namen auf. Das ist nicht gut.
+-> thema
+
+# Hauptmenü
+== thema
+! ding weg
+* {wuttke_schichtende!=1 & standgebuehr!=1 & geld>=5} Ich zahle die Gebühr für heute. [kostet 5 €]
+    ! quittung
+    wenn ergebnis==1 -> kontrolle_quittung
+    -> ende
+* {bilder>0} Möchten Sie ein Bild sehen?
+    -> bild
+* Ich möchte Sie etwas fragen.
+    -> fragen
+* Auf Wiedersehen.
+    -> tschuess
+== tschuess
+{wuttke_schichtende==1} wuttke/froh: Einen schönen Tag noch! Das sage ich jetzt so gern.
+{wuttke_schichtende!=1} wuttke: Kommen Sie gut nach Hause. Und schlafen Sie für mich mit.
+-> ende
+
+== thema_kurz
+! ding weg
+* Ich habe noch eine Frage.
+    -> fragen
+* Das war alles.
+    -> ende
+
+== bild
+* Möchten Sie eins kaufen?
+    -> zeigen
+* Ich schenke Ihnen eins. [er freut sich]
+    -> schenken
+* Ach, lieber nicht.
+    -> thema_kurz
+
+== zeigen
+wuttke: Dann nehme ich mal kurz die Lampe.
+! zeigen
+wenn ergebnis==1 -> zeigen_ja
+wenn ergebnis==2 -> geschenk
+wenn ergebnis==3 -> zeigen_sauer
+wuttke: Heute leider nicht. Vielleicht ein andermal.
+-> thema_kurz
+== zeigen_ja
+~ wuttke_gabe = tag
+wuttke/froh: Bekomme ich eine Quittung von Ihnen? Oh, das ist schön.
+-> ende
+== zeigen_sauer
+~ v.wuttke -= 4
+wuttke: Das ist zu viel Geld. Ich nehme immer nur fünf Euro.
+-> ende
+== schenken
+! schenken
+wenn ergebnis==0 -> thema_kurz
+-> geschenk
+== geschenk
+~ wuttke_gabe = tag
+-> geschenk1 | geschenk2
+== geschenk1
+wuttke/verlegen: Ein Geschenk? Dafür habe ich gar kein Formular.
+wuttke/froh: Dann sage ich einfach Danke.
+-> ende
+== geschenk2
+erzaehler: Er bedankt sich und geht. Nach drei Schritten bleibt er stehen und guckt es noch mal an.
+-> ende
+
+# ---------------------------------------------------------------- Fragen (höchstens zwei Sachen, "was anderes" und "nichts")
+== fragen
+~ wuttke_q1 = ((weg==1 | weg==3) & kapitel==6 & !dabei_wuttke)
+~ wuttke_q2 = ((tomek_schulden==1 & tomek_verraten==0) | (tomek_verraten==1 & !wuttke_klinken))
+~ wuttke_q3 = (brief_gelesen>=1 & haus_gerettet==0 & brzoska_fort==0 & wuttke_schichtende!=1)
+~ wuttke_q4 = ((kiki_verraten==1 & !wuttke_kiki_frei) | (kiki_lehre==1 & kiki_verraten!=1))
+~ wuttke_q5 = (wuttke_schlaf==1 & wuttke_schichtende!=1)
+wenn wuttke_q1+wuttke_q2+wuttke_q3+wuttke_q4+wuttke_q5>=1 -> fragen_hilfe
+-> fragen_leute
+== fragen_hilfe
+* {wuttke_q1} Machen Sie bei uns mit?
+    -> dabei
+* {wuttke_q2} Es geht um Tomek vom Schrottplatz.
+    -> tomek_wahl
+* {wuttke_q3 & wuttke_q1+wuttke_q2<2} Können Sie Frau Brzoskas Haus schützen?
+    -> haus
+* {wuttke_q4 & wuttke_q1+wuttke_q2+wuttke_q3<2} Es geht um Kiki.
+    -> kiki_wahl
+* {wuttke_q5 & wuttke_q1+wuttke_q2+wuttke_q3+wuttke_q4<2} Es geht um Ihren Feierabend.
+    -> feierabend
+* Was anderes.
+    -> fragen_leute
+* Ach, nichts.
+    -> ende
+== feierabend
+wenn wuttke_sirene==1 -> sirene_stand
+! thema Wuttke kann nicht schlafen
+wuttke/muede: Feierabend? Den hatte ich seit neun Jahren nicht.
+-> schlaf_drei
+== fragen_leute
+* {!wuttke_f_adomeit & kennt_adomeit==1} Haben Sie Streit mit Adomeit?
+    -> f_adomeit
+* {kiki_ertappt==1 & kiki_verraten!=1 & !wuttke_f_kiki} Was denken Sie über Ihre Nichte Kiki?
+    -> f_kiki
+* Erzählen Sie mal was von Ihrer Arbeit.
+    -> f_leben1 | f_leben2 | f_leben3 | f_leben4
+* Ach, nichts.
+    -> ende
+
+== f_adomeit
+! thema Wuttke und Adomeit
+~ wuttke_f_adomeit = 1
+wuttke: Er mag mich nicht. Er hat auch recht damit.
+wuttke/traurig: Am letzten Tag im Werk bin ich weggelaufen. Er musste alles allein machen.
+* Reden Sie doch mal mit ihm.
+    ~ v.wuttke += 4
+    wuttke/verlegen: Einfach so? Ohne Termin?
+* Er hat wenigstens nie Geld genommen. [das trifft ihn]
+    ~ v.wuttke -= 2
+    wuttke: Das stimmt. Darum hebt er vor mir auch nicht die Mütze.
+-> thema_kurz
+
+== f_kiki
+~ wuttke_f_kiki = 1
+wuttke/froh: Kirsten ist klug und mutig. Sie hält die Lampe immer genau richtig.
+wuttke/skeptisch: Nur ihre Schuhe sind oft grün. Sie sagt, das kommt vom Gras.
+ich: Hier wächst doch gar kein Gras.
+wuttke: Eben.
+-> thema_kurz
+
+== f_leben1
+wuttke: Man muss an alles denken. Wechselgeld, Batterien, und ein Apfel für Mertens.
+wuttke: Er ist zuckerkrank. Er bekommt ihn jede Nacht um eins.
+-> thema_kurz
+== f_leben2
+wuttke: Früher hatte ich ein Büro mit einer Glasscheibe. Alle konnten mich sehen.
+wuttke/traurig: Jetzt habe ich eine Lampe. Und alle gucken weg.
+-> thema_kurz
+== f_leben3
+wuttke: Alle Leute hier grüßen mich. Früher haben sie mich dabei angelächelt.
+-> thema_kurz
+== f_leben4
+wuttke: Ich schreibe jede Woche einen Bericht an die alte Chefetage. Da arbeitet keiner mehr.
+wuttke: Bisher hat sich auch niemand beschwert.
+-> thema_kurz
+
+# ---------------------------------------------------------------- Sprüche
+%% bild_liebt
+Das ist wunderschön. Entschuldigung, ich habe etwas im Auge.
+Das nehme ich nicht für die Halle. Das nehme ich für mich.
+Darf ich noch kurz weiter gucken? Danke.
+%% bild_mag
+Sehr ordentlich. Das ist bei mir ein großes Lob.
+Das gefällt mir. Ich schreibe es auf.
+Das würde ich gern in der Pause ansehen.
+%% bild_egal
+Aha. Ein Bild.
+Ich habe nichts dagegen.
+Ganz in Ordnung.
+%% bild_nichts
+Das gefällt mir leider nicht. Entschuldigen Sie.
+Das müssten Sie bitte noch einmal machen.
+Ich verstehe es nicht. Und ich habe es zweimal angesehen.
+%% bild_faul
+Nur zwei Striche? Meine Unterschrift hat mehr.
+Da haben Sie aber früh Feierabend gemacht.
+%% bild_gekritzel
+So sieht meine Schrift aus, wenn Kowalke mich anstößt.
+Ich kann leider nichts erkennen.
+%% bild_kopie
+Das kenne ich schon. Ich vergesse nie ein Bild.
+Das ist zweimal dasselbe. So etwas fällt mir auf.
+%% zug_dunkel
+Schön dunkel. So ist es hier nachts um drei.
+Dunkel. Da fühle ich mich zu Hause.
+%% zug_hell
+Das ist mir etwas zu hell. Ich arbeite nachts.
+So hell? Da brauche ich ja eine Sonnenbrille.
+%% zug_bunt
+Das sind viele Farben. Haben Sie die alle gezählt?
+Sehr bunt. Das würde meiner Nichte gefallen.
+%% zug_ruhig
+Da werde ich richtig müde. Das ist ein großes Lob.
+Schön ruhig. So soll eine Nacht sein.
+%% zug_wild
+Hier ist ja alles durcheinander. Aber fröhlich.
+Sehr wild. Ich muss mich kurz hinsetzen.
+%% zug_detail
+Sehr genau gearbeitet. Das mag ich.
+So viele kleine Sachen. Und alle ordentlich.
+%% zug_leer
+Da ist noch viel Platz. Man möchte etwas hineinschreiben.
+Fehlt da nicht noch etwas?
+%% zug_rot
+Rot. Wie bei Frau Brzoska in der Halle.
+So ein Rot habe ich früher selbst gerührt.
+%% zug_gelb
+Gelb. Das ging nie aus den Hemden raus.
+Schönes Gelb. Das macht richtig wach.
+%% zug_gruen
+So ein Grün habe ich an der Kanalmauer gesehen. Seltsam.
+Grün. Solche Schuhe hat meine Nichte.
+%% zug_blau
+Blau. Wie der Himmel um vier Uhr früh.
+Schönes Blau. Wie meine Durchschläge.
+%% zug_violett
+Violett. Das gab es nur im Farbwerk.
+Lila mag ich. Aber sagen Sie es nicht weiter.
+%% handel_angebot
+Ich biete Ihnen {preis} Euro.
+{preis} Euro, aus meiner eigenen Tasche.
+Sind {preis} Euro in Ordnung? Gern auch schriftlich.
+%% handel_ja
+Einverstanden. Bitte hier unterschreiben.
+Sehr gut. So machen wir das.
+%% handel_nein
+Das ist mir leider zu teuer.
+Nein, so viel kann ich nicht zahlen.
+%% handel_beleidigt
+Das ist wirklich zu viel. Und ich kenne mich mit Gebühren aus.
+Ich bin enttäuscht. Aber höflich.
+%% handel_billiger
+Weniger? Das hat mir noch nie jemand angeboten.
+Billiger? Ich frage lieber nicht, warum.
+%% handel_geschenk
+Umsonst, für mich? Vielen Dank.
+Ein Geschenk. Jetzt bin ich ganz verlegen.
+%% handel_zuarm
+Ich habe leider gerade kein Geld dabei.
+Heute nicht. Ich musste Batterien kaufen.
+%% vorbei
+Guten Abend.
+Vorsicht, Bordstein.
+Alles in Ordnung?
+Schönen Abend noch.
+%% betteln
+Betteln kostet keine Gebühr.
+Hier, zwei Euro. Ohne Quittung.
+Setzen Sie sich lieber woanders hin. Hier zieht es.
+%% regen
+Es regnet. Ich habe es aufgeschrieben.
+Bitte kleine Schritte, es ist rutschig.
+Haben Sie keinen Schirm? Nehmen Sie meinen.

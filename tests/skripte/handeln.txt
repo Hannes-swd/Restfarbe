@@ -1,0 +1,17 @@
+neu
+tag 5
+zeit 13
+geld 5000
+mal 0
+mal 1
+geh -44
+person nilay -43
+warte .5
+handel nilay
+warte .8
+bild q_p_handel.png
+text 25
+warte .2
+klick 600 880
+warte 1.5
+bild q_p_handel2.png

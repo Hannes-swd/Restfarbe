@@ -1,0 +1,1947 @@
+# Helga Brzoska, 78, 31 Jahre am Mischer 3 in Halle Rot. Siezt, auch als Freundin.
+# Kurze, trockene Sätze. Sagt erst, was los ist, dann den Witz. Ihr Tick: "Ich sag das nur." Kocht immer Suppe für vier.
+# Gibt nicht zu, dass sie schlecht sieht (Ausreden), und nicht, dass sie allein ist.
+# Sie steht je nach Uhrzeit am Fenster, vor dem Haus, am Automaten oder am Bogen: allgemeine Zeilen dürfen keinen Ort voraussetzen.
+#
+# Eigene Schalter: brzoska_tag (Tag des letzten Kapitels), brzoska_frist (Tag der Räumung), brzoska_rat (1 Papiere, 2 Sandmann,
+# 3 aufgeben, 4 Wuttke), haus_durch (1 Vertrag, 2 Suppe, 3 Wuttke), brzoska_zu (1 redet nicht bis brzoska_zu_bis, 2 nie wieder),
+# brzoska_fort (1 ausgezogen, kommt aber täglich wieder), brzoska_weg (1 wirklich fort), brzoska_post (1 gesagt, 2 verschwiegen, 3 Geld geklaut),
+# brzoska_detlef (1 telefoniert), brzoska_brille (1 neue Brille), brzoska_uhr (1 sie weiß von Adomeit, 2 darüber gelacht), brzoska_acht (kennt die acht Minuten)
+# Neu: brzoska_brille_weg (1 man soll sie bei Juri holen, 2 man hat sie), brzoska_topf (1 Suppe für Juri unterwegs, 2 bei Juri abgegeben, 3 erledigt),
+# brzoska_nagel (Bild in der Küche aufgehängt), brzoska_hahn, brzoska_knopf, brzoska_knoepfe, brzoska_hilfe (Tag der letzten Hilfe),
+# brzoska_meinung (Reaktion auf weg), brzoska_dabei_tag, brzoska_abend, brzoska_spaet (0..6 Gespräche ab Tag 15), brzoska_fa, brzoska_fb (nur im Knoten fragen)
+@auftrag rot>=0.45 kontrast>=0.4 | Der Mischer 3, ein großer Farbkessel. Sehr rot und gut zu erkennen.
+
+@einstieg
+  wenn brzoska_weg==1 & kapitel>=5 & weg==0 & !werk_brzoska -> leer_werk
+  wenn brzoska_weg==1 -> leer
+  wenn !kennt_brzoska -> erste
+  wenn brzoska_zu==2 & brzoska_frist>0 & tag>=brzoska_frist & haus_gerettet==0 -> leer_erst
+  wenn brzoska_zu>0 & kapitel>=5 & weg==0 & !werk_brzoska -> werk_zu
+  wenn brzoska_zu==2 -> fenster_nie
+  wenn brzoska_zu==1 & tag<brzoska_zu_bis -> fenster_zu
+  wenn brzoska_zu==1 -> fenster_spalt
+  wenn brzoska_fort==1 & !brzoska_fort_gesehen -> auszug_danach
+  wenn haus_gerettet==1 & brief_gelesen==2 & !brzoska_haus_fest -> haus_heimlich
+  wenn haus_gerettet==1 & !brzoska_haus_fest -> haus_fest
+  wenn brzoska_fort==0 & haus_gerettet==0 & brzoska_frist>0 & tag>=brzoska_frist -> auszug
+  wenn brief_gelesen==2 & haus_gerettet==0 & brzoska_frist>0 & tag>=brzoska_frist-2 -> aufgeflogen
+  wenn brzoska_brille_weg==2 & !brzoska_brille -> brille
+  wenn brzoska_topf==2 -> topf_zurueck
+  wenn kapitel>=5 & weg==0 & !werk_brzoska -> werk
+  wenn abend_fertig==1 & !brzoska_abend -> abend
+  wenn weg>0 & abend_fertig==0 & !brzoska_meinung -> meinung
+  wenn weg==1 & kapitel==6 & !dabei_brzoska & brzoska_dabei_tag!=tag -> dabei
+  wenn sandmann_augen==1 & !brzoska_augen_post & brzoska_fort==0 & haus_gerettet==0 -> grosse_schrift
+  wenn tag==brzoska_tag -> plausch
+  wenn !brzoska_suppe -> suppe
+  wenn brief_gelesen==0 & haus_gerettet==0 & brzoska_brief>=2 -> brief_juri
+  wenn brief_gelesen==0 & haus_gerettet==0 -> brief
+  wenn brief_gelesen==1 & haus_gerettet==0 & !brzoska_rat & brzoska_fort==0 -> frist
+  wenn brzoska_post==3 & !brzoska_zwanziger & tag>brzoska_tag+1 -> zwanziger
+  wenn !brzoska_post & v.brzoska>=14 -> post
+  wenn !hat_werkrot & v.brzoska>=30 -> rezept
+  wenn brzoska_post==1 & !brzoska_detlef -> anruf
+  wenn adomeit_liebe==1 & !brzoska_uhr & v.brzoska>=10 -> zehn_nach_vier
+  wenn brzoska_detlef==1 & !brzoska_brille & !brzoska_brille_weg & tag>brzoska_tag+1 -> brille_bitte
+  wenn v.brzoska>=60 & !brzoska_helga -> helga
+  wenn adomeit_fenster==1 & !brzoska_heinz -> heinz
+  wenn tag>=15 & brzoska_spaet<6 & v.brzoska>-15 -> spaet
+  sonst -> plausch
+
+# ---------------------------------------------------------------- Kapitel 1: Der Parkplatz
+== erste
+! thema Frau Brzoska, die Nachbarin
+~ kennt_brzoska = 1
+~ brzoska_tag = tag
+erzaehler: Eine alte Frau mit dicker Brille passt auf die Straße auf. Jetzt passt sie auf dich auf.
+{runde>=1} brzoska/staunen: Kennen wir uns? Sie stehen da, als wären Sie schon mal hier gewesen.
+{runde>=1} brzoska: Na, egal. Ich verwechsle Leute. Das liegt am Licht.
+brzoska/skeptisch: Sie stehen auf meinem Parkplatz.
+brzoska: Ich hab kein Auto. Aber trotzdem.
+* Entschuldigung. Ich gehe ein Stück weg. [sie mag dich]
+    ~ v.brzoska += 4
+    brzoska: Ach was, bleiben Sie stehen. Ich wollte nur mal was sagen.
+* Dann stört es ja keinen.
+    ~ v.brzoska += 2
+    brzoska: Doch, mich. Ich wohne hier.
+* Was kostet der Parkplatz denn? [sie mag das]
+    ~ v.brzoska += 5
+    brzoska/froh: Zwanzig Mark im Monat. Seit Jahren zahlt keiner.
+* (einfach weggehen) [sie ist beleidigt]
+    ~ v.brzoska -= 3
+    brzoska/skeptisch: Ich hab Sie genau gesehen! Groß, mit Schnurrbart!
+    erzaehler: Du hast keinen Schnurrbart. Sie sieht wohl nicht so gut.
+    -> ende
+-> erste_pappe
+
+== erste_pappe
+brzoska: Und was haben Sie da? Ist das Pappe?
+* Das sind Bilder. Die male ich.
+    ~ v.brzoska += 3
+    brzoska: Sie malen. Auf Pappe. Na, Papier ist ja auch teuer.
+* Darauf schlafe ich. Unter dem Bahnbogen. [ehrlich]
+    ~ v.brzoska += 5
+    brzoska: Da zieht es von links. Legen Sie die Füße zur Feuertonne.
+    brzoska: Ich sag das nur.
+* Das ist Kunst! [ein bisschen angeben]
+    ~ v.brzoska -= 2
+    brzoska/wuetend: Ich hab 31 Jahre im Farbwerk gearbeitet. Ich hab das Rot gemacht.
+    brzoska: Ohne mich hätten die Künstler alle nur Grau gehabt.
+* Das geht Sie nichts an. [sie ist beleidigt]
+    ~ v.brzoska -= 4
+    brzoska: Stimmt. Deshalb frag ich ja.
+brzoska: Hier hat übrigens keiner Geld für Bilder. Ich sag das nur.
+* Würden Sie denn eins kaufen?
+    brzoska: Gern. Aber meine Rente ist sehr klein. Ich kann mit Suppe zahlen.
+* {geld<5} Ich brauche vor allem was zu essen.
+    ~ v.brzoska += 3
+    brzoska: Dann kommen Sie morgen wieder. Da koche ich Suppe.
+* Ich finde schon jemanden.
+    brzoska: Das hat der Mann mit den Staubsaugern auch gesagt.
+brzoska: Ich heiße Brzoska. Das ist schwer zu schreiben, das weiß ich.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 2: Suppe
+== suppe
+! thema Eine Einladung zur Suppe
+~ brzoska_suppe = 1
+~ brzoska_tag = tag
+brzoska: Sie schon wieder. Haben Sie heute schon was gegessen?
+brzoska: Ich hab Suppe für vier gekocht. Ich bin aber nur eine.
+* Nein. Ich hab großen Hunger. [du bekommst Suppe]
+    ~ v.brzoska += 6
+    -> suppe_essen
+* Danke, ich brauche nichts.
+    -> suppe_stolz
+* Was wollen Sie dafür? [du bekommst Suppe]
+    ~ v.brzoska += 1
+    brzoska: Den Teller zurück. Mehr nicht.
+    -> suppe_essen
+* {geld>=2} Gern, aber ich bezahle sie. [kostet 2 €, sie mag das]
+    ~ geld -= 2
+    ~ v.brzoska += 4
+    brzoska/verlegen: Zwei Euro! Das ist ja wie im Restaurant.
+    -> suppe_essen
+
+== suppe_stolz
+brzoska/skeptisch: Ihr Magen knurrt. Ich hör das bis hier.
+* Na gut. Einen Teller. [du bekommst Suppe]
+    ~ v.brzoska += 4
+    -> suppe_essen
+* Das ist der Zug, nicht mein Magen. [Witz]
+    ~ v.brzoska += 3
+    brzoska/froh: Um die Zeit fährt keiner. Mitkommen, Zug.
+    -> suppe_essen
+* Ich will nichts geschenkt. [keine Suppe]
+    ~ v.brzoska -= 2
+    brzoska: Dann eben nicht. Dann isst Juri sie. Das ist der Junge mit dem großen Ranzen.
+    -> thema
+
+== suppe_essen
+! rein kueche
+! ding suppe
+erzaehler: Ihre Küche ist klein und warm. Auf dem Tisch steht ein Teller Suppe.
+! essen
+brzoska: Der kleine Juri isst auch oft hier. Er wartet abends auf seine Mutter.
+~ juri_suppe = 1
+* Schmeckt sehr gut. [sie freut sich]
+    ~ v.brzoska += 3
+    brzoska: Ich weiß. Ich wollte es nur mal hören.
+* Da fehlt Salz. [ehrlich]
+    ~ v.brzoska += 4
+    brzoska/staunen: Kann nicht sein. Geben Sie mal her.
+    erzaehler: Sie probiert. Sie hat Zucker statt Salz genommen.
+    brzoska: Die haben die Packung geändert. Das kann jedem passieren.
+* (den Teller ganz leer essen)
+    ~ v.brzoska += 3
+    brzoska/froh: So sauber krieg ich den nicht mal mit der Bürste.
+brzoska: Geld hab ich keins. Aber nehmen Sie die leeren Flaschen mit. Da ist Pfand drauf.
+~ geld += 1
+erzaehler: Du bekommst 1 Euro Pfand.
+! raus
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 3: Der Brief
+== brief
+! thema Ein Brief für Frau Brzoska
+~ brzoska_tag = tag
+~ brzoska_brief += 1
+! ding brief
+{v.brzoska<0} brzoska/skeptisch: Ich mag Sie nicht besonders. Aber Sie können lesen.
+{brzoska_brief==1} brzoska: Ich hab einen Brief bekommen. Können Sie mir den vorlesen?
+{brzoska_brief>=2} brzoska: Der Brief ist immer noch da. Lesen Sie ihn mir heute vor?
+brzoska: Meine Brille ist nämlich kaputt.
+erzaehler: Sie hat die Brille auf. Sie ist nicht kaputt.
+* Klar. Geben Sie her. [du hilfst ihr]
+    ~ v.brzoska += 3
+    -> brief_lesen
+* Sie haben die Brille doch auf.
+    ~ v.brzoska -= 1
+    brzoska: Das ist die andere. Lesen Sie jetzt oder nicht?
+    -> brief_lesen
+* Das kostet zwei Euro. [sie wird traurig]
+    ~ v.brzoska -= 7
+    brzoska/muede: Ich hab nur einen. Dann lesen Sie eben die Hälfte.
+    ~ geld += 1
+    -> brief_lesen
+* Fragen Sie jemand anderen. [du hilfst nicht]
+    ~ v.brzoska -= 3
+    brzoska: Na gut. War ja nur eine Frage.
+    -> ende
+
+== grosse_schrift
+! thema Ein Brief mit riesiger Schrift
+~ brzoska_augen_post = 1
+~ brzoska_tag = tag
+! ding brief
+brzoska/wuetend: Frau Sandmann schickt mir den Brief noch mal. Mit riesigen Buchstaben!
+brzoska: Woher weiß die, dass ich schlecht sehe? Das hab ich keinem gesagt.
+* Von mir. Ich hab es ihr gesagt. [ehrlich]
+    ~ v.brzoska += 4
+    brzoska/traurig: Das war mein Geheimnis. Sie haben es verkauft.
+    brzoska: Aber Sie geben es wenigstens zu.
+* Keine Ahnung. [lügen, sie merkt es]
+    ~ v.brzoska -= 8
+    brzoska/skeptisch: Nur Sie wussten das. Und Juri. Und Juri war es nicht.
+* Dafür haben Sie jetzt fünf Tage mehr Zeit.
+    ~ v.brzoska -= 2
+    brzoska: Ach, so rechnen Sie. Fünf Tage für ein Geheimnis.
+-> ende
+
+== brief_juri
+# niemand hat den Brief vorgelesen, da hat es Juri getan
+! thema Frau Brzoska muss ausziehen
+~ brzoska_tag = tag
+~ brief_gelesen = 1
+~ brzoska_frist = tag+5
+~ v.brzoska -= 3
+! ding brief
+brzoska/muede: Den Brief hat mir jetzt Juri vorgelesen. Der ist neun.
+brzoska/traurig: Ich soll ausziehen. In fünf Tagen.
+brzoska: Juri hat gefragt, wo er dann Suppe isst.
+* Ich hätte ihn vorlesen sollen. Tut mir leid. [sie verzeiht dir]
+    ~ v.brzoska += 5
+    brzoska: Ja. Hätten Sie. Aber jetzt sind Sie ja da.
+* Wer will das?
+    ~ v.brzoska += 2
+    brzoska: Frau Sandmann. Die im hellen Mantel. Sie kauft hier Häuser auf.
+* Was hab ich damit zu tun? [sie wird sauer]
+    ~ v.brzoska -= 6
+    brzoska: Nichts. Ich wollte es nur mal jemandem sagen.
+-> ende
+
+== brief_lesen
+! ding brief
+erzaehler: Im Brief steht: "Frau Brozka, Sie müssen Ihre Wohnung in 7 Tagen verlassen. Sandmann."
+brzoska: Und? Sie gucken so komisch. Was steht da?
+* Sie müssen ausziehen. In sieben Tagen. [die Wahrheit]
+    -> brief_wahrheit
+* (alles genau vorlesen, Wort für Wort) [die Wahrheit, aber kalt]
+    -> brief_kalt
+* Nur Werbung. Für Treppenlifte. [lügen]
+    -> brief_luege
+* Da will jemand mit Ihnen reden. Über die Wohnung. [nur die halbe Wahrheit]
+    -> brief_halb
+
+== brief_umschlaege
+brzoska: Es gab noch mehr Briefe. Ich hab sie nicht aufgemacht.
+brzoska/verlegen: Die Schrift ist so klein. Das wollte ich bei gutem Licht machen.
+* Ich lese Ihnen ab jetzt alles vor. [sie freut sich sehr]
+    ~ v.brzoska += 7
+    brzoska/verlegen: Alles? Na. So viel schreibt mir ja keiner.
+* Sie sehen schlecht, oder?
+    ~ v.brzoska += 1
+    brzoska: Ich sehe gut. Die Welt ist nur unscharf geworden.
+* Ihre Lampe ist zu schwach. [du hilfst ihr beim Schwindeln]
+    ~ v.brzoska += 3
+    brzoska/froh: Genau! Die Lampe! Das sag ich auch immer.
+-> brief_ende
+
+== brief_wahrheit
+~ brief_gelesen = 1
+~ brzoska_frist = tag+7
+~ v.brzoska += 6
+wenn dreh==2 -> brief_probe
+erzaehler: Sie sagt erst mal nichts.
+brzoska/traurig: Ausziehen. Ich wohne hier seit 45 Jahren.
+brzoska: Haben die wenigstens meinen Namen richtig geschrieben?
+* Nein. Da steht "Brozka". [die Wahrheit]
+    ~ v.brzoska += 3
+    brzoska/wuetend: Na also! Dann ist der Brief gar nicht für mich!
+* Ja, alles richtig. [gelogen]
+    brzoska: Schade. Sonst hätte ich ihn zurückgeschickt.
+* Ist das jetzt wichtig?
+    brzoska: Mir schon. Wenn man mich rauswirft, dann bitte mit richtigem Namen.
+-> brief_umschlaege
+
+== brief_probe
+# dreh 2: sie kannte den Brief schon und wollte wissen, ob man ehrlich ist
+brzoska: Richtig. Ich wusste das schon.
+brzoska: Adomeit vom Werktor hat ihn mir gestern vorgelesen. Ich wollte Sie nur testen.
+* Und? Hab ich bestanden?
+    ~ v.brzoska += 5
+    brzoska/froh: Ja. Sie lügen eine alte Frau nicht an. Das merk ich mir.
+* Das ist aber gemein.
+    ~ v.brzoska += 2
+    brzoska: Ein bisschen. Aber jetzt weiß ich, wem ich glauben kann.
+* Was machen Sie jetzt?
+    ~ v.brzoska += 3
+    brzoska/muede: Ich weiß es nicht. Ich hab gehofft, Sie wissen es.
+-> brief_ende
+
+== brief_kalt
+~ brief_gelesen = 1
+~ brzoska_frist = tag+7
+~ v.brzoska += 1
+erzaehler: Du liest alles vor. Auch: "Was in der Wohnung bleibt, wird weggeworfen."
+brzoska/traurig: Weggeworfen. Und unten steht "Freundliche Grüße"?
+* Ja. Tut mir leid. Ich wusste nicht, wie ich es sage. [sie verzeiht dir]
+    ~ v.brzoska += 4
+    brzoska: Ist gut so. Lieber alles auf einmal.
+* So steht es eben da. [kalt]
+    ~ v.brzoska -= 2
+    brzoska: Sie haben eine klare Stimme. Sie könnten Züge ansagen.
+* (nichts sagen und bei ihr bleiben) [das tut ihr gut]
+    ~ v.brzoska += 5
+    erzaehler: Ein langer Zug fährt vorbei. Ihr hört ihm beide zu.
+-> brief_ende
+
+== brief_halb
+~ brief_gelesen = 1
+~ brzoska_frist = tag+7
+brzoska/skeptisch: Reden? Worüber denn? Bekomme ich neue Fenster?
+* Nein. Sie sollen ausziehen. In sieben Tagen. [die ganze Wahrheit]
+    ~ v.brzoska += 3
+    brzoska: Sagen Sie das doch gleich. Ich bin alt, nicht aus Zucker.
+* So ungefähr. Sie haben sieben Tage Zeit.
+    ~ v.brzoska -= 2
+    brzoska/wuetend: Sieben Tage zum Reden? Nein. Sieben Tage zum Ausziehen!
+* Fragen Sie da lieber selbst nach. [sie ist enttäuscht]
+    ~ v.brzoska -= 3
+    brzoska: Also ausziehen. Was Schönes hätten Sie mir ja gesagt.
+-> brief_ende
+
+== brief_ende
+brzoska: Bitte sagen Sie Juri nichts. Der isst sonst nichts mehr.
+brzoska: Kommen Sie morgen wieder. Ich muss erst mal nachdenken.
+-> ende
+
+== brief_luege
+wenn dreh==2 -> brief_erwischt
+~ brief_gelesen = 2
+~ brzoska_frist = tag+7
+~ v.brzoska += 4
+brzoska/froh: Treppenlifte! Ich wohne doch fast unten. Ich hab vier Stufen!
+erzaehler: Sie lacht und wirft den Brief weg. Sie weiß jetzt nicht, dass sie ausziehen soll.
+* (mitlachen)
+    ~ v.brzoska += 2
+    brzoska: Ein Lift. Den hätte ich früher im Werk gebraucht.
+* Heben Sie solche Briefe lieber auf.
+    brzoska: Wozu denn? Ich hab genug Papier.
+* (schnell gehen)
+    brzoska: Sie haben es aber eilig.
+-> ende
+
+== brief_erwischt
+# dreh 2: die Lüge fällt sofort auf
+~ brief_gelesen = 1
+~ brzoska_frist = tag+7
+~ v.brzoska -= 8
+brzoska/wuetend: Das stimmt nicht. Ich soll ausziehen. Das steht da.
+brzoska: Adomeit hat ihn mir gestern schon vorgelesen. Ich wollte Sie testen.
+* Tut mir leid. Ich wollte Sie nicht traurig machen. [sie versteht das]
+    ~ v.brzoska += 6
+    brzoska: Traurig bin ich sowieso. Dann lieber traurig und Bescheid wissen.
+* Sie haben mich reingelegt!
+    ~ v.brzoska += 1
+    brzoska: Ja. Und Sie mich fast auch.
+* Dann brauchen Sie mich ja nicht. [sie ist beleidigt]
+    ~ v.brzoska -= 3
+    brzoska: Doch. Aber ehrlich.
+-> brief_ende
+
+# ---------------------------------------------------------------- Kapitel 4: Die Frist
+== frist
+! thema Wie bleibt Frau Brzoska hier?
+~ brzoska_tag = tag
+brzoska: Ich hab die ganze Nacht nachgedacht. Ich will hier nicht weg.
+brzoska: Die Wohnung gehörte früher dem Farbwerk. Ich hab da gearbeitet, deshalb wohne ich hier.
+brzoska: Was soll ich machen?
+* Suchen wir Ihren alten Mietvertrag. [vielleicht hilft er]
+    ~ v.brzoska += 4
+    -> frist_papiere
+* Ich rede mit Frau Sandmann. [du gehst selbst hin]
+    ~ v.brzoska += 5
+    -> frist_sandmann
+* Fragen wir Wuttke. Der hat starke Leute. [Hilfe mit Haken]
+    -> frist_dennis
+* Woanders ist es vielleicht auch schön. [sie ist enttäuscht]
+    ~ v.brzoska -= 4
+    -> frist_woanders
+
+== frist_papiere
+~ brzoska_rat = 1
+brzoska: Meinen Vertrag hab ich nicht mehr. Der ist beim Wasserschaden kaputtgegangen.
+brzoska: Aber Herr Adomeit am Werktor hebt alles auf. Fragen Sie ihn danach.
+* Warum fragen Sie ihn nicht selbst?
+    brzoska/verlegen: Der guckt mich immer so komisch an. Seit 21 Jahren.
+* Mach ich. [Aufgabe: Adomeit nach dem Vertrag fragen]
+    ~ v.brzoska += 2
+    brzoska/froh: Sie sind ein guter Mensch. Ich sag das nur einmal.
+brzoska: Er steht am Werktor. Der mit der Mütze und dem Hund.
+-> ende
+
+== frist_sandmann
+~ brzoska_rat = 2
+brzoska: Gut. Sie trägt einen hellen Mantel und große Ohrringe.
+brzoska: Sagen Sie ihr: Hier wohnt ein Mensch. Das steht nicht in dem Brief.
+* Ich sage es ihr genau so.
+    ~ v.brzoska += 3
+    brzoska: Und laden Sie sie zur Suppe ein. Dann kann sie mich mal angucken.
+    ~ brzoska_einladung = 1
+* Und wenn sie nicht zuhört?
+    brzoska: Dann fragen Sie Adomeit am Werktor. Der hebt alte Verträge auf.
+-> ende
+
+== frist_dennis
+~ brzoska_rat = 4
+brzoska/skeptisch: Den Dennis Wuttke? Den kenn ich, seit er sechzehn war.
+brzoska: Der hilft. Aber danach will er immer was dafür.
+* Besser als ausziehen. [Aufgabe: Wuttke fragen]
+    brzoska: Stimmt. Aber sagen Sie ihm nicht, dass ich gefragt hab.
+* Sie haben recht. Ich suche was anderes. [Aufgabe: Adomeit fragen]
+    ~ v.brzoska += 2
+    ~ brzoska_rat = 1
+    brzoska: Fragen Sie Adomeit am Werktor. Der hebt alle alten Verträge auf.
+-> ende
+
+== frist_woanders
+~ brzoska_rat = 3
+brzoska: Ich war mal zwei Wochen an der Ostsee. Nach vier Tagen wollte ich heim.
+* Ich will nur, dass Sie sich nicht kaputt machen.
+    ~ v.brzoska -= 2
+    brzoska: Ich mach mich nicht kaputt. Ich mach Suppe.
+* Vergessen Sie es. Wir finden was! [sie freut sich]
+    ~ v.brzoska += 5
+    ~ brzoska_rat = 1
+    brzoska/froh: Na also. Fragen Sie Adomeit am Werktor. Der hebt alte Verträge auf.
+    -> ende
+brzoska/muede: Einen Karton hab ich schon gepackt. Er ist noch leer.
+-> ende
+
+== vertrag_zeigen
+! thema Der alte Mietvertrag
+~ brzoska_vertrag = 1
+! ding mietvertrag
+ich: Hier steht: Wer 30 Jahre im Werk war, darf für immer hier wohnen.
+brzoska/staunen: Dreißig? Ich hatte 31! Dann darf ich ja bleiben!
+* Wollen Sie es Frau Sandmann selbst zeigen? [das Haus ist gerettet]
+    ~ v.brzoska += 6
+    -> vertrag_selbst
+* Ich bringe ihn zu Frau Sandmann. [du musst selbst hin]
+    ~ v.brzoska += 5
+    brzoska/froh: Danke. Passen Sie gut auf das Papier auf.
+    -> ende
+* Was bekomme ich dafür? [sie ist sehr verletzt]
+    ~ v.brzoska -= 15
+    brzoska/traurig: Ach so. Sie wollen Geld.
+    ! ding geld
+    erzaehler: Sie leert ihr Portemonnaie aus. Es sind sieben Euro und ein Knopf.
+    -> vertrag_geld
+
+== vertrag_geld
+* (das Geld nehmen) [7 € für dich, sie vergisst es nie]
+    ~ geld += 7
+    ~ v.brzoska -= 15
+    brzoska/traurig: Den Knopf können Sie auch haben.
+    -> vertrag_selbst
+* Behalten Sie das. Das war dumm von mir. [Entschuldigung]
+    ~ v.brzoska += 8
+    brzoska: Ja, war es. Geben Sie mir den Vertrag.
+    -> vertrag_selbst
+
+== vertrag_selbst
+~ haus_gerettet = 1
+~ haus_durch = 1
+~ brzoska_haus_selbst = 1
+{ding_mietvertrag==1} ! geben mietvertrag
+brzoska: Ich fahre gleich hin. Mit dem Bus. In der guten Jacke.
+brzoska: Den Satz mit den 30 Jahren kann ich schon auswendig.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 5a: Die Lüge fliegt auf
+== aufgeflogen
+! thema Deine Lüge über den Brief
+~ brzoska_tag = tag
+brzoska/wuetend: Sie haben mich angelogen. In dem Brief war gar keine Werbung.
+brzoska: Gestern hat ein Mann meine Wohnung ausgemessen. Für die neuen Mieter!
+* Ja. Ich wollte Ihnen nicht wehtun. [die Wahrheit]
+    ~ v.brzoska -= 10
+    brzoska/traurig: Hat es aber. Ich hab fünf Tage verloren.
+    -> aufgeflogen_ehrlich
+* Ich hab mich wohl verlesen. [wieder lügen, sie wird sehr sauer]
+    ~ v.brzoska -= 25
+    brzoska: Verlesen. Einen ganzen Brief.
+    -> aufgeflogen_zu
+* Ich bringe das in Ordnung. Versprochen. [du hilfst ihr]
+    ~ v.brzoska -= 8
+    -> aufgeflogen_ehrlich
+* Selbst schuld. Sie hätten sagen können, dass Sie nichts sehen. [Ende der Freundschaft]
+    ~ v.brzoska -= 60
+    -> aufgeflogen_schluss
+
+== aufgeflogen_ehrlich
+~ brief_gelesen = 1
+~ brzoska_frist = tag+4
+brzoska: Ich hab noch vier Tage. Dann muss ich raus.
+* Vier Tage reichen. Wo fange ich an? [Aufgabe: Adomeit fragen]
+    ~ v.brzoska += 3
+    ~ brzoska_rat = 1
+    brzoska: Bei Adomeit am Werktor. Der hat die alten Verträge. Und diesmal ehrlich, bitte.
+* Es tut mir wirklich leid. [Aufgabe: Adomeit fragen]
+    ~ v.brzoska += 4
+    ~ brzoska_rat = 1
+    brzoska: Das hör ich. Fragen Sie Adomeit am Werktor. Der hat die alten Verträge.
+* Und wenn es nicht klappt?
+    ~ brzoska_rat = 3
+    brzoska: Dann klappt es nicht. Aber diesmal weiß ich es vorher.
+-> ende
+
+== aufgeflogen_zu
+~ brzoska_zu = 1
+~ brzoska_zu_bis = tag+2
+~ brief_gelesen = 1
+~ brzoska_frist = tag+5
+~ brzoska_rat = 1
+brzoska/wuetend: Ich rede jetzt nicht mehr mit Ihnen. Zwei Tage lang.
+erzaehler: Sie dreht sich um. Sie meint es ernst.
+-> ende
+
+== aufgeflogen_schluss
+~ brzoska_zu = 2
+erzaehler: Sie nimmt die Brille ab und putzt sie. Lange.
+brzoska/traurig: Das war gemein. Mit Ihnen rede ich nie wieder.
+-> ende
+
+== fenster_zu
+! thema Sie ist noch sauer auf dich
+-> fenster_zu1 | fenster_zu2 | fenster_zu3
+== fenster_zu1
+erzaehler: Frau Brzoska sieht dich. Sie tut so, als wärst du Luft.
+-> fenster_wahl
+== fenster_zu2
+erzaehler: Sie summt laut, damit sie dich nicht hört.
+-> fenster_wahl
+== fenster_zu3
+erzaehler: Sie putzt ihre Brille. Sie putzt sie, bis du wieder weg bist.
+-> fenster_wahl
+
+== fenster_wahl
+* {bilder>0} (ihr ein Bild schenken) [dann redet sie bald wieder]
+    -> fenster_bild
+* Hallo? Frau Brzoska?
+    brzoska: Ich bin nicht da!
+    -> ende
+* Es tut mir leid. [das hilft ein bisschen]
+    ~ v.brzoska += 1
+    erzaehler: Sie sagt nichts. Aber sie hat es gehört.
+    -> ende
+* (weitergehen)
+    -> ende
+
+== fenster_bild
+! schenken
+wenn ergebnis==0 -> ende
+~ v.brzoska += 6
+~ brzoska_zu_bis = tag
+erzaehler: Sie nimmt das Bild, ohne dich anzusehen. Aber sie hält es ganz fest.
+-> ende
+
+== fenster_spalt
+! thema Frau Brzoska redet wieder mit dir
+~ brzoska_zu = 0
+~ brzoska_tag = tag
+brzoska: So. Ich rede wieder mit Ihnen. Es war mir zu still.
+* Danke. Ich hab einen Fehler gemacht. [sie verzeiht dir]
+    ~ v.brzoska += 8
+    brzoska: Ja, haben Sie. Mein Mann hat so was nie gesagt.
+* Was machen wir jetzt mit dem Brief? [du hilfst ihr]
+    ~ v.brzoska += 5
+    brzoska: Fragen Sie Adomeit am Werktor. Der hat die alten Verträge.
+* Haben Sie noch Suppe? [du bekommst Suppe]
+    ~ v.brzoska += 2
+    brzoska: Sie sind frech. Erbsen. Hier.
+    ! ding suppe
+    ! essen
+-> ende
+
+== fenster_nie
+! thema Sie redet nicht mehr mit dir
+-> fenster_nie1 | fenster_nie2
+== fenster_nie1
+erzaehler: Frau Brzoska sieht an dir vorbei. Sie hat gesagt: nie wieder.
+-> ende
+== fenster_nie2
+erzaehler: Du bleibst stehen. Sie dreht sich weg.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 5b: Auszug
+== auszug
+! thema Frau Brzoska muss ausziehen
+~ brzoska_tag = tag
+~ brzoska_fort = 1
+erzaehler: Heute ist der Tag. Frau Brzoska hat ihre Handtasche dabei und eine Stehlampe.
+! ding lampe
+{brief_gelesen!=1} brzoska/wuetend: Ich muss heute raus! Es gab einen Brief, sagen die. Den hat mir keiner vorgelesen.
+{brief_gelesen==2} brzoska: Sie haben gesagt, es ist Werbung. Das war gelogen.
+{brief_gelesen==2} ~ v.brzoska -= 30
+{brief_gelesen==1} brzoska/traurig: Heute muss ich raus. Wir haben es nicht geschafft.
+brzoska/muede: Ich komme in ein Altersheim. In Haldenfeld, mit dem Bus eine halbe Stunde.
+* (ihre Kartons tragen) [dauert 1 Stunde]
+    ~ v.brzoska += 6
+    ! zeit 1
+    erzaehler: Sechs Kartons. Einer ist voller leerer Gläser. "Die sind noch gut", sagt sie.
+* {geld>=20} (ihr Geld zustecken) [kostet 20 €]
+    ~ geld -= 20
+    ~ v.brzoska += 7
+    brzoska/verlegen: Lassen Sie das! Haben Sie denn selbst noch was?
+* Ich hätte mehr tun müssen.
+    ~ v.brzoska += 2
+    brzoska: Ja. Und ich hätte früher was sagen müssen. Jetzt sind wir beide schuld.
+* Dann ist die Wohnung ja frei. [sehr gemein]
+    ~ v.brzoska -= 25
+    brzoska/staunen: Das sagen Sie mir heute?
+erzaehler: Sie steigt in den Bus. Sie winkt nicht. Sie muss die Lampe festhalten.
+-> ende
+
+== auszug_danach
+! thema Frau Brzoska ist wieder da!
+~ brzoska_fort_gesehen = 1
+~ brzoska_tag = tag
+brzoska/froh: Da gucken Sie, was? Ich bin wieder da!
+brzoska: Ich schlafe im Altersheim. Aber jeden Tag fahr ich mit dem Bus her.
+brzoska: Meinen Schlüssel wollte keiner haben. Pech für die.
+* Das ist verboten. [Witz]
+    ~ v.brzoska += 2
+    brzoska: Dann rufen Sie die Polizei. Ich koche für die mit.
+* Ich hab nichts gesehen. [sie freut sich]
+    ~ v.brzoska += 5
+    brzoska/froh: Ich auch nicht. Aber das liegt an der Brille.
+* Ist die Wohnung jetzt leer?
+    ~ v.brzoska += 2
+    brzoska/traurig: Ja. Nur ein Hocker ist noch da. Und die rote Tapete.
+* Wie ist es im Altersheim?
+    brzoska: Es gibt um sechs Abendbrot. Um fünf nach sechs ist alles weg.
+-> ende
+
+== leer_erst
+! thema Frau Brzoska ist weg
+~ brzoska_fort = 1
+~ brzoska_weg = 1
+~ brzoska_ausgezogen = 1
+erzaehler: Frau Brzoska ist ausgezogen. Sie hat dir nichts gesagt.
+erzaehler: Ihr Name steht noch an der Klingel.
+-> ende
+== leer
+! thema Die leere Wohnung
+-> leer1 | leer2 | leer3
+== leer1
+erzaehler: Die Wohnung ist leer. Auf dem Fensterbrett sitzt eine Taube.
+-> ende
+== leer2
+erzaehler: An der Scheibe hängt ein Zettel: "Wohnung zu verkaufen."
+-> ende
+== leer3
+erzaehler: Auf der Treppe steht noch Juris Suppenteller. Er ist leer.
+-> ende
+== leer_werk
+! thema Ein Zettel von Frau Brzoska
+~ werk_brzoska = 1
+! ding papier
+erzaehler: An ihrer Tür klebt ein Zettel. Die Buchstaben sind groß und krumm.
+erzaehler: "An alle: Unter Halle Rot steht noch ein Kessel. Bitte nicht abreißen! H. Brzoska"
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 6: Das Haus bleibt
+== haus_fest
+! thema Frau Brzoska darf bleiben!
+~ brzoska_haus_fest = 1
+~ brzoska_tag = tag
+~ v.brzoska += 12
+{brzoska_fort==1} brzoska/froh: Ich wohne wieder richtig hier! Alle Kartons sind zurück.
+{brzoska_fort==0} brzoska/froh: Ich darf bleiben! Für immer!
+~ brzoska_fort = 0
+wenn haus_durch==2 -> haus_suppe
+wenn haus_durch==3 -> haus_wuttke
+{brzoska_haus_selbst==1} brzoska: Ich hab Frau Sandmann den Vertrag gezeigt. Sie hat ihn zweimal gelesen.
+{brzoska_haus_selbst==1} brzoska: Dann hat sie gesagt: "Da kann man nichts machen." Schöner Satz!
+{brzoska_haus_selbst!=1} brzoska: Frau Sandmann war hier. Sie hat gesagt, der Brief gilt nicht mehr.
+-> haus_ende
+
+== haus_suppe
+brzoska: Frau Sandmann war zum Essen da. Zwei Teller hat sie geschafft.
+brzoska: Dann hat sie gesagt: Das Haus bleibt stehen. Wegen einer Suppe!
+-> haus_ende
+
+== haus_wuttke
+brzoska: Wuttkes Leute sitzen im Treppenhaus und spielen Karten. Da traut sich keiner rein.
+brzoska/skeptisch: Aber irgendwann will er was dafür. Ich kenn den Dennis.
+* Egal. Sie wohnen hier.
+    ~ v.brzoska += 2
+    brzoska: Stimmt. Und ich hab beim Kartenspielen schon vier Euro gewonnen.
+* Das bezahle ich dann. [sie ist gerührt]
+    ~ v.brzoska += 6
+    brzoska/verlegen: Dann essen Sie jeden Tag bei mir. Keine Widerrede.
+-> haus_ende
+
+== haus_ende
+* Dann packen Sie die Kartons wieder aus.
+    ~ v.brzoska += 3
+    brzoska: Mach ich. Bis auf den leeren. Der bleibt gepackt.
+* Darauf eine Suppe! [du bekommst Suppe]
+    ~ v.brzoska += 3
+    -> haus_feier
+* Dafür schulden Sie mir was. [4 €, sie ist enttäuscht]
+    ~ v.brzoska -= 6
+    ~ geld += 4
+    brzoska: Ich hab vier Euro. Hier. Mehr geht nicht.
+* (ihr die Hand geben) [sie freut sich]
+    ~ v.brzoska += 5
+    erzaehler: Ihre Hand ist warm. Unter dem Daumennagel ist immer noch etwas Rot.
+-> ende
+
+== haus_feier
+! rein kueche
+! ding suppe
+brzoska/froh: Linsen mit Essig. Heute gibt es zwei Teller.
+! essen
+brzoska: In dieser Küche koch ich noch, wenn ich hundert bin.
+! raus
+-> ende
+
+== haus_heimlich
+# gelogen, dann heimlich gerettet: sie weiß von nichts
+! thema Frau Sandmann hat sich entschuldigt
+~ brzoska_haus_fest = 1
+~ brzoska_tag = tag
+brzoska/skeptisch: Frau Sandmann war hier. Sie hat sich entschuldigt. Aber wofür denn?
+* Keine Ahnung. [wieder lügen]
+    ~ brief_gelesen = 1
+    ~ v.brzoska += 2
+    brzoska: Hm. Für den Treppenlift wahrscheinlich.
+    erzaehler: Sie grinst. Du glaubst, sie weiß alles.
+* Sie sollten ausziehen. Ich hab gelogen, dann hab ich es geregelt. [die Wahrheit]
+    ~ brief_gelesen = 1
+    ~ v.brzoska += 14
+    brzoska/staunen: Ausziehen? Und Sie haben das ganz allein geregelt?
+    brzoska/froh: Danke. Aber nächstes Mal sagen Sie es mir. Ich will mich auch aufregen.
+* Sie hatten einfach Glück.
+    ~ brief_gelesen = 1
+    ~ v.brzoska += 4
+    brzoska: Glück trägt keinen teuren Mantel. Na gut. Ich frag nicht.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 7: Post von Detlef
+== post
+! thema Karten von ihrem Sohn Detlef
+~ brzoska_tag = tag
+brzoska: Ich hab hier alte Werbung. Werfen Sie die bitte für mich weg?
+! ding brief
+erzaehler: Zwischen der Werbung stecken drei Karten von ihrem Sohn Detlef. Und zwanzig Euro.
+erzaehler: "Mama, ich hab eine neue Nummer. Bitte ruf an. Das Geld ist für eine Brille. Detlef"
+* Da sind Karten von Ihrem Sohn dabei! [du sagst es ihr]
+    ~ brzoska_post = 1
+    ~ v.brzoska += 8
+    -> post_wahrheit
+* (ihr eine Karte zeigen) Was sehen Sie da? [prüfen, ob sie gut sieht]
+    -> post_augen
+* (die Karten einstecken, nichts sagen) [du kannst es später sagen]
+    ~ brzoska_post = 2
+    brzoska: Ist was? Sie gucken so.
+    -> ende
+* (das Geld klauen, Karten wegwerfen) [20 € für dich, das ist Diebstahl]
+    ~ brzoska_post = 3
+    ~ geld += 20
+    erzaehler: Du hast jetzt zwanzig Euro mehr. Frau Brzoska bedankt sich bei dir.
+    -> ende
+
+== post_augen
+~ brzoska_post = 1
+~ brzoska_augen = 1
+brzoska/skeptisch: Das ist ein Schornstein.
+ich: Nein. Das ist ein Leuchtturm.
+erzaehler: Sie hält die Karte weit weg. Dann ganz nah. Dann sagt sie lange nichts.
+brzoska/traurig: Ich sehe fast nichts mehr. Jetzt wissen Sie es.
+* Seit wann?
+    ~ v.brzoska += 5
+    brzoska: Seit drei Jahren. Es wird jedes Jahr ein bisschen weniger.
+* Deshalb lesen Sie Ihre Briefe nicht.
+    ~ v.brzoska += 1
+    brzoska: Ich lasse lesen. Das haben früher nur Könige gemacht.
+* Ich sage es keinem. [sie vertraut dir]
+    ~ v.brzoska += 7
+    brzoska: Danke. Das ist mir wichtig.
+-> post_wahrheit
+
+== post_wahrheit
+wenn dreh==3 -> post_streit
+brzoska/staunen: Von Detlef? Der ruft seit zwei Jahren nicht an!
+ich: Er hat eine neue Nummer. Er wartet, dass Sie anrufen.
+brzoska/verlegen: Und ich war die ganze Zeit böse auf ihn.
+-> post_wahl
+
+== post_streit
+# dreh 3: nicht die Nummer war schuld, sondern ein Streit
+brzoska/staunen: Von Detlef? Schreibt er, dass er mir böse ist?
+ich: Nein. Er schreibt: Bitte ruf an.
+brzoska/traurig: Wir haben gestritten. Ich hab gesagt: "Dann bleib doch weg." Und er blieb weg.
+brzoska: Zwei Jahre. Ich hab mich nicht getraut, anzurufen.
+-> post_wahl
+
+== post_wahl
+* Das Geld ist für eine neue Brille.
+    ~ v.brzoska += 3
+    brzoska: Zwanzig Euro. Dafür krieg ich höchstens ein Glas. Aber er meint es gut.
+* Sollen wir ihn zusammen anrufen? [du hilfst ihr]
+    ~ v.brzoska += 2
+    brzoska/verlegen: Morgen. Heute weiß ich noch nicht, was ich sage.
+* Sie hätten sagen können, dass Sie schlecht sehen.
+    ~ v.brzoska -= 2
+    brzoska: Dann nimmt mir einer den Herd weg. Das wollte ich nicht.
+-> ende
+
+== post_beichte
+# aus dem Thema: Karten doch noch zeigen
+! thema Karten von ihrem Sohn Detlef
+~ brzoska_post = 1
+! ding brief
+brzoska/skeptisch: Karten von Detlef? Seit wann haben Sie die?
+* Seit ein paar Tagen. Entschuldigung. [ehrlich]
+    ~ v.brzoska += 3
+    brzoska: Na gut. Lesen Sie vor.
+* Gerade erst gefunden. [gelogen]
+    ~ v.brzoska += 1
+    brzoska: Gerade erst. Und schon ganz zerknickt. Lesen Sie vor.
+-> post_wahrheit
+
+== anruf
+! thema Sie ruft ihren Sohn an
+~ brzoska_tag = tag
+~ brzoska_detlef = 1
+~ v.brzoska += 6
+brzoska/verlegen: Heute rufe ich Detlef an. Können Sie für mich wählen? Die Tasten sind so klein.
+erzaehler: Du wählst die Nummer. Es klingelt vier Mal. Dann sagt jemand: "Hallo?"
+brzoska: Detlef? Ich bin's. Mama.
+{dreh==3} brzoska/traurig: Das mit dem Wegbleiben, das hab ich nicht so gemeint.
+brzoska/froh: Isst du auch genug? Was, aus der Dose? Detlef!
+* (leise weggehen) [das ist privat, sie mag das]
+    ~ v.brzoska += 4
+    erzaehler: Sie winkt dir hinterher. Sie sieht zehn Jahre jünger aus.
+    -> ende
+* (dabeibleiben)
+    erzaehler: Sie reden vierzig Minuten. Meistens über Heizungen.
+    brzoska/froh: Er kommt mich besuchen! An Pfingsten! Er hat jetzt einen Bart.
+    -> ende
+* (flüstern) Sagen Sie ihm das mit den Augen. [mutig, das hilft ihr]
+    ~ v.brzoska += 6
+    brzoska: Detlef? Ich sehe nicht mehr gut. Schon länger.
+    erzaehler: Es ist kurz still. Dann redet er, und sie hört zu.
+    -> ende
+
+== zwanziger
+! thema Das gestohlene Geld
+~ brzoska_tag = tag
+~ brzoska_zwanziger = 1
+brzoska: Detlef hat angerufen. Er hat mir Karten geschickt. Mit zwanzig Euro.
+brzoska/skeptisch: Und die Werbung haben Sie weggeworfen. Wo ist das Geld?
+* {geld>=20} Ich hab es genommen. Hier, zurück. [kostet 20 €, die Wahrheit]
+    ~ geld -= 20
+    ~ v.brzoska -= 5
+    ~ brzoska_post = 1
+    ! ding geld
+    brzoska: Das war mies. Sie hätten mich einfach fragen können.
+    -> ende
+* Ich hab es ausgegeben. Tut mir leid. [die Wahrheit, sie ist enttäuscht]
+    ~ v.brzoska -= 14
+    ~ brzoska_post = 1
+    brzoska/muede: Hoffentlich für was Warmes.
+    -> ende
+* Da waren keine Karten. [lügen, sie redet 3 Tage nicht mit dir]
+    ~ v.brzoska -= 25
+    ~ brzoska_post = 1
+    ~ brzoska_zu = 1
+    ~ brzoska_zu_bis = tag+3
+    brzoska/wuetend: Ich sehe schlecht. Aber ich höre gut. Sie lügen.
+    -> ende
+
+== brille_bitte
+! thema Die neue Brille abholen
+~ brzoska_tag = tag
+~ brzoska_brille_weg = 1
+brzoska/froh: Detlef hat mir eine neue Brille geschickt! Mit der Post!
+brzoska: Juris Mutter arbeitet im Paketzentrum. Sie hat das Paket mitgebracht.
+brzoska: Jetzt hat es Juri im Ranzen. Holen Sie es mir?
+* Klar, ich gehe zu Juri. [Aufgabe: Brille bei Juri holen]
+    ~ v.brzoska += 3
+    brzoska: Danke. Ich seh ihn ja nicht, wenn er vorbeiläuft.
+* Kann Juri sie nicht bringen? [Aufgabe: Brille bei Juri holen]
+    brzoska: Der vergisst es seit drei Tagen. Bitte erinnern Sie ihn.
+-> ende
+
+== brille
+! thema Die neue Brille
+~ brzoska_tag = tag
+~ brzoska_brille = 1
+~ v.brzoska += 6
+! ding brille
+{ding_brille==1} ! geben brille
+brzoska/froh: Meine Brille! Oh. Ein Bügel wackelt. Können Sie den festschrauben?
+! handgriff schrauben Schraub den Brillenbügel fest
+{ergebnis==1} ~ v.brzoska += 4
+{ergebnis==1} brzoska: Fest. Gute Hände haben Sie.
+{ergebnis!=1} brzoska: Lassen Sie. Ich halte ihn einfach fest.
+erzaehler: Sie setzt die Brille auf. Sie sieht dich an, von oben bis unten.
+brzoska/staunen: Ach! So sehen Sie aus!
+* Sind Sie enttäuscht?
+    ~ v.brzoska += 2
+    brzoska: Nein. Ich dachte nur, Sie sind dicker. Bei der vielen Suppe.
+* Und wie sehe ich aus?
+    ~ v.brzoska += 3
+    brzoska: Müde. Aber nett. Das hab ich vorher schon gehört.
+* Dann sehen Sie jetzt auch meine Bilder!
+    ~ v.brzoska += 4
+    brzoska/staunen: Stimmt! Da ist ja richtig was drauf!
+brzoska/verlegen: Ich muss was zugeben. Bis heute hab ich Ihre Bilder gar nicht richtig gesehen.
+brzoska: Ich hab geraten. Ich fand sie trotzdem gut.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 8: Werkrot
+== rezept
+! thema Das geheime Rezept für Rot
+~ brzoska_tag = tag
+brzoska: Ich verrate Ihnen was. Das weiß sonst keiner: wie man das beste Rot macht.
+brzoska: Man nimmt normales Rot. Und dann kommt ein bisschen Ruß dazu. Schwarzer Ruß!
+* Wird es dann nicht dunkel?
+    ~ v.brzoska += 3
+    brzoska: Nein, ruhig. Ohne Ruß schreit das Rot. Mit Ruß redet es.
+* Haben Sie das erfunden? [sie ist stolz]
+    ~ v.brzoska += 3
+    brzoska/froh: Aus Versehen. Mir ist die Schaufel reingefallen. Der Chef war begeistert.
+* Das könnte man teuer verkaufen.
+    ~ v.brzoska -= 1
+    brzoska/skeptisch: Kann man. Macht man aber nicht.
+erzaehler: Sie gibt dir ein altes Marmeladenglas. Darin ist das schönste Rot, das du je gesehen hast.
+! farbe werkrot
+brzoska: Das ist mein letztes Glas. Malen Sie was Großes damit.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 9: Zehn nach vier
+== zehn_nach_vier
+! thema Warum die Werksuhr steht
+~ brzoska_tag = tag
+brzoska: Die Uhr am Werktor steht immer auf zehn nach vier. Wissen Sie, warum?
+* Um die Zeit sind Sie immer rausgegangen. Adomeit hat sie angehalten. [schön gesagt]
+    ~ brzoska_uhr = 1
+    ~ v.brzoska += 6
+    -> uhr_still
+* Adomeit ist in Sie verliebt. [einfach raus damit]
+    ~ brzoska_uhr = 1
+    ~ v.brzoska += 3
+    -> uhr_still
+* Adomeit ist verknallt in Sie. Zum Totlachen! [du machst ihn lächerlich]
+    ~ brzoska_uhr = 2
+    ~ v.brzoska -= 8
+    brzoska/wuetend: Was ist daran lustig? Sagen Sie mal.
+    -> uhr_gelacht
+* Keine Ahnung. Kaputt? [du verrätst nichts]
+    ~ brzoska_uhr = 3
+    brzoska/skeptisch: Kaputt? Adomeit hat die jeden Freitag geölt. Komisch.
+    -> ende
+
+== uhr_gelacht
+* Nichts. Entschuldigung.
+    ~ brzoska_uhr = 1
+    ~ v.brzoska += 4
+    brzoska: Eben.
+    -> uhr_still
+* Na, der alte Mann mit seinem Hund! [sie wird sauer]
+    ~ v.brzoska -= 8
+    brzoska/wuetend: Der alte Mann ist jünger als ich! Guten Tag.
+    -> ende
+
+== uhr_still
+erzaehler: Sie sagt lange nichts. Dann wird sie ein bisschen rot.
+brzoska: Um vier war Feierabend. Alle sind sofort gegangen.
+ich: Und Sie erst um zehn nach vier.
+brzoska/verlegen: Ich hab mir die Hände gewaschen.
+* Zehn Minuten lang?
+    ~ v.brzoska += 4
+    -> uhr_acht
+* Klar. Rot geht schwer ab.
+    brzoska: Genau. Also, nein.
+    -> uhr_acht
+
+== uhr_acht
+~ brzoska_acht = 1
+brzoska/verlegen: Händewaschen dauert zwei Minuten. Acht Minuten hab ich gewartet.
+brzoska: Um zehn nach vier war der Hof leer. Da hat Adomeit die Mütze gehoben. Nur für mich.
+* Sie mochten ihn auch!
+    ~ v.brzoska += 5
+    brzoska/froh: Ja. Aber sagen Sie es nicht so laut.
+* Soll ich ihm das sagen? [du hilfst den beiden]
+    ~ v.brzoska += 3
+    brzoska: Sagen Sie nur: "Händewaschen dauert zwei Minuten." Das versteht er schon.
+* Warum haben Sie nie was gesagt?
+    ~ v.brzoska += 2
+    brzoska: Ich war verheiratet. Später hab ich mich nicht getraut. Und er hat auch einen Mund.
+-> ende
+
+== violett
+! thema Die Farbe Violett 9
+~ brzoska_violett = 1
+brzoska/skeptisch: Wer hat Ihnen von Violett 9 erzählt?
+* Adomeit. Er sagt, es war ein Unfall.
+    -> violett_mehr
+* Man sieht es doch. Sein ganzes Häuschen ist violett.
+    -> violett_mehr
+
+== violett_mehr
+brzoska/verlegen: Das war mein Fehler. Mein einziger in 31 Jahren.
+brzoska: Mir ist Rot in einen Kessel mit Blau gelaufen. 800 Liter! Alles wurde Violett.
+* Wie ist das passiert?
+    ~ v.brzoska += 4
+    brzoska/verlegen: Adomeit hat "Guten Morgen" gesagt. Da hab ich zu ihm geguckt, nicht auf den Kessel.
+* Dafür ist die Farbe wunderschön. [sie freut sich]
+    ~ v.brzoska += 5
+    brzoska/froh: Adomeit hat sein Häuschen damit gestrichen. Er sitzt den ganzen Tag in meinem Fehler.
+* Sie haben also Mist gebaut.
+    brzoska: Einmal. Wie oft war es denn bei Ihnen?
+-> thema
+
+== heinz
+! thema Besuch von Herrn Adomeit
+~ brzoska_heinz = 1
+~ brzoska_tag = tag
+~ v.brzoska += 6
+brzoska/froh: Adomeit war bei mir! Um zehn nach vier. Mit Hund und Tee.
+brzoska: Er hat gesagt, der Hund wollte in die Richtung.
+* Was haben Sie gesagt?
+    brzoska: Dass der Hund Geschmack hat.
+* Durfte er rein?
+    brzoska: Erst nach einer halben Stunde. Ich hab ja auch lange gewartet. Dann gab es Linsen.
+* Und jetzt?
+    brzoska/verlegen: Morgen kommt er wieder. Und übermorgen auch.
+brzoska/froh: Er sagt, er macht die Uhr wieder an.
+-> ende
+
+== helga
+! thema Sie dürfen Helga sagen
+~ brzoska_helga = 1
+~ brzoska_tag = tag
+brzoska: Ich hab nachgedacht. Sie dürfen Helga zu mir sagen.
+brzoska: Aber wir bleiben beim Sie. Man muss es nicht gleich übertreiben.
+* Danke, Helga. [ihr seid Freunde]
+    ~ v.brzoska += 3
+    brzoska/verlegen: Schön. Das hat lange keiner mehr gesagt.
+* Sagen Sie auch mal was Nettes zu mir? [Witz]
+    ~ v.brzoska += 3
+    brzoska: Sie sind immer pünktlich zur Suppe. Das war es schon.
+* Ich bleibe lieber bei Frau Brzoska.
+    ~ v.brzoska += 1
+    brzoska: Auch gut. Hauptsache, Sie bleiben.
+erzaehler: Ihr Haus hat wieder Farbe. Gestern war es noch grau.
+-> thema
+
+# ---------------------------------------------------------------- Das Farbwerk (Kapitel 5 bis 7)
+== werk
+! thema Was wird aus dem Farbwerk?
+~ werk_brzoska = 1
+ich: Frau Sandmann will das Farbwerk abreißen. Was sagen Sie dazu?
+wenn dreh==2 -> werk_kinder
+wenn dreh==3 -> werk_hahn
+brzoska/traurig: Abreißen. Ich hab da 31 Jahre gearbeitet. Mein halbes Leben.
+brzoska: Unter Halle Rot stand noch ein Kessel. Ob der voll ist, weiß nur Adomeit.
+* Warum weiß das nur Adomeit?
+    ~ v.brzoska += 2
+    brzoska: Er hat den Schlüssel zum Keller. Und er wird rot, wenn man fragt.
+* Wollen Sie das Werk behalten?
+    ~ v.brzoska += 2
+    brzoska: Ja. Aber nicht leer. Leer ist es nur ein großer Schuppen.
+* Vielleicht sind neue Wohnungen besser.
+    ~ v.brzoska -= 2
+    brzoska/skeptisch: Für wen denn? Für mich sind die zu teuer. Für Sie auch.
+-> werk_ende
+
+== werk_kinder
+# dreh 2: Juri und Kiki haben den Kessel gefunden
+brzoska/staunen: Abreißen? Aber da unten ist doch noch Farbe!
+brzoska: Juri war mit Kiki im Keller von Halle Rot. Er kam mit roten Schuhen zurück.
+brzoska: Ich hab nichts gesehen. Aber ich hab es gerochen. Das war mein Rot.
+* Farbe? Nach neun Jahren?
+    ~ v.brzoska += 2
+    brzoska: Gut zugedeckt hält die ewig. Fragen Sie Juri.
+* Das ist doch gefährlich für Kinder!
+    ~ v.brzoska += 2
+    brzoska: Hab ich ihm auch gesagt. Dann gab es Suppe. Danach hat er alles erzählt.
+* Dann muss das Werk bleiben. [sie freut sich]
+    ~ v.brzoska += 4
+    brzoska/froh: Das wollte ich hören.
+-> werk_ende
+
+== werk_hahn
+# dreh 3: sie hat den Hahn selbst zugedreht
+brzoska/verlegen: Dann muss ich Ihnen was sagen. Das weiß bis heute keiner.
+! ding wasserhahn
+brzoska: Das hier ist der Griff vom letzten Kessel. Er steht unter Halle Rot. Er ist voll.
+brzoska/traurig: Am letzten Tag sollte die Farbe in den Kanal laufen. Da hab ich zugedreht.
+brzoska: Danach wurde hier alles grau. Ich glaube, das ist meine Schuld.
+* Nein. Sie haben die letzte Farbe gerettet! [das tröstet sie]
+    ~ v.brzoska += 8
+    brzoska/staunen: Gerettet? So hab ich das nie gesehen.
+* Warum haben Sie nie was gesagt?
+    ~ v.brzoska += 3
+    brzoska: Ich hab mich geschämt. Erst einen Tag, dann neun Jahre.
+* Dann drehen wir ihn eben wieder auf. [sie bekommt Mut]
+    ~ v.brzoska += 6
+    brzoska/froh: Wir? Na. Den Griff hab ich ja noch.
+* Ja, das war dumm. [das tut ihr weh]
+    ~ v.brzoska -= 8
+    brzoska/traurig: Ich weiß. Das sag ich mir jeden Tag.
+-> werk_ende
+
+== werk_ende
+! ding weg
+brzoska: Abends ab sieben treffen sich alle im Hinterhof. Wir müssen reden, was mit dem Werk wird.
+-> ende
+
+== werk_zu
+# sie redet eigentlich nicht mit einem, aber das Werk ist ihr wichtiger
+! thema Was wird aus dem Farbwerk?
+~ werk_brzoska = 1
+brzoska/skeptisch: Ich bin noch böse auf Sie. Aber es geht um das Farbwerk.
+{dreh==3} brzoska: Unter Halle Rot steht ein voller Kessel. Ich hab damals den Hahn zugedreht.
+{dreh!=3} brzoska: Unter Halle Rot steht noch ein Kessel. Den darf keiner abreißen.
+brzoska: So. Das mussten Sie wissen. Jetzt bin ich wieder böse.
+-> ende
+
+== meinung
+~ brzoska_meinung = weg
+wenn weg==2 -> meinung_sandmann
+wenn weg==3 -> meinung_nacht
+! thema Wir behalten das Farbwerk
+brzoska/froh: Sie wollen das Werk mit uns allen behalten. Richtig so!
+brzoska: Ich hatte solche Angst, dass Sie das Geld nehmen.
+* Ohne Sie schaffen wir das nicht. [sie freut sich]
+    ~ v.brzoska += 5
+    brzoska/verlegen: Hören Sie auf. Sonst glaub ich das noch.
+* Das wird viel Arbeit.
+    ~ v.brzoska += 3
+    brzoska: Gut. Nichtstun hab ich jetzt neun Jahre geübt.
+-> ende
+
+== meinung_sandmann
+! thema Du arbeitest mit Frau Sandmann
+brzoska/traurig: Sie haben sich für Frau Sandmann entschieden. Das hab ich gehört.
+brzoska: Ich bin nicht böse. Hunger ist auch ein Grund.
+* Ich brauche das Geld wirklich. [ehrlich]
+    ~ v.brzoska += 2
+    brzoska: Das weiß ich. Ich hab Sie ja essen sehen.
+* Ich rede mit ihr. Vielleicht bleibt Ihre Halle stehen. [Hoffnung]
+    ~ v.brzoska += 4
+    brzoska/staunen: Das würden Sie tun? Dann sagen Sie ihr: Halle Rot zuerst.
+* Das Werk ist doch nur alter Müll. [das tut ihr weh]
+    ~ v.brzoska -= 10
+    brzoska/traurig: Dann bin ich auch alter Müll. Wir sind gleich alt.
+-> ende
+
+== meinung_nacht
+! thema Du malst nachts mit Wuttke
+brzoska/skeptisch: Sie malen nachts heimlich Wände an. Mit dem Dennis!
+brzoska/froh: Endlich passiert hier mal was.
+* Verraten Sie uns nicht?
+    ~ v.brzoska += 4
+    brzoska: Ich seh doch nichts. Das sag ich auch der Polizei.
+* Welche Farbe wünschen Sie sich?
+    ~ v.brzoska += 5
+    brzoska: Was für eine Frage. Rot!
+* Sie könnten Wache halten. [sie freut sich]
+    ~ v.brzoska += 5
+    brzoska/froh: Ich gucke sowieso den ganzen Tag. Dann eben auch nachts.
+-> ende
+
+== dabei
+! thema Macht Frau Brzoska mit?
+{!brzoska_dabei_tag} ich: Wir wollen Halle Rot wieder aufmachen. Machen Sie mit?
+{brzoska_dabei_tag>0} ich: Ich frage noch mal: Machen Sie bei Halle Rot mit?
+~ brzoska_dabei_tag = tag
+wenn v.brzoska>=40 -> dabei_ja
+! ding jacke
+brzoska/verlegen: Ich würde ja. Aber mein alter Arbeitskittel hat ein großes Loch.
+brzoska: Ohne Kittel geh ich da nicht rein. Das hab ich nie gemacht.
+* Ich nähe ihn. [Handgriff: danach macht sie mit]
+    -> dabei_naehen
+* Dann ein andermal. [du kannst sie morgen wieder fragen]
+    brzoska: Ich lauf nicht weg. Höchstens langsam.
+    -> ende
+
+== dabei_naehen
+! handgriff naehen Näh das Loch im Kittel zu
+wenn ergebnis==1 -> dabei_genaeht
+brzoska: Das hält noch nicht. Noch mal?
+* Noch mal. [Handgriff]
+    -> dabei_naehen
+* Später. [du kannst morgen weitermachen]
+    -> ende
+
+== dabei_genaeht
+~ v.brzoska += 8
+brzoska/froh: Der sieht aus wie neu! Na, fast.
+-> dabei_ja
+
+== dabei_ja
+~ dabei_brzoska = 1
+brzoska/froh: Ich mache mit! Ich weiß noch, wo jeder Schalter ist.
+{dreh==3} brzoska: Und den Hahn vom Kessel drehe ich selbst auf. Das bin ich allen schuldig.
+{dreh!=3} brzoska: Und ich koche für alle. Diesmal stimmt die Menge.
+-> ende
+
+== abend
+! thema Der erste Abend im Farbwerk
+~ brzoska_abend = 1
+~ v.brzoska += 5
+wenn weg==2 -> abend_sandmann
+brzoska/froh: Das war ein schöner Abend. Halle Rot war voller Leute!
+{dreh==3} brzoska: Ich war so lange nicht da. Ich hab geweint. Das lag aber am Staub.
+{dreh!=3} brzoska: Ich hab mich an meinen alten Platz gestellt. Er hat noch gepasst.
+-> abend_wahl
+== abend_sandmann
+brzoska: Ihre Ausstellung war schön. Sehr vornehm. Kleine Brötchen gab es.
+brzoska/froh: Und mitten drin hängt mein Rot. Das hat jeder gesehen.
+-> abend_wahl
+== abend_wahl
+* Welches Bild war das beste?
+    ~ v.brzoska += 2
+    brzoska: Das rote. Welches genau, sag ich nicht.
+* Danke für alles, Frau Brzoska. [sie ist gerührt]
+    ~ v.brzoska += 5
+    brzoska/verlegen: Na, na. Sie haben ja auch immer aufgegessen.
+* Und was machen wir jetzt?
+    ~ v.brzoska += 2
+    brzoska: Weiter. Morgen gibt es Erbsen.
+-> ende
+
+# ---------------------------------------------------------------- Ab Tag 15: sechs kleine Gespräche, eins pro Tag
+== spaet
+~ brzoska_tag = tag
+~ brzoska_spaet += 1
+wenn brzoska_spaet==1 -> sp_geburtstag
+wenn brzoska_spaet==2 -> sp_foto
+wenn brzoska_spaet==3 -> sp_kassette
+wenn brzoska_spaet==4 -> sp_schild
+wenn brzoska_spaet==5 -> sp_karten
+-> sp_lesen
+
+== sp_geburtstag
+! thema Frau Brzoska hat Geburtstag
+brzoska: Heute werde ich 79. Ich sag das nur.
+* {geld>=3} (ihr ein Stück Kuchen kaufen) [kostet 3 €]
+    ~ geld -= 3
+    ~ v.brzoska += 8
+    brzoska/staunen: Für mich? Mit Sahne? Das essen wir zusammen.
+* (laut für sie singen) [peinlich, aber schön]
+    ~ v.brzoska += 6
+    erzaehler: Du singst. Es klingt schlimm. Zwei Leute bleiben stehen und singen mit.
+    brzoska/verlegen: Hören Sie auf! Noch eine Strophe, dann hören Sie auf!
+* Herzlichen Glückwunsch!
+    ~ v.brzoska += 3
+    brzoska/froh: Danke. Sonst hat noch keiner daran gedacht.
+-> ende
+
+== sp_foto
+! thema Ein altes Foto aus dem Werk
+! ding foto
+brzoska: Gucken Sie mal. Das sind wir, vierzig Frauen aus Halle Rot. Alle mit roten Armen.
+brzoska: Raten Sie, welche ich bin.
+* Die da, die so laut lacht.
+    ~ v.brzoska += 5
+    brzoska/froh: Richtig! Der Fotograf hat gesagt, wir sollen ernst gucken.
+* Die Strenge ganz vorne.
+    ~ v.brzoska += 2
+    brzoska: Das ist die Chefin! Aber danke.
+* Darf ich das Foto mal malen? [sie ist gerührt]
+    ~ v.brzoska += 6
+    brzoska/verlegen: Alle vierzig? Dann kriegen Sie aber viel Suppe.
+-> ende
+
+== sp_kassette
+! thema Eine Kassette mit Lärm
+! ding kassette
+brzoska: Auf der Kassette ist mein alter Mischer. Eine Stunde nur Lärm. Wollen Sie mal hören?
+* Ja, gern. [ihr hört zusammen zu]
+    ~ v.brzoska += 6
+    erzaehler: Es rumpelt und brummt. Frau Brzoska macht die Augen zu und lächelt.
+    brzoska/froh: Damit schlafe ich ein. Andere brauchen dafür Meeresrauschen.
+* Warum nimmt man Lärm auf?
+    ~ v.brzoska += 3
+    brzoska: Weil er am nächsten Tag weg war. Das war die letzte Schicht.
+* Lieber nicht.
+    ~ v.brzoska -= 1
+    brzoska: Na gut. Für Anfänger ist das auch nichts.
+-> ende
+
+== sp_schild
+! thema Das schmutzige Klingelschild
+! ding schild
+brzoska: Mein Klingelschild ist ganz schmutzig. Der Postbote findet mich nicht mehr.
+* Ich putze es. [Handgriff: du hilfst ihr]
+    -> sp_schild_putzen
+* Schreiben Sie doch ein neues.
+    ~ v.brzoska += 1
+    brzoska: Das alte ist von meinem ersten Tag hier. Das bleibt.
+    -> ende
+
+== sp_schild_putzen
+! handgriff wischen Wisch das Klingelschild sauber
+wenn ergebnis!=1 -> sp_schild_halb
+~ v.brzoska += 7
+brzoska/froh: Man kann es lesen! B, R, Z. Alles da!
+-> ende
+== sp_schild_halb
+~ v.brzoska += 1
+brzoska: Jetzt steht da nur "Brz". Reicht auch.
+-> ende
+
+== sp_karten
+! thema Karten spielen mit Frau Brzoska
+brzoska: Wir spielen eine Runde Karten. Wer verliert, muss abwaschen.
+erzaehler: Ihr spielt. Du siehst: Sie hat eine Karte im Ärmel.
+* Sie schummeln! [ehrlich]
+    ~ v.brzoska += 5
+    brzoska/froh: Endlich merkt es einer! Mit den anderen ist es langweilig.
+* (nichts sagen und verlieren) [du wäschst ab]
+    ~ v.brzoska += 3
+    brzoska: Gewonnen! Sie waschen ab. Sie sind aber auch höflich.
+* (auch schummeln)
+    ~ v.brzoska += 6
+    erzaehler: Am Ende liegen sechs Asse auf dem Tisch. Ihr lacht beide.
+-> ende
+
+== sp_lesen
+! thema Frau Brzoska liest wieder
+{brzoska_brille==1} brzoska/froh: Ich hab heute ein ganzes Buch angefangen! Mit der neuen Brille!
+{brzoska_brille!=1} brzoska/froh: Juri liest mir jetzt jeden Tag vor. Zwei Seiten, dann gibt es Suppe.
+brzoska: Es geht um einen Mord auf einem Schiff.
+* Wer war der Mörder?
+    ~ v.brzoska += 3
+    brzoska: Der Koch. Das ist gemein. Köche machen so was nicht.
+* Kann ich mitlesen? [sie freut sich]
+    ~ v.brzoska += 5
+    brzoska/froh: Gern. Sie machen den Kapitän, mit tiefer Stimme.
+-> ende
+
+# ---------------------------------------------------------------- Helfen und Hinbringen
+== helfen
+* {weg==1 & kapitel==6 & !dabei_brzoska} Machen Sie im Farbwerk mit? [für Halle Rot]
+    -> dabei
+* {auftrag_brzoska==0 & v.brzoska>=12 & !(weg==1 & kapitel==6 & !dabei_brzoska)} Soll ich Ihnen was malen? [Auftrag für 12 €]
+    -> auftrag
+* {brzoska_suppe==1 & brzoska_fort==0 & brzoska_hilfe!=tag & v.brzoska>=0} Ich helfe Ihnen in der Küche. [Handgriff: einmal am Tag]
+    -> kueche_hilfe
+* {brzoska_suppe==1 & kennt_juri==1 & !brzoska_topf & brzoska_fort==0 & v.brzoska>=5} Soll ich jemandem Suppe bringen? [Botengang]
+    -> topf
+* Heute nicht.
+    brzoska: Dann stehen Sie wenigstens gerade.
+    -> thema_kurz
+
+== kueche_hilfe
+~ brzoska_hilfe = tag
+wenn !brzoska_hahn -> hahn
+wenn !brzoska_knopf -> knopf
+wenn !brzoska_knoepfe -> knoepfe
+-> abwasch
+
+== hahn
+! thema Der Wasserhahn tropft
+! rein kueche
+! ding wasserhahn
+brzoska: Der Hahn tropft. Seit Weihnachten. Können Sie den festschrauben?
+! handgriff schrauben Schraub den Wasserhahn fest
+wenn ergebnis!=1 -> hilfe_nein
+~ brzoska_hahn = 1
+~ v.brzoska += 7
+erzaehler: Es tropft nicht mehr. Man hört jetzt sogar die Küchenuhr.
+brzoska/froh: Ruhe! Endlich! Jetzt kann ich wieder schlafen.
+! raus
+-> ende
+
+== knopf
+! thema Ein Knopf für deinen Mantel
+! rein kueche
+! ding mantel
+brzoska: An Ihrem Mantel fehlt ein Knopf. Ich hab einen, aber ich seh die Nadel nicht.
+brzoska: Ich meine: Ich will die Nadel nicht. Nähen Sie selbst.
+! handgriff naehen Näh den Knopf an deinen Mantel
+wenn ergebnis!=1 -> hilfe_nein
+~ brzoska_knopf = 1
+~ v.brzoska += 6
+brzoska/froh: Der hält. Der Knopf ist rot, der Mantel ist braun. Schick.
+! raus
+-> ende
+
+== knoepfe
+! thema Die Knöpfe sind durcheinander
+! rein kueche
+brzoska: Mir ist die Dose mit den Knöpfen runtergefallen. Sortieren Sie die nach Farbe?
+! handgriff sortieren Sortier die Knöpfe nach Farbe
+wenn ergebnis!=1 -> hilfe_nein
+~ brzoska_knoepfe = 1
+~ v.brzoska += 6
+~ geld += 2
+brzoska/staunen: Da waren ja noch zwei Euro dazwischen! Die sind für Sie.
+! raus
+-> ende
+
+== abwasch
+! thema Abwaschen bei Frau Brzoska
+! rein kueche
+! ding teller
+{brzoska_nagel==1} erzaehler: An der Wand hängt dein Bild. Sie hat es abgestaubt.
+brzoska: Der Topf ist angebrannt. Kriegen Sie den sauber?
+! handgriff wischen Schrubb den Topf sauber
+wenn ergebnis!=1 -> hilfe_nein
+~ v.brzoska += 3
+brzoska/froh: Der glänzt ja! Dafür gibt es einen Teller Suppe.
+! essen
+! raus
+-> ende
+
+== hilfe_nein
+brzoska: Lassen Sie es. Morgen ist auch noch ein Tag.
+! raus
+-> ende
+
+== topf
+! thema Suppe für Juri
+~ brzoska_topf = 1
+brzoska: Ja! Bringen Sie Juri was. Der Junge isst sonst nur Brot.
+! bekommen suppe
+brzoska: Nicht kleckern. Und sagen Sie, da sind keine Möhren drin.
+* Sind da Möhren drin?
+    brzoska: Natürlich. Ganz klein geschnitten.
+* Mach ich. [Aufgabe: Suppe zu Juri bringen]
+    ~ v.brzoska += 2
+    brzoska: Er ist morgens auf dem Schulweg und nachmittags auf der Straße.
+-> ende
+
+== topf_zurueck
+! thema Juri hat aufgegessen
+~ brzoska_topf = 3
+~ v.brzoska += 7
+~ geld += 2
+{ding_kronkorken==1} ! geben kronkorken
+ich: Juri hat alles aufgegessen. Der Kronkorken ist für Sie, als Bezahlung.
+brzoska/verlegen: Ein goldener! Der ist drei wert, hat er mir mal erklärt.
+brzoska: Den geb ich nicht mehr her. Hier, zwei Euro für den Weg.
+* Er hat die Möhren gefunden.
+    ~ v.brzoska += 2
+    brzoska: Mist. Nächstes Mal schneide ich sie noch kleiner.
+* Das mache ich gern wieder.
+    ~ v.brzoska += 3
+    brzoska/froh: Sie sind nett. Ich sag das nur.
+-> ende
+
+# ---------------------------------------------------------------- Plaudern und Themen
+== plausch
+wenn atelier==1 & !brzoska_atelier -> p_atelier
+wenn brzoska_fort==1 -> fort1 | fort2 | fort3
+wenn regen & (brzoska_regen==0 | tag>brzoska_regen+3) -> p_regen
+wenn pleite & brzoska_essen!=tag & v.brzoska>=0 -> p_hunger
+wenn wagen==1 & !brzoska_wagen -> p_wagen
+wenn paar==1 & !brzoska_paar -> p_paar
+wenn v.brzoska<=-15 -> kalt1 | kalt2 | kalt3
+wenn v.brzoska>=40 -> p7 | p1 | p8 | p2 | p9 | p5 | p10 | p3
+-> p1 | p2 | p3 | p4 | p5 | p6
+
+== p1
+brzoska: Ich bin nicht neugierig. Ich gucke nur sehr viel.
+-> thema
+== p2
+brzoska: Der Bus hatte heute vier Minuten Verspätung. Ich schreib mir das auf.
+-> thema
+== p3
+brzoska: Gestern hat hier einer gesungen. Schlecht, aber laut. Das war schön.
+-> thema
+== p4
+brzoska: Sie laufen immer die Straße rauf und runter. Haben Sie was verloren?
+-> thema
+== p5
+brzoska: Heute gibt es Suppe. Gestern auch. Morgen, da überrasche ich mich.
+-> thema
+== p6
+brzoska/skeptisch: Haben Sie sich gekämmt? Nein? Dann war es der Wind.
+-> thema
+== p7
+brzoska/froh: Da sind Sie ja! Ich hab schon gewartet. Also, nicht richtig gewartet.
+-> thema
+== p8
+brzoska: Sie sehen heute besser aus. Haben Sie geschlafen oder war es meine Suppe?
+-> thema
+== p9
+brzoska: Ich hab von Halle Rot geträumt. Alles war sauber. Ganz schlimm.
+-> thema
+== p10
+brzoska: Juri fragt, ob Sie berühmt sind. Ich hab gesagt: noch nicht.
+-> thema
+== p_regen
+~ brzoska_regen = tag
+brzoska: Es regnet, und Sie stehen da. Haben Sie keinen Schirm?
+-> thema
+== p_hunger
+~ brzoska_essen = tag
+brzoska/skeptisch: Sie haben kein Geld mehr, oder? Ich seh das. Hier, essen Sie.
+! ding suppe
+! essen
+! ding weg
+~ v.brzoska += 1
+-> thema
+== p_wagen
+~ brzoska_wagen = 1
+brzoska/staunen: Sie haben den alten Wagen vom Werk! Da gab es früher Bockwurst!
+brzoska/froh: Quietscht das Rad noch? Gut. Bloß nicht ölen.
+~ v.brzoska += 3
+-> thema
+== p_paar
+~ brzoska_paar = 1
+brzoska/froh: Nilay und Tomek sind ein Paar! Er hält ihr jetzt immer die Tür auf.
+-> thema
+== p_atelier
+~ brzoska_atelier = 1
+~ v.brzoska += 3
+brzoska/froh: Sie haben jetzt ein eigenes Atelier! Mit einer Tür zum Zumachen!
+-> thema
+
+== kalt1
+brzoska/skeptisch: Ach. Sie schon wieder.
+-> thema
+== kalt2
+brzoska/skeptisch: Was wollen Sie? Mein Geld kriegen Sie nicht.
+-> thema
+== kalt3
+brzoska: Ich hab gerade keine Lust auf Sie. Ich sag das nur.
+-> thema
+
+== fort1
+brzoska: Im Altersheim wird jeden Tag gesungen. Ich hab gesagt, ich bin heiser.
+-> thema
+== fort2
+brzoska: Der Bus war heute pünktlich. Ich hab den Fahrer gelobt. Er hat sich erschrocken.
+-> thema
+== fort3
+brzoska: Ich bringe Juri jetzt Brote aus dem Altersheim mit. Die merken das nicht.
+-> thema
+
+== thema
+* {bilder>0} Ich hab ein Bild dabei.
+    -> bild
+* {adomeit_vertrag==1 & haus_gerettet==0 & !brzoska_vertrag & brief_gelesen==1 & brzoska_fort==0} Ich hab Ihren alten Mietvertrag! [wichtig für ihre Wohnung]
+    -> vertrag_zeigen
+* {brzoska_post==2} Ich hab noch Karten von Detlef. [du gibst es zu]
+    -> post_beichte
+* Kann ich Ihnen helfen?
+    -> helfen
+* Erzählen Sie mal was.
+    -> fragen
+* Ich muss weiter.
+    -> tschuess
+
+== tschuess
+wenn v.brzoska>=40 -> tsch1 | tsch2 | tsch3
+-> ende
+== tsch1
+brzoska: Machen Sie den Mantel zu. Es ist kalt.
+-> ende
+== tsch2
+brzoska: Passen Sie am Kanal auf. Ich sag das nur.
+-> ende
+== tsch3
+brzoska/froh: Bis morgen. Ich bin ja hier.
+-> ende
+
+== bild
+* {auftrag_brzoska==1 | auftrag_brzoska==2} Hier ist das Bild vom Mischer. [Auftrag abgeben, 12 €]
+    -> abliefern
+* Wollen Sie ein Bild kaufen? [sie hat wenig Geld]
+    -> zeigen
+* Ich schenke Ihnen eins. [sie mag dich dann mehr]
+    -> schenken
+* Ach, ein andermal.
+    -> thema_kurz
+
+== zeigen
+{brzoska_brille!=1} brzoska: Höher halten. Noch höher. Das Licht ist schlecht.
+{brzoska_brille==1} brzoska: Zeigen Sie. Ich seh ja jetzt was.
+! zeigen
+wenn ergebnis==1 -> zeigen_ja
+wenn ergebnis==2 -> geschenk_danke
+wenn ergebnis==3 -> zeigen_sauer
+wenn bilder<=0 -> zeigen_nein
+brzoska: Geld hab ich gerade nicht. Aber ich tausche gegen Suppe.
+* Abgemacht. Bild gegen Suppe. [Bild weg, du wirst satt]
+    ! schenken
+    wenn ergebnis==0 -> zeigen_nein
+    ~ v.brzoska += 4
+    ! ding suppe
+    ! essen
+    brzoska/froh: So haben wir das früher auch gemacht. Rot gegen Kartoffeln.
+    -> ende
+* Nein, ich brauche Geld.
+    ~ v.brzoska += 1
+    brzoska: Verstehe ich. Ich auch.
+    -> thema_kurz
+* Für Suppe male ich nicht! [sie ist beleidigt]
+    ~ v.brzoska -= 5
+    brzoska/skeptisch: Dann essen Sie doch Ihre Pappe.
+    -> ende
+
+== zeigen_ja
+~ brzoska_gabe = tag
+{brzoska_fort!=1} brzoska/froh: Das kommt in meine Küche.
+{brzoska_fort==1} brzoska/froh: Danke! Das nehme ich gleich mit.
+-> aufhaengen
+== zeigen_nein
+brzoska: Na gut. Dann ein andermal.
+-> thema_kurz
+== zeigen_sauer
+~ v.brzoska -= 4
+brzoska/wuetend: Ich bin alt, nicht dumm! Da haben Sie sich keine Mühe gegeben.
+-> ende
+
+# Das Bild hängt wirklich in ihrer Küche. Beim ersten Mal hängt man es selbst auf.
+== aufhaengen
+wenn brzoska_fort==1 -> haengt_fort
+wenn brzoska_nagel==1 -> haengt1 | haengt2
+~ brzoska_nagel = 1
+! thema Dein Bild in ihrer Küche
+! rein kueche
+! ding nagel
+brzoska: Hier an die Wand. Hauen Sie den Nagel rein? Ich treffe immer den Daumen.
+! handgriff takt Schlag den Nagel in die Wand
+{ergebnis==1} ~ v.brzoska += 4
+{ergebnis==1} brzoska/froh: Hängt! Und sogar gerade. Glaube ich.
+{ergebnis!=1} brzoska: Geben Sie her. Dann nehm ich eben den alten Nagel.
+erzaehler: Dein Bild hängt jetzt in einer richtigen Küche.
+! raus
+-> ende
+== haengt1
+brzoska: Ich hänge es zu den anderen in die Küche. Kommen Sie ruhig mal gucken.
+-> ende
+== haengt2
+brzoska: Langsam wird meine Küche ein Museum. Mit Suppe.
+-> ende
+== haengt_fort
+brzoska: Ich hänge es in die leere Wohnung. Dann ist sie nicht mehr so leer.
+-> ende
+
+== thema_kurz
+* Erzählen Sie mal was.
+    -> fragen
+* Schönen Tag noch.
+    -> ende
+
+== schenken
+! schenken
+wenn ergebnis==0 -> thema_kurz
+-> geschenk_danke
+== geschenk_danke
+wenn brzoska_gabe==tag -> geschenk_zweit
+~ brzoska_gabe = tag
+~ v.brzoska += 5
+-> geschenk1 | geschenk2 | geschenk3
+== geschenk1
+brzoska/verlegen: Geschenkt? Womit hab ich das verdient? Nehmen Sie das Pfandgeld mit.
+~ geld += 1
+-> aufhaengen
+== geschenk2
+brzoska/froh: Für mich? Mir hat lange keiner was geschenkt.
+-> aufhaengen
+== geschenk3
+brzoska/verlegen: Danke. Kommen Sie mal her.
+erzaehler: Sie klopft dir den Staub vom Mantel. So sagt sie Danke.
+-> aufhaengen
+== geschenk_zweit
+brzoska: Noch eins? Wollen Sie mir die Küche tapezieren?
+-> ende
+
+== auftrag
+! thema Ein Bild für Frau Brzoska
+brzoska: Malen Sie mir den Mischer 3. Das war meine Maschine, ein riesiger Kessel voll Rot.
+brzoska: Ganz viel Rot. Und deutlich, damit ich ihn gut erkenne.
+{brzoska_brille!=1} brzoska: Das liegt nicht an meinen Augen. Ich sag das nur.
+* Mache ich. [Auftrag annehmen: 12 € und Suppe]
+    ! auftrag brzoska
+    ~ v.brzoska += 2
+    brzoska/froh: Zwölf Euro hab ich gespart. Die kriegen Sie. Und Suppe.
+    -> ende
+* Wie sah der Mischer aus? [Auftrag annehmen: 12 € und Suppe]
+    ! auftrag brzoska
+    ~ v.brzoska += 3
+    brzoska/froh: Wie ein Kochtopf für Riesen. Oben offen und bis zum Rand rot.
+    brzoska: Zwölf Euro zahle ich dafür. Die hab ich gespart.
+    -> ende
+* Später vielleicht.
+    brzoska: Warten Sie nicht zu lange. Ich werde nicht jünger.
+    -> ende
+
+== abliefern
+! thema Das Bild vom Mischer
+brzoska: Mein Mischer? Zeigen Sie!
+~ brzoska_vorher = geld
+! abliefern brzoska
+wenn ergebnis==1 -> abliefern_ja
+wenn ergebnis==2 -> abliefern_weg
+~ v.brzoska += 1
+brzoska/skeptisch: Hm. Nein. Das ist nicht mein Mischer.
+brzoska: Da muss mehr Rot rein. Und daneben was ganz Dunkles oder Helles.
+* Ich versuche es noch mal.
+    ~ v.brzoska += 2
+    brzoska: Gut. Der erste Eimer ging bei uns auch immer schief.
+* Das ist eben Kunst. [sie ist genervt]
+    ~ v.brzoska -= 3
+    brzoska: Und das ist eben kein Mischer.
+-> ende
+== abliefern_ja
+# Das Spiel zahlt nach Bildwert, hier kommt der Rest bis zum versprochenen Lohn dazu
+{geld<brzoska_vorher+12} ~ geld += brzoska_vorher+12-geld
+erzaehler: Sie sieht lange hin. Dann legt sie die Hand auf das Rot, als wäre es warm.
+brzoska/staunen: Das ist er. Genau so sah er aus.
+brzoska/froh: Hier sind Ihre zwölf Euro. Und einen Teller Suppe gibt es auch.
+! ding suppe
+! essen
+! ding weg
+-> aufhaengen
+== abliefern_weg
+brzoska: Dann eben später. Ich hab 31 Jahre darauf geguckt, ich kann warten.
+-> ende
+
+== fragen
+# höchstens zwei besondere Fragen gleichzeitig: fa und fb wählen die wichtigste aus
+~ brzoska_fa = 0
+{!brzoska_f_dennis & kennt_wuttke==1} ~ brzoska_fa = 2
+{!brzoska_f_rot} ~ brzoska_fa = 1
+{kennt_kiki==1 & !brzoska_f_gesichter & kiki_gesichter==1 & v.brzoska>=20} ~ brzoska_fa = 3
+~ brzoska_fb = 0
+{!brzoska_f_detlef & v.brzoska>=8} ~ brzoska_fb = 1
+{brzoska_acht==1 & adomeit_fenster!=1 & !brzoska_f_heinz} ~ brzoska_fb = 3
+{adomeit_violett==1 & !brzoska_violett & v.brzoska>=15} ~ brzoska_fb = 2
+wenn brzoska_fa==3 -> fragen_kiki
+* {brzoska_fa==1} Was haben Sie im Farbwerk gemacht?
+    -> f_rot
+* {brzoska_fa==2} Kennen Sie Wuttke von früher?
+    -> f_dennis
+* {brzoska_fb==1} Haben Sie Kinder?
+    -> f_detlef
+* {brzoska_fb==2} Was ist Violett 9?
+    -> violett
+* {brzoska_fb==3} Soll ich Adomeit mal herschicken? [du hilfst den beiden]
+    -> f_heinz
+* Was gibt es Neues in der Straße?
+    -> klatsch1 | klatsch2 | klatsch3 | klatsch4 | klatsch5
+* Ach, nichts. Schönen Tag.
+    -> ende
+
+== fragen_kiki
+* Wie sahen Wuttkes alte Kollegen aus? [für Kikis Wandbild]
+    -> f_gesichter
+* Was gibt es Neues in der Straße?
+    -> klatsch1 | klatsch2 | klatsch3 | klatsch4 | klatsch5
+* Ach, nichts. Schönen Tag.
+    -> ende
+
+== f_rot
+! thema Früher im Farbwerk
+~ brzoska_f_rot = 1
+brzoska: Ich hab rote Farbe gemischt. 31 Jahre lang, in Halle Rot.
+brzoska: Abends war alles an mir rot. Die Haare, die Badewanne, sogar das Butterbrot.
+* Fehlt Ihnen das?
+    ~ v.brzoska += 3
+    brzoska: Der Lärm fehlt mir. Hier ist es so still.
+* Das klingt ungesund.
+    ~ v.brzoska += 1
+    brzoska: War es auch. Aber wir waren vierzig Frauen. Da hat man viel gelacht.
+* Rote Butterbrote?
+    ~ v.brzoska += 3
+    brzoska/froh: Mein Sohn dachte, das muss so. In der Schule hat er sich gewundert.
+-> thema_kurz
+
+== f_dennis
+! thema Wuttke, als er jung war
+~ brzoska_f_dennis = 1
+brzoska: Ja. Der Dennis kam mit sechzehn ins Werk. Ich hab ihm das Farberühren beigebracht.
+brzoska: Später wurde er Chef in seiner Halle. Ein halbes Jahr danach war das Werk zu.
+* Und jetzt nimmt er Leuten Geld ab.
+    brzoska: Ja, mit Quittung. Er spielt immer noch Chef. Ihm fehlt das Werk.
+* Tut er Ihnen leid?
+    ~ v.brzoska += 2
+    brzoska: Ein bisschen. Ich würde ihm einen Schal stricken. Aber er muss sich entschuldigen.
+* Hat er vor irgendwas Angst?
+    brzoska: Vor dem Schlafen, glaub ich. Fragen Sie ihn mal, wann er schläft.
+    ~ wuttke_schlaf_tipp = 1
+-> thema_kurz
+
+== f_detlef
+! thema Ihr Sohn Detlef
+~ brzoska_f_detlef = 1
+brzoska: Einen Sohn, Detlef. Er arbeitet am Meer, in einem Kühlhaus.
+{brzoska_detlef!=1} brzoska/traurig: Er ruft nicht mehr an. Jeden Sonntag warte ich darauf.
+{brzoska_detlef==1} brzoska/froh: Er ruft jetzt jeden Sonntag an! Er isst nur aus Dosen. Furchtbar.
+* Und sein Vater?
+    brzoska: Der ist lange weg. Er wollte Zigaretten holen. Es dauert wohl noch.
+* {brzoska_detlef!=1} Rufen Sie ihn doch an.
+    ~ v.brzoska += 1
+    brzoska: Die alte Nummer geht nicht mehr. Da sagt eine Frau: "Kein Anschluss."
+* Kinder sind undankbar. [das hört sie nicht gern]
+    ~ v.brzoska -= 3
+    brzoska/skeptisch: Meins nicht. Meins ist nur weit weg.
+-> thema_kurz
+
+== f_heinz
+! thema Frau Brzoska und Herr Adomeit
+~ brzoska_f_heinz = 1
+~ brzoska_heinz_ok = 1
+brzoska/verlegen: Herschicken? Er ist doch kein Paket!
+brzoska: Aber um zehn nach vier bin ich am Fenster. Ganz zufällig. Sagen Sie ihm das.
+~ v.brzoska += 3
+-> thema_kurz
+
+== f_gesichter
+! thema Gesichter für Kikis Wand
+~ brzoska_f_gesichter = 1
+~ kiki_gesichter = 2
+brzoska: Das waren vierzehn Leute. Ich weiß noch jedes Gesicht. Schreiben Sie mit?
+brzoska: Kowalke hatte riesige Ohren. Die Brüder hatten beide dieselbe Nase. Und der Dennis hat gelacht.
+* (alles auf Pappe zeichnen) [Kiki braucht das]
+    ~ v.brzoska += 4
+    erzaehler: Du zeichnest vierzehn Köpfe. Bei der letzten Nase hilft sie dreimal nach.
+* Danke, das reicht mir.
+    brzoska: Und denken Sie an die Ohren von Kowalke!
+-> thema_kurz
+
+== klatsch1
+~ brzoska_hinweis = 1
+brzoska: Tomek bringt seine Jacke jede Woche in die Wäscherei. Dabei ist die ganz sauber!
+brzoska: Der geht da nicht wegen der Jacke hin. Der geht wegen Nilay.
+-> thema_kurz
+== klatsch2
+brzoska: Adomeit geht jeden Abend um das leere Werk. Immer links herum. Seit neun Jahren.
+-> thema_kurz
+== klatsch3
+{kiki_verraten!=1} brzoska: Wuttkes Nichte Kiki hat grüne Farbe an den Schuhen. Sie sprüht bestimmt. Psst.
+{kiki_verraten==1} brzoska: Die arme Kiki muss jetzt Wände putzen. Jemand hat sie verpetzt. Pfui.
+-> thema_kurz
+== klatsch4
+brzoska: Juri wartet jeden Abend allein auf seine Mutter. Sie arbeitet sogar sonntags.
+-> thema_kurz
+== klatsch5
+{sandmann_plan!=1} brzoska: Frau Sandmann misst hier alle Häuser aus. Mit einem Gerät, das piept.
+{sandmann_plan==1} brzoska: Frau Sandmann will hier teure Wohnungen bauen. Die kann sich keiner leisten.
+-> thema_kurz
+
+# ---------------------------------------------------------------- Sprüche
+%% bild_liebt
+Das ist wunderbar! Das will ich in der Küche haben.
+Halt, nicht wegnehmen! Ich gucke noch.
+Das ist richtig gut. Und ich sag so was nicht oft.
+%% bild_mag
+Ja, das gefällt mir. Das kann man sich beim Essen angucken.
+Doch, das ist schön. Im Werk hätte das in der Kantine gehangen.
+Da haben Sie sich Mühe gegeben. Das merkt man.
+%% bild_egal
+Na ja. Es ist Farbe drauf. Das ist ein Anfang.
+Hm. Tut keinem weh.
+Geht so. Haben Sie noch ein anderes?
+%% bild_nichts
+Nein. Das gefällt mir nicht. Ich sag das nur.
+Nicht böse sein. Aber die leere Pappe war schöner.
+Das wird morgen auch nicht besser.
+%% bild_faul
+Zwei Striche? Das ist noch kein Bild.
+Sie haben nur den Stift ausprobiert, oder? Er geht.
+Da fehlt noch fast alles.
+%% bild_gekritzel
+Ist Ihnen beim Malen eine Wespe ins Gesicht geflogen?
+Das ist nur Gekritzel. Das seh sogar ich.
+%% bild_kopie
+Das kenn ich schon. Das haben Sie mir schon mal gezeigt.
+Zweimal dasselbe Bild? So vergesslich bin ich nicht.
+%% zug_dunkel
+Ganz schön dunkel. Wie mein Keller, nur ohne Kartoffeln.
+Haben Sie das im Dunkeln gemalt?
+%% zug_hell
+Das ist schön hell. Da brauch ich keine Lampe.
+Endlich mal was Helles in dieser Straße!
+%% zug_bunt
+So viele Farben! Wie früher freitags im Werk.
+Bunt! Das macht richtig wach.
+%% zug_ruhig
+Das ist schön ruhig. Da könnte ich dabei einschlafen. Das ist ein Lob.
+So ein ruhiges Bild. Man hört fast die Küchenuhr.
+%% zug_wild
+Da ist aber was los! Haben Sie beim Malen getanzt?
+Das ist wild. Da halte ich mich lieber fest.
+%% zug_detail
+So viele kleine Sachen! Das müssen Sie mir mal in Ruhe erklären.
+So fein gemalt. Haben Ihnen danach die Augen wehgetan?
+%% zug_leer
+Da ist noch viel Platz. Kommt da noch was?
+Viel Pappe, wenig Farbe. War sie alle?
+%% zug_rot
+Rot! Das ist meine Farbe!
+Schönes Rot. Fast so gut wie meins von früher.
+%% zug_gelb
+Schönes Gelb. Wie Eigelb auf dem Brot.
+Gelb macht gute Laune. Sogar mir.
+%% zug_gruen
+Grün. So sah der Kanal früher montags aus.
+Grün ist nicht meine Farbe. Aber das hier geht.
+%% zug_blau
+Blau. Da wird mir ein bisschen kalt. Aber schön kalt.
+Schönes Blau. Die Leute aus Halle Blau waren immer etwas eingebildet.
+%% zug_violett
+Violett! Das hab ich mal aus Versehen gemacht. 800 Liter.
+Schönes Violett. Das passiert, wenn man nicht aufpasst.
+%% handel_angebot
+Ich kann Ihnen {preis} Euro geben. Mehr hab ich nicht.
+{preis} Euro. Die hab ich noch in der Schürze.
+Für {preis} Euro nehm ich es. Einverstanden?
+%% handel_ja
+Abgemacht! Hand drauf.
+Gut, gekauft. Ich zahle in Kleingeld.
+%% handel_nein
+Das ist mir zu teuer. Davon kauf ich vier Wochen Kartoffeln.
+Nein, so viel hab ich nicht.
+%% handel_beleidigt
+So viel Geld? Von einer alten Frau? Schämen Sie sich.
+Bin ich eine Bank? Nein!
+%% handel_billiger
+Billiger? Für mich? Das ist aber nett.
+Danke. Dafür essen Sie nachher was bei mir.
+%% handel_geschenk
+Geschenkt? Danke! Das kommt in die Küche.
+Das kann ich nicht annehmen. Doch, kann ich.
+%% handel_zuarm
+Ich würde gern. Aber mein Geld ist fast alle.
+Meine Rente kommt erst nächste Woche.
+%% vorbei
+Mantel zu, es ist kalt!
+Ich hab Sie gesehen! Ungefähr.
+Haben Sie schon was gegessen?
+Na? Heute schon berühmt?
+%% betteln
+Stehen Sie auf, der Boden ist nass! Bei mir gibt es Suppe.
+Kommen Sie, ich hab noch Brot für Sie.
+Ich hab selbst nichts. Aber Suppe hab ich.
+%% regen
+Regen! Meine Wäsche! Ach, ich hab ja gar keine draußen.
+Früher war der Regen hier rosa. Vom Farbwerk. Das war schön.
+Stellen Sie sich unter, Sie werden ja ganz nass!

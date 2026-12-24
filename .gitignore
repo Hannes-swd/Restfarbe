@@ -1,0 +1,31 @@
+# Gebautes
+build/
+build-*/
+out/
+cmake-build-*/
+CMakeUserPresets.json
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.lib
+*.dll
+
+# Editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Testbilder und Spielstände
+vorschau/
+stand.txt
+bild_*.rgb
+*.log
+
+# System und lokale Einstellungen
+Thumbs.db
+desktop.ini
+.DS_Store
+.claude/

@@ -1,0 +1,20 @@
+neu
+farben
+tag 8
+zeit 19
+zonen 1
+setze kennt_nilay 1
+mal 2
+raum waschraum
+warte 1
+bild q_a_raum.png
+auktion
+warte 1
+bild q_a_1.png
+warte 4
+bild q_a_2.png
+warte 12
+bild q_a_3.png
+warte 25
+bild q_a_4.png
+melde

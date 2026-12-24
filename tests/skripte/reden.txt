@@ -1,0 +1,17 @@
+neu
+gespraech erzaehler anfang
+warte 2
+bild s_anfang.png
+taste ESC
+zeit 7.5
+geh -25
+warte 0.5
+gespraech brzoska
+warte 3
+bild s_reden1.png
+klick 900 500
+klick 900 500
+klick 900 500
+klick 900 500
+warte 1
+bild s_reden2.png

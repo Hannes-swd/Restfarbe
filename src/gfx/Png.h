@@ -1,0 +1,4 @@
+#pragma once
+#include <cstdint>
+#include <string>
+bool writePng(const std::string& path, int w, int h, const uint8_t* rgba);   // oberste Zeile zuerst

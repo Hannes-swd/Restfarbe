@@ -1,0 +1,17 @@
+neu
+farben
+tag 5
+zeit 11
+zonen 1
+setze kennt_tomek 1
+geh 40.2
+warte 2
+bild q_p_vor.png
+portraet tomek
+malweiter 1
+warte 1
+bild q_p_atelier.png
+pzeit 0.2
+warte 1
+bild q_p_nach.png
+melde

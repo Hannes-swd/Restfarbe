@@ -1,0 +1,25 @@
+warte 1.5
+bild s_titel.png
+neu
+warte 1.0
+bild s_start.png
+halte D 3
+bild s_laufen.png
+zeit 12
+geh -24
+warte 1
+bild s_brzoska_tag.png
+zeit 19.5
+geh -5
+warte 1.5
+bild s_waescherei_abend.png
+geh 17
+warte 1
+bild s_werktor_abend.png
+zonen 1
+geh 44
+zeit 22
+warte 1
+bild s_schrott_nacht.png
+melde
+messen

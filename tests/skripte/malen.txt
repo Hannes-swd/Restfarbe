@@ -1,0 +1,25 @@
+neu
+farben
+geh -50.5
+warte 0.5
+taste E
+warte 0.6
+bild s_papier.png
+taste 1
+warte 0.6
+ziehe 600 300 1300 340 0.4
+ziehe 600 360 1300 400 0.4
+klick 116 480
+ziehe 700 500 900 800 0.5
+ziehe 900 800 1200 520 0.5
+malweiter 0
+warte 0.3
+bild s_atelier.png
+taste ENTER
+warte 0.6
+bild s_gutachten.png
+text  Nummer eins
+taste ENTER
+warte 0.5
+melde
+bild s_nachmalen.png

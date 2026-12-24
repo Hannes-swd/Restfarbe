@@ -1,0 +1,8 @@
+warte 1
+bild q_l_titel.png
+klick 250 607
+warte 2
+bild q_l_welt.png
+warte 10
+bild q_l_welt2.png
+melde

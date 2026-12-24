@@ -1,0 +1,1804 @@
+# Tomek Zieliński, 31, Schrotthändler. Duzt. Kurze Sätze, oft nur ein Wort. "Passt." "Nee." "Hm."
+# Nimmt alles wörtlich, fragt fast nie. Sammelt Türklinken von abgerissenen Häusern und weiß von jeder, wo sie war.
+# Sagt nie "eigentlich" und nie, dass er Hilfe braucht. Gibt lieber Dinge als Antworten (Käsebrot).
+#
+# Eigene Schalter: tomek_tag, tomek_klinken, tomek_arbeit (Tag der letzten Arbeit), tomek_tuer, tomek_quittungen (man hat nachgerechnet),
+# tomek_schulden_weg (er weiß, dass es erledigt ist), tomek_raten (zahlt zurück), tomek_verraten (1 man hat ihn an Wuttke verkauft, 2 Klinken zurück),
+# tomek_jacke, tomek_schraube (er hat die 48.), tomek_wink, tomek_horn (1 man hat das Sirenenhorn),
+# tomek_rad (1 baut Juris Rad, 2 fertig), tomek_rad_tag, tomek_eigene (man hat eine Klinke geschenkt bekommen; NICHT ding_klinke, das ist die für Nilay)
+# tomek_wagenrad (1 Rad am Wagen ist fest), tomek_kassette (1 er hat Nilays Kassette), tomek_klinke_gab (1 man soll Nilay die Klinke bringen), tomek_klinke_tag
+# dabei_tomek (1 hilft beim Werk), tomek_dabei_tag, tomek_meinung (hat etwas zum weg gesagt), tomek_werk, tomek_abend, tomek_spaet (Zähler der späten Gespräche)
+# dreh: wem er warum Geld schuldet. 1 Wuttke, für die Klinken. 2 die Schulden sind vom Vater. 3 Sandmann, Miete für den Hof
+@auftrag gelb>=0.4 flaechig>=0.4 detail<0.5 | Eine gelbe Tür. Große Fläche. Keine Blumen.
+
+@einstieg
+  wenn !kennt_tomek -> erste
+  wenn tomek_verraten==1 & !tomek_zaun -> leerer_zaun
+  wenn tomek_verraten==1 & tomek_zaun==1 -> stumm1 | stumm2 | stumm3
+  wenn abend_fertig==1 & !tomek_abend -> nach_abend
+  wenn ding_kassette==1 & paar==0 -> kassette
+  wenn ding_kassette==1 -> kassette_spaet
+  wenn weg>=1 & !tomek_meinung -> meinung
+  wenn weg==1 & kapitel==6 & !dabei_tomek & tomek_dabei_tag!=tag -> dabei
+  wenn tomek_rad==1 & tag>tomek_rad_tag -> rad_fertig
+  wenn (tomek_schulden==2 | tomek_schulden==3) & !tomek_schulden_weg -> schulden_weg
+  wenn nilay_klinke==1 & paar==0 -> klinke_da
+  wenn tomek_weiss_es==1 & paar==0 & !tomek_klinke_gab & tag>tomek_sag_tag -> klinke_gibt
+  wenn tomek_klinke_gab==1 & paar==0 & tag>tomek_klinke_tag+1 -> klinke_wartet
+  wenn paar==1 & !tomek_paar -> zusammen
+  wenn paar==2 & !tomek_paar -> eimer
+  wenn tag==tomek_tag -> plausch
+  wenn tomek_raten>0 -> rate
+  wenn !tomek_klinken -> klinken
+  wenn nilay_rat==4 & paar==0 & tag>nilay_rat_tag & !tomek_preis -> voller_preis
+  wenn nilay_schrauben==1 & paar==0 & !tomek_schraube & tomek_weiss_es==0 -> schraube
+  wenn tomek_wink==1 & paar==0 & tomek_weiss_es==0 -> wink_folge
+  wenn !tomek_tuer & (v.tomek>=10 | (v.tomek>=0 & gespraeche_tomek>=9)) -> tuer
+  wenn tomek_schulden==0 & (v.tomek>=14 | (v.tomek>=0 & gespraeche_tomek>=12)) -> schulden
+  wenn !tomek_jacke & paar==0 & tomek_weiss_es==0 & v.tomek>=18 -> jacke
+  wenn !hat_schwefelgelb & v.tomek>=30 -> gelb
+  wenn v.tomek>=60 & !tomek_eigene -> eigene
+  wenn kapitel>=5 & weg==0 & !tomek_werk -> werk_frage
+  wenn tag>=15 & tomek_spaet<6 & v.tomek>=0 -> spaet
+  sonst -> plausch
+
+# ---------------------------------------------------------------- Kapitel 1: Der Zaun
+== erste
+! thema Der Mann vom Schrottplatz
+~ kennt_tomek = 1
+~ tomek_tag = tag
+! blick 43
+erzaehler: Das ist der Schrottplatz. Am Zaun hängen Hunderte Türklinken.
+! blick zurueck
+erzaehler: Der Mann davor ist riesig. Er heißt Tomek, das steht auf seiner Jacke.
+{runde>=1} tomek/staunen: Kenn ich dich?
+{runde>=1} ich: Ich glaub nicht. Oder doch?
+tomek: Hm.
+* Verkaufst du die Klinken?
+    ~ v.tomek += 2
+    tomek: Nee. Die sind nicht zu verkaufen.
+* Darf ich eine anfassen?
+    ~ v.tomek += 5
+    tomek/staunen: Ja.
+    ! ding klinke
+    erzaehler: Du drückst sie runter. Sie federt zurück, wie an einer echten Tür.
+    ! ding weg
+* Hm.
+    ~ v.tomek += 6
+    tomek/froh: Hm.
+    erzaehler: Ihr nickt beide. Das war wohl ein Gespräch.
+* Was ist das für ein Müll? [das kränkt ihn]
+    ~ v.tomek -= 6
+    tomek: Kein Müll. Klinken.
+tomek: Ich bin Tomek. Ich kaufe Schrott.
+* Ich male Bilder. Ich schlafe unterm Bahnbogen.
+    ~ v.tomek += 3
+    tomek: Weiß ich. Ich seh dein Feuer.
+* Hast du Arbeit für mich?
+    ~ v.tomek += 4
+    tomek: Ja. Schrott tragen, sechs Euro.
+    tomek: Frag mich einfach. Jeden Tag geht einmal.
+* Redest du immer so viel?
+    ~ v.tomek += 2
+    erzaehler: Er denkt lange nach.
+    tomek: Nee.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 2: Klinken
+== klinken
+! thema Tomeks Türklinken
+~ tomek_klinken = 1
+~ tomek_tag = tag
+! ding klinke
+erzaehler: Tomek putzt eine alte Türklinke. Neben ihm liegen noch zwanzig.
+* Wo hast du die alle her?
+    ~ v.tomek += 5
+    -> klinken_haus
+* (mitputzen) [du hilfst ihm]
+    -> klinken_putzen
+* Schmelz die doch ein. Gibt gutes Geld. [das kränkt ihn]
+    ~ v.tomek -= 6
+    tomek: Nee. Die hier war von einem Kinderzimmer.
+    -> klinken_haus
+
+== klinken_putzen
+! handgriff wischen Wisch die Klinke blank
+wenn ergebnis==0 -> klinken_haus
+~ v.tomek += 8
+tomek/froh: Gut. Die glänzt.
+erzaehler: Er gibt dir gleich die nächste. Und dann fängt er an zu reden.
+-> klinken_haus
+
+== klinken_haus
+tomek: Die sind aus der Färbergasse 11. Das Haus ist abgerissen.
+tomek: Zweihundertvierzehn Klinken. Ich hab alle.
+tomek: Die hier war an einer Küche. Sie ist ganz rund gedrückt, vom Ellenbogen.
+* Woher weißt du das mit dem Ellenbogen?
+    ~ v.tomek += 5
+    tomek: Weil man in der Küche die Hände voll hat.
+* Wozu hebst du sie auf?
+    ~ v.tomek += 3
+    tomek: Falls jemand seine sucht. Eine Frau war schon da.
+    tomek: Sie hat ihre Klinke einmal gedrückt. Dann hat sie gelächelt.
+* Zweihundertvierzehn Klinken? Du spinnst.
+    ~ v.tomek += 3
+    tomek/froh: Ja.
+* Welche Klinke ist deine?
+    ~ v.tomek += 6
+    tomek: Ich hab keine.
+-> thema
+
+# ---------------------------------------------------------------- Kapitel 3: Die Tür
+== tuer
+! thema Tomeks Tür hat keine Klinke
+~ tomek_tuer = 1
+~ tomek_tag = tag
+erzaehler: Tomek will in seine Werkstatt. An der Tür fehlt die Klinke.
+erzaehler: Er macht sie mit einer Zange auf.
+* Du hast 214 Klinken. Und keine an deiner Tür?
+    ~ v.tomek += 5
+    tomek/verlegen: Nee. Keine passt.
+* (die Tür festhalten) [du hilfst ihm]
+    ~ v.tomek += 6
+    tomek: Danke. Sie fällt sonst zu.
+* Bist du bescheuert? [unfreundlich]
+    ~ v.tomek -= 3
+    tomek: Weiß nicht.
+! rein werkstatt
+erzaehler: Drinnen ist es warm. Es gibt ein Bett, eine Werkbank und sehr viele Schrauben.
+ich: Warum passt keine Klinke?
+tomek: Die gehören anderen Leuten. Ich will keinem was wegnehmen.
+* Dann nimm eine neue.
+    ~ v.tomek += 3
+    tomek: Neu?
+    erzaehler: Er sagt es wie andere Leute "Schimmel".
+* Vielleicht wollen die Klinken wieder an eine Tür.
+    ~ v.tomek += 7
+    tomek/staunen: Hm. Das kann sein.
+* Die Zange ist doch auch eine Klinke. Eine zum Mitnehmen.
+    ~ v.tomek += 5
+    tomek/froh: Stimmt. Und keiner kann sie klauen.
+! raus
+-> thema
+
+# ---------------------------------------------------------------- Arbeit: jeden Tag einmal
+== tragen
+! thema Arbeit auf dem Schrottplatz
+~ tomek_arbeit = tag
+-> tragen1 | tragen2 | tragen3 | tragen4 | tragen5
+
+== tragen1
+tomek: Die Badewanne muss auf den Haufen. Wir heben bei drei.
+! handgriff takt Heb die Badewanne bei drei
+wenn ergebnis==0 -> lohn_wenig
+! zeit 2
+erzaehler: Sie liegt oben. Ihr schnauft beide.
+* Wer hat da wohl drin gebadet?
+    ~ v.tomek += 3
+    tomek: Ein Karpfen. Vor Weihnachten.
+* Du hättest das allein geschafft, oder?
+    ~ v.tomek += 3
+    tomek: Ja. Zu zweit ist es schöner.
+* Mein Rücken!
+    ~ v.tomek += 2
+    tomek: Aus den Knien heben. Nicht aus dem Rücken.
+-> lohn
+== tragen2
+tomek: Alles liegt durcheinander. Kupfer, Eisen, Messing.
+tomek: Wir sortieren das.
+! handgriff sortieren Sortier den Schrott nach Farbe
+wenn ergebnis==0 -> lohn_wenig
+! zeit 2
+erzaehler: Drei saubere Haufen. Tomek geht einmal drum herum und nickt.
+* Hast du gerade gesungen?
+    ~ v.tomek += 4
+    tomek/verlegen: Nee.
+    erzaehler: Doch, hat er. Es war sogar schön.
+* Morgen ist wieder alles durcheinander.
+    ~ v.tomek += 2
+    tomek: Ja. Dann sortieren wir wieder.
+* (zufrieden danebenstehen)
+    ~ v.tomek += 3
+    tomek: Schön, oder?
+-> lohn
+== tragen3
+tomek: Ein altes Treppengeländer. Da muss der Rost runter.
+! handgriff wischen Reib den Rost vom Geländer
+wenn ergebnis==0 -> lohn_wenig
+! zeit 2
+erzaehler: Jetzt ist es glatt wie neu. Tomek streicht mit der Hand drüber.
+* (auch mal drüberstreichen)
+    ~ v.tomek += 4
+    tomek: Da sind früher Kinder runtergerutscht. Darum ist es so glatt.
+* Hebst du das Geländer auch auf?
+    ~ v.tomek += 2
+    tomek/traurig: Nee, kein Platz. Ich hab schon zweimal gemessen.
+* Können wir uns beeilen? [er mag keine Hetze]
+    ~ v.tomek -= 2
+    tomek: Nee. Das ist vierzig Jahre alt, das hat Zeit.
+-> lohn
+== tragen4
+tomek: Alte Kabel. Da ist noch Kupfer drin, das müssen wir finden.
+! handgriff tasten Such das Kupfer im Kabelhaufen
+wenn ergebnis==0 -> lohn_wenig
+! zeit 2
+erzaehler: Zwei Stunden lang redet keiner. Es ist angenehm.
+* Schöne Ruhe hier.
+    ~ v.tomek += 5
+    tomek: Ja.
+    tomek/froh: Jetzt nicht mehr.
+* Woran denkst du gerade?
+    ~ v.tomek += 3
+    tomek: An Kabel.
+* (heimlich ein Stück Kupfer einstecken) [+3 €, aber er sieht es]
+    ~ v.tomek -= 8
+    ~ geld += 3
+    erzaehler: Tomek hat es gesehen. Er sagt nichts, und das ist schlimmer.
+-> lohn
+== tragen5
+tomek: Schultische. Die Beine müssen ab.
+! handgriff schrauben Schraub die Tischbeine ab
+wenn ergebnis==0 -> lohn_wenig
+! zeit 2
+erzaehler: In einen Tisch ist "Tomek Z." geritzt. Er stellt ihn schnell zur Seite.
+* Das war dein Tisch! Hebst du den auf?
+    ~ v.tomek += 4
+    tomek: Klar. Da steht mein Name drauf.
+* Warst du gut in der Schule?
+    ~ v.tomek += 3
+    tomek: In Werken. Und in Pause.
+* Ich hab nichts gesehen.
+    ~ v.tomek += 4
+    tomek/verlegen: Danke.
+-> lohn
+
+== lohn
+{v.tomek<20} tomek: Hier. Sechs Euro.
+{v.tomek<20} ~ geld += 6
+{v.tomek>=20} tomek: Hier. Acht Euro, und ein Käsebrot.
+{v.tomek>=20} ~ geld += 8
+{v.tomek>=20} erzaehler: Er hat heute früh zwei gemacht. Eins war gleich für dich.
+{v.tomek>=20} ! essen
+-> ende
+== lohn_wenig
+tomek: Schon müde? Ist gut, den Rest mach ich.
+~ geld += 2
+tomek: Zwei Euro. Fürs Kommen.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 4: Dreihundert Euro
+== schulden
+! thema Tomek hat Schulden
+~ tomek_schulden = 1
+~ tomek_tag = tag
+erzaehler: Tomek schiebt einen großen Motor hinter den Kran. Er deckt ihn mit einem Blech zu.
+* Vor wem versteckst du den?
+    ~ v.tomek += 3
+    tomek: Vor Wuttke.
+* (noch ein Blech holen) [du hilfst ihm]
+    ~ v.tomek += 6
+    tomek: Gut so. Wuttke darf den nicht sehen.
+* Ist der geklaut?
+    ~ v.tomek -= 1
+    tomek: Nee, der gehört mir. Aber Wuttke will ihn vielleicht haben.
+tomek/verlegen: Ich hab Schulden. Dreihundert Euro.
+wenn dreh==2 -> schulden_vater
+wenn dreh==3 -> schulden_hof
+tomek: Ich hab mir das Geld bei Wuttke geliehen. Für die Klinken am Zaun.
+tomek: Die sollten eingeschmolzen werden. Da hab ich sie gekauft.
+* Du hast Schulden gemacht, für Türklinken?
+    ~ v.tomek += 3
+    tomek: Ja. Für alle.
+* Das war lieb von dir.
+    ~ v.tomek += 4
+    tomek/verlegen: Hm.
+* Das war dumm. [ehrlich, aber hart]
+    ~ v.tomek -= 1
+    tomek: Ja. Aber die Klinken sind noch da.
+-> schulden_karton
+
+# dreh 2: die Schulden sind vom Vater
+== schulden_vater
+tomek: Das Geld hat mein Vater geliehen, von Wuttke. Für mein erstes Werkzeug.
+tomek/traurig: Er hat mir nie davon erzählt. Dann ist er gestorben.
+* Dann sind das nicht deine Schulden.
+    ~ v.tomek += 3
+    tomek: Doch. Ich hab ja das Werkzeug.
+* Dein Vater war bestimmt stolz auf dich.
+    ~ v.tomek += 5
+    tomek: Weiß nicht. Er hat auch nicht viel geredet.
+* Er hätte es dir sagen müssen.
+    ~ v.tomek += 2
+    tomek: Ja. Hätte er.
+-> schulden_karton
+
+# dreh 3: Miete an Sandmann, Wuttke holt sie nur ab
+== schulden_hof
+tomek: Es ist die Miete für den Schrottplatz. Der gehört jetzt Frau Sandmann.
+tomek: Sie kauft hier alles auf. Wuttke holt das Geld für sie ab.
+* Und wenn du nicht zahlst?
+    ~ v.tomek += 3
+    tomek/traurig: Dann muss ich weg. Mit allem.
+* Wuttke arbeitet für die Sandmann?
+    ~ v.tomek += 3
+    tomek: Er holt nur das Geld ab. Dafür kriegt er Kaffee.
+* Dann such dir einen anderen Platz.
+    ~ v.tomek -= 1
+    tomek: Der Kran passt in keinen Koffer.
+-> schulden_karton
+
+== schulden_karton
+! ding quittung
+tomek: Ich zahle jede Woche zwanzig Euro. Wuttke gibt mir immer eine Quittung.
+erzaehler: Er zeigt dir einen Schuhkarton. Er ist voll mit Quittungen.
+tomek: Hundertzwanzig fehlen noch, sagt er.
+* Darf ich nachzählen? [du hilfst ihm]
+    ~ v.tomek += 6
+    ~ tomek_quittungen = 1
+    -> schulden_rechnen
+* Ich kann mal mit Wuttke reden.
+    ~ v.tomek += 3
+    tomek/verlegen: Hm. Wenn du willst.
+    -> thema
+* Dann hau doch einfach ab.
+    ~ v.tomek += 1
+    tomek: Ich bin zwei Meter groß. Mich findet man.
+    -> thema
+* Das ist dein Problem. [das kränkt ihn]
+    ~ v.tomek -= 6
+    tomek: Ja.
+    -> thema
+
+== schulden_rechnen
+! thema Hat Tomek zu viel bezahlt?
+! ding quittung
+erzaehler: Du legst alle Quittungen nebeneinander. Es sind siebzehn Stück.
+ich: Siebzehn mal zwanzig Euro. Das sind 340 Euro!
+ich: Du musstest nur 300 zahlen. Du hast 40 Euro zu viel bezahlt!
+erzaehler: Tomek guckt in den Karton. Dann guckt er dich an.
+tomek/verlegen: Ich zahl immer nur. Ich hab nie gezählt.
+* Ich zeig das Wuttke. [du nimmst den Karton mit]
+    ~ v.tomek += 5
+    -> schulden_mit
+* Ich mach das. Aber wir teilen, was ich rausholen kann. [Karton mit, halbe-halbe]
+    ~ v.tomek += 1
+    ~ tomek_halbe = 1
+    tomek: Gut. Halbe-halbe.
+    -> schulden_mit
+* Du musst dich selbst wehren.
+    ~ v.tomek -= 1
+    tomek: Wenn ich laut werde, kriegen alle Angst. Ich bin zu groß.
+    tomek: Geh du. Bitte.
+    -> schulden_mit
+== schulden_mit
+! bekommen quittung
+tomek: Wuttke steht am Kanal. Zeig ihm den Karton.
+-> thema
+
+== schulden_weg
+! thema Tomeks Schulden sind weg
+~ tomek_schulden_weg = 1
+~ tomek_tag = tag
+{ding_quittung==1} ! geben quittung
+wenn tomek_schulden==3 -> schulden_erlassen
+erzaehler: Der Motor steht wieder mitten auf dem Hof. Ganz ohne Blech.
+tomek: Meine Schulden sind bezahlt. Wuttke sagt nicht, von wem.
+tomek/skeptisch: Warst du das?
+* Ja. Vergiss es einfach.
+    ~ v.tomek += 14
+    tomek: Nee. Das vergess ich nicht.
+* Ja. Das war aber geliehen.
+    ~ v.tomek += 8
+    tomek/froh: Gut. Leihen kann ich.
+* Ja. Dafür krieg ich den Wagen billiger. [er mag das nicht]
+    ~ v.tomek -= 2
+    tomek: Nee. Der Wagen kostet, was er kostet.
+~ tomek_raten = 4
+tomek: Du kriegst jeden Tag zwanzig Euro zurück. Vier Tage lang.
+tomek: Komm einfach vorbei.
+-> ende
+
+== schulden_erlassen
+! ding geld
+tomek/staunen: Wuttke war hier. Ich muss nichts mehr zahlen.
+{dreh!=2 & dreh!=3} tomek: Er hat mir vierzig Euro ZURÜCKGEGEBEN. Und sich entschuldigt.
+{dreh==2} tomek: Er hat mir vierzig Euro zurückgegeben. Und was über meinen Vater erzählt.
+{dreh==2} tomek/froh: Er hat bei der Arbeit immer gesungen. Das wusste ich nicht.
+{dreh==3} tomek: Er war mit den Quittungen bei Frau Sandmann. Sie hat nachgerechnet.
+{dreh==3} tomek/froh: Der Hof bleibt meiner. Es steht jetzt im Vertrag.
+~ v.tomek += 14
+* {tomek_halbe==1} Wir wollten teilen. [+20 €]
+    ~ geld += 20
+    tomek: Hier, dein Schein. Der ist glatter als meiner.
+* Siehst du? Nachrechnen hilft.
+    ~ v.tomek += 2
+    tomek: Ich hab jetzt einen Taschenrechner. Nur die Sieben klemmt.
+* Kauf dir was Schönes davon.
+    ~ v.tomek += 3
+    tomek/froh: Hab ich schon. Eine Klinke.
+-> ende
+
+== rate
+! thema Tomek zahlt zurück
+~ tomek_raten -= 1
+~ tomek_tag = tag
+! ding geld
+{tomek_raten==3} tomek: Hier. Zwanzig Euro.
+{tomek_raten==2} tomek: Noch mal zwanzig. Das macht vierzig.
+{tomek_raten==1} tomek: Der dritte Schein. Jetzt sind es sechzig.
+{tomek_raten==0} tomek: Hier. Der Rest.
+~ geld += 20
+! ding weg
+{tomek_raten>0} erzaehler: Er macht einen Kreidestrich an den Kran. So zählt er mit.
+{tomek_raten==0} tomek: Das war der letzte Schein. Jetzt hast du achtzig.
+{tomek_raten==0} tomek: Den Rest zahl ich mit Käsebroten. Bis du satt bist.
+-> thema
+
+# ---------------------------------------------------------------- Man hat ihn verraten
+== leerer_zaun
+! thema Tomeks Klinken sind weg
+~ tomek_zaun = 1
+~ tomek_tag = tag
+! blick 43
+erzaehler: Der Zaun ist leer. Alle Klinken sind weg.
+! blick zurueck
+tomek/traurig: Wuttkes Leute haben sie geholt. Für meine Schulden.
+tomek: Jemand hat ihm einen Tipp gegeben.
+* Das war ich. Es tut mir leid. [die Wahrheit]
+    ~ v.tomek -= 30
+    erzaehler: Er nickt langsam. Er sieht müde aus.
+    tomek: Danke, dass du es sagst. Geh jetzt.
+    -> ende
+* Wer macht denn so was? [gelogen]
+    ~ v.tomek -= 40
+    tomek: Du.
+    erzaehler: Er guckt dich lange an. Er wusste es schon.
+    -> ende
+* Das waren doch nur Klinken. [das ist gemein]
+    ~ v.tomek -= 60
+    erzaehler: Tomek dreht sich um. Er geht rein und macht die Tür zu.
+    -> ende
+
+== stumm1
+erzaehler: Tomek arbeitet einfach weiter. Er redet nicht mehr mit dir.
+-> stumm_wahl
+== stumm2
+erzaehler: Tomek steht am leeren Zaun. Er sieht dich und guckt weg.
+-> stumm_wahl
+== stumm3
+tomek: Wir haben zu.
+erzaehler: Das Tor steht weit offen.
+-> stumm_wahl
+== stumm_wahl
+* {wagen==0} Ich will nur den Wagen kaufen. [kostet 180 €]
+    tomek: Hundertachtzig.
+    ! wagen_kaufen
+    wenn ergebnis==1 -> stumm_wagen
+    -> ende
+* {wuttke_klinken==1} Ich hab deine Klinken zurückgeholt. Alle. [er kriegt sie wieder]
+    -> klinken_zurueck
+* {bilder>0 & tomek_zaunbild!=1} (ein Bild an den leeren Zaun hängen) [du schenkst es ihm]
+    ! schenken
+    wenn ergebnis==0 -> ende
+    ~ tomek_zaunbild = 1
+    ~ v.tomek += 10
+    erzaehler: Er sieht es an. Er sagt nichts, aber er lässt es hängen.
+    -> ende
+* (gehen)
+    -> ende
+== stumm_wagen
+tomek: Er zieht nach links. Pass auf am Kanal.
+erzaehler: Mehr sagt er nicht.
+-> ende
+
+== klinken_zurueck
+! thema Die Klinken sind wieder da
+~ tomek_verraten = 2
+~ tomek_schulden_weg = 1
+~ tomek_tag = tag
+~ v.tomek += 35
+! ding klinke
+erzaehler: Du stellst die Kisten ab. Tomek nimmt die erste Klinke heraus.
+tomek/staunen: Die vom Kinderzimmer.
+ich: Komm, wir hängen sie wieder auf.
+! handgriff schrauben Häng die Klinken an den Zaun
+! zeit 3
+erzaehler: Es dauert drei Stunden. Am Ende ist der Zaun wieder voll.
+* Ich hab dich verraten. Das war falsch.
+    ~ v.tomek += 5
+    tomek: Ja. War es.
+    tomek: Willst du ein Käsebrot?
+    ! essen
+* Ist jetzt wieder alles gut?
+    ~ v.tomek += 1
+    tomek: Nee. Aber besser.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 5: Die Jacke
+== jacke
+! thema Tomek und die Wäscherei
+~ tomek_jacke = 1
+~ tomek_tag = tag
+! ding jacke
+erzaehler: Tomek hat eine saubere Jacke. Er reibt den Ärmel am schmutzigen Kran.
+* Warum machst du die schmutzig?
+    ~ v.tomek += 2
+    -> jacke_antwort
+* Da oben ist noch eine saubere Stelle. [du machst mit]
+    ~ v.tomek += 7
+    tomek: Stimmt. Danke.
+    -> jacke_antwort
+* (so tun, als hättest du nichts gesehen)
+    ~ v.tomek += 3
+    tomek/verlegen: Du hast das gesehen.
+    -> jacke_antwort
+
+== jacke_antwort
+tomek/verlegen: Sie muss in die Wäscherei.
+ich: Aber sie war doch sauber.
+tomek: Ja. Und dann hab ich keinen Grund hinzugehen.
+erzaehler: Tomek hat rote Ohren. In der Wäscherei arbeitet Nilay.
+* Du magst Nilay.
+    ~ v.tomek += 4
+    tomek/verlegen: Hm. Ja.
+* Du kannst auch ohne Wäsche hingehen.
+    ~ v.tomek += 3
+    tomek/staunen: Ohne Wäsche? Einfach so?
+* Jede Woche eine schmutzige Jacke? Schlau.
+    ~ v.tomek += 4
+    tomek: Ja. Seit November.
+tomek/traurig: Mit allen redet sie viel. Zu mir sagt sie nur "dreißig Grad".
+-> jacke_was
+
+== jacke_was
+* {nilay_geheimnis==1} Sie mag dich auch. Sie ist nur schüchtern. [du verrätst es ihm]
+    -> sagen_schoen
+* {nilay_geheimnis!=1} Schenk ihr was. Ich bring es ihr. [er wagt es]
+    ~ v.tomek += 5
+    -> klinke_waehlen
+* Sag ihr einfach mal Hallo. [er probiert es]
+    ~ tomek_wink = 1
+    ~ v.tomek += 3
+    tomek: Hallo. Hm. Das ist kurz, das geht.
+    -> ende
+* Lass es. Sie passt nicht zu dir. [das macht ihn traurig]
+    ~ v.tomek -= 4
+    ~ tomek_abgeraten = 1
+    tomek/traurig: Hm. Ja.
+    erzaehler: Er will den Fleck wieder abwischen. Er geht nicht mehr raus.
+    -> ende
+* Ich sag es keinem.
+    ~ v.tomek += 5
+    tomek: Gut.
+    -> ende
+
+== wink_folge
+! thema Tomek war bei Nilay
+~ tomek_wink = 2
+~ tomek_tag = tag
+tomek: Ich war in der Wäscherei. Ohne Jacke.
+ich: Und?
+tomek: Ich hab "Hallo" gesagt. Sie hat "dreißig Grad" gesagt.
+tomek/verlegen: Ich hatte nichts dabei. Da hab ich ihr meine Mütze gegeben.
+! ding muetze
+erzaehler: Die Mütze ist beim Waschen winzig geworden. Er trägt sie trotzdem.
+* {nilay_geheimnis==1} Sie ist nur nervös. Weil sie dich mag! [du verrätst es ihm]
+    -> sagen_schoen
+* Ihr habt geredet. Das ist ein Anfang.
+    ~ v.tomek += 4
+    tomek/froh: Ja. Drei Wörter.
+    -> thema
+* (lachen)
+    ~ v.tomek += 2
+    tomek/froh: Ja. War komisch.
+    -> thema
+
+== schraube
+! thema Die fehlende Schraube
+~ tomek_schraube = 1
+~ tomek_tag = tag
+tomek: Nilay hat mir ein Glas mit Schrauben gegeben. Sie waren in meinen Jackentaschen.
+tomek/staunen: Sie hat sie alle aufgehoben. Und sortiert.
+ich: Sie sagt, du hast nur gezählt. Und gesagt, eine fehlt.
+! ding schraube
+tomek/verlegen: Die hier. Die hab ich selbst.
+* Warum sagst du ihr dann, dass sie fehlt?
+    ~ v.tomek += 4
+    tomek: Damit ich noch mal hingehen kann.
+* Sag ihr doch die Wahrheit.
+    ~ v.tomek += 4
+    tomek: "Ich wollte dich wiedersehen." Das ist lang.
+    erzaehler: Er übt den Satz ganz leise. Fünfmal.
+* Jetzt denkt sie, du hältst sie für eine Diebin.
+    ~ v.tomek += 1
+    tomek/traurig: Was? Nee. Nee!
+* Soll ich es ihr sagen?
+    ~ v.tomek += 3
+    tomek: Ja. Sag ihr, ich hab die Schraube.
+-> ende
+
+== voller_preis
+! thema Nilay ist böse auf Tomek
+~ tomek_preis = 1
+~ tomek_tag = tag
+tomek: Nilay ist komisch zu mir. Ich muss jetzt den vollen Preis zahlen.
+tomek/traurig: Hab ich was falsch gemacht?
+* Nein, ich. Ich hab ihr gesagt, du hast eine Freundin. [die Wahrheit]
+    ~ v.tomek -= 12
+    ~ nilay_rat = 5
+    ~ tomek_weiss_es = 1
+    ~ tomek_sag_tag = tag
+    tomek/staunen: Ich hab keine Freundin.
+    ich: Ich weiß, ich hab gelogen.
+    {dreh!=3} ich: Nilay mag dich nämlich.
+    {dreh==3} ich: Vielleicht mag Nilay dich ja. Frag sie.
+    erzaehler: Er denkt lange nach.
+    tomek: Das Erste war Mist. Das Zweite war gut.
+    -> ende
+* Vielleicht hat sie einen anderen. [gelogen, macht es kaputt]
+    ~ v.tomek -= 5
+    ~ paar = 2
+    tomek/traurig: Ah.
+    tomek: Dann wasch ich ab jetzt selbst. Im Eimer.
+    -> ende
+* Frag sie doch. [er geht zu ihr]
+    ~ v.tomek += 1
+    ~ tomek_wink = 1
+    tomek: Fragen. Hm. Gut.
+    -> ende
+* Keine Ahnung. [du sagst ihm nichts]
+    ~ v.tomek -= 1
+    tomek: Hm.
+    -> ende
+
+# ---------------------------------------------------------------- Kapitel 6: Nilay und Tomek
+== sagen
+! thema Was sagst du über Nilay?
+tomek/verlegen: Nilay? Was ist mit ihr?
+erzaehler: Er hört auf zu arbeiten. Er hält die Luft an.
+* {nilay_geheimnis==1} Sie mag dich. Sie traut sich nur nicht, es zu sagen. [du verrätst es ihm]
+    -> sagen_schoen
+* {nilay_geheimnis!=1} Schenk ihr was. Ich bring es ihr. [er wagt es]
+    ~ v.tomek += 5
+    -> klinke_waehlen
+* {nilay_geheimnis==1} Die ist total verknallt! Zum Totlachen! [das ist gemein]
+    -> sagen_gemein
+* Sie hat einen anderen. [gelogen, macht es kaputt]
+    ~ v.tomek -= 2
+    ~ paar = 2
+    ~ tomek_belogen = 1
+    tomek/traurig: Ah. Danke, dass du es sagst.
+    erzaehler: Er putzt dieselbe Klinke noch mal. Und noch mal.
+    -> ende
+* Ach, nichts.
+    -> ende
+
+== sagen_schoen
+! thema Tomek erfährt es
+~ tomek_weiss_es = 1
+~ tomek_sag_tag = tag
+~ tomek_tag = tag
+~ v.tomek += 10
+tomek/staunen: Mich?
+ich: Dich.
+erzaehler: Er nimmt die Mütze ab. Er weiß nicht, wohin mit den Händen.
+tomek: Und warum sagt sie dann immer nur "dreißig Grad"?
+* Weil sie nervös ist. Genau wie du.
+    ~ v.tomek += 4
+    tomek/froh: Hm. Dann sind wir zwei.
+* Sie hat alle Schrauben aus deinen Taschen aufgehoben.
+    ~ v.tomek += 4
+    tomek/staunen: Alle?
+* Frag sie selbst. Und bring ihr was mit.
+    ~ v.tomek += 4
+    tomek: Was mitbringen. Ja. Ich weiß was.
+tomek: Komm morgen wieder. Ich muss eine Klinke aussuchen.
+-> ende
+
+== sagen_gemein
+~ tomek_weiss_es = 2
+~ tomek_tag = tag
+~ v.tomek -= 14
+erzaehler: Tomek lacht nicht. Er wird ganz still.
+tomek: Das ist nicht zum Lachen.
+* Doch! Sie sortiert deine Schrauben! [noch gemeiner]
+    ~ v.tomek -= 10
+    tomek/wuetend: Das ist nett von ihr. Du bist nicht nett.
+* So war das nicht gemeint.
+    ~ v.tomek += 2
+    tomek: Doch.
+tomek/traurig: Wenn alle über sie lachen, geh ich da nicht mehr hin.
+-> ende
+
+== zuruecknehmen
+! thema Du entschuldigst dich
+~ tomek_weiss_es = 1
+~ tomek_sag_tag = tag
+~ tomek_tag = tag
+~ nilay_zurueck = 2
+ich: Ich hab über Nilay gelacht. Das war gemein, und es tut mir leid.
+ich: Sie mag dich wirklich. Sie meint es ernst.
+tomek/staunen: Hat sie das gesagt?
+* Ja. Und sie ist sauer auf mich, mit Recht.
+    ~ v.tomek += 14
+    tomek: Gut, dass du hier bist.
+* Ja. Und dass du ein Trampel bist.
+    ~ v.tomek += 6
+    tomek/froh: Das stimmt auch.
+* Nein. Aber ich hab Augen im Kopf.
+    ~ v.tomek += 10
+    tomek: Hm. Dann stimmt es vielleicht.
+tomek: Komm morgen wieder. Ich such was für sie aus.
+-> ende
+
+# Nilay schickt eine Kassette, Tomek schickt eine Klinke
+== kassette
+! thema Eine Kassette von Nilay
+~ tomek_tag = tag
+! ding kassette
+ich: Die ist für dich. Von Nilay.
+tomek/staunen: Für mich? Was ist da drauf?
+* Hör sie dir an. [du gibst ihm die Kassette]
+    ~ v.tomek += 4
+    -> kassette_hoeren
+* Sie traut sich nicht zu reden. Also hat sie das geschickt. [du gibst ihm die Kassette]
+    ~ v.tomek += 6
+    tomek/verlegen: Ich trau mich auch nicht.
+    -> kassette_hoeren
+* Ach, nichts Wichtiges. Später. [du behältst sie noch]
+    ~ v.tomek -= 2
+    tomek/traurig: Hm.
+    -> ende
+
+== kassette_hoeren
+! geben kassette
+~ tomek_kassette = 1
+~ tomek_weiss_es = 1
+~ tomek_sag_tag = tag
+~ v.tomek += 8
+! rein werkstatt
+tomek: Ich hab einen Rekorder. Der ist aber kaputt.
+! handgriff schrauben Schraub den Rekorder zusammen
+erzaehler: Es knackt. Dann hört man Waschmaschinen, und dann Nilays Stimme.
+erzaehler: Sie sagt: "Hallo Tomek."
+erzaehler: Tomek drückt sofort auf Stopp.
+tomek/verlegen: Den Rest hör ich allein.
+* Klar. Das ist nur für dich.
+    ~ v.tomek += 4
+* Jetzt musst du ihr antworten.
+    ~ v.tomek += 3
+    tomek: Ja. Aber nicht mit Reden.
+wenn nilay_klinke==1 -> kassette_paar
+wenn tomek_klinke_gab==1 -> kassette_schon
+-> klinke_waehlen
+
+== kassette_paar
+~ paar = 1
+{nilay_weg==0} ~ nilay_weg = 3
+erzaehler: Er macht die Tür zu. Du hörst drinnen Musik, und dann einen Schrei.
+tomek/froh: SIE MAG MICH AUCH!
+erzaehler: So laut hat Tomek noch nie geredet. Er rennt sofort los.
+! raus
+-> ende
+== kassette_schon
+{ding_klinke==1} tomek: Hast du meine Klinke noch? Bring sie ihr, schnell!
+{ding_klinke!=1} tomek: Dann geh ich zu ihr. Morgen, ganz sicher.
+! raus
+-> ende
+
+== kassette_spaet
+
+! thema Eine Kassette von Nilay
+! geben kassette
+~ tomek_kassette = 1
+{paar==1} tomek/froh: Von Nilay? Die hör ich mir heute Abend an, mit ihr zusammen.
+{paar!=1} tomek/traurig: Von Nilay? Leg sie hin, ich hör sie später.
+-> thema
+
+== klinke_gibt
+! thema Ein Geschenk für Nilay
+~ tomek_tag = tag
+erzaehler: Tomek hat die ganze Nacht Klinken angeguckt. Auf dem Tisch liegt nur noch eine.
+-> klinke_waehlen
+
+== klinke_waehlen
+! thema Ein Geschenk für Nilay
+~ tomek_tag = tag
+! rein werkstatt
+! ding klinke
+tomek: Die ist für Nilay. Sie war an einer Balkontür und ging immer ganz leicht auf.
+tomek/verlegen: Ich will ihr sagen, sie kann immer reinkommen. Bringst du sie ihr?
+* Ja, ich bring sie ihr. [du nimmst die Klinke mit]
+    ~ v.tomek += 5
+    -> klinke_mit
+* Ja. Aber erst machen wir sie richtig sauber. [du hilfst ihm]
+    -> klinke_putzen
+* Bring sie ihr selbst. Du schaffst das. [er geht selbst]
+    ~ v.tomek += 4
+    -> klinke_selbst
+
+== klinke_putzen
+! handgriff wischen Mach die Klinke für Nilay blank
+wenn ergebnis==0 -> klinke_mit
+~ v.tomek += 8
+tomek/froh: Schön. Man sieht sich drin.
+-> klinke_mit
+== klinke_mit
+~ tomek_klinke_gab = 1
+~ tomek_klinke_tag = tag
+! bekommen klinke
+tomek: Sie ist in der Wäscherei. Lass sie nicht fallen.
+! raus
+-> ende
+
+== klinke_selbst
+~ tomek_klinke_gab = 1
+~ tomek_klinke_tag = tag
+tomek: Selbst. Hm.
+tomek: Gut. Aber ich brauch einen Tag, zum Üben.
+! raus
+-> ende
+
+== klinke_wartet
+wenn ding_klinke==0 -> klinke_gebracht
+! thema Die Klinke für Nilay
+tomek/verlegen: Hast du ihr die Klinke gegeben?
+* Noch nicht. Ich mach es heute. [du behältst sie]
+    ~ tomek_klinke_tag = tag
+    ~ v.tomek -= 1
+    tomek: Gut. Sie ist in der Wäscherei.
+    -> thema
+* Nein. Geh du, das ist schöner. [er geht selbst zu ihr]
+    ! geben klinke
+    ~ v.tomek += 3
+    tomek: Hm. Gut. Dann geh ich, jetzt gleich.
+    erzaehler: Er geht wirklich los. Nach einer Stunde kommt er zurück.
+    ! zeit 1
+    -> klinke_gebracht
+
+== klinke_gebracht
+! thema Tomek war bei Nilay
+~ nilay_klinke = 1
+wenn dreh==3 -> klinke_absage
+~ paar = 1
+~ nilay_weg = 3
+~ tomek_paar = 1
+~ tomek_tag = tag
+~ v.tomek += 10
+tomek/froh: Ich war bei Nilay. Ich hab ihr die Klinke gegeben.
+* Und was hat sie gesagt?
+    ~ v.tomek += 2
+    tomek: Viel. Ich hab alles gehört.
+* Und was hast du gesagt?
+    ~ v.tomek += 3
+    tomek: "Du kannst immer reinkommen." Vier Wörter. Alle richtig.
+* Na endlich, ihr zwei!
+    ~ v.tomek += 2
+    tomek/froh: Ihr zwei. Hm. Ja.
+erzaehler: Er putzt weiter. Er hat den Lappen falsch rum und merkt es nicht.
+-> ende
+
+# dreh 3: Nilay mag jemand anderen
+== klinke_absage
+~ paar = 2
+~ tomek_paar = 2
+~ tomek_tag = tag
+~ v.tomek += 4
+tomek/traurig: Ich war bei Nilay. Sie hat Nein gesagt.
+tomek: Sie mag jemand anderen. Sie war sehr lieb dabei.
+* Das tut mir leid. Du warst sehr mutig.
+    ~ v.tomek += 6
+    tomek: Ja. War ich.
+* (dich zu ihm setzen) [dauert 1 Stunde]
+    ! zeit 1
+    ~ v.tomek += 8
+    tomek: Danke. Käsebrot?
+    ! essen
+* Und jetzt?
+    ~ v.tomek += 2
+    tomek: Jetzt weiß ich es. Das ist besser als vorher.
+tomek: Sie behält die Klinke. Als Freunde.
+-> ende
+
+== klinke_da
+~ paar = 1
+{nilay_weg==0} ~ nilay_weg = 3
+-> zusammen
+
+== zusammen
+! thema Tomek und Nilay sind zusammen
+~ tomek_paar = 1
+~ tomek_tag = tag
+~ v.tomek += 8
+{ding_klinke==1} ! geben klinke
+{nilay_weg==1} tomek/froh: Nilay und ich haben die Schraube gesucht. Die ganze Nacht.
+{nilay_weg==1} tomek/verlegen: Sie war in meiner Tasche. Nilay hat mich mit dem Handtuch gehauen.
+{nilay_weg==2} tomek/froh: Nilay hat meinen Namen auf ihr Schild geschrieben. Mit Licht.
+{nilay_weg!=1 & nilay_weg!=2} tomek/froh: Nilay war hier. Sie hat geredet, bis es dunkel war.
+tomek: Wir sind jetzt zusammen.
+* Und was hast du gesagt?
+    ~ v.tomek += 3
+    tomek: Ich hab zugehört. Das kann ich gut.
+* Ich hab's dir doch gesagt!
+    ~ v.tomek += 2
+    tomek: Ja. Hier, ein Käsebrot. Mit Gurke.
+    ! essen
+* Dann braucht deine Tür jetzt eine Klinke. [du hilfst ihm]
+    ~ v.tomek += 4
+    -> zusammen_tuer
+-> ende
+
+== zusammen_tuer
+! ding klinke
+! rein werkstatt
+tomek/froh: Nilay hat schon eine ausgesucht. Hältst du die Schrauben?
+! handgriff schrauben Schraub die Klinke an Tomeks Tür
+wenn ergebnis==0 -> zusammen_spaeter
+~ v.tomek += 6
+erzaehler: Tomek drückt die Klinke. Die Tür geht auf, ganz ohne Zange.
+! raus
+tomek: Passt.
+-> ende
+== zusammen_spaeter
+tomek: Macht nichts. Nilay hält sie nachher fest.
+! raus
+-> ende
+
+== eimer_klinke
+tomek/traurig: Nilay hat Nein gesagt. Sie mag jemand anderen.
+tomek: Sie war lieb. Wir haben vor dem Laden gesessen.
+* Du warst mutig. Das trauen sich wenige.
+    ~ v.tomek += 6
+    tomek: Hm. Danke, dass du die Klinke hingebracht hast.
+* (dich dazusetzen) [dauert 1 Stunde]
+    ! zeit 1
+    ~ v.tomek += 8
+    tomek: Käsebrot?
+    ! essen
+* Du findest eine andere.
+    ~ v.tomek += 1
+    tomek: Eine andere Klinke? Ja, bestimmt.
+-> ende
+
+== eimer
+! thema Tomek ist traurig
+~ tomek_paar = 2
+~ tomek_tag = tag
+{ding_klinke==1} tomek: Gib mir die Klinke zurück. Die braucht jetzt keiner.
+{ding_klinke==1} ! geben klinke
+wenn nilay_klinke==1 & dreh==3 -> eimer_klinke
+erzaehler: Tomek wäscht seine gelbe Jacke in einem Eimer.
+tomek/traurig: Ich geh nicht mehr in die Wäscherei.
+{tomek_belogen==1} tomek: Nilay hat ja einen anderen. Da stör ich nur.
+* {tomek_belogen==1 & dreh!=3} Das war gelogen. Sie hat keinen anderen. [die Wahrheit]
+    ~ v.tomek -= 20
+    ~ paar = 0
+    ~ tomek_weiss_es = 1
+    ~ tomek_sag_tag = tag
+    ~ tomek_belogen = 0
+    ~ tomek_paar = 0
+    ~ tomek_klinke_gab = 0
+    ~ nilay_paar = 0
+    tomek/wuetend: Warum sagst du so was?
+    ich: Weil ich dumm war. Sie mag DICH.
+    tomek: Ich muss nachdenken. Komm morgen wieder.
+    -> ende
+* Willst du ein Handtuch?
+    ~ v.tomek += 4
+    tomek: Ja. Danke.
+    erzaehler: Es ist dein einziges. Danach ist es gelb.
+* Geh noch mal zu ihr.
+    ~ v.tomek += 1
+    tomek: Nee. Das ist vorbei.
+* (dich dazusetzen)
+    ~ v.tomek += 4
+    tomek: Hm. Gut, dass du da bist.
+-> ende
+
+# ---------------------------------------------------------------- Kapitel 7: Gelb
+== gelb
+! thema Die gelben Handschuhe
+~ tomek_tag = tag
+! rein werkstatt
+erzaehler: Tomek zieht seine gelben Handschuhe aus. Das hast du noch nie gesehen.
+tomek: Die sind von meinem Vater. Er hat im Farbwerk gearbeitet, in der Halle Gelb.
+tomek: Ich war da auch. Drei Monate, dann haben sie zugemacht.
+* Was hat dein Vater dann gemacht?
+    ~ v.tomek += 4
+    tomek: Er hatte noch Säcke voll Gelb. Er hat alles angemalt.
+    tomek/froh: Die Garage, das Auto und einmal den Hund.
+* Und du trägst seine Handschuhe bis heute.
+    ~ v.tomek += 5
+    tomek: Ja. Sind gute Handschuhe.
+* Die stinken ganz schön.
+    ~ v.tomek += 2
+    tomek: Ja. Bei Regen noch mehr.
+tomek: Ein Sack Farbe ist noch da. Der letzte.
+erzaehler: Er schneidet ihn ganz vorsichtig auf. Drinnen leuchtet es gelb.
+tomek: Der ist für dich.
+! farbe schwefelgelb
+tomek: Mal was, das man von Weitem sieht.
+erzaehler: Er faltet den leeren Sack und steckt ihn ein.
+! raus
+-> ende
+
+== eigene
+! thema Ein Geschenk von Tomek
+~ tomek_eigene = 1
+~ tomek_tag = tag
+! ding klinke
+erzaehler: Tomek gibt dir eine Türklinke. Sie ist ganz neu.
+tomek: Die hab ich selbst gemacht. Für dich.
+* {atelier==0} Aber ich hab doch gar keine Tür.
+    ~ v.tomek += 4
+    tomek: Kommt noch. Erst die Klinke, dann die Tür.
+* {atelier==1} Die kommt an mein Atelier!
+    ~ v.tomek += 6
+    tomek/froh: Ja. Ich hab die Tür schon gemessen, heimlich.
+* Die ist wunderschön.
+    ~ v.tomek += 4
+    tomek/verlegen: Da ist ein Kratzer. Der ist mit Absicht, da gehört der Daumen hin.
+* (sie festhalten und nichts sagen)
+    ~ v.tomek += 6
+    erzaehler: Sie passt genau in deine Hand. Tomek nickt.
+tomek: Wir sind Freunde, glaub ich. So was sag ich selten.
+-> ende
+
+# ---------------------------------------------------------------- Das Farbwerk, der Weg, der Abend
+== werk_frage
+! thema Das Farbwerk soll weg
+~ tomek_werk = 1
+~ tomek_tag = tag
+tomek: Die Sandmann will das Farbwerk abreißen.
+tomek: Ich soll den Schrott kriegen. Viel Geld.
+* Und? Nimmst du ihn?
+    ~ v.tomek += 3
+    tomek: Weiß nicht. Da war mein Vater.
+* Das wär doch gut für dich.
+    ~ v.tomek += 1
+    tomek: Für den Geldbeutel, ja. Für mich nicht.
+* Was willst du denn?
+    ~ v.tomek += 5
+    erzaehler: Das hat ihn wohl lange keiner gefragt.
+    tomek: Dass es stehen bleibt.
+-> thema
+
+== meinung
+~ tomek_meinung = 1
+wenn weg==2 -> meinung_geld
+wenn weg==3 -> meinung_nacht
+! thema Das Farbwerk soll bleiben
+tomek/froh: Ich hab es gehört. Ihr wollt das Farbwerk behalten.
+tomek: Gut. Sehr gut.
+erzaehler: Zwei Mal "gut". So froh hast du ihn selten gesehen.
+wenn kapitel==6 & !dabei_tomek -> dabei
+-> thema
+== meinung_geld
+! thema Du arbeitest mit Frau Sandmann
+tomek: Du gehst jetzt mit der Sandmann. Hab ich gehört.
+* Ich brauche das Geld.
+    ~ v.tomek += 1
+    tomek: Ja. Geld braucht man.
+* Bist du sauer?
+    ~ v.tomek += 2
+    tomek: Nee, traurig. Das ist leiser.
+* Ich kann von innen mehr ändern.
+    tomek: Hm. Dann mach das auch.
+tomek: Ich hol die Klinken raus, bevor sie abreißen. Versprochen?
+ich: Versprochen.
+-> thema
+== meinung_nacht
+! thema Du malst nachts mit Kiki
+tomek: Du malst jetzt nachts Wände an. Mit der Nachtschicht.
+* Verrätst du uns?
+    ~ v.tomek += 1
+    tomek: Nee. Ich rede doch nicht.
+* Willst du mitkommen?
+    ~ v.tomek += 3
+    tomek: Ich bin zu groß. Mich sieht man.
+* Findest du das schlimm?
+    ~ v.tomek += 2
+    tomek: Nee. Die Wände waren traurig.
+{hat_schwefelgelb==1} tomek: Nimm viel Gelb. Das sieht man auch nachts.
+{hat_schwefelgelb!=1} tomek: Meine Leiter steht hinterm Kran. Hab ich nicht gesagt.
+-> thema
+
+== dabei
+! thema Hilft Tomek beim Farbwerk?
+~ tomek_dabei_tag = tag
+ich: Wir räumen Halle Rot auf. Wir brauchen dich.
+wenn v.tomek>=25 -> dabei_ja
+tomek/skeptisch: Ich hab hier Arbeit. Der Kran klemmt.
+* Ich helf dir mit dem Kran. [dann hilft er dir]
+    -> dabei_kran
+* Dann ein andermal.
+    tomek: Ja. Frag noch mal.
+    -> ende
+== dabei_kran
+tomek: Zieh den Hebel, wenn ich "jetzt" sage.
+! handgriff takt Zieh den Kranhebel bei "jetzt"
+wenn ergebnis==1 -> dabei_kran_ok
+tomek: Klemmt noch. Komm wieder, dann noch mal.
+-> ende
+== dabei_kran_ok
+~ v.tomek += 8
+erzaehler: Es kracht laut. Dann dreht sich der Kran wieder.
+-> dabei_ja
+== dabei_ja
+~ dabei_tomek = 1
+~ v.tomek += 4
+tomek: Ich komm. Ich bring Werkzeug mit.
+tomek/froh: Und Käsebrote. Für alle.
+-> ende
+
+== nach_abend
+! thema Nach dem großen Abend
+~ tomek_abend = 1
+~ tomek_tag = tag
+tomek: Das war ein schöner Abend. Deine Ausstellung.
+{weg==1} tomek/froh: In der Halle vom Werk. Mein Vater hätte alles gelb gemacht.
+{weg==2} tomek: Viele feine Schuhe. Ich stand an der Tür und hab sie aufgehalten.
+{weg==3} tomek/froh: Meine Leiter war auch da. Ich hab sie wiedererkannt.
+* Welches Bild war das beste?
+    ~ v.tomek += 3
+    tomek: Das neben der Tür. Da konnte ich lange stehen.
+* Danke, dass du da warst.
+    ~ v.tomek += 4
+    tomek/verlegen: Hm. Klar.
+* {paar==1} Hat es Nilay gefallen?
+    ~ v.tomek += 4
+    tomek/froh: Sie hat zwei Stunden geredet. Also ja.
+-> thema
+
+# ---------------------------------------------------------------- Späte Gespräche (ab Tag 15, jedes einmal)
+== spaet
+~ tomek_spaet += 1
+~ tomek_tag = tag
+wenn tomek_spaet==1 -> spaet_frau
+wenn tomek_spaet==2 -> spaet_kran
+wenn tomek_spaet==3 -> spaet_koffer
+wenn tomek_spaet==4 -> spaet_hund
+wenn tomek_spaet==5 -> spaet_satz
+-> spaet_schlaf
+
+== spaet_frau
+! thema Eine Klinke geht nach Hause
+tomek: Die Frau war wieder da. Die mit der Klinke vom Badezimmer.
+tomek: Sie hat sie mitgenommen. Für ihre neue Wohnung.
+* Bist du traurig?
+    ~ v.tomek += 3
+    tomek: Nee. Darum hab ich sie ja aufgehoben.
+* Hat sie bezahlt?
+    ~ v.tomek += 1
+    tomek: Ja, mit Kuchen. Hier, ist noch ein Stück da.
+    ! essen
+* Dann fehlt jetzt eine am Zaun.
+    ~ v.tomek += 3
+    tomek/froh: Ja. Die Lücke ist das Schönste am ganzen Zaun.
+-> thema
+
+== spaet_kran
+! thema Der Kran braucht einen Namen
+tomek: Nilay sagt, der Kran braucht einen Namen.
+tomek: Mir fällt keiner ein. Dir?
+* Bogdan.
+    ~ v.tomek += 4
+    tomek/staunen: So hieß mein Onkel. Der hat auch immer gequietscht.
+    tomek: Passt.
+* Prinzessin.
+    ~ v.tomek += 4
+    erzaehler: Tomek guckt den Kran an. Dann guckt er dich an.
+    tomek/froh: Passt.
+* Kran.
+    ~ v.tomek += 5
+    tomek/froh: Kran. Ja. Ganz genau.
+-> thema
+
+== spaet_koffer
+! thema Ein Koffer im Schrott
+tomek: Im Schrott war ein Koffer. Abgeschlossen.
+tomek: Soll ich ihn aufmachen?
+* Ja! Ich helf dir. [ihr brecht das Schloss auf]
+    -> spaet_koffer_auf
+* Nein. Vielleicht sucht ihn jemand.
+    ~ v.tomek += 5
+    tomek: Ja. Ich häng ihn an den Zaun, da sieht man ihn.
+    -> thema
+* Verkauf ihn doch zu.
+    ~ v.tomek += 1
+    tomek: Nee. Dann träum ich davon.
+    -> thema
+== spaet_koffer_auf
+! handgriff tasten Taste nach dem Schloss
+{ergebnis==0} tomek: Lass mich mal. Klack!
+~ v.tomek += 4
+erzaehler: Drinnen liegen Postkarten vom Meer. Alle leer, keine ist verschickt.
+tomek: Da wollte einer schreiben. Und hat sich nicht getraut.
+{paar==1} tomek/froh: Kenn ich.
+{paar!=1} tomek/traurig: Kenn ich.
+-> thema
+
+== spaet_hund
+! thema Eine Hütte für Sicherung
+tomek: Der Hund vom Adomeit schläft jetzt manchmal hier. Sicherung heißt er.
+tomek: Ich bau ihm eine Hütte. Das Dach ist noch lose.
+* Ich schraub es fest. [du hilfst ihm]
+    -> spaet_hund_bau
+* Weiß Adomeit davon?
+    ~ v.tomek += 2
+    tomek: Ja. Er hat ihm eine Decke mitgegeben.
+    -> thema
+== spaet_hund_bau
+! handgriff schrauben Schraub das Dach der Hundehütte fest
+wenn ergebnis==0 -> thema
+~ v.tomek += 7
+! ding hundeleine
+erzaehler: Die Hütte ist fertig. Der Hund legt sich daneben, in den Dreck.
+tomek/froh: Hm. Er überlegt noch.
+-> thema
+
+== spaet_satz
+! thema Tomek übt reden
+tomek: Ich übe lange Sätze. Hör mal.
+tomek: "Heute scheint die Sonne auf den Kran, und das ist schön."
+erzaehler: Er ist danach ganz außer Atem.
+* Das war toll. Elf Wörter!
+    ~ v.tomek += 5
+    tomek/froh: Ich weiß. Ich hab mitgezählt.
+* Du musst nicht viel reden. Du bist gut so.
+    ~ v.tomek += 6
+    tomek/verlegen: Danke. Dann mach ich jetzt Pause.
+* Es scheint aber gar keine Sonne.
+    ~ v.tomek += 2
+    tomek: Es war ja auch nur zum Üben.
+-> thema
+
+== spaet_schlaf
+! thema Hast du es warm genug?
+{atelier==1} tomek: Dein Atelier ist kalt. Ich hab durchs Schlüsselloch gepustet.
+{atelier!=1} tomek: Unterm Bahnbogen ist es kalt.
+! ding ofen
+tomek: Ich hab einen kleinen Ofen repariert. Setz dich, der wärmt gut.
+* (dich an den Ofen setzen) [dauert 1 Stunde]
+    ! zeit 1
+    ~ v.tomek += 6
+    erzaehler: Ihr sitzt am Ofen und sagt nichts. Es ist die beste Stunde der Woche.
+* Danke, Tomek. Ich muss weiter.
+    ~ v.tomek += 3
+    tomek: Gut. Er brennt auch morgen.
+* Machst du dir Sorgen um mich?
+    ~ v.tomek += 5
+    tomek/verlegen: Nee.
+    tomek/verlegen: Ja.
+-> thema
+
+# ---------------------------------------------------------------- Der Wagen
+== wagen_gucken
+! thema Tomeks alter Wagen
+! blick 47
+erzaehler: Tomek zieht die Plane weg. Da steht ein Wagen mit Dach und Verkaufsklappe.
+! blick zurueck
+tomek: Der ist vom Farbwerk. Da gab es früher Bockwurst.
+tomek: Du kannst da drin deine Bilder verkaufen. Hundertachtzig Euro.
+wenn tomek_wagenrad==1 -> wagen_wahl
+! ding wagenrad
+tomek: Ein Rad ist noch ab. Das muss erst dran.
+* Ich schraub es fest. [du hilfst ihm]
+    -> wagen_rad
+* Nicht jetzt.
+    tomek: Gut. Er läuft nicht weg, mit nur drei Rädern.
+    -> thema_kurz
+== wagen_rad
+! handgriff schrauben Schraub das Rad am Wagen fest
+~ tomek_wagenrad = 1
+{ergebnis==1} ~ v.tomek += 8
+{ergebnis==1} tomek/froh: Sitzt. Gute Arbeit.
+{ergebnis!=1} tomek: Fast. Die letzten Schrauben mach ich.
+! ding weg
+-> wagen_wahl
+== wagen_wahl
+* {geld>=180} Ich kauf ihn. [kostet 180 €]
+    -> wagen_kauf
+* {geld<180} So viel Geld hab ich noch nicht.
+    tomek: Macht nichts. Ich heb ihn dir auf.
+    -> thema_kurz
+* Geht er auch billiger?
+    -> wagen_preis
+* Was soll ich mit dem alten Ding?
+    ~ v.tomek -= 1
+    tomek: Klappe auf, Bilder verkaufen. Klappe zu, weiterfahren.
+    -> thema_kurz
+
+== wagen_preis
+{v.tomek>=40} tomek: Nee. Aber du kannst jeden Tag bei mir arbeiten.
+{v.tomek<40} tomek: Nee.
+* {geld>=180} Gut, dann hundertachtzig. [kostet 180 €]
+    -> wagen_kauf
+* Dann spare ich noch.
+    ~ v.tomek += 1
+    tomek: Gut. Ich öl so lange die Räder.
+    -> ende
+
+== wagen_kauf
+! wagen_kaufen
+wenn ergebnis==1 -> wagen_da
+tomek: Dann später.
+-> ende
+== wagen_da
+~ v.tomek += 6
+~ tomek_tag = tag
+tomek/froh: Er gehört dir. Das ist jetzt dein Laden.
+tomek: Er zieht nach links. Und ein Rad quietscht.
+* Kannst du das Quietschen wegmachen?
+    ~ v.tomek += 2
+    tomek: Nee, das bleibt. Dann hören die Leute, dass du kommst.
+* Danke, Tomek.
+    ~ v.tomek += 4
+    tomek: Komm vorbei, wenn was kaputt ist. Oder wenn nichts kaputt ist.
+* (losschieben)
+    ~ v.tomek += 2
+    erzaehler: Der Wagen quietscht wie eine Gans. Tomek winkt dir nach.
+-> ende
+
+# ---------------------------------------------------------------- Für andere: Juris Rad und das Horn der Sirene
+== rad
+! thema Ein Fahrrad für Juri
+~ v.tomek += 5
+ich: Juri spart Kronkorken für ein Fahrrad. Aber die Aktion gibt es nicht mehr.
+tomek: Dann baue ich ihm eins.
+erzaehler: Er zieht einen Lenker aus dem Schrott. Dann einen Sattel.
+* Ich helf dir. [dauert 2 Stunden, kostet nichts]
+    ~ v.tomek += 4
+    -> rad_bauen
+* {geld>=5} Hier sind fünf Euro für die Kette. [kostet 5 €]
+    ~ geld -= 5
+    -> rad_morgen
+* Vielleicht später.
+    tomek: Nicht zu spät. Der Junge wächst.
+    -> ende
+== rad_bauen
+! handgriff schrauben Schraub Juris Fahrrad zusammen
+! zeit 2
+tomek: Gut. Eine Kette such ich noch.
+-> rad_morgen
+== rad_morgen
+~ tomek_rad = 1
+~ tomek_rad_tag = tag
+tomek: Morgen ist es fertig. Hol es dann ab.
+-> ende
+== rad_fertig
+! thema Juris Fahrrad ist fertig
+~ tomek_rad = 2
+~ tomek_tag = tag
+~ v.tomek += 4
+! ding fahrrad
+tomek/froh: Juris Fahrrad ist fertig.
+erzaehler: Es ist gelb. Die Klingel ist eine kleine Türklinke.
+* Das ist das beste Fahrrad der Welt!
+    ~ v.tomek += 4
+    tomek/verlegen: Es bremst nur hinten.
+* Gib es ihm doch selbst.
+    ~ v.tomek += 2
+    tomek: Nee. Ich bin so groß, er erschrickt immer.
+! bekommen fahrrad
+tomek: Bring es ihm. Sag, es ist für seine Kronkorken.
+-> ende
+
+== horn
+! thema Das Horn der Werkssirene
+~ v.tomek += 2
+tomek: Das Horn von der Sirene? Das liegt hier irgendwo.
+tomek: Wofür brauchst du das?
+* Für Wuttke. Er will endlich Feierabend machen.
+    ~ v.tomek += 4
+    tomek: Seit neun Jahren kein Feierabend. Armer Kerl.
+* {tomek_schulden==1} Vielleicht vergisst Wuttke dann deine Schulden.
+    ~ v.tomek += 3
+    tomek/froh: Dann nimm es schnell.
+* Sag ich nicht.
+    ~ v.tomek -= 1
+    tomek: Gut. Dann frag ich nicht.
+! handgriff tasten Such das Horn im Schrotthaufen
+~ tomek_horn = 1
+{ergebnis==1} erzaehler: Da ist es! Es ist aus Kupfer und so schwer wie ein Kalb.
+{ergebnis!=1} tomek: Weiter links! Ich zieh es raus.
+! bekommen horn
+{adomeit_schluessel!=1} tomek: Für die Sirene fehlt noch ein Schlüssel. Den hat Adomeit.
+{adomeit_schluessel==1} tomek: Bring es Wuttke. Und halt dir die Ohren zu.
+-> ende
+
+# ---------------------------------------------------------------- Plaudern und Themen
+== plausch
+wenn regen & (tomek_regen==0 | tag>tomek_regen+3) -> p_regen
+wenn wagen==1 & !tomek_wagen_gut -> p_wagen
+wenn juri_rad==1 & !tomek_juri_gut -> p_juri
+wenn v.tomek<=-12 -> kalt1 | kalt2
+wenn paar==1 -> p1 | w1 | p3 | w2 | p5 | p7
+wenn v.tomek>=25 -> p2 | p6 | p4 | p7 | p1 | p5
+-> p1 | p2 | p3 | p4 | p5
+== p1
+tomek: Hm. Du.
+-> thema
+== p2
+tomek: Ich hab heute eine Klinke gefunden. Im Kanal.
+-> thema
+== p3
+tomek: Kalt heute.
+-> thema
+== p4
+tomek: Der Hund Sicherung war da. Er hat auf den Schrott gepinkelt.
+-> thema
+== p5
+erzaehler: Tomek nickt dir zu. Für ihn ist das viel.
+-> thema
+== p6
+tomek: Käsebrot?
+{pleite & tomek_brot!=tag} ! essen
+{pleite & tomek_brot!=tag} erzaehler: Du hast es schon in der Hand. Er hat gesehen, dass du Hunger hast.
+{!(pleite & tomek_brot!=tag)} ich: Danke, gerade nicht.
+~ tomek_brot = tag
+-> thema
+== p7
+tomek: Einer wollte alle Klinken kaufen. Für eine Bar.
+tomek: Ich hab Nee gesagt.
+-> thema
+== w1
+tomek/froh: Nilay sagt, mein Kran quietscht schön. Wie Musik.
+-> thema
+== w2
+tomek: Nilay hat mir gezeigt, wie man ein Laken mit Gummi faltet.
+tomek/skeptisch: Das geht nicht. Das ist eine Falle.
+-> thema
+== p_regen
+~ tomek_regen = tag
+tomek: Regen. Jetzt rostet alles.
+tomek: Rost ist auch eine Farbe.
+-> thema
+== p_wagen
+~ tomek_wagen_gut = 1
+~ v.tomek += 2
+tomek/froh: Ich hab deinen Wagen heute früh gehört. Das linke Rad.
+-> thema
+== p_juri
+~ tomek_juri_gut = 1
+~ v.tomek += 3
+tomek/froh: Juri ist hier mit dem Rad vorbeigefahren. Viermal, immer mit Klingel.
+-> thema
+== kalt1
+erzaehler: Tomek sieht dich und arbeitet weiter. Er ist sauer auf dich.
+-> thema
+== kalt2
+tomek: Keine Zeit.
+erzaehler: Er steht nur da. Er hat Zeit, aber nicht für dich.
+-> thema
+
+# Hauptmenü
+== thema
+! ding weg
+* {bilder>0} Willst du ein Bild sehen?
+    -> bild
+* {tomek_arbeit!=tag & phase<=2 & v.tomek>-20} Hast du Arbeit für mich? [ihr arbeitet 2 Stunden, gibt Geld]
+    -> tragen
+* {wagen==0} Was ist da unter der Plane?
+    -> wagen_gucken
+* {(nilay_geheimnis==1 | tomek_jacke==1) & paar==0 & tomek_weiss_es==0} Ich will mit dir über Nilay reden.
+    -> sagen
+* {nilay_zurueck==1 & tomek_weiss_es==2 & paar==0} Ich war gemein wegen Nilay. Es tut mir leid. [du entschuldigst dich]
+    -> zuruecknehmen
+* Ich will dich was fragen.
+    -> fragen
+* Bis dann.
+    -> tschuess
+== tschuess
+{v.tomek>=25} -> tsch1 | tsch2 | tsch3
+-> ende
+== tsch1
+tomek: Bis dann.
+erzaehler: Du bist schon am Tor, als er es sagt.
+-> ende
+== tsch2
+tomek: Pass auf. Da liegt ein Nagel.
+-> ende
+== tsch3
+erzaehler: Tomek hebt die Hand. Er winkt, bis du um die Ecke bist.
+-> ende
+
+== thema_kurz
+! ding weg
+* Ich will dich noch was fragen.
+    -> fragen
+* Bis dann.
+    -> ende
+
+== bild
+* {auftrag_tomek==1 | auftrag_tomek==2} Ich hab deine gelbe Tür gemalt. [du gibst das Bild ab]
+    -> abliefern
+* Willst du eins kaufen?
+    -> zeigen
+* Ich schenk dir eins. [er freut sich]
+    -> schenken
+* Ach, lieber nicht.
+    -> thema_kurz
+
+== zeigen
+erzaehler: Tomek zieht die Handschuhe aus. Dann guckt er ganz genau.
+! zeigen
+wenn ergebnis==1 -> zeigen_ja
+wenn ergebnis==2 -> geschenk
+wenn ergebnis==3 -> zeigen_sauer
+tomek: Heute nicht.
+-> thema_kurz
+== zeigen_ja
+~ tomek_gabe = tag
+tomek: Das kommt innen an meine Tür. Dann seh ich es jeden Morgen.
+-> ende
+== zeigen_sauer
+~ v.tomek -= 4
+tomek: Nee, das ist zu teuer. Das weißt du auch.
+-> ende
+== schenken
+! schenken
+wenn ergebnis==0 -> thema_kurz
+-> geschenk
+== geschenk
+wenn tomek_gabe==tag -> geschenk_zweit
+~ tomek_gabe = tag
+-> geschenk1 | geschenk2 | geschenk3
+== geschenk1
+tomek/staunen: Für mich?
+erzaehler: Er hält es mit beiden Händen fest. Ganz vorsichtig.
+-> ende
+== geschenk2
+erzaehler: Tomek holt einen Rahmen. Der war mal ein Klofenster.
+tomek/froh: Passt.
+-> ende
+== geschenk3
+tomek: Dann kriegst du auch was. Hier, vier Euro.
+~ geld += 4
+tomek: Kein Kauf. Auch ein Geschenk.
+-> ende
+== geschenk_zweit
+tomek/froh: Noch eins? Dann brauch ich noch einen Rahmen.
+-> ende
+
+== auftrag
+! thema Tomek möchte ein Bild
+tomek: Mal mir eine Tür.
+tomek: Ganz gelb, große Fläche. Keine Blumen.
+ich: Nur eine Tür?
+tomek: Ja. Die Klinke mach ich selbst dran.
+* Gut, ich mal dir eine Tür. [Auftrag, 35 €]
+    ! auftrag tomek
+    ~ v.tomek += 3
+    tomek: Fünfunddreißig Euro. Ich hab gespart.
+    -> ende
+* Wohin soll die Tür führen? [Auftrag, 35 €]
+    ! auftrag tomek
+    ~ v.tomek += 5
+    erzaehler: Er denkt sehr lange nach.
+    tomek: Nach draußen. Fünfunddreißig Euro kriegst du.
+    -> ende
+* Vielleicht mit ein paar Blumen?
+    ~ v.tomek -= 1
+    tomek: Nee.
+    -> auftrag_doch
+== auftrag_doch
+* Gut. Ohne Blumen. [Auftrag, 35 €]
+    ! auftrag tomek
+    tomek: Gut. Fünfunddreißig Euro.
+    -> ende
+* Dann nicht.
+    tomek: Dann nicht.
+    -> ende
+
+== abliefern
+! thema Die gelbe Tür für Tomek
+erzaehler: Tomek hat schon den Schraubenzieher in der Hand.
+~ tomek_vorher = geld
+! abliefern tomek
+wenn ergebnis==1 -> abliefern_ja
+wenn ergebnis==2 -> ende
+tomek: Nee. Das ist noch keine Tür.
+tomek: Mehr Gelb. Große Fläche, wenig drauf.
+* Gut, ich mal noch eine.
+    ~ v.tomek += 2
+    tomek: Lass dir Zeit.
+* Warum gefällt sie dir nicht?
+    tomek: Zu viel los. Eine Tür ist ganz ruhig.
+-> ende
+== abliefern_ja
+# Das Spiel zahlt nach Bildwert, hier kommt der Rest bis zum versprochenen Lohn dazu
+{geld<tomek_vorher+35} ~ geld += tomek_vorher+35-geld
+! ding klinke
+erzaehler: Tomek schraubt eine kleine Klinke mitten auf das Bild.
+erzaehler: Er drückt sie runter. Nichts passiert.
+tomek/froh: Geht auf.
+-> ende
+
+# ---------------------------------------------------------------- Fragen (höchstens drei Themen und "nichts")
+== fragen
+~ tomek_q1 = (weg==1 & kapitel==6 & !dabei_tomek)
+~ tomek_q2 = (wuttke_sirene==1 & !tomek_horn)
+~ tomek_q3 = (tomek_schulden==1 & !tomek_quittungen & tomek_verraten==0)
+~ tomek_q4 = (juri_kronkorken==1 & !tomek_rad & v.tomek>=5)
+~ tomek_q5 = (auftrag_tomek==0 & v.tomek>=12)
+wenn tomek_q1+tomek_q2+tomek_q3+tomek_q4+tomek_q5>=1 -> fragen_hilfe
+-> fragen_leute
+== fragen_hilfe
+* {tomek_q1} Hilfst du uns im Farbwerk?
+    -> dabei
+* {tomek_q2} Hast du das Horn von der alten Werkssirene?
+    -> horn
+* {tomek_q3 & tomek_q1+tomek_q2<2} Zeig mir noch mal Wuttkes Quittungen.
+    ~ tomek_quittungen = 1
+    -> schulden_rechnen
+* {tomek_q4 & tomek_q1+tomek_q2+tomek_q3<2} Kannst du ein Fahrrad für Juri bauen?
+    -> rad
+* {tomek_q5 & tomek_q1+tomek_q2+tomek_q3+tomek_q4<2} Soll ich dir ein Bild malen?
+    -> auftrag
+* Was anderes.
+    -> fragen_leute
+* Nichts. Schon gut.
+    -> ende
+== fragen_leute
+* {!tomek_f_werk & v.tomek>=6} Hast du auch im Farbwerk gearbeitet?
+    -> f_werk
+* {!tomek_f_sandmann & kennt_sandmann==1} Was denkst du über Frau Sandmann?
+    -> f_sandmann
+* Erzähl mir was über eine Klinke.
+    -> klinke
+* Nichts. Schon gut.
+    -> ende
+
+== klinke
+! ding klinke
+-> k1 | k2 | k3 | k4 | k5 | k6
+== f_werk
+! thema Tomek im Farbwerk
+~ tomek_f_werk = 1
+tomek: Ja, drei Monate, in Halle Gelb. Dann war Schluss.
+tomek: Wuttke war da der Chef. Er hat jedem die Hand gegeben, auch mir.
+* Hast du Angst vor Wuttke?
+    ~ v.tomek += 1
+    tomek: Nee. Er tut mir leid.
+* Wärst du gern geblieben?
+    ~ v.tomek += 3
+    tomek: Ja. Da wusste immer einer, was man tun soll.
+-> thema_kurz
+== f_sandmann
+! thema Frau Sandmann
+~ tomek_f_sandmann = 1
+tomek: Sie war hier. Sie hat gefragt, was der Hof kostet.
+tomek: Dann hat sie eine Klinke angefasst. Lange.
+* Was hat sie dabei gesagt?
+    ~ v.tomek += 2
+    tomek: Nichts, und ich auch nicht. War ein gutes Gespräch.
+* Die will doch nur deinen Hof.
+    ~ v.tomek += 1
+    tomek: Ja. Kriegt sie nicht.
+-> thema_kurz
+
+== k1
+tomek: Die war beim Zahnarzt am Wartezimmer. Außen ist sie wie neu.
+tomek: Innen ist sie ganz blank. Alle wollten schnell raus.
+-> thema_kurz
+== k2
+tomek: Die ist aus Porzellan. Sie hat einen Sprung.
+tomek: Da hat einer die Tür geknallt. Danach nie wieder, sonst wär sie kaputt.
+-> thema_kurz
+== k3
+tomek: Die ist aus der Schule, vom Direktor. Keiner wollte da rein.
+tomek: Ich war oft drin.
+-> thema_kurz
+== k4
+! ding wasserhahn
+tomek: Das hier ist keine Klinke. Das ist ein Wasserhahn.
+tomek/verlegen: Hab ich zu spät gemerkt. Jetzt bleibt er.
+-> thema_kurz
+== k5
+tomek: Die war an einer Kellertür. Siehst du die Delle?
+tomek: Da hat jeden Winter der Schlüssel dagegen gehauen. Beim Kohlenholen.
+-> thema_kurz
+== k6
+{v.tomek>=25} tomek: In die hier hat jemand was geritzt. "Bin gleich wieder da."
+{v.tomek>=25} tomek/traurig: Die hängt ganz vorn. Falls er kommt.
+{v.tomek<25} tomek: Auf der hier steht was. Das zeig ich dir ein andermal.
+-> thema_kurz
+
+# ---------------------------------------------------------------- Sprüche
+%% bild_liebt
+Das ist gut. Richtig gut.
+Das bleibt hier. Bitte.
+Hm. Hm! Ja!
+%% bild_mag
+Mag ich.
+Das häng ich auf. Gerade.
+Ja. Passt.
+%% bild_egal
+Ist ein Bild.
+Hm. Weiß nicht.
+Geht so.
+%% bild_nichts
+Nee. Gefällt mir nicht.
+Das versteh ich nicht.
+Ich kenn mich aus mit Schrott. Das ist welcher.
+%% bild_faul
+Bist du schon fertig?
+Zwei Striche. Da fehlt noch was.
+%% bild_gekritzel
+Sieht aus wie mein Kabelhaufen.
+Ganz schön durcheinander.
+%% bild_kopie
+Hab ich schon. Von dir.
+Das ist zweimal das gleiche Bild. Merk ich.
+%% zug_dunkel
+Dunkel wie im Keller. Ich mag Keller.
+Schön dunkel. Da hat man Ruhe.
+%% zug_hell
+Hell. Da muss ich blinzeln.
+Wie wenn einer das Tor aufmacht.
+%% zug_bunt
+Viele Farben. Ich setz mich mal.
+Bunt. Mutig.
+%% zug_ruhig
+Das ist ruhig. Das ist sehr gut.
+Da kann ich lange hingucken.
+%% zug_wild
+Ganz schön wild. Ich halt mich fest.
+Das ist laut. Für ein Bild.
+%% zug_detail
+Viele kleine Sachen. Alle am richtigen Platz.
+Das hat lange gedauert. Sieht man.
+%% zug_leer
+Viel Platz. Wie auf dem Hof.
+Da ist wenig drauf. Mag ich.
+%% zug_rot
+Rot. Wie Rost, nur frisch.
+Schönes Rot. Das würde Frau Brzoska mögen.
+%% zug_gelb
+Gelb! Wie von meinem Vater.
+Das ist richtiges Gelb. Das kenn ich.
+%% zug_gruen
+Grün. So wird Kupfer, wenn es alt ist.
+Schönes Grün. Wie altes Kupfer.
+%% zug_blau
+Blau. Wie nachts bei der Wäscherei.
+Blau mag ich. Wegen der Wäscherei.
+%% zug_violett
+Lila sieht man selten. Schön.
+Lila. Hm. Das merk ich mir.
+%% handel_angebot
+{preis} Euro.
+{preis} Euro. Und ein Käsebrot.
+Ich geb dir {preis} Euro. Mehr hab ich nicht.
+%% handel_ja
+Gut. Hier.
+Passt. Hier.
+%% handel_nein
+Nee. Zu viel.
+Nee. Dafür krieg ich einen halben Kran.
+%% handel_beleidigt
+Nee. Das ist frech.
+So viel? Geh mal ein Stück.
+%% handel_billiger
+Weniger? Ist es kaputt?
+Gut. Dann trag ich dir mal was.
+%% handel_geschenk
+Umsonst? Dann schuld ich dir was.
+Für mich? Hm. Danke.
+%% handel_zuarm
+Ich hab gerade kein Geld.
+Die Dose ist leer. Tut mir leid.
+%% vorbei
+Hm.
+Pass auf, Nagel.
+Morgen.
+Käsebrot?
+%% betteln
+Komm zu mir. Ich hab Arbeit.
+Hier. Ein Käsebrot.
+Der Boden ist kalt. Setz dich auf Pappe.
+%% regen
+Regen.
+Unterm Kran ist es trocken.
+Muss los. Die Klinken werden nass.

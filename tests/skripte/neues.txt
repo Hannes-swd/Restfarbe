@@ -1,0 +1,52 @@
+neu
+tag 5
+zeit 13
+geld 90000
+kapitel 4
+palette
+geh 6
+warte 1.5
+bild q_n_ziele.png
+moment kreide 0
+warte 1.2
+bild q_n_bekommen.png
+klick 960 500
+warte .4
+geh 53
+warte .8
+moment suppe 1
+warte .9
+bild q_n_automat1.png
+warte 1.2
+bild q_n_automat2.png
+handgriff schrauben
+warte .5
+bild q_n_h_schrauben.png
+handgriff wischen
+warte .5
+bild q_n_h_wischen.png
+handgriff sortieren
+warte .5
+bild q_n_h_sortieren.png
+handgriff naehen
+warte .5
+bild q_n_h_naehen.png
+handgriff tasten
+warte .5
+bild q_n_h_tasten.png
+handgriff takt
+warte .5
+bild q_n_h_takt.png
+schirm 15
+warte .4
+klick 170 290
+warte .1
+klick 440 290
+warte .4
+bild q_n_mischen.png
+schirm 18
+warte .5
+bild q_n_einrichten.png
+karte 5
+warte 1.5
+bild q_n_kapitel.png

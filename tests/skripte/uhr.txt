@@ -1,0 +1,18 @@
+neu
+farben
+tag 15
+zeit 14.6
+geh -34.5
+warte 1
+bild q_u_welt.png
+mal 1
+malweiter 1
+setze kennt_tomek 1
+palette
+portraet tomek
+warte 1
+bild q_u_malen.png
+schirm 1
+zeit 24.3
+warte .5
+bild q_u_nacht.png

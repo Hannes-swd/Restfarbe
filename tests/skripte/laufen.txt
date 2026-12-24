@@ -1,0 +1,19 @@
+neu
+zeit 13
+geh -50
+halte SHIFT 0.1
+halte D 25
+melde
+halte D 0.13
+bild q_x1.png
+halte D 0.13
+bild q_x2.png
+halte D 0.13
+bild q_x3.png
+halte D 0.13
+bild q_x4.png
+zeit 23.5
+geh -20
+warte 3
+bild q_x_nacht.png
+messen
