@@ -4,6 +4,8 @@
 
 struct Light { vec3 pos{ 0 }; float radius = 6; vec3 col{ 1 }; vec3 dir{ 0, -1, 0 }; float cosCone = -2.f; };
 
+// Wie die Welt gerade wirkt: satt = Farbe, hell, ton = Farbstich, rand = dunkle Ecken, licht = wie viel Farbe Lampen behalten
+struct Blick { float satt = 1, hell = 1, rand = 0, licht = 1; vec3 ton{ 1 }; };
 struct FrameInfo {
     mat4 viewProj{ 1 }; vec3 cam{ 0 }; float time = 0, jitter = 1.f;
     vec2 paperScroll{ 0 };
@@ -17,7 +19,7 @@ struct FrameInfo {
 struct GpuGeo { unsigned vaoStroke = 0, vboStroke = 0, vaoSolid = 0, vboSolid = 0; int strokes = 0, solids = 0; float minX = -1e9f, maxX = 1e9f; };
 
 // Reihenfolge der 2D-Oberflaeche: Papierflaechen, Bilder und Striche uebereinander
-struct UiCmd { enum T { Solid, Strokes, Picture } type; int first = 0, count = 0; unsigned tex = 0; vec4 rect{ 0 }; float alpha = 1.f; vec4 clip{ -1 }; };
+struct UiCmd { enum T { Solid, Strokes, Picture } type; int first = 0, count = 0; unsigned tex = 0; vec4 rect{ 0 }; float alpha = 1.f; vec4 clip{ -1 }; bool frei = false; vec2 ecke[4]{}; };
 struct UiList {
     std::vector<SolidVertex> solids; std::vector<Stroke> strokes; std::vector<UiCmd> cmds;
     void clear() { solids.clear(); strokes.clear(); cmds.clear(); }
@@ -42,7 +44,7 @@ public:
     void drawModel(const GpuGeo& g, const mat4* bones, int n);
     void drawDynamic(const std::vector<Stroke>& s, const std::vector<SolidVertex>& v);
     void drawPicture(unsigned tex, const vec3 corner[4], vec3 normal);   // lo, ro, ru, lu
-    void end(float dim);
+    void end(float dim, const Blick& b = {});
     void drawUi(const UiList& ui, float time, float jitter);
     void present();                                  // ins Fenster
     std::vector<uint8_t> readFinal();                // RGBA, oben zuerst

@@ -8,6 +8,7 @@ static const PapierInfo PAPIERE[int(Papier::ANZAHL)] = {
     { "schwarz",    "Schwarzes Papier",  900, 676, hex(0x1D1B22),  350, 0.60f },
     { "weiss",      "Zeichenpapier",     960, 720, hex(0xEDE8DC),  600, 0.55f },
     { "leinen",     "Leinwand",         1200, 800, hex(0xD9CCB0), 1200, 0.95f },
+    { "platte",     "Große Platte",     1500, 1000, hex(0xA89E8C), 1800, 0.40f },
 };
 const PapierInfo& papierInfo(Papier p) { int i = int(p); return PAPIERE[i < 0 || i >= int(Papier::ANZAHL) ? 0 : i]; }
 

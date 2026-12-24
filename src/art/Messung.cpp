@@ -77,7 +77,7 @@ static void messeFarben(const Leinwand& l, Messung& m) {
     // Welche benutzten Farben sieht man am Ende wirklich noch?
     std::vector<vec3> pal;
     auto dazu = [&](vec3 c) { vec3 q = rgbZuLab(c); for (vec3 p : pal) if (glm::length(p - q) < 11.f) return; if (pal.size() < 40) pal.push_back(q); };
-    for (const StrichLog& s : l.log()) if (s.werkzeug <= int(Werkzeug::Pinsel)) dazu(s.farbe);
+    for (const StrichLog& s : l.log()) if (maltFarbe(s.werkzeug)) dazu(s.farbe);
     if (pal.empty()) for (const Farbton& f : farbtoene()) dazu(f.farbe);
     std::vector<float> menge(pal.size(), 0.f);
     for (const Feld& f : m.f) if (f.deck > 0.15f) { size_t b = 0; float bd = 1e9f; for (size_t k = 0; k < pal.size(); k++) { vec3 d = f.pig - pal[k]; d.x *= 0.7f; float q = glm::dot(d, d); if (q < bd) { bd = q; b = k; } } menge[b] += f.deck; }
@@ -194,9 +194,9 @@ static void messeAufbau(Messung& m) {
 static void messeArbeit(const Leinwand& l, Messung& m) {
     if (l.log().empty()) return;
     const float diag = std::sqrt(float(l.w()) * l.w() + float(l.h()) * l.h()), flaeche = float(l.w()) * l.h();
-    float hek = 0, kri = 0, eil = 0, ges = 0; std::array<float, 5> lang{}, zeug{}, dick{}; std::array<float, 6> richt{}; std::vector<vec3> pal; std::vector<float> palN;
+    float hek = 0, kri = 0, eil = 0, ges = 0; std::array<float, 5> lang{}, dick{}; std::array<float, 6> zeug{}; std::array<float, 6> richt{}; std::vector<vec3> pal; std::vector<float> palN;
     for (const StrichLog& s : l.log()) {
-        const bool malt = s.werkzeug <= int(Werkzeug::Pinsel);
+        const bool malt = maltFarbe(s.werkzeug);
         // Zeit zaehlt nur so weit, wie der Stift dabei auch gewandert ist
         m.arbeit += std::min(s.dauer, s.laenge / 30.f + 0.25f); m.weg += s.laenge; m.kehren += s.kehren;
         if (s.laenge < diag * 0.12f) m.kurze++;
@@ -211,13 +211,13 @@ static void messeArbeit(const Leinwand& l, Messung& m) {
         if (malt && s.laenge > 6.f) m.ruhigeStriche += 1.f - h;
         m.striche += (malt ? 1.f : 0.6f) * (1.f - 0.7f * h) * smooth01(0.f, 12.f, s.laenge + s.radius * 2.f);
         lang[size_t(s.laenge < diag * 0.03f ? 0 : s.laenge < diag * 0.09f ? 1 : s.laenge < diag * 0.24f ? 2 : s.laenge < diag * 0.7f ? 3 : 4)] += 1;
-        zeug[size_t(std::clamp(s.werkzeug, 0, 4))] += 1; dick[size_t(s.radius < 4 ? 0 : s.radius < 8 ? 1 : s.radius < 14 ? 2 : s.radius < 24 ? 3 : 4)] += 1;
+        zeug[size_t(std::min(std::max(s.werkzeug, 0), 5))] += 1; dick[size_t(s.radius < 4 ? 0 : s.radius < 8 ? 1 : s.radius < 14 ? 2 : s.radius < 24 ? 3 : 4)] += 1;
         vec2 e = s.bis - s.von; if (glm::length(e) > 6.f) { float w = std::atan2(e.y, e.x) / PI; w -= std::floor(w); richt[size_t(std::clamp(int(w * 6.f), 0, 5))] += 1; }
         if (malt) { vec3 c = rgbZuLab(s.farbe); size_t k = 0; for (; k < pal.size(); k++) if (glm::length(pal[k] - c) < 11.f) break; if (k == pal.size()) { pal.push_back(c); palN.push_back(0); } palN[k] += 1; }
     }
     m.arbeit = std::min(m.arbeit, l.aktivSekunden());
     if (ges > 0) { m.hektik = hek / ges; m.wirr = kri / ges; m.eile = eil / ges; }
-    float fv = palN.size() > 1 ? clamp01((wirksam(palN.data(), int(palN.size())) - 1.f) / 3.5f) : 0.f, zv = clamp01((wirksam(zeug.data(), 5) - 1.f) / 1.2f);
+    float fv = palN.size() > 1 ? clamp01((wirksam(palN.data(), int(palN.size())) - 1.f) / 3.5f) : 0.f, zv = clamp01((wirksam(zeug.data(), 6) - 1.f) / 1.2f);
     m.vielfalt = clamp01((0.30f * entropie(lang.data(), 5) + 0.22f * entropie(richt.data(), 6) + 0.16f * entropie(dick.data(), 5) + 0.20f * fv + 0.12f * zv) * 1.35f) * clamp01(float(l.log().size()) / 10.f);
 }
 

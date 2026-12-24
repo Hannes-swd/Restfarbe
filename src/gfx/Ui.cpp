@@ -1,3 +1,4 @@
+#include "core/Sprache.h"
 #include "gfx/Ui.h"
 #include "gfx/Schrift.h"
 
@@ -218,16 +219,18 @@ void Ui::rahmen(vec4 r, float breite, vec3 farbe, float druck) {
     }
 }
 
-float Ui::textBreite(const std::string& s, float size) const { return schrift::breite(s, size); }
+float Ui::textBreite(const std::string& de, float size) const { const std::string s = tr(de); return schrift::breite(s, size); }
 
-float Ui::text(vec2 pos, const std::string& s, float size, vec3 farbe, Links aus, float druck) {
+float Ui::text(vec2 pos, const std::string& de, float size, vec3 farbe, Links aus, float druck) {
+    const std::string s = tr(de);
     float b = schrift::breite(s, size); if (aus == Links::Mitte) pos.x -= b * 0.5f; else if (aus == Links::Rechts) pos.x -= b;
     UiCmd& u = cmd(UiCmd::Strokes); size_t vor = list_.strokes.size();
     schrift::strichZeile(s, px(pos), size * s_, farbe, std::max(2.75f, strichDicke(size) * s_ * fett_), druck * lerp(0.95f, 0.70f, smooth01(22.f, 46.f, size)), list_.strokes);
     u.count += int(list_.strokes.size() - vor); return b;
 }
 
-std::vector<std::string> Ui::umbruch(const std::string& s, float size, float breite) const {
+std::vector<std::string> Ui::umbruch(const std::string& de, float size, float breite) const {
+    const std::string s = tr(de);
     std::vector<std::string> zeilen; size_t i = 0;
     while (true) {
         size_t e = s.find('\n', i); std::string abs = s.substr(i, e == std::string::npos ? std::string::npos : e - i), z; size_t k = 0;
@@ -248,6 +251,7 @@ std::vector<std::string> Ui::umbruch(const std::string& s, float size, float bre
         }
         zeilen.push_back(z); if (e == std::string::npos) break; i = e + 1;
     }
+    for (auto& z : zeilen) trFertig(z);
     return zeilen;
 }
 
@@ -257,7 +261,8 @@ float Ui::absatz(vec2 pos, const std::string& s, float size, float breite, vec3 
     return h * float(z.size());
 }
 
-bool Ui::knopf(vec4 r, const std::string& s, float size, vec3 farbe, Links aus, bool aktiv) {
+bool Ui::knopf(vec4 r, const std::string& de, float size, vec3 farbe, Links aus, bool aktiv) {
+    const std::string s = tr(de);
     bool drauf = aktiv && ueber(r); float b = schrift::breite(s, size), x = r.x;
     if (aus == Links::Mitte) x = r.x + (r.z - b) * 0.5f; else if (aus == Links::Rechts) x = r.x + r.z - b;
     float y = r.y + r.w * 0.5f + size * 0.46f;
@@ -272,6 +277,7 @@ bool Ui::knopf(vec4 r, const std::string& s, float size, vec3 farbe, Links aus, 
     return drauf && ein_.geklickt;
 }
 
+void Ui::bildFrei(unsigned tex, const vec2 e[4], float alpha) { UiCmd& u = cmd(UiCmd::Picture, tex); u.frei = true; for (int i = 0; i < 4; i++) u.ecke[i] = px(e[i]); u.alpha = alpha; u.count = 1; }
 void Ui::bild(unsigned tex, vec4 r, float alpha) {
     vec2 a = px(vec2(r.x, r.y)); UiCmd& u = cmd(UiCmd::Picture, tex); u.rect = vec4(a, r.z * s_, r.w * s_); u.alpha = alpha; u.count = 1;
 }

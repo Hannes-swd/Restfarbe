@@ -1,0 +1,22 @@
+neu
+zeit 10
+extra
+geh -47.4
+warte .6
+taste E
+warte .6
+bild q_p0.png
+taste ESCAPE
+warte .4
+bild q_p1.png
+geh 14.2
+warte .5
+bild q_p2.png
+kapitel 2
+kennt brzoska
+zeit 14.5
+geh 30
+warte .4
+plan
+warte .4
+bild q_p3.png

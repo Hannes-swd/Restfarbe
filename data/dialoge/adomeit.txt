@@ -16,7 +16,7 @@
   wenn adomeit_verraten==1 & !adomeit_ohne -> entlassen
   wenn adomeit_angestellt==1 & !adomeit_neu -> angestellt
   wenn kapitel>=5 & weg==0 & !werk_adomeit -> werk
-  wenn tag==adomeit_tag -> plausch
+  wenn tag==adomeit_tag | ruhig_adomeit==1 -> plausch
   wenn adomeit_fenster==1 & adomeit_uhr==0 & (brzoska_heinz==1 | tag>adomeit_tag+1) -> uhr_laeuft
   wenn abend_fertig==1 & !adomeit_abend -> abend
   wenn weg==1 & kapitel==6 & !dabei_adomeit & !adomeit_dabei_gefragt -> dabei
@@ -1207,9 +1207,9 @@ Schönes Blau. Zum Glück ist kein Rot hineingelaufen.
 Das ist ja mein Violett! Entschuldigung, ich muss mir kurz die Nase putzen.
 Violett wie mein Haus. Jetzt gibt es schon zwei schöne Sachen damit.
 %% handel_angebot
-Ich kann Ihnen {preis} Euro geben. Der Hund nickt auch.
-Wären {preis} Euro in Ordnung? Ich kaufe zum ersten Mal ein Bild.
-{preis} Euro. Bitte sagen Sie Ja.
+Ich kann Ihnen {preis} geben. Der Hund nickt auch.
+Wären {preis} in Ordnung? Ich kaufe zum ersten Mal ein Bild.
+{preis}. Bitte sagen Sie Ja.
 %% handel_ja
 Einverstanden! Ich schreibe es sofort ins Buch.
 Abgemacht. Dafür hebe ich die Mütze.

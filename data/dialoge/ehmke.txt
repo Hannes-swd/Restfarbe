@@ -1,0 +1,212 @@
+# Gisela Ehmke, 77. Besitzerin vom Kaufhaus Ehmke, fährt seit 60 Jahren selbst den Aufzug. Siezt, genau, trockener Humor.
+# Die Geschichte vom Kaufhaus steht in leben.txt (kh). Eigene Schalter: ehmke_tag, ehmke_hand, ehmke_vier, ehmke_schild
+@auftrag warm>=0.35 gelb>=0.2 | Etwas Warmes mit Gelb. Wie das Licht im Aufzug.
+
+@einstieg
+  wenn !kennt_ehmke -> erste
+  wenn kh==6 -> bank
+  wenn tag>ehmke_tag & !ehmke_hand & v.ehmke>=8 -> hand
+  wenn tag>ehmke_tag & !ehmke_vier & v.ehmke>=18 -> vier
+  wenn auftrag_ehmke==0 & v.ehmke>=10 & !ehmke_schild -> schild
+  sonst -> plausch
+
+== erste
+! thema Welcher Stock?
+~ kennt_ehmke = 1
+~ ehmke_tag = tag
+ehmke: Guten Tag. Welcher Stock, bitte?
+* Was gibt es denn wo?
+    ~ v.ehmke += 5
+    ehmke: Im ersten Hüte. Im zweiten Betten. Im dritten Spielzeug. Seit März gibt es überall nichts.
+* Ich will gar nicht hoch.
+    ~ v.ehmke += 3
+    ehmke: Das sagen jetzt alle. Früher hat man wenigstens gelogen.
+* Einmal ganz nach oben!
+    ~ v.ehmke += 8
+    ehmke/froh: Vierter Stock! Festhalten! ... Verzeihung. Da oben ist gerade kein Licht. Aber danke.
+ehmke: Ehmke. Das Haus heißt wie ich. Ich fahre den Aufzug, seit ich sechzehn bin.
+-> ende
+
+== hand
+! thema Die Handschuhe
+~ ehmke_hand = 1
+~ ehmke_tag = tag
+ich: Warum tragen Sie weiße Handschuhe?
+ehmke: Damit man sieht, dass der Griff sauber ist. Mein Vater hat jeden Abend auf meine Finger geschaut.
+* War er streng?
+    ~ v.ehmke += 6
+    ehmke: Er hat nie geschimpft. Er hat mir einfach neue Handschuhe hingelegt. Das war viel schlimmer.
+* Sie sind immer noch weiß.
+    ~ v.ehmke += 8
+    ehmke/verlegen: Es fährt ja auch keiner mehr. ... Ich habe Paare für jeden Tag. Freitag ist mein liebstes.
+-> ende
+
+== vier
+! thema Der vierte Stock
+~ ehmke_vier = 1
+~ ehmke_tag = tag
+ehmke: Im vierten Stock war das Café. Dort hat mein Mann mich gefragt. Zwischen zwei Fahrten.
+ehmke: Ich habe gesagt: Moment, es klingelt. Und bin gefahren. Dreimal hoch und runter.
+* Und dann?
+    ~ v.ehmke += 8
+    ehmke/froh: Beim vierten Mal ist er eingestiegen. Er hat gesagt: Welcher Stock, bitte? Und ich habe Ja gesagt.
+* Sie haben ihn warten lassen!
+    ~ v.ehmke += 7
+    ehmke/froh: Die Kunden gehen vor. Das wusste er. Er war Kunde.
+-> ende
+
+== schild
+! thema Licht wie im Aufzug
+~ ehmke_schild = 1
+ehmke: Ich hätte gern ein Bild. Etwas Warmes, mit Gelb. So wie das Licht im Aufzug, abends.
+* Ich male es Ihnen. [Auftrag: warm und gelb]
+    ! auftrag ehmke
+    ~ v.ehmke += 3
+    ehmke/froh: Es hat keine Eile. Ich bin hier. Ich fahre nur kurz hoch.
+* Ein andermal.
+    ehmke: Gut. Vorsicht an der Tür.
+-> ende
+
+== bank
+! thema Eine Bank ohne Knöpfe
+ehmke: Guten Tag. Setzen Sie sich. Hier gibt es nur einen Stock.
+* Ein Bild zeigen. [sie mag Warmes und Gelb]
+    ! zeigen
+* Wie geht es Ihnen heute?
+    ~ v.ehmke += 4
+    ehmke: Ich habe heute Nacht vom zweiten Stock geträumt. Es waren alle Betten belegt.
+* Auf Wiedersehen, Frau Ehmke.
+    ehmke: Kommen Sie gut an.
+-> ende
+
+== plausch
+~ ehmke_tag = tag
+-> p1 | p2 | p3 | p4
+
+== p1
+! thema Zwei linke Handschuhe
+ehmke: In der Schublade liegen einundzwanzig linke Handschuhe. Irgendwo in der Stadt frieren rechte Hände.
+-> wahl
+
+== p2
+! thema Der Zeiger
+ehmke: Der Zeiger über der Tür geht vor. Er zeigt den zweiten Stock, bevor man da ist. Ich mag das. Man freut sich früher.
+-> wahl
+
+== p3
+! thema Verlaufen
+ehmke/froh: 1974 hat sich ein Junge bei den Betten schlafen gelegt. Wir haben ihn erst am Montag gefunden. Gut erholt.
+-> wahl
+
+== p4
+! thema Annegret
+ehmke: Herr Vogt redet mit der Schaufensterpuppe. Ich sage nichts dazu. Sie hat neulich ein sehr gutes Kleid ausgesucht.
+-> wahl
+
+== wahl
+* Ein Bild zeigen. [sie mag Warmes und Gelb]
+    ! zeigen
+* {auftrag_ehmke==1 & bilder>0} Ihr Bild ist fertig. [Auftrag abgeben]
+    ! abliefern ehmke
+    {ergebnis==1} ~ v.ehmke += 8
+    {ergebnis==1} ehmke/froh: Ja. Genau so ist es, wenn die Tür zugeht und noch keiner etwas sagt.
+    {ergebnis==0} ehmke: Es ist hübsch. Aber es ist nicht das Licht. Wärmer, bitte. Und mehr Gelb.
+* {auftrag_ehmke==0 & ehmke_schild==1} Möchten Sie noch ein Bild? [Auftrag: warm und gelb]
+    ! auftrag ehmke
+    ehmke: Gern. Im dritten Stock ist auch noch Platz.
+* Einmal mitfahren. [hoch und runter]
+    ~ v.ehmke += 4
+    erzaehler: Das Gitter rasselt. Es geht hoch, sehr langsam. Vier dunkle Stockwerke ziehen vorbei. Dann geht es wieder runter.
+    ehmke/froh: Erdgeschoss. Alles aussteigen. Oder noch einmal?
+* Auf Wiedersehen.
+    ehmke: Beehren Sie uns bald wieder. Das meine ich ernst.
+-> ende
+
+%% bild_liebt
+Das hänge ich in den Aufzug. Da habe ich es für mich.
+Bei diesem Bild würde ich zwischen zwei Stöcken anhalten.
+%% bild_mag
+Das hätte in den vierten Stock gepasst. Ins Café.
+Sehr schön. Da stimmt etwas darin.
+%% bild_egal
+Ordentlich. Erster Stock, neben den Hüten.
+Das ist nett. Man fährt daran vorbei.
+%% bild_nichts
+Das ist nichts für mein Haus.
+Nein. Da steige ich nicht aus.
+%% bild_faul
+Das ist ja noch gar nicht angefahren.
+Zwei Striche. Mein Vater hätte Ihnen neue Kreide hingelegt.
+%% bild_gekritzel
+Ist jemand gegen Sie gestoßen?
+Das sieht aus wie die Wand im Lastenaufzug.
+%% bild_kopie
+Dieses Bild war schon hier. Ich merke mir jeden Fahrgast.
+Zweimal dasselbe? Wir sind doch nicht bei den Socken.
+%% zug_dunkel
+So dunkel ist es jetzt im vierten Stock.
+Da müsste jemand das Licht einschalten.
+%% zug_hell
+Hell wie am Eröffnungstag.
+So viel Licht. Da sieht man jeden Fleck am Handschuh.
+%% zug_bunt
+Bunt wie früher die Spielzeugabteilung.
+So viele Farben. Wie beim Sommerfest 1968.
+%% zug_ruhig
+Ganz ruhig. Wie der Aufzug kurz nach neun.
+Das ruckelt nicht. Sehr gut.
+%% zug_wild
+Festhalten, würde ich sagen.
+Da wird einem ja im Stehen schwindelig.
+%% zug_detail
+Wie viel da zu sehen ist! Wie in der Kurzwarenabteilung.
+Da hat jemand jede Ecke geputzt.
+%% zug_leer
+Leer kenne ich. Leer habe ich vier Stockwerke.
+Da fehlt mir jemand im Bild.
+%% zug_rot
+Rot wie meine Uniform. Gute Wahl.
+Dieses Rot hatten wir bei den Teppichen.
+%% zug_gelb
+Das ist das Licht im Aufzug!
+Gelb. Da wird einem gleich wärmer.
+%% zug_gruen
+Grün wie die Wand hier, bevor sie blass wurde.
+Ein gutes Grün. Zweiter Stock, Bettwäsche.
+%% zug_blau
+Etwas kühl. Aber sehr elegant.
+Blau war die Herrenabteilung.
+%% zug_violett
+Violett. Das trug meine Mutter sonntags.
+Eine Farbe für Hüte. Unbedingt.
+%% handel_angebot
+Ich biete {preis}. Aus der Kasse vom Erdgeschoss.
+{preis}. Und einmal Aufzug fahren.
+%% handel_ja
+Einverstanden. Ich packe es selbst ein. Das kann ich noch.
+Gekauft. Endlich kaufe hier mal wieder jemand. Ich.
+%% handel_nein
+Das ist ein Preis für den vierten Stock. Wir sind im Erdgeschoss.
+Dafür bekam man hier früher ein Bett.
+%% handel_beleidigt
+Ich verkaufe seit sechzig Jahren. Versuchen Sie es bitte ohne Scherz.
+Bei diesem Preis bleibt der Aufzug stehen.
+%% handel_billiger
+Billiger? Hier hängt schon genug Rabatt.
+Nein, nein. Machen Sie sich nicht zum Schlussverkauf.
+%% handel_geschenk
+Ein Geschenk? Dann bekommen Sie eine Schleife zurück. Ich habe tausend Stück.
+Für mich? In meinem eigenen Haus? ... Danke.
+%% handel_zuarm
+Die Kasse ist heute leer. Und morgen vermutlich auch.
+Ich kann Ihnen einen linken Handschuh anbieten.
+%% vorbei
+Welcher Stock, bitte?
+Vorsicht an der Tür.
+Bitte nicht drängeln. Wenn doch nur einer drängeln würde.
+%% betteln
+Nehmen Sie. Und kommen Sie herein, wenn es kalt ist.
+Hier. In meinem Haus steht niemand draußen.
+%% regen
+Regen! Früher war das unser bestes Wetter.
+Kommen Sie rein. Schauen kostet nichts.

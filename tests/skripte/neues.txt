@@ -1,52 +1,67 @@
 neu
-tag 5
-zeit 13
-geld 90000
+tag 8
+zeit 11
+geld 200
+ruf 45
+wagen 1
+farben
 kapitel 4
-palette
-geh 6
+mal 1
+mal 2
+mal 3
+mal 4
+stadt
+warte 2.5
+bild q_s0.png
+klick 960 900
+warte .5
+taste E
+warte .5
+taste E
+warte .5
+taste E
+warte .6
+taste E
+warte .5
+geh 569
 warte 1.5
-bild q_n_ziele.png
-moment kreide 0
-warte 1.2
-bild q_n_bekommen.png
-klick 960 500
-warte .4
-geh 53
-warte .8
-moment suppe 1
-warte .9
-bild q_n_automat1.png
-warte 1.2
-bild q_n_automat2.png
-handgriff schrauben
-warte .5
-bild q_n_h_schrauben.png
-handgriff wischen
-warte .5
-bild q_n_h_wischen.png
-handgriff sortieren
-warte .5
-bild q_n_h_sortieren.png
-handgriff naehen
-warte .5
-bild q_n_h_naehen.png
-handgriff tasten
-warte .5
-bild q_n_h_tasten.png
-handgriff takt
-warte .5
-bild q_n_h_takt.png
-schirm 15
-warte .4
-klick 170 290
-warte .1
-klick 440 290
-warte .4
-bild q_n_mischen.png
-schirm 18
-warte .5
-bild q_n_einrichten.png
-karte 5
+bild q_s1.png
+geh 579
 warte 1.5
-bild q_n_kapitel.png
+bild q_s2.png
+geh 589
+warte 1.5
+bild q_s3.png
+geh 595
+warte 1.5
+bild q_s4.png
+gespraech vogt erste
+warte 1.5
+bild q_s5.png
+gespraech quint erste
+warte 1.5
+bild q_s6.png
+gespraech pohl erste
+warte 1.5
+bild q_s7.png
+toepfern
+warte .5
+bild q_t0.png
+topfdemo 2
+warte .4
+bild q_t1.png
+taste 4
+warte .5
+bild q_t2.png
+topffertig
+warte 1.5
+bild q_t3.png
+setze kennt_brzoska 1
+setze ton_brzoska 1
+toepfern
+topfdemo 2
+warte .4
+topffertig
+extra tonda_brzoska
+warte 1.5
+bild q_t4.png

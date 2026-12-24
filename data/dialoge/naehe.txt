@@ -1,0 +1,1053 @@
+# Zeit miteinander. Hier will niemand etwas, hier gibt es kein Geld und keine Aufgabe.
+# Das Spiel startet die Knoten: n_<wer>_1..3 (man lernt sich kennen), r_<wer> (danach, immer wieder), s_<wer> (schlechter Tag), b_<wer> (Besuch am Feuer, @szene)
+# Was man von sich erzählt, bleibt: ich_essen ich_lied ich_tuer ich_angst ich_anfang ich_geburt ich_zimmer ich_mama. Aus der Einleitung: herkunft, versprechen.
+# ! erinnerung <wer>: man malt für die Person. ergebnis 0 abgebrochen, 1 gemalt, 2 gemalt und genau getroffen
+@extern n_brzoska_1 n_brzoska_2 n_brzoska_3 r_brzoska s_brzoska n_nilay_1 n_nilay_2 n_nilay_3 r_nilay s_nilay
+@extern n_tomek_1 n_tomek_2 n_tomek_3 r_tomek s_tomek n_wuttke_1 n_wuttke_2 n_wuttke_3 r_wuttke s_wuttke
+@extern n_kiki_1 n_kiki_2 n_kiki_3 r_kiki s_kiki n_adomeit_1 n_adomeit_2 n_adomeit_3 r_adomeit s_adomeit
+@extern n_sandmann_1 n_sandmann_2 n_sandmann_3 r_sandmann s_sandmann n_juri_1 n_juri_2 n_juri_3 r_juri s_juri
+@szene b_brzoska -52.6 17 22 naehe_brzoska>=3&brzoska_weg==0&brzoska_fort==0&brzoska_zu==0&v.brzoska>=20 brzoska
+@szene b_nilay -52.6 17 21 naehe_nilay>=3&nilay_zu==0&v.nilay>=20 nilay
+@szene b_tomek -52.6 17 22 naehe_tomek>=3&tomek_verraten==0&v.tomek>=20 tomek
+@szene b_wuttke -52.6 18 24 naehe_wuttke>=3&v.wuttke>=20 wuttke
+@szene b_kiki -52.6 17 23 naehe_kiki>=3&kiki_nie==0&v.kiki>=20 kiki
+@szene b_adomeit -52.6 17 22 naehe_adomeit>=3&adomeit_verraten==0&v.adomeit>=20 adomeit
+@szene b_sandmann -52.6 17 22 naehe_sandmann>=3&v.sandmann>=20 sandmann
+@szene b_juri -52.6 15 19 naehe_juri>=3&v.juri>=20 juri
+
+# ================================================================ Frau Brzoska
+== n_brzoska_1
+erzaehler: Frau Brzoska setzt sich einfach hin. Sie klopft neben sich auf den Boden.
+brzoska: Setzen Sie sich. Heute will ich mal nichts von Ihnen.
+brzoska: Sagen Sie mir lieber: Was gab es bei Ihnen zu Hause am Sonntag zu essen?
+* Pfannkuchen. Immer zu viele.
+    ~ ich_essen = 1
+    brzoska/froh: Zu viele gibt es nicht. Es gibt nur zu kleine Teller.
+* Nudeln mit Butter. Mehr war nicht da.
+    ~ ich_essen = 2
+    brzoska: Butter ist doch viel. Bei uns gab es Margarine, und die war grau.
+* Sonntag war bei uns wie jeder Tag.
+    ~ ich_essen = 3
+    erzaehler: Sie sagt eine Weile nichts. Dann rückt sie ein Stück näher.
+    brzoska: Dann wissen Sie ja, wie laut so eine Küche sein kann, wenn keiner redet.
+brzoska: Mein Kurt hat sonntags geschnitten und ich hab gerührt. Geredet haben wir kaum.
+* Vermissen Sie ihn?
+    brzoska: Morgens nicht. Morgens hat er geschnarcht. Aber beim Schneiden schon.
+* War das schön oder schlimm?
+    brzoska: Damals dachte ich, das ist nichts. Heute würde ich viel dafür geben.
+brzoska/froh: So. Jetzt wissen wir was voneinander. Ich sag das nur.
+-> ende
+
+== n_brzoska_2
+! ding kanne
+erzaehler: Frau Brzoska hat eine Kanne Tee dabei. Ihr trinkt abwechselnd aus dem Deckel.
+brzoska: Sie haben mich nie gefragt, warum ich Suppe für vier koche.
+* Warum denn?
+    brzoska: Für Kurt, für Detlef, für mich. Und einen Teller für den, der klingelt.
+* Ich dachte, das geht mich nichts an.
+    brzoska: Stimmt. Ich erzähl es trotzdem. Kurt, Detlef, ich. Und einer für den, der klingelt.
+brzoska: Irgendwer hat immer geklingelt. Kollegen, Kinder, einmal der Schornsteinfeger.
+brzoska/traurig: Dann war Kurt tot. Detlef ist weggezogen. Und die Klingel ging kaputt.
+{ich_essen==3} brzoska: Sie kennen das ja. Den Sonntag, der keiner ist.
+* Die Klingel kann man reparieren.
+    brzoska/verlegen: Die ist seit elf Jahren repariert, mein Kind.
+    erzaehler: Ihr hört beide zum Haus hinüber. Es ist ganz still.
+* (ihre Hand nehmen)
+    erzaehler: Ihre Hand ist klein und warm vom Tee. In den Falten ist noch rote Farbe.
+    brzoska: Die geht nicht mehr raus. Ich hab irgendwann aufgehört zu schrubben.
+* Dann bin ich jetzt der, der klingelt.
+    ~ v.brzoska += 4
+    brzoska: Dann klingeln Sie aber auch. Nicht klopfen. Klopfen gilt nicht.
+-> ende
+
+== n_brzoska_3
+brzoska: Ich hab heute vom Mischer geträumt. Dabei träum ich sonst nur von Kartoffeln.
+brzoska: Morgens war es kalt in der Halle. Dann ging der Deckel auf, und alles war rot.
+brzoska: Der Dampf, die Wand, unsere Gesichter. Und so warm. Wie wenn man heimkommt.
+brzoska/traurig: Ich seh das noch genau. Meine Augen werden schlechter, aber das bleibt scharf.
+* Darf ich das für Sie malen?
+    brzoska/staunen: Meinen Morgen? Den will doch keiner sehen.
+    -> n_brzoska_malen
+* Erzählen Sie weiter.
+    brzoska: Kurt stand am Mischer vier. Er hat jeden Morgen mit dem Löffel gegrüßt.
+    erzaehler: Sie hebt die Hand und grüßt mit einem Löffel, den es nicht gibt.
+    -> ende
+== n_brzoska_malen
+! erinnerung brzoska
+wenn ergebnis==0 -> n_brzoska_nicht
+wenn ergebnis==2 -> n_brzoska_genau
+brzoska: Es war anders. Aber Sie haben zugehört, das sehe ich.
+brzoska/froh: Das kommt in die Küche. Neben den Kalender, da gucke ich am meisten hin.
+-> ende
+== n_brzoska_genau
+erzaehler: Sie hält das Bild ganz nah vor die Augen. Dann ganz weit weg.
+brzoska/staunen: Da steh ich. Hier vorn. Sie haben mich nicht gemalt, aber da steh ich.
+erzaehler: Sie wischt sich die Augen und sagt, das ist der Tee.
+~ v.brzoska += 5
+-> ende
+== n_brzoska_nicht
+brzoska: Dann eben ein andermal. Der Mischer läuft mir nicht weg.
+-> ende
+
+== r_brzoska
+-> r_brzoska_a | r_brzoska_b | r_brzoska_c
+== r_brzoska_a
+erzaehler: Ihr sitzt da und schaut auf die Straße. Frau Brzoska erkennt die Leute am Gang.
+brzoska: Der da hat neue Schuhe. Die drücken links.
+{ich_essen==1} brzoska: Pfannkuchen wären jetzt was. Zu viele.
+-> ende
+== r_brzoska_b
+brzoska: Erzählen Sie mir was. Egal was. Ich mach solange die Augen zu.
+* Ich erzähle von meinem letzten Bild.
+    brzoska: Hm. Und welche Farbe kam zuerst? Die erste ist immer die ehrliche.
+* Ich erzähle, wie ich hierherkam.
+    brzoska: Mit dem letzten Zug. Das machen nur Leute, die nicht wissen, wohin. Oder die es genau wissen.
+-> ende
+== r_brzoska_c
+! ding kanne
+erzaehler: Sie gießt Tee ein, ohne hinzusehen. Kein Tropfen geht daneben.
+brzoska: Die Hände wissen das allein. Hier, Sie zuerst.
+-> ende
+
+== s_brzoska
+! ding suppe
+erzaehler: Frau Brzoska sitzt einfach da. Sie hält einen Topf mit Deckel fest.
+brzoska/traurig: Heute ist Kurts Tag. Zwölf Jahre. Ich hab seine Suppe gekocht.
+brzoska: Und dann hab ich sie nicht gegessen. Dumm, was?
+* (den Deckel aufmachen und kosten)
+    ~ v.brzoska += 6
+    erzaehler: Sie ist kalt und viel zu salzig. Du isst weiter.
+    brzoska: Zu viel Salz. So mochte er sie. Ich hab sie immer furchtbar gefunden.
+    erzaehler: Sie lacht. Dann weint sie ein bisschen. Dann nimmt sie dir den Löffel weg und isst mit.
+* (nichts sagen, sitzen bleiben)
+    ~ v.brzoska += 6
+    erzaehler: Ihr sitzt lange. Einmal sagt sie "So", aber sie steht nicht auf.
+    brzoska: Sie gucken nicht auf die Uhr. Das ist selten.
+* Das wird schon wieder.
+    ~ v.brzoska += 1
+    brzoska: Nein. Das wird nicht wieder. Das wird nur leiser.
+    brzoska: Aber bleiben Sie ruhig sitzen.
+-> ende
+
+== b_brzoska
+! ding teller
+erzaehler: An deinem Feuer wartet jemand. Es ist Frau Brzoska, mit einem Teller unter dem Tuch.
+brzoska: Drei Straßen und eine Treppe. Für mich ist das eine Reise. Ich sag das nur.
+{ich_essen==1} brzoska/froh: Pfannkuchen. Es sind elf. Das ist zu viel, genau wie bei Ihnen.
+{ich_essen==2} brzoska/froh: Nudeln. Mit Butter, mit echter. Sie haben gesagt, mehr war nicht da. Jetzt ist mehr da.
+{ich_essen==3} brzoska: Heute ist Sonntag. Fragen Sie nicht den Kalender. Ich hab das so festgelegt.
+{ich_essen==3} erzaehler: Unter dem Tuch ist ein ganzer Braten. Und zwei Gabeln, damit es richtig ist.
+! essen
+! ding weg
+* Sie haben sich das gemerkt.
+    brzoska: Ich sehe schlecht. Aber ich höre ausgezeichnet.
+* (essen und nichts sagen)
+    erzaehler: Ihr esst. Keiner redet. Es ist kein bisschen still.
+erzaehler: Später bringst du sie nach Hause. An der Tür zeigt sie auf die Klingel.
+brzoska: Einmal zur Probe.
+erzaehler: Du drückst. Oben in der leeren Küche klingelt es hell. Sie nickt, als wäre Besuch da.
+erzaehler: Den Teller lässt sie bei dir. Damit du ihn zurückbringen musst.
+-> ende
+
+# ================================================================ Nilay
+== n_nilay_1
+nilay: Pause! Setz dich, Hundertzwölf. Maschine zwei braucht noch vierzig Minuten.
+nilay: Ich frag alle Leute eine Sache. Was singst du, wenn keiner zuhört?
+* Laut und falsch. Alles, was ich kenne.
+    ~ ich_lied = 1
+    nilay/froh: Ja! Falsch singen ist wie barfuß laufen. Macht man nur, wo man sich sicher fühlt.
+* Leise. Immer dasselbe Lied.
+    ~ ich_lied = 2
+    nilay: Welches? Nein, sag nicht. Irgendwann hör ich es selbst.
+* Ich singe nicht mehr.
+    ~ ich_lied = 3
+    nilay/traurig: Nicht MEHR. Okay.
+    erzaehler: Sie fragt nicht weiter. Bei Nilay ist das etwas Besonderes.
+nilay: Ich sing mit den Maschinen. Die eiern alle ein bisschen, da fall ich nicht auf.
+* Warum redest du eigentlich so schnell?
+    nilay/verlegen: Wenn ich langsam rede, hören die Leute zu. Dann muss es ja gut sein.
+* Ich hör dir gern zu.
+    nilay/verlegen: Echt? Jetzt weiß ich nichts mehr. Das passiert mir nie!
+-> ende
+
+== n_nilay_2
+erzaehler: Es ist spät für Nilay, auch wenn es Tag ist. Sie legt den Kopf auf die Knie.
+nilay/muede: Ich hab heute mit keinem geredet. Also, mit vielen. Aber mit keinem.
+* Wie meinst du das?
+    nilay: Ich sag "Hallo" und "sechzig Grad". Dann gehen sie. Und ich falte.
+* Du redest doch jetzt mit mir.
+    nilay: Ja. Deswegen merk ich es ja.
+nilay: Ich weiß von jedem hier, was er in den Taschen hat. Von mir weiß das keiner.
+* Was hast du in den Taschen?
+    erzaehler: Sie dreht sie um. Ein Kaugummi, ein Knopf, eine alte Kinokarte.
+    nilay: Die ist von meinem ersten Abend hier. Ich war allein im Kino. Zwei Plätze gekauft.
+    nilay/verlegen: Damit neben mir nicht leer ist, sondern reserviert.
+* (deine eigenen Taschen umdrehen)
+    ~ v.nilay += 4
+    erzaehler: Kreidestaub, eine Schnur, ein Stück Brot. Nilay sieht alles ganz genau an.
+    nilay: Du hebst Brot auf. Für später. Das hab ich mir schon gedacht.
+    nilay/froh: Hier. Meine. Kaugummi, Knopf, Kinokarte. Jetzt sind wir quitt.
+nilay: Bleib noch, bis Maschine zwei fertig ist. Ich muss auch gar nicht reden.
+erzaehler: Sie redet vierzig Minuten lang. Aber langsamer als sonst.
+-> ende
+
+== n_nilay_3
+nilay: Mach mal die Augen zu. Hörst du das? Wasser im Rohr.
+nilay: Als Kind war ich mit Tante Selma im Hallenbad. Kurz vor Schluss, alle weg.
+nilay: Ich lag auf dem Rücken. An der Decke hat das Licht gewackelt. Blau, ganz hell.
+nilay/traurig: Und die Ohren unter Wasser. Da musste ich mal gar nichts sagen.
+* Ich will dir das malen.
+    nilay/staunen: Das Gewackel? Kann man das? Ich halt den Mund, versprochen!
+    -> n_nilay_malen
+* Wann warst du das letzte Mal so still?
+    nilay: Gerade eben. Mit dir. Ungefähr vier Sekunden.
+    -> ende
+== n_nilay_malen
+! erinnerung nilay
+wenn ergebnis==0 -> n_nilay_nicht
+wenn ergebnis==2 -> n_nilay_genau
+nilay: Das ist nicht das Hallenbad. Das ist... du, wie du dir das Hallenbad vorstellst!
+nilay/froh: Das ist fast besser. Da bist du ja mit drin.
+-> ende
+== n_nilay_genau
+erzaehler: Nilay sagt nichts. Eins, zwei, drei. Sie sagt immer noch nichts.
+nilay/staunen: Jetzt hab ich Wasser in den Ohren. Ohne Wasser.
+~ v.nilay += 5
+nilay: Das häng ich über Maschine vier. Wenn es mir zu laut wird, guck ich hoch.
+-> ende
+== n_nilay_nicht
+nilay: Macht nichts! Das Bad gibt es eh nicht mehr. Aber danke, dass du wolltest.
+-> ende
+
+== r_nilay
+-> r_nilay_a | r_nilay_b | r_nilay_c
+== r_nilay_a
+erzaehler: Nilay hält dir ein Ende vom Laken hin. Falten, zusammengehen, falten.
+nilay: Mit zwei Leuten ist das fast Tanzen. Allein ist es nur Falten.
+-> ende
+== r_nilay_b
+nilay: Rate mal, wem der gehört. Ein Handschuh. Nur links. Riecht nach Zitrone.
+* Einem Pianisten mit nur einer kalten Hand.
+    nilay/froh: Der spielt nur die tiefen Töne! Ich liebe ihn.
+* Jemandem, der ihn gerade überall sucht.
+    nilay: Ja. Darum hängt er ganz vorn. Damit er ihn sofort sieht.
+-> ende
+== r_nilay_c
+{ich_lied==1} erzaehler: Du singst laut und falsch. Nilay singt mit, noch falscher.
+{ich_lied==2} erzaehler: Du merkst nicht, dass du summst. Nilay merkt es. Sie dreht das Radio aus.
+{ich_lied==3} erzaehler: Nilay summt. Nach einer Weile klopfst du mit dem Fuß dazu. Sie schaut extra weg.
+nilay: Vierzig Minuten sind manchmal ganz schön kurz.
+-> ende
+
+== s_nilay
+erzaehler: Nilay sitzt auf einem Wäschekorb. Sie sagt kein Wort. Das hast du noch nie erlebt.
+nilay/traurig: Eine Frau war da. Sie hat gesagt: "Sie sind ja nur die Wäscherei."
+nilay: Ich hab gelacht. Und dann hab ich eine Stunde gebraucht, bis mir was eingefallen ist.
+* Was ist dir eingefallen?
+    ~ v.nilay += 5
+    nilay: "Und Sie sind nur die Wäsche."
+    erzaehler: Ihr seht euch an. Dann lacht ihr, bis der Korb umkippt.
+* (dich auf den zweiten Korb setzen und warten)
+    ~ v.nilay += 6
+    erzaehler: Nach zehn Minuten legt sie den Kopf an deine Schulter.
+    nilay: Du musst nichts sagen. Heute mach mal ich die Pausen.
+* Ärger dich nicht über so eine.
+    ~ v.nilay += 1
+    nilay: Ich ärger mich nicht über sie. Ich hab Angst, dass es stimmt.
+    ich: Es stimmt nicht.
+    nilay: Sag das morgen noch mal. Heute glaub ich es nicht.
+-> ende
+
+== b_nilay
+erzaehler: An deinem Feuer ist Nilay. Sie versteckt etwas hinter dem Rücken.
+nilay/froh: Überraschung! Ich hab Pause gemacht. Eine richtige. Mit Schild an der Tür!
+! ding kassette
+nilay: Ich hab dir was aufgenommen. Das Geräusch von hier. Dein Feuer, der Zug, die Straße.
+{ich_lied==1} nilay: Und in der Mitte singst du. Ganz laut. Ich stand hinter dem Pfeiler.
+{ich_lied==2} nilay: Und dich. Du summst beim Malen. Immer dasselbe Lied. Ich hab es sofort erkannt.
+{ich_lied==3} nilay: Du hast gesagt, du singst nicht mehr. Hör mal bei Minute vier.
+{ich_lied==3} erzaehler: Es knistert. Dann hört man dich, beim Malen. Leise, aber du singst.
+* Das bin ich?
+    nilay: Das bist du. So klingt das, wenn du da bist. Ich fand, das solltest du wissen.
+* (noch mal zurückspulen)
+    erzaehler: Ihr hört es dreimal. Beim dritten Mal fährt oben der echte Zug und unten der vom Band.
+! ding weg
+nilay: Wenn du mal weg bist, hör ich mir das an. Aber geh nicht weg, ja? Nur so. Allgemein.
+-> ende
+
+# ================================================================ Tomek
+== n_tomek_1
+erzaehler: Tomek setzt sich auf den Boden. Er rutscht ein Stück, damit du Platz hast.
+tomek: Pause.
+! ding teller
+erzaehler: Er teilt ein Käsebrot genau in der Mitte.
+! ding weg
+tomek: Deine Tür früher. Wie war die?
+* Sie hat gequietscht. Man hörte jeden heimkommen.
+    ~ ich_tuer = 1
+    tomek: Gut. Die soll man nicht ölen.
+* Sie war meistens zu.
+    ~ ich_tuer = 2
+    erzaehler: Er kaut lange nicht weiter.
+    tomek: Hm. Von innen oder von außen?
+    ich: Kam drauf an.
+* Weiß ich nicht mehr.
+    ~ ich_tuer = 3
+    tomek: Doch. Die Hand weiß das noch.
+{versprechen==2} ich: Ich will wieder eine eigene haben. Deswegen bin ich ausgestiegen.
+{versprechen==2} tomek/staunen: Hm. Das ist ein guter Grund.
+tomek: Ich frag so was sonst nicht.
+* Warum mich?
+    tomek: Du wartest, bis ich fertig bin.
+* Ich freu mich, dass du fragst.
+    tomek/verlegen: Passt.
+-> ende
+
+== n_tomek_2
+! ding foto
+erzaehler: Tomek zeigt dir ein Foto. Ein blaues Auto, davor ein Mann und ein Junge.
+tomek: Vater. Ich.
+tomek: Sonntags sind wir rausgefahren. Bis zum Feld. Motor aus. Käsebrot.
+tomek: Er hat nichts gesagt. Ich hab nichts gesagt. Radio, Staumeldung. Dann heim.
+* Worüber hättest du gern geredet?
+    erzaehler: Es dauert. Er wischt mit dem Daumen einen Fleck vom Foto. Der Fleck war schon weg.
+    tomek/traurig: Ob er froh war. Ich weiß das nicht.
+* Das klingt schön.
+    tomek: Ja. War es.
+    tomek/traurig: Ich weiß nur nicht, ob für ihn auch.
+* Er ist jeden Sonntag mit dir gefahren. Das macht man nicht, wenn man nicht will.
+    ~ v.tomek += 4
+    erzaehler: Tomek sieht dich an. Dann sieht er wieder auf das Foto, als hätte sich darauf etwas bewegt.
+    tomek: Stimmt.
+tomek: Drei Kilometer Stau, am Kreuz Nord. Das weiß ich noch.
+-> ende
+
+== n_tomek_3
+tomek: Das Feld. Ich denk oft dran.
+erzaehler: So viel redet er sonst in einer Woche nicht. Du hältst still.
+tomek: Im Mai war alles gelb. Bis oben an den Rand. Ganz ruhig.
+tomek: Er hat gesagt: "Schau." Mehr nicht. Ich hab geschaut.
+* Soll ich es malen?
+    tomek/verlegen: Du musst nicht.
+    ich: Ich weiß.
+    -> n_tomek_malen
+* (einfach mit ihm schauen)
+    erzaehler: Vor euch liegt nur Schrott. Aber in den Pfützen ist der Himmel, und der ist weit.
+    tomek: Schau.
+    -> ende
+== n_tomek_malen
+! erinnerung tomek
+wenn ergebnis==0 -> n_tomek_nicht
+wenn ergebnis==2 -> n_tomek_genau
+tomek: Hm. Anderes Feld.
+erzaehler: Er sieht es trotzdem lange an. Dann wischt er sich die Hände ab, bevor er es nimmt.
+tomek: Aber auch Sonntag.
+-> ende
+== n_tomek_genau
+erzaehler: Tomek lehnt das Bild vor euch an die Wand. Er setzt sich davor, wie in ein Auto.
+erzaehler: Er schaut lange. Dann hält er dir eine Tür auf, die es nicht gibt.
+~ v.tomek += 5
+tomek: Er war froh. Ich glaub schon.
+-> ende
+== n_tomek_nicht
+tomek: Passt. Muss man nicht malen. Reicht, dass du es weißt.
+-> ende
+
+== r_tomek
+-> r_tomek_a | r_tomek_b | r_tomek_c
+== r_tomek_a
+erzaehler: Ihr esst Käsebrot. Keiner sagt etwas. Nach zehn Minuten nickt Tomek.
+tomek/froh: Gutes Gespräch.
+-> ende
+== r_tomek_b
+erzaehler: Tomek sortiert Schrauben. Du sortierst mit. Ohne ein Wort macht ihr zwei Haufen daraus.
+tomek: Du machst die kleinen. Ich hab zu dicke Finger dafür.
+-> ende
+== r_tomek_c
+erzaehler: Tomek hält die Hände wie an einem Lenkrad. Du bist der Beifahrer.
+tomek: Drei Kilometer Stau. Am Kreuz Nord.
+* Gut, dass wir nicht da sind.
+    tomek/froh: Ja. Hier ist es besser.
+* (Augen zu, zuhören)
+    erzaehler: Als du aufwachst, liegt seine Jacke über dir.
+-> ende
+
+== s_tomek
+! ding klinke
+erzaehler: Tomek sitzt am Boden und dreht eine Klinke in der Hand. Sie ist kaputt.
+tomek/traurig: Ist mir runtergefallen. Durchgebrochen.
+erzaehler: Es ist die vom Kinderzimmer. Seine liebste.
+* (dich neben ihn setzen, nichts sagen)
+    ~ v.tomek += 7
+    erzaehler: Es wird langsam kalt. Ihr bleibt sitzen. Irgendwann legt er dir eine Hälfte in die Hand.
+    tomek: Dann hat jetzt jeder eine.
+* Kann man die schweißen?
+    ~ v.tomek += 3
+    tomek: Ja. Dann hält sie. Dann ist sie aber geschweißt.
+    erzaehler: Er macht es nicht. Er wickelt beide Teile in ein Tuch und steckt sie in die Brusttasche.
+* Es ist doch nur eine Klinke.
+    ~ v.tomek -= 2
+    erzaehler: Tomek antwortet nicht. Du hörst selbst, wie falsch das war.
+    ich: Tut mir leid. Es ist nicht nur eine Klinke.
+    tomek: Nee.
+-> ende
+
+== b_tomek
+erzaehler: Tomek steht unter deinem Bogen. Er hat Werkzeug dabei und sieht ertappt aus.
+tomek/verlegen: Du bist früh.
+erzaehler: An der Ziegelwand, neben deinem Schlafplatz, sitzt eine Türklinke. Ohne Tür.
+! ding klinke
+{ich_tuer==1} tomek: Die quietscht. Drück mal.
+{ich_tuer==1} erzaehler: Sie quietscht laut. Genau so klang es, wenn früher jemand heimkam.
+{ich_tuer==2} tomek: Die geht nicht zu. Kein Schloss dran. Hab ich ausgebaut.
+{ich_tuer==3} tomek: Leg die Hand drauf. Vielleicht fällt es dir ein.
+{ich_tuer==3} erzaehler: Das Metall ist kalt, dann warm. Die Hand weiß tatsächlich etwas. Du sagst ihm nicht, was.
+{versprechen==2} tomek: Du wolltest eine Tür. Die Klinke ist schon mal da.
+* (herunterdrücken und "Ich bin da" sagen)
+    tomek/froh: Hm. So macht man das.
+* Danke. Wirklich.
+    tomek: Passt.
+    erzaehler: Er geht. Nach fünf Schritten dreht er sich um und winkt. Das macht er sonst nie.
+! ding weg
+-> ende
+
+# ================================================================ Wuttke
+== n_wuttke_1
+wuttke: Ich mache jetzt sieben Minuten Pause. Sie können dabei sein, wenn Sie möchten.
+erzaehler: Er legt ein Taschentuch auf den Stein, bevor er sich setzt. Dann eins für dich.
+wuttke: Eine Frage, ohne Formular. Wovor haben Sie nachts Angst?
+* Dass ich allein bin.
+    ~ ich_angst = 1
+    wuttke: Ja. Nachts ist man es doppelt.
+* Vor Geräuschen, die ich nicht kenne.
+    ~ ich_angst = 2
+    wuttke: Das meiste ist der Zug. Der Rest bin ich.
+* Dass aus mir nichts mehr wird.
+    ~ ich_angst = 3
+    erzaehler: Er will etwas aufschreiben. Dann steckt er den Stift wieder weg.
+    wuttke: Diese Angst kenne ich. Sie kommt um halb vier.
+* Und Sie?
+    wuttke: Vor Sonntagen. Da hat niemand Schicht.
+    erzaehler: Du erzählst ihm dann doch, dass du nachts nicht gern allein bist. Er nickt lange.
+    ~ ich_angst = 1
+wuttke: Die sieben Minuten sind um.
+erzaehler: Er bleibt sitzen.
+-> ende
+
+== n_wuttke_2
+erzaehler: Wuttke hat heute kein Klemmbrett dabei. Er weiß nicht, wohin mit den Händen.
+wuttke: Kirsten kam mit neun zu mir. Ein Koffer, eine Zahnbürste, ein Hase aus Stoff.
+wuttke: Ich wusste nicht, was Kinder essen. Ich habe es nachgelesen.
+* Und? Was essen sie?
+    wuttke/froh: Nudeln. In dem Buch standen vier Seiten, aber es sind nur Nudeln.
+* Sie hatten bestimmt Angst.
+    wuttke: Ich habe eine Liste gemacht. Das tue ich, wenn ich Angst habe. Sie sehen, ich habe viele Listen.
+wuttke/traurig: In der ersten Nacht hat sie geweint. Ich stand vor der Tür. Bis es hell wurde.
+wuttke: Hineingegangen bin ich nicht. Ich wusste nicht, ob ich das darf.
+* Haben Sie ihr das je gesagt?
+    wuttke: Nein. Es steht in keinem Bericht.
+    ich: Vielleicht muss es da auch nicht stehen. Sondern bei ihr.
+    wuttke: Das wäre eine sehr kurze Mitteilung. Und eine sehr schwere.
+* Sie standen die ganze Nacht da. Das zählt.
+    ~ v.wuttke += 4
+    wuttke/verlegen: Meinen Sie. Man hört das ja nicht, wenn einer vor der Tür steht.
+* Sie hätten reingehen sollen.
+    wuttke/traurig: Ja. Das denke ich seit zehn Jahren um halb vier.
+-> ende
+
+== n_wuttke_3
+wuttke: Darf ich Ihnen etwas Unordentliches erzählen?
+wuttke: Früher ging meine Frühschicht um fünf los. Ich kam über die Kanalbrücke.
+wuttke: Dann ging die Sonne auf. Das Wasser war orange und ganz hell. Jeden Tag fünf Minuten lang.
+wuttke/traurig: Seit neun Jahren gehe ich um die Zeit ins Bett. Ich habe es nie wieder gesehen.
+* Dann male ich Ihnen den Morgen.
+    wuttke/staunen: Einen Morgen. Für mich persönlich. Brauchen Sie dafür eine Genehmigung?
+    -> n_wuttke_malen
+* Bleiben Sie doch einmal wach. Ich komme mit.
+    ~ v.wuttke += 3
+    wuttke: Zu zweit. Das ist sehr unvernünftig.
+    erzaehler: Er schreibt sich eine Uhrzeit auf. Und dahinter, ganz klein: "mit Begleitung".
+    -> ende
+== n_wuttke_malen
+! erinnerung wuttke
+wenn ergebnis==0 -> n_wuttke_nicht
+wenn ergebnis==2 -> n_wuttke_genau
+wuttke: Das ist ein anderer Kanal. Aber auch dort ist es spät und jemand ist noch wach.
+wuttke/froh: Ich nehme es mit in Halle 9. Bitte erlauben Sie mir, keine Quittung zu schreiben.
+-> ende
+== n_wuttke_genau
+erzaehler: Wuttke steht auf. Er zieht die Jacke gerade. Dann sieht er das Bild an.
+wuttke/staunen: Fünf Uhr zwölf. So war es um fünf Uhr zwölf.
+~ v.wuttke += 5
+wuttke: Guten Morgen.
+erzaehler: Er sagt es zu dem Bild. Aber er sagt es.
+-> ende
+== n_wuttke_nicht
+wuttke: Kein Problem. Der Morgen ist ohnehin nicht pünktlich.
+-> ende
+
+== r_wuttke
+-> r_wuttke_a | r_wuttke_b | r_wuttke_c
+== r_wuttke_a
+erzaehler: Zwei Taschentücher auf dem Stein. Eins davon ist inzwischen deins, es ist deine Farbe.
+wuttke: Sieben Minuten.
+erzaehler: Es werden vierzig.
+-> ende
+== r_wuttke_b
+wuttke: Kirsten hat heute "Tschüss, Onkel" gesagt. Sonst sagt sie nur "Tschüss".
+* Das ist ein ganzes Wort mehr.
+    wuttke/froh: Hundert Prozent mehr. Ich habe es ausgerechnet.
+* Und was haben Sie gesagt?
+    wuttke/verlegen: "Zur Kenntnis genommen." Ich weiß. Ich weiß es selbst.
+-> ende
+== r_wuttke_c
+erzaehler: Ihr hört dem Kanal zu. Wuttke hat die Lampe ausgemacht. Zum ersten Mal, seit du ihn kennst.
+wuttke: Es geht auch so. Man muss nur wissen, dass jemand danebensitzt.
+-> ende
+
+== s_wuttke
+erzaehler: Wuttkes Kragen sitzt schief. Er merkt es nicht. Das ist das Schlimmste daran.
+wuttke/muede: Einer von den vierzehn kommt nicht mehr. Er ist zu seiner Tochter gezogen.
+wuttke: Das ist gut für ihn. Ich habe ihm zum Abschied die Hand gegeben. Sehr korrekt.
+* Und dann?
+    ~ v.wuttke += 6
+    wuttke/traurig: Dann habe ich seinen Stuhl weggestellt. Und wieder hingestellt. Und wieder weg.
+    ich: Lassen Sie ihn stehen.
+    wuttke: Ja. Dann sind wir vierzehn, von denen einer gerade nicht da ist.
+* (ihm den Kragen richten)
+    ~ v.wuttke += 6
+    erzaehler: Er hält ganz still. So still, dass du merkst, wie lange das keiner gemacht hat.
+    wuttke: Vielen Dank. Ich hatte das nicht bemerkt.
+* Freuen Sie sich doch für ihn.
+    ~ v.wuttke += 2
+    wuttke: Das tue ich. Beides gleichzeitig. Dafür habe ich kein Formular.
+-> ende
+
+== b_wuttke
+erzaehler: An deinem Feuer wartet Wuttke, ganz gerade.
+wuttke: Guten Abend. Bitte lassen Sie sich nicht stören. Legen Sie sich hin.
+* Was machen Sie hier?
+    wuttke: Ich sitze.
+{ich_angst==1} wuttke: Sie sagten, Sie haben Angst, allein zu sein. Heute Nacht sind Sie es nicht.
+{ich_angst==2} wuttke: Sie sagten: Geräusche. Ich sage Ihnen bei jedem, was es ist. Das war der Zug.
+{ich_angst==3} wuttke: Sie sagten, aus Ihnen wird nichts mehr. Ich habe eine Liste Ihrer Bilder dabei.
+{ich_angst==3} erzaehler: Er liest sie vor. Jedes, das er kennt, mit Datum. Die Liste ist länger, als du dachtest.
+wuttke/verlegen: Früher stand ich vor der Tür. Diesmal bin ich hereingekommen. Sie haben ja keine.
+* Danke, Herr Wuttke.
+    wuttke: Dennis. Aber nur bis Sonnenaufgang. Danach bitte wieder Herr Wuttke.
+* (die Decke bis ans Kinn ziehen)
+    erzaehler: Du hörst seinen Stift kratzen. Es ist das ruhigste Geräusch der Welt.
+! ding quittung
+wuttke: Und hier. Eine Quittung über eine ruhige Nacht. Bereits bezahlt.
+erzaehler: Du schläfst ein bisschen ein. Als du blinzelst, sitzt er noch da. Der Kragen ist gerade.
+-> ende
+
+# ================================================================ Kiki
+== n_kiki_1
+kiki: Setz dich halt. Aber nicht so nah, sonst denken die Leute, ich mag dich.
+kiki: Frage. Zählt für die Punkte. Wann hast du angefangen zu malen?
+* Als Kind. An die Wand im Flur. Es gab Ärger.
+    ~ ich_anfang = 1
+    kiki/froh: Flur! Respekt. Plus zehn.
+* Weil mir jemand Farben gekauft hat.
+    ~ ich_anfang = 2
+    {versprechen==3} ich: Meine Schwester. Ich schulde ihr noch ein Bild.
+    kiki: Dann hat das wer gewusst, bevor du es wusstest. Das ist unheimlich.
+* Eigentlich erst hier. Unter der Brücke.
+    ~ ich_anfang = 3
+    kiki/staunen: Echt jetzt? Dann bist du ja jünger als ich. Also, beim Malen.
+kiki: Bei mir war es ein Bahnsteig. Ich hatte einen Filzstift und zwei Stunden.
+* Zwei Stunden Verspätung?
+    kiki: So ähnlich.
+    erzaehler: Sie zieht die Kapuze tiefer. Mehr kommt heute nicht.
+* Was hast du gemalt?
+    kiki: Einen Zug. Der in die andere Richtung fährt.
+-> ende
+
+== n_kiki_2
+erzaehler: Kiki lässt die Beine baumeln. Heute gibt sie dir keine Punkte.
+kiki: Der Bahnsteig von neulich. Willst du es wissen oder tust du nur so?
+* Ich will es wissen. Beweis: Ich sitze noch hier.
+    kiki: Okay. Der Beweis gilt.
+* Nur, wenn du es erzählen willst.
+    kiki: Hm. Die Antwort war besser als erlaubt.
+kiki: Meine Mutter hat gesagt, sie holt mich im Sommer. Sie hat nicht gesagt, in welchem.
+kiki/traurig: Ich hab zwei Stunden gewartet, ob sie wieder aussteigt. Falls sie was vergessen hat.
+kiki: Mich zum Beispiel.
+* (nichts sagen, näher rücken)
+    ~ v.kiki += 5
+    erzaehler: Sie rückt nicht weg. "Nicht so nah", sagt sie. Sie rückt immer noch nicht weg.
+* Das war gemein von ihr.
+    kiki/wuetend: Nur ich darf das sagen!
+    kiki: Aber ja. War es.
+* Dein Onkel stand in der ersten Nacht vor deiner Tür. Bis es hell wurde. [er hat es dir anvertraut]
+    ~ v.kiki += 6
+    erzaehler: Kiki dreht sich so schnell um, dass sie fast vom Geländer fällt.
+    kiki/staunen: Ich hab den Schatten gesehen. Unter der Tür. Ich dachte, er wartet, dass ich aufhöre.
+    kiki: So ein... So ein Depp. So ein lieber Depp.
+kiki: Wenn du das wem sagst, bist du bei null Punkten. Für immer.
+-> ende
+
+== n_kiki_3
+kiki: Ich hab es nie gemalt. Den Bahnsteig. Alles andere schon.
+kiki: Da war so ein grüner Mantel. Ganz klein, ganz weit weg. Und sonst nur leer.
+kiki/traurig: Ich krieg das nicht hin. Ich mach immer noch Leute dazu. Damit es nicht so leer ist.
+* Lass mich das machen. Ich halt das Leere aus.
+    kiki: Angeber.
+    erzaehler: Aber sie gibt dir ihren Platz mit dem besten Licht.
+    -> n_kiki_malen
+* Dann mach Leute dazu. Es ist dein Bahnsteig.
+    ~ v.kiki += 3
+    kiki/staunen: Darf man das? Einfach Leute hinstellen, die nicht da waren?
+    ich: Wuttke. Mich. Den Hund.
+    kiki/froh: Den Hund auf jeden Fall.
+    -> ende
+== n_kiki_malen
+! erinnerung kiki
+wenn ergebnis==0 -> n_kiki_nicht
+wenn ergebnis==2 -> n_kiki_genau
+kiki: So war es nicht. Bei dir ist da ja überall was los.
+kiki/verlegen: Eigentlich ist das nett. So hätte es sein sollen.
+-> ende
+== n_kiki_genau
+erzaehler: Kiki sieht das Bild an. Dann nimmt sie deine Kreide, einfach so.
+erzaehler: Sie malt sich selbst dazu, an den Rand. Klein, mit Kapuze. Und daneben noch jemanden.
+kiki: Das bist du. Du warst halt zu spät. Zehn Jahre. Kommt vor.
+~ v.kiki += 5
+kiki: Hundert Punkte. Mehr gibt es nicht. Bild dir nichts ein.
+-> ende
+== n_kiki_nicht
+kiki: Siehst du. Gar nicht so leicht. Lass liegen, ich lauf ja nicht weg.
+-> ende
+
+== r_kiki
+-> r_kiki_a | r_kiki_b | r_kiki_c
+== r_kiki_a
+kiki: Leute gucken. Der da: Hat seinen Chef angelogen. Die da: Hat Kuchen dabei, sagt es aber keinem.
+* Und ich?
+    kiki: Du gehst wie einer, der bleibt.
+* Und du?
+    kiki: Ich sitz nur hier. Zufällig. Neben dir.
+-> ende
+== r_kiki_b
+erzaehler: Kiki malt dir mit Filzstift ein kleines Zeichen auf den Handrücken. Es ist ihres.
+kiki: Geht in drei Tagen ab. Dann musst du halt wiederkommen.
+-> ende
+== r_kiki_c
+kiki: Mir ist langweilig. Das ist ein Kompliment. Mit den meisten ist mir nicht mal das.
+-> ende
+
+== s_kiki
+erzaehler: Kiki hat ihre Skizzen zerrissen. Die Fetzen liegen um sie herum wie Schnee.
+kiki/wuetend: Nicht gucken. Ist alles Müll.
+kiki/traurig: Ich hab was von einem gesehen, der ist sechzehn. Der kann alles. Ich bin neunzehn.
+* (die Fetzen aufheben und einen einstecken)
+    ~ v.kiki += 6
+    kiki: He. Was machst du da?
+    ich: Der hier ist gut. Den behalt ich.
+    erzaehler: Es ist ein halber Schuh. Kiki schaut ihn an, als hätte sie ihn noch nie gesehen.
+    kiki: ... Der Schuh ist okay. Ja.
+* Ich wollte letzte Woche alles in die Tonne werfen.
+    ~ v.kiki += 6
+    kiki/staunen: Du?
+    ich: Dann hab ich mir die Hände gewärmt und weitergemacht.
+    kiki: Das ist der schlechteste Trost, den ich je gehört hab. Erzähl weiter.
+* Du bist doch richtig gut!
+    ~ v.kiki += 1
+    kiki: Beweis?
+    erzaehler: Du suchst nach Worten. Sie wartet nicht. Aber sie geht auch nicht weg.
+-> ende
+
+== b_kiki
+erzaehler: Unter deinem Bogen riecht es nach Sprühdose. Kiki steht am Feuer und pfeift viel zu unschuldig.
+kiki: Ich war das nicht.
+* Was warst du nicht?
+    kiki: Eben!
+* (dich umsehen)
+    kiki: Kalt. Kalt. Wärmer. Heiß.
+erzaehler: Über deinem Schlafplatz ist ein kleiner Zug an der Wand. Er fährt in deine Richtung.
+{ich_anfang==1} kiki: Dein Flur hat gefehlt. Jetzt hast du wieder eine Wand mit Ärger.
+{ich_anfang==2} kiki: Einer muss ja mal DIR was malen. Du bist immer nur dran mit Geben.
+{ich_anfang==3} kiki: Du hast hier angefangen. Da gehört ein Schild hin. Das ist das Schild.
+{versprechen==3} kiki: Und deiner Schwester malst du auch noch eins. Sonst zieh ich Punkte ab.
+erzaehler: Im letzten Fenster vom Zug sitzt jemand mit Kapuze und winkt.
+* Bist du das?
+    kiki/verlegen: Quatsch. Das ist irgendwer. Mit meiner Kapuze.
+* Der Zug kommt ja an.
+    kiki: Ja. Den hab ich umgedreht. Hat nur zehn Jahre gedauert.
+-> ende
+
+# ================================================================ Herr Adomeit
+== n_adomeit_1
+adomeit: Es ist vierzehn Minuten nach. Die Kollegin und ich hätten jetzt Zeit. Das heißt, ich hätte.
+erzaehler: Der Hund legt sich quer über deine Füße. Aufstehen geht jetzt nicht mehr.
+adomeit: Ich führe Buch über alles, was hier durchkommt. Von Ihnen fehlt mir der Geburtstag.
+* Im Sommer. Es war immer heiß, der Kuchen lief davon.
+    ~ ich_geburt = 1
+    adomeit: "Sommer. Kuchen flüchtig." Ist vermerkt.
+* Im Winter. Meistens hat ihn jemand vergessen.
+    ~ ich_geburt = 2
+    adomeit/traurig: Vergessen. So etwas darf einem Pförtner nicht passieren.
+* Ich feier den nicht mehr.
+    ~ ich_geburt = 3
+    adomeit: Ich trage ein: "Angabe verweigert." Das ist zulässig. Aber schade.
+adomeit: Bei mir ist es der neunte März. Die Kollegin schenkt mir jedes Jahr denselben Stock.
+* Und die anderen?
+    adomeit/verlegen: Die anderen wissen es nicht. Ich habe es nie jemandem gesagt. Das heißt, bis eben.
+* Ein guter Stock?
+    adomeit/froh: Ein ausgezeichneter Stock.
+-> ende
+
+== n_adomeit_2
+erzaehler: Adomeit schlägt das Buch auf. Neun Jahre, jede Seite gleich ordentlich.
+adomeit: Sehen Sie. "Keine Vorkommnisse." "Keine Vorkommnisse." Zweitausend Mal.
+adomeit/traurig: Eines Abends habe ich geschrieben: "Ich war heute auch da." Und wieder durchgestrichen.
+* Warum durchgestrichen?
+    adomeit: Es ist kein Vorkommnis, dass ich da bin.
+* Zeigen Sie mir die Seite.
+    erzaehler: Er findet sie sofort. Man kann es noch lesen, unter dem Strich.
+adomeit: Man bewacht ein leeres Haus. Und irgendwann fragt man sich, wer da eigentlich leer steht.
+* Ich habe Sie gesehen. Jeden Tag.
+    adomeit/staunen: Jeden Tag?
+    ich: Sie heben immer die Mütze. Auch wenn keiner grüßt.
+* (den Stift nehmen und "Heinz war heute da" eintragen)
+    ~ v.adomeit += 5
+    erzaehler: Er liest es. Er nimmt die Brille ab, putzt sie, setzt sie auf und liest es noch einmal.
+    adomeit: Das ist nicht vorschriftsmäßig.
+    adomeit/froh: Ich lasse es stehen.
+adomeit: Die Kollegin weint. Sie hat etwas im Auge. Beide Augen.
+-> ende
+
+== n_adomeit_3
+adomeit: Vor sechs Jahren, im Januar. Drei Uhr nachts. Alles lag voller Schnee, bis zum Zaun.
+adomeit: Weiß und leer. Ich dachte an nichts Gutes. Das heißt, ich dachte daran, nicht mehr zu kommen.
+adomeit: Und dann war da ein dunkler Punkt. Ganz hinten. Er kam näher und hatte Ohren.
+erzaehler: Der Hund hebt den Kopf. Er weiß, dass es um ihn geht.
+* Das will ich malen. Den Punkt im Schnee.
+    adomeit/staunen: Es ist aber kaum etwas darauf. Nur Schnee. Und alles.
+    -> n_adomeit_malen
+* Sie hat Sie gefunden.
+    adomeit: Ins Buch habe ich geschrieben: "Hund zugelaufen." Es war umgekehrt.
+    -> ende
+== n_adomeit_malen
+! erinnerung adomeit
+wenn ergebnis==0 -> n_adomeit_nicht
+wenn ergebnis==2 -> n_adomeit_genau
+adomeit: In jener Nacht war weniger los. Aber die Kollegin wedelt. Sie erkennt etwas.
+adomeit/froh: Ich vertraue ihrem Urteil in Kunstfragen.
+-> ende
+== n_adomeit_genau
+erzaehler: Er sucht das Bild ab, bis er den Punkt findet. Dann legt er einen Finger daneben.
+adomeit/staunen: So weit weg war sie noch. Und ich hätte beinahe das Licht ausgemacht.
+~ v.adomeit += 5
+erzaehler: Heute steht etwas Neues im Buch. "Drei Uhr nachts, vor sechs Jahren: Vorkommnis."
+-> ende
+== n_adomeit_nicht
+adomeit: Lassen Sie sich Zeit. Schnee gibt es hier jeden Winter. Das heißt, meistens.
+-> ende
+
+== r_adomeit
+-> r_adomeit_a | r_adomeit_b | r_adomeit_c
+== r_adomeit_a
+erzaehler: Er schreibt etwas ins Buch und hält es dir hin. "Besuch. Sehr angenehm. Dauer: zu kurz."
+-> ende
+== r_adomeit_b
+erzaehler: Sicherung legt den Kopf auf dein Knie. Adomeit tut, als wäre er nicht neidisch.
+adomeit: Bei mir hat das ein halbes Jahr gedauert. Aber bitte.
+-> ende
+== r_adomeit_c
+adomeit: Hören Sie? Der Zug hat vier Minuten Verspätung.
+* Ist das schlimm?
+    adomeit: Nein. Das sind vier Minuten, die keinem gehören. Die können wir haben.
+* (mit ihm auf den nächsten warten)
+    erzaehler: Der nächste ist pünktlich. Ihr seid beide ein bisschen enttäuscht.
+-> ende
+
+== s_adomeit
+erzaehler: Die Mütze liegt neben ihm. Ohne Mütze sieht er viel kleiner aus.
+adomeit/traurig: Die Kollegin frisst nicht. Seit gestern. Sie ist ja auch nicht mehr jung.
+adomeit: Ich weiß, wie man das Tor schließt. Den Strom, das Gas. Bei ihr weiß ich nicht, wo man schaut.
+* (dich zum Hund auf den Boden setzen)
+    ~ v.adomeit += 7
+    erzaehler: Du legst die Hand auf ihren Bauch. Er geht auf und ab. Adomeit zählt leise mit.
+    erzaehler: Nach einer Stunde steht sie auf und klaut dir das Brot aus der Tasche.
+    adomeit/staunen: Vorkommnis! Ein ganz wunderbares Vorkommnis!
+* Haben Sie Angst?
+    ~ v.adomeit += 6
+    adomeit: Ja. Sagen Sie es ihr nicht. Sie verlässt sich auf mich.
+    erzaehler: Der Hund seufzt. Er weiß es längst. Dann frisst er doch ein Stück aus deiner Hand.
+* Es ist nur der Magen.
+    ~ v.adomeit += 3
+    adomeit: Sind Sie sicher?
+    ich: Nein. Aber ich bleib hier, bis wir es wissen.
+    adomeit: Das ist mir lieber als sicher.
+-> ende
+
+== b_adomeit
+erzaehler: Adomeit steht an deinem Feuer, in Uniform. Er hat das Tor verlassen. Das tut er nie.
+adomeit: Die Kollegin wollte unbedingt hierher. Das heißt, ich.
+! ding papier
+adomeit: Ich habe Ihnen eine Seite aus dem Buch mitgebracht. Herausgetrennt. Mit Lineal.
+erzaehler: Da steht jeder Tag, an dem du am Tor vorbeigekommen bist. Mit Uhrzeit. Und einem Wort.
+erzaehler: "Müde." "Pfeift." "Neue Farbe am Ärmel." "Lacht." Es hat jemand hingesehen, jeden Tag.
+{ich_geburt==1} adomeit: Der Kuchen kommt im Sommer. Ich habe schon mit der Hitze geübt.
+{ich_geburt==2} adomeit: Und Ihr Geburtstag steht jetzt dreimal darin. Vorne, hinten und in Rot.
+{ich_geburt==3} adomeit: Sie feiern nicht. Darum feiern wir heute etwas anderes: Heute ist Donnerstag. Ungefähr.
+! ding weg
+* Darf ich das behalten?
+    adomeit/froh: Es ist Ihr Eigentum. Ich habe es nur bewacht.
+* Welches Wort bekomme ich heute?
+    erzaehler: Er sieht dich lange an. Dann schreibt er: "Zu Hause." Und fragt, ob das so stimmt.
+-> ende
+
+# ================================================================ Frau Sandmann
+== n_sandmann_1
+erzaehler: Frau Sandmann sieht auf die Mauer, auf ihren Mantel, wieder auf die Mauer. Dann setzt sie sich.
+sandmann: Ich habe zwanzig Minuten, die niemandem gehören. Das kommt selten vor.
+sandmann: Beschreiben Sie mir Ihr letztes Zimmer. Ich frage beruflich. Nein. Ich frage einfach so.
+* Klein. Aber morgens kam Sonne aufs Bett.
+    ~ ich_zimmer = 1
+    sandmann: Ostfenster. Das kann man nicht bezahlen, und keiner schreibt es in die Anzeige.
+* Laut. Man hörte alle Nachbarn.
+    ~ ich_zimmer = 2
+    sandmann: Dünne Wände. Ich würde das einen Mangel nennen. Sie lächeln aber dabei.
+* Am Ende stand nichts mehr drin. Nur ich.
+    ~ ich_zimmer = 3
+    erzaehler: Sie rechnet nichts aus. Das merkst du daran, dass sie dich ansieht.
+    sandmann: Das kenne ich. Bei mir hat man es nur größer gebaut.
+* Und Ihres?
+    ~ ich_zimmer = 1
+    ich: Meins war klein, mit Morgensonne.
+    sandmann: Nummer vierhundertzwölf. Es hat ein Bild von einem Boot. In jedem Zimmer dasselbe Boot.
+sandmann: Es waren sechsundzwanzig Minuten. Ich habe mich verrechnet. Das passiert mir nie.
+-> ende
+
+== n_sandmann_2
+sandmann: Fragen Sie mich etwas. Etwas, das nicht in der Zeitung steht.
+* Wann haben Sie zuletzt gelacht?
+    sandmann: Am Dienstag. Ein Hund hat meinen Vertrag gefressen. Seite drei bis neun.
+    sandmann: Allein gelacht. Im Auto. Es klang ungewohnt.
+* Wer ruft Sie an, wenn es nicht um Arbeit geht?
+    erzaehler: Sie nimmt das Telefon heraus. Sie blättert. Es dauert zu lange.
+    sandmann/traurig: Die Bandansage vom Hotel. Zum Geburtstag.
+* Mögen die Leute Sie?
+    sandmann: Nein. Sie sind höflich. Ich habe lange gedacht, das sei dasselbe.
+sandmann: Ich kaufe Häuser und weiß, was jede Wand wiegt. Ich weiß nicht, wie man bleibt.
+* Man setzt sich hin und steht nicht auf.
+    ~ v.sandmann += 4
+    sandmann/froh: Das ist erschreckend einfach. Wo ist der Haken?
+    ich: Der Hintern wird kalt.
+    sandmann: Das ist er bereits.
+* Vielleicht haben Sie Angst davor.
+    ~ v.sandmann += 3
+    sandmann: Ja. Wer bleibt, den kann man verlassen. Im Hotel gibt man nur den Schlüssel ab.
+-> ende
+
+== n_sandmann_3
+sandmann: Als Kind hatte ich ein Zimmer ohne Fenster. Es war eigentlich die Abstellkammer.
+sandmann: Aber die Tapete! Violett, mit hundert winzigen Blumen. Ich habe sie alle gezählt.
+sandmann: Eine war falsch herum. Die mochte ich am liebsten. Ich habe ihr Gute Nacht gesagt.
+sandmann/verlegen: Das habe ich noch nie jemandem erzählt. Es ist auch keine nützliche Information.
+* Ich male Ihnen die Tapete.
+    sandmann/staunen: Mit der falschen Blume?
+    ich: Vor allem mit der.
+    -> n_sandmann_malen
+* Wie viele Blumen waren es?
+    sandmann: Vierhundertelf und eine.
+    erzaehler: Die Zahl kam sofort. Sie trägt sie seit fünfundvierzig Jahren mit sich herum.
+    -> ende
+== n_sandmann_malen
+! erinnerung sandmann
+wenn ergebnis==0 -> n_sandmann_nicht
+wenn ergebnis==2 -> n_sandmann_genau
+sandmann: Es ist nicht meine Tapete. Es wäre auch seltsam, wenn Sie sie kennen würden.
+sandmann/froh: Aber ich würde in diesem Zimmer schlafen können. Das kann ich nicht von vielen sagen.
+-> ende
+== n_sandmann_genau
+erzaehler: Sie zählt. Du siehst, wie sich ihre Lippen bewegen. Dann hört sie einfach auf.
+sandmann/staunen: Da ist sie. Falsch herum.
+~ v.sandmann += 5
+erzaehler: Sie sagt sehr leise "Gute Nacht". Dann räuspert sie sich und fragt nach der Uhrzeit.
+-> ende
+== n_sandmann_nicht
+sandmann: Selbstverständlich. Vierhundertzwölf Blumen sind auch eine Zumutung.
+-> ende
+
+== r_sandmann
+-> r_sandmann_a | r_sandmann_b | r_sandmann_c
+== r_sandmann_a
+erzaehler: Sie hat ein Sitzkissen dabei. Nach einer Weile holt sie ein zweites aus der Aktentasche.
+sandmann: Es war im Doppelpack billiger. Nein. Das stimmt nicht. Ich habe es für Sie gekauft.
+-> ende
+== r_sandmann_b
+sandmann: Dieses Haus dort hat einen Riss. Früher hätte ich gesagt: abreißen.
+* Und heute?
+    sandmann: Heute frage ich mich, wer hinter dem Riss wohnt.
+* Der Riss sieht aus wie ein Vogel.
+    sandmann/froh: Jetzt sehe ich ihn auch. Das ist sehr ärgerlich. Den kann ich nicht verputzen lassen.
+-> ende
+== r_sandmann_c
+erzaehler: Ihr Telefon klingelt. Sie sieht darauf, sieht dich an und steckt es wieder ein.
+sandmann: Das war die Bank. Ich sitze gerade.
+-> ende
+
+== s_sandmann
+erzaehler: Frau Sandmann steht da mit einem Rollkoffer. Sie rollt ihn einen Meter vor und einen zurück.
+sandmann/traurig: Das Hotel hat mir gratuliert. Zweitausend Nächte. Ich bekam einen Obstkorb.
+sandmann: Ich saß vor diesem Obstkorb und konnte mich an keine einzige erinnern.
+* (dich auf den Koffer setzen, damit er stehen bleibt)
+    ~ v.sandmann += 6
+    erzaehler: Sie will etwas sagen. Dann setzt sie sich daneben. Für zwei ist er zu klein. Es geht trotzdem.
+    sandmann: An heute werde ich mich erinnern. Das Schloss drückt.
+* Was war im Obstkorb?
+    ~ v.sandmann += 5
+    sandmann: Eine Ananas. Was macht ein Mensch allein mit einer Ananas?
+    erzaehler: Sie holt sie aus dem Koffer. Ihr esst sie mit Tomeks Messer. Alles klebt. Sie lacht.
+* Sie können sich doch alles leisten.
+    ~ v.sandmann += 1
+    sandmann: Das höre ich oft. Es ist meistens das Letzte, was jemand zu mir sagt.
+    erzaehler: Du gehst diesmal nicht. Das fällt ihr auf.
+-> ende
+
+== b_sandmann
+erzaehler: An deinem Feuer ist Frau Sandmann. Sie hat Hausschuhe aus dem Hotel dabei.
+sandmann: Ich bin nicht geschäftlich hier. Ich musste das üben, im Taxi.
+{ich_zimmer==1} sandmann: Ich habe nachgemessen. Ihr Bogen geht nach Osten. Sie haben Ihre Morgensonne wieder.
+{ich_zimmer==2} sandmann: Sie mochten es, die Nachbarn zu hören. Ich habe sie gefragt. Sie hören Sie auch gern.
+{ich_zimmer==3} sandmann: Sie sagten, am Ende stand nichts mehr im Zimmer. Also habe ich etwas mitgebracht.
+{ich_zimmer==3} erzaehler: Es ist ein Stuhl. Ein ganz normaler, mit einem wackligen Bein.
+sandmann/verlegen: Darf ich noch etwas bleiben? Ich weiß nicht, wie lange man bleibt.
+* Bis das Feuer aus ist.
+    erzaehler: Sie nickt. Und immer, wenn es kleiner wird, legt sie heimlich ein Holz nach.
+* So lange Sie wollen.
+    sandmann: Das ist keine Maßeinheit.
+    sandmann/froh: Aber ich nehme sie.
+erzaehler: Als sie geht, lässt sie die Hausschuhe stehen.
+erzaehler: "Fürs nächste Mal", sagt sie und läuft in Strümpfen zum Taxi.
+-> ende
+
+# ================================================================ Juri
+== n_juri_1
+juri: Du darfst dich setzen. Aber auf die zweite Stufe. Die erste ist Lava.
+juri: Jetzt frag ich dich was. Hast du auch eine Mama?
+* Ja. Wir telefonieren manchmal.
+    ~ ich_mama = 1
+    juri: Manchmal ist gut. Aber öfter ist besser. Das ist eine Regel.
+* Ja. Aber wir reden gerade nicht.
+    ~ ich_mama = 2
+    juri: Habt ihr Streit? Wer hat angefangen?
+    ich: Weiß ich nicht mehr.
+    juri: Dann gilt es nicht mehr. Wenn man es nicht mehr weiß, ist es vorbei.
+* Nicht mehr.
+    ~ ich_mama = 3
+    erzaehler: Juri denkt nach. Dann schiebt er dir einen Kronkorken hin. Einen von den guten.
+    juri: Der hilft nicht. Aber er ist blau.
+juri: Meine riecht nach Karton. Ich find das gut. Andere finden das komisch.
+* Karton riecht wirklich gut.
+    juri/froh: Oder? Nach neu. Obwohl sie immer müde ist, riecht sie nach neu.
+* Was macht ihr, wenn sie frei hat?
+    juri: Nichts. Den ganzen Tag. Das ist das Beste.
+-> ende
+
+== n_juri_2
+erzaehler: Juri zählt Autos. Bei einem roten hört er auf.
+juri: So eins hatte mein Papa. Glaub ich. Ich weiß es nur vom Foto.
+juri: In der Schule sollten wir den Papa malen. Ich hab einen Bus gemalt.
+* Warum einen Bus?
+    juri: Weil der immer kommt. Manchmal spät. Aber er kommt.
+* Was hat die Lehrerin gesagt?
+    juri: "Schöner Bus." Und dann hat sie so geguckt.
+juri/traurig: Ist das schlimm, dass ich nicht traurig bin? Alle denken, ich bin traurig.
+* Nein. Du musst gar nichts sein.
+    ~ v.juri += 4
+    juri/staunen: Echt? Das zählt?
+    ich: Das zählt.
+    erzaehler: Er atmet aus, als hätte er den Ranzen abgesetzt.
+* Du kannst es ja später noch werden.
+    ~ v.juri += 3
+    juri: Gut. Dann heb ich mir das auf. Vielleicht für Mathe.
+* Würdest du ihn gern kennenlernen?
+    juri: Weiß nicht. Vielleicht einmal kurz. Um zu gucken, ob er auch so Ohren hat.
+-> ende
+
+== n_juri_3
+juri: Ich verrat dir das Schönste. Aber nicht lachen.
+juri: Es ist dunkel. Ganz dunkel. Und dann kommt hinten der Bus um die Ecke.
+juri: Alle Fenster sind gelb. Und in einem ist Mama. Sie sieht mich noch nicht. Aber ich sie schon.
+juri/froh: Das ist besser, als wenn sie dann da ist. Also, fast.
+* Das muss ich malen.
+    juri/staunen: Mit Mama? Drittes Fenster! Immer das dritte!
+    -> n_juri_malen
+* Und was machst du dann?
+    juri: Ich stell mich so hin, als hätte ich nicht gewartet.
+    erzaehler: Er macht es dir vor. Es ist das wartendste Nicht-Warten, das du je gesehen hast.
+    -> ende
+== n_juri_malen
+! erinnerung juri
+wenn ergebnis==0 -> n_juri_nicht
+wenn ergebnis==2 -> n_juri_genau
+juri: Der Bus ist falsch. Und es ist zu viel los. Und Mama hat andere Haare.
+juri/froh: Aber du hast an mich gedacht. Das zählt doppelt.
+-> ende
+== n_juri_genau
+erzaehler: Juri geht mit der Nase bis ans Papier. Er sucht das dritte Fenster.
+juri/staunen: Da! Sie hat mich noch nicht gesehen!
+~ v.juri += 5
+juri: Kann ich das haben? Dann kommt sie bei mir zu Hause immer gerade an.
+-> ende
+== n_juri_nicht
+juri: Dann mach ich es selbst. Aber du musst das Gelb halten.
+-> ende
+
+== r_juri
+-> r_juri_a | r_juri_b | r_juri_c
+== r_juri_a
+juri: Wir spielen Schweigen. Wer zuerst redet, verliert.
+juri: Du hast verloren.
+* Du hast doch geredet!
+    juri/froh: Jetzt du auch. Unentschieden.
+* (weiter schweigen)
+    erzaehler: Er hält neun Sekunden durch. Das ist ein neuer Rekord.
+-> ende
+== r_juri_b
+erzaehler: Ihr lasst Kronkorken in die Pfütze fallen. Wer den schönsten Kreis macht, darf bestimmen.
+juri: Ich bestimme, dass du morgen auch kommst.
+-> ende
+== r_juri_c
+juri: Zeig mal deine Hand. Du hast mehr Farbe dran als gestern. Dann war es ein guter Tag.
+-> ende
+
+== s_juri
+erzaehler: Juri sitzt mit dem Rücken zur Straße. Der Ranzen steht vor ihm wie eine Mauer.
+juri/traurig: In der Klasse sagen sie, ich stinke nach Karton.
+juri: Ich hab gesagt, das stimmt nicht. Aber ich find das doch gut. Jetzt hab ich gelogen.
+* (an seiner Jacke riechen) Mmh. Neu.
+    ~ v.juri += 6
+    erzaehler: Er guckt über den Ranzen. Dann riecht er selbst an seinem Ärmel. Lange.
+    juri: Die haben nur keine Ahnung von Karton.
+* Ich stinke nach Kreide. Und nach Feuer.
+    ~ v.juri += 6
+    juri: Ja. Das weiß ich. Daran merk ich, dass du kommst.
+    juri/froh: Dann haben wir beide einen Geruch. Andere haben gar keinen.
+* Sag ihnen, sie sollen dich in Ruhe lassen.
+    ~ v.juri += 2
+    juri: Das sagen alle Großen. Hat das bei dir geklappt?
+    ich: Nein.
+    juri: Danke, dass du es sagst.
+-> ende
+
+== b_juri
+erzaehler: An deinem Feuer steht ein Schulranzen. Darunter steckt Juri.
+juri: Mama weiß, wo ich bin. Ich darf bis zur Laterne. Die Laterne ist aus, also gilt es noch.
+{ich_mama==1} juri: Hier. Zehn Cent. Fürs Telefon. Damit manchmal öfter wird.
+{ich_mama==2} juri: Ich hab dir aufgeschrieben, was man sagt. Es ist nur ein Wort: "Hallo." Der Rest kommt dann.
+{ich_mama==3} juri: Ich hab Mama gefragt. Sie sagt, du kannst dir manchmal was von ihr ausleihen.
+{ich_mama==3} erzaehler: Er gibt dir ein Brot, in Papier gewickelt. Auf dem Papier steht: "Iss was. Gruß, Mama von Juri."
+* (dich hinhocken) Danke, Juri.
+    juri: Du bist ganz unten. Jetzt sind wir gleich groß.
+* Du bist ein guter Freund.
+    juri/staunen: Bin ich das? In echt? Das muss ich aufschreiben, mit Datum.
+erzaehler: Auf deine Kiste legt er noch drei Kronkorken. Die besten.
+erzaehler: Er bleibt, bis die Laterne angeht. Dann rennt er.
+erzaehler: An der Ecke dreht er sich um. Er stellt sich so hin, als hätte er nicht geschaut.
+-> ende

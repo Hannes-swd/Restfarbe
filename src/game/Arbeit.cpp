@@ -20,13 +20,13 @@ void Spiel::abstand(float dt, int fest, bool alleStehen) {
     // Wer gerade erst auftaucht (Tuer, Szene, Versammlung), bekommt gleich einen freien Platz
     for (int i = 1; i < WER_ANZAHL; i++) {
         Person& p = leute[i]; Vorher& v = vorher_[i]; const bool neu = p.da && (!v.da || v.raum != p.raum || std::abs(v.x - p.pos.x) > 1.f);
-        if (neu && i != H && i != fest && p.hoch <= 0) p.pos.x = freierPlatz(p.raum, p.pos.x, p.pos.z, i);
+        if (neu && p.gang < 0 && p.pos.x < 89.5f + 60.f * float(p.raum) && i != H && i != fest && p.hoch <= 0) p.pos.x = freierPlatz(p.raum, p.pos.x, p.pos.z, i);
         v = { p.da, p.raum, p.pos.x };
     }
     struct K { vec3* pos; bool geht; float schwer; int raum; float hoch; int nr; }; std::vector<K> k;
     auto laeuft = [&](Tun t) { return !alleStehen && (t == Tun::Gehen || t == Tun::Rennen); };
     if (!ich.versteckt) k.push_back({ &ich.pos, laeuft(ich.tun), 1.f, int(hier), 0, 0 });
-    for (int i = 1; i < WER_ANZAHL; i++) { Person& p = leute[i]; if (p.da && p.hoch <= 0) k.push_back({ &p.pos, i == H || laeuft(p.tun), i == fest ? 1.f : p.tun == Tun::Sitzen || p.tun == Tun::Arbeiten ? .8f : 0.f, p.raum, 0, i }); }
+    for (int i = 1; i < WER_ANZAHL; i++) { Person& p = leute[i]; if (p.da && p.hoch <= 0 && p.gang < 0) k.push_back({ &p.pos, i == H || laeuft(p.tun), i == fest ? 1.f : p.tun == Tun::Sitzen || p.tun == Tun::Arbeiten ? .8f : 0.f, p.raum, 0, i }); }
     for (size_t i = 0; i < k.size(); i++) for (size_t j = i + 1; j < k.size(); j++) {
         K &a = k[i], &b = k[j]; if (a.raum != b.raum || (a.nr == A && b.nr == H) || (a.nr == H && b.nr == A)) continue;
         float dx = b.pos->x - a.pos->x, dz = b.pos->z - a.pos->z; const float seite = dx > .001f ? 1.f : dx < -.001f ? -1.f : 1.f;
@@ -71,7 +71,10 @@ const std::vector<Vorlage>& vorlagen() {
         { Wer::Brzoska, "Der Vorhang ist gerissen und meine Augen sind zu schlecht zum Nähen.", "", 600, "naehen", -30.f },
         { Wer::Adomeit, "Jemand hat alle Schlüsselmarken durcheinandergeworfen. Bitte nach Farbe sortieren.", "", 700, "sortieren", 27.5f },
         { Wer::Wuttke, "Ein Rohr am Kanal tropft. Schrauben nachziehen. Bar auf die Hand.", "", 1000, "schrauben", 64.f },
-        { Wer::Kiki, "Mir sind drei Münzen in den Gully gefallen. Eine davon ist deine.", "", 500, "tasten", 57.5f } };
+        { Wer::Kiki, "Mir sind drei Münzen in den Gully gefallen. Eine davon ist deine.", "", 500, "tasten", 57.5f },
+        { Wer::Brzoska, "Suppentag im Hof! Wer schenkt aus, ohne zu kleckern?", "", 700, "giessen", -27.f },
+        { Wer::Tomek, "Neue Kisten vom Hafen. Stapeln, aber gerade.", "", 900, "stapeln", 42.f },
+        { Wer::Nilay, "Heute ist Sturm und die Leine hängt voll. Ich brauche jemanden mit schnellen Händen.", "", 800, "fangen", -10.f } };
     return V;
 }
 std::vector<int> Spiel::aushang() const {     // zwei Bilder und eine Arbeit, oder umgekehrt
@@ -105,15 +108,16 @@ int Spiel::portraetLohn(Wer w, const Gutachten& g) const {
 void Spiel::portraetFertig(Wer w, int id, int lohn) {
     Werk* b = werk(id); if (!b) return; const std::string k = profil(w).id; b->status = WerkStatus::Verkauft; b->an = int(w); b->preisCent = lohn; var.set("pt_" + k, tag); var.add("pt_heute", 1); const bool gut = lohn * 10 >= portraetVoll(w) * 6, geht = lohn * 10 >= portraetVoll(w) * 3; vertrauenPlus(w, gut ? 5 : geht ? 2 : -1); ruf = std::min(100.f, ruf + (gut ? .8f : .3f));
     if (lohn > 0) { gib(lohn); ereignisse.push_back({ Ereignis::Verkauft, "Porträt für " + euro(lohn), int(w), lohn }); }
+    if (geht && lieblingsfarbe(w) != ZUG_ANZAHL) farbFreude(w, b->g.zug[size_t(lieblingsfarbe(w))]);
     Person& p = leute[int(w)]; p.inSzene = false; p.blase = gut ? "Das bin wirklich ich! Sogar der Mund stimmt." : geht ? "Na ja. Die Farben kommen hin." : "Das soll ich sein? Da ist ja kaum was drauf."; p.blaseZeit = 6; p.miene = gut ? Miene::Staunen : geht ? Miene::Froh : Miene::Skeptisch; setzeVars();
 }
 int Spiel::portraetVoll(Wer w) const { return int(float(w == Wer::Sandmann ? 1800 : w == Wer::Juri ? 60 : 850) * (1.f + ruf / 130.f)); }
 
 // ---------------------------------------------------------------- Leihbilder: haengen bei Leuten und bringen jeden Morgen etwas
-Wer Spiel::wirt(Raum r) const { return r == Raum::Waschraum ? Wer::Nilay : r == Raum::Werkstatt ? Wer::Tomek : r == Raum::Pforte ? Wer::Adomeit : r == Raum::Halle9 ? Wer::Wuttke : Wer::Ich; }
+Wer Spiel::wirt(Raum r) const { return r == Raum::Waschraum ? Wer::Nilay : r == Raum::Werkstatt ? Wer::Tomek : r == Raum::Pforte ? Wer::Adomeit : r == Raum::Halle9 ? Wer::Wuttke : r == Raum::Kaufhaus ? Wer::Ehmke : r == Raum::Stadt ? Wer::Vogt : Wer::Ich; }
 int Spiel::leihZahl(Wer w) const { int n = 0; for (auto& b : werke) n += b.status == WerkStatus::Verliehen && b.an == int(w); return n; }
 bool Spiel::leihe(Wer w, int id) {
-    Werk* b = werk(id); if (!b || leihZahl(w) >= 2 || b->g.leer || b->g.faul || b->g.kopie || gefaellt(w, *b) < -.3f) return false; for (int& s : auslageWerk) if (s == id) s = -1;
+    Werk* b = werk(id); if (!b || leihZahl(w) >= (w == Wer::Ehmke ? 4 : 2) || b->g.leer || b->g.faul || b->g.kopie || gefaellt(w, *b) < -.3f) return false; for (int& s : auslageWerk) if (s == id) s = -1;
     b->status = WerkStatus::Verliehen; b->an = int(w); b->preisCent = tag; setzeVars(); return true;       // preisCent merkt sich hier den Tag
 }
 void Spiel::holeLeihbilder(Wer w) { for (auto& b : werke) if (b.status == WerkStatus::Verliehen && b.an == int(w)) { b.status = WerkStatus::Eigen; b.an = -1; b.preisCent = 0; } setzeVars(); }

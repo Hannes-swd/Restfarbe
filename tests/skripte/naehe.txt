@@ -1,0 +1,40 @@
+neu
+farben
+tag 6
+zeit 18
+setze kennt_tomek 1
+setze v.tomek 45
+setze kennt_nilay 1
+setze v.nilay 45
+geh 40.2
+warte 2
+bild q_n_vor.png
+zeitmit tomek n_tomek_1
+warte 3
+bild q_n_zeit.png
+taste E
+taste E
+warte 1
+zeitmit tomek n_tomek_malen
+warte 2
+bild q_n_malen.png
+malweiter 1
+erinnerungfertig
+warte 3
+bild q_n_danach.png
+schirm 1
+geh -52
+person juri -52.6
+zeitmit juri r_juri_b
+warte 3
+bild q_n_juri.png
+schirm 1
+setze naehe_tomek 3
+setze trost_tomek 5
+setze sz_b_tomek 5
+setze erinnert_tomek 2
+schirm 11
+klick 960 540
+warte 1
+bild q_n_buch.png
+melde

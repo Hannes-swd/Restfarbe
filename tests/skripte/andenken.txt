@@ -1,0 +1,34 @@
+neu
+tag 9
+zeit 18.5
+setze sz_b_tomek 1
+setze sz_b_adomeit 1
+setze sz_b_wuttke 1
+setze sz_b_nilay 1
+setze sz_b_brzoska 1
+setze sz_b_juri 1
+setze sz_b_sandmann 1
+setze sz_b_kiki 1
+geh -55
+warte 2
+bild q_n_andenken.png
+setze kennt_tomek 1
+setze v.tomek 45
+setze naehe_tomek 3
+setze trost_tomek 5
+setze erinnert_tomek 2
+schirm 11
+warte 1
+klick 960 330
+warte 1
+bild q_n_buch.png
+geh 40
+setze schwer 3
+setze trost_tomek 0
+schirm 1
+warte 4
+bild q_n_schwer.png
+zeitmit tomek s_tomek
+warte 2
+bild q_n_trost.png
+melde

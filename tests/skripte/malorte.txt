@@ -1,0 +1,70 @@
+neu
+tag 9
+zeit 12
+zonen 1
+farben
+zeit 12
+malort 0 1
+warte .5
+malortfertig
+warte 3
+bild q_mal0.png
+schirm 1
+warte .3
+zeit 12
+malort 1 1
+warte .5
+malortfertig
+warte 3
+bild q_mal1.png
+schirm 1
+warte .3
+zeit 12
+malort 2 1
+warte .5
+bild q_mal_tafel.png
+malortfertig
+warte 3
+bild q_mal2.png
+schirm 1
+warte .3
+zeit 12
+malort 3 1
+warte .5
+malortfertig
+warte 3
+bild q_mal3.png
+schirm 1
+warte .3
+zeit 12
+malort 4 1
+warte .5
+malortfertig
+warte 3
+bild q_mal4.png
+schirm 1
+warte .3
+zeit 12
+malort 5 1
+warte .5
+malortfertig
+warte 3
+bild q_mal5.png
+schirm 1
+warte .3
+zeit 12
+malort 6 1
+warte .5
+malortfertig
+warte 3
+bild q_mal6.png
+schirm 1
+warte .3
+zeit 12
+malort 7 1
+warte .5
+malortfertig
+warte 3
+bild q_mal7.png
+schirm 1
+warte .3

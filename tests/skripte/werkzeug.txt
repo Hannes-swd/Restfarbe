@@ -1,0 +1,58 @@
+neu
+tag 5
+zeit 12
+farben
+schirm 3
+warte .4
+klick 325 520
+warte .5
+maus 960 400
+bild q_m0.png
+taste 1
+bogen 700 330 120 90 1.2
+bogen 1000 330 120 90 .35
+taste 4
+bogen 1280 330 120 90 1.2
+ziehe 460 480 1450 500 1
+drueck SHIFT 1
+ziehe 460 520 1450 560 .5
+ziehe 460 560 1450 640 .5
+drueck SHIFT 0
+taste 5
+bogen 640 740 130 90 1
+klick 75 238
+taste 3
+taste 5
+bogen 960 740 130 90 1
+klick 220 356
+taste 2
+taste 5
+bogen 1280 740 130 90 1
+bild q_m1.png
+rechts 640 740
+maus 640 740
+drueck STRG 1
+rad 1
+rad 1
+rad 1
+drueck STRG 0
+taste 4
+bogen 700 600 90 60 1
+bild q_m2.png
+taste R
+taste Z
+bild q_m3.png
+taste Z
+taste Z
+taste R
+bild q_m4.png
+drueck LEER 1
+ziehe 700 500 1000 700 .4
+drueck LEER 0
+klick 1650 818
+klick 1650 818
+bild q_m5.png
+taste ENTER
+warte .4
+bild q_m6.png
+melde

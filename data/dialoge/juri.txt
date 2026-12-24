@@ -22,7 +22,7 @@
   wenn weg>0 & abend_fertig==0 & !juri_meinung -> meinung
   wenn weg==1 & kapitel==6 & !dabei_juri & juri_dabei_tag!=tag -> dabei
   wenn juri_ausgeliefert==0 & juri_geklaut==1 & tag>juri_tag -> geklaut_folge
-  wenn tag==juri_tag -> plausch
+  wenn tag==juri_tag | ruhig_juri==1 -> plausch
   wenn !juri_warten & phase>=2 -> warten
   wenn !juri_kronkorken -> kronkorken
   wenn juri_warten==1 & !juri_nacht & phase>=2 & v.juri>=14 -> nacht
@@ -1152,9 +1152,9 @@ Blau wie abends im Bus.
 Lila! Wie das Häuschen vom Pförtner!
 Lila ist Rot und Blau, wenn die sich vertragen.
 %% handel_angebot
-Ich hab {preis} Euro. Und ganz viele Kronkorken.
-{preis} Euro! Das ist mein ganzes Zahnfee-Geld.
-Ich geb dir {preis} Euro. Mehr hab ich nicht, ich bin neun.
+Ich hab {preis}. Und ganz viele Kronkorken.
+{preis}! Das ist mein ganzes Zahnfee-Geld.
+Ich geb dir {preis}. Mehr hab ich nicht, ich bin neun.
 %% handel_ja
 Gekauft! Jetzt ist es meins!
 Hand drauf! Aber richtig drücken, sonst gilt es nicht.

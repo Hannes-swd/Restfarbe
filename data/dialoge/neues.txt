@@ -1,0 +1,497 @@
+# Graffiti, Besuch im Atelier, eigene Ausstellung, Unterricht, Mara und die großen Sachen fürs Viertel.
+# spr_* und ng_* setzt das Spiel. Wann was drankommt, steht in src/game/Graffiti.cpp, Atelierleben.cpp, Rivale.cpp und Projekte.cpp.
+@extern erwischt
+
+# ================================================================ Beim Sprühen erwischt
+== erwischt
+! thema Erwischt an der Wand
+! ding spraydose
+wuttke/skeptisch: Bleiben Sie bitte so stehen. Mit der Dose in der Hand.
+{spr_leer==1} wuttke: Die Wand ist ja noch leer. Dann hatten Sie das erst vor.
+{spr_leer==0 & spr_gut==0} wuttke: Was soll das sein? Kowalke meint, das ist ein kaputter Regenschirm.
+{spr_leer==0 & spr_gut==1} wuttke: Aha. Man erkennt etwas. Das macht es nicht besser.
+{spr_leer==0 & spr_gut==2} wuttke/staunen: Oh. Das ist ... Moment. Ich muss streng bleiben.
+* {geld>=15} Hier sind 15 Euro Strafe. [kostet 15 €, das Bild bleibt]
+    ~ geld -= 15
+    ~ v.wuttke += 1
+    wuttke: Danke. Ich schreibe: "Wand war schon so."
+* {spr_gut==2 & spr_leer==0} Schauen Sie es sich bitte ganz an. Dann entscheiden Sie. [er mag gute Bilder]
+    ~ v.wuttke += 4
+    erzaehler: Er leuchtet das Bild ab, von links nach rechts. Dann noch einmal zurück.
+    wuttke/verlegen: Die Lampe ist kaputt. Ich habe hier nichts gesehen.
+* {spr_leer==0} Ich mache die Wand wieder sauber. [das Bild ist weg, er respektiert das]
+    ! handgriff wischen Die Wand sauber machen
+    ! graffiti_weg
+    ~ v.wuttke += 5
+    wuttke: Ordentlich. Sogar in den Fugen.
+* Weglaufen! [er ist sauer, die Wand wird geputzt]
+    ! graffiti_weg
+    ~ v.wuttke -= 6
+    erzaehler: Du rennst. Hinter dir ruft Wuttke: "Ihre Dose tropft! Wir müssen nur der Spur nach!"
+-> ende
+
+# ================================================================ Besuch im Atelier
+# bs_bild: das Bild, das der Person am besten gefällt. bs_gut 0 nichts dabei, 1 ganz nett, 2 begeistert. bs_mal: wie oft sie schon da war
+@extern besuch_brzoska besuch_nilay besuch_tomek besuch_wuttke besuch_kiki besuch_adomeit besuch_sandmann besuch_juri
+@extern lehre_frage_kiki lehre_kiki_1 lehre_kiki_2 lehre_kiki_3 lehre_kiki_4 lehre_kiki_5
+@extern lehre_frage_juri lehre_juri_1 lehre_juri_2 lehre_juri_3 lehre_juri_4 lehre_juri_5
+
+== besuch_brzoska
+! thema Besuch: Frau Brzoska
+wenn bs_mal>0 -> besuch_brzoska_2
+brzoska: Ich hab geklopft! Aber Sie haben ja keine Klingel. Darf ich mal gucken?
+erzaehler: Sie zieht am Eingang die Schuhe aus, obwohl der Boden voller Farbe ist.
+! bs_bild
+{bs_gut==2} brzoska/froh: Das da. Das ist ja wie mein Ofen von innen. Da wird einem warm.
+{bs_gut==1} brzoska: Das hier find ich schön. Das könnte auch bei mir über dem Tisch hängen.
+{bs_gut==0} brzoska: Also ... Sie haben sehr ordentlich aufgehängt. Das kann nicht jeder.
+{bs_topf==1} brzoska: Und getöpfert haben Sie auch! Da passt genau eine Kelle rein.
+* {bs_gut>=1} Nehmen Sie es mit. Ich schenke es Ihnen. [das Bild gehört dann ihr]
+    ! bs_schenken
+    brzoska/verlegen: Ach. Dann muss ich ja den Kalender abhängen.
+* {bs_gut>=1} Sie können es kaufen. [sie zahlt, was sie kann]
+    ! bs_verkauf
+    brzoska: Moment, ich hab das Geld in der Schürze. Zählen Sie nach, ich seh die Zehner so schlecht.
+* Setzen Sie sich doch kurz.
+    ~ v.brzoska += 4
+    erzaehler: Ihr sitzt vor der Wand wie andere Leute vor dem Fernseher.
+brzoska: Schön haben Sie es. Heizen Sie bloß genug.
+-> ende
+== besuch_brzoska_2
+brzoska: Ich bin's wieder. Mir war so nach Gucken.
+! bs_bild
+{bs_gut>=1} brzoska/froh: Das da kannte ich noch nicht. Oder hab ich es letztes Mal übersehen?
+{bs_gut==0} brzoska: Das Rote vermisse ich ein bisschen. Haben Sie kein Rot mehr?
+* Ich male mal wieder etwas Rotes.
+    ~ v.brzoska += 3
+    brzoska: Müssen Sie nicht. Aber freuen würde ich mich.
+* Sie dürfen immer kommen.
+    ~ v.brzoska += 4
+    brzoska/verlegen: Das sagen Sie so. Ich komm dann wirklich, wissen Sie.
+-> ende
+
+== besuch_nilay
+! thema Besuch: Nilay
+wenn bs_mal>0 -> besuch_nilay_2
+nilay: Hey. Also hier wohnst du. Es riecht wie in einer Autowerkstatt für Buntstifte.
+! bs_bild
+{bs_gut==2} nilay/staunen: Warte. Das hier. Das ist ja, wie wenn man nachts nach der Schicht rausgeht und alles ist nass.
+{bs_gut==1} nilay: Das mag ich. Das schaut zurück.
+{bs_gut==0} nilay: Ich sag's, wie es ist: Mich packt gerade keins. Aber alle zusammen sehen gut aus.
+{bs_foto==1} nilay: Und Fotos auch! Hast du mich da irgendwo drauf? Sag nichts. Ich such selber.
+* Warum bist du gekommen?
+    ~ v.nilay += 4
+    nilay: Pause. Und in der Wäscherei hängen nur Preislisten. Ich wollte mal was anderes anschauen.
+* {bs_gut>=1} Nimm es mit, ich schenke es dir. [das Bild gehört dann ihr]
+    ! bs_schenken
+    nilay/froh: Echt? Einfach so? Ich trag es vor mir her, damit es alle sehen.
+* {bs_gut>=1} Willst du es kaufen? [sie zahlt fair]
+    ! bs_verkauf
+    nilay: Klar. Freundschaft ist Freundschaft, und Arbeit ist Arbeit.
+nilay: Ich muss los. Trockner drei piept bestimmt schon.
+-> ende
+== besuch_nilay_2
+nilay: Ich hab zehn Minuten. Zeig, was neu ist.
+! bs_bild
+{bs_gut>=1} nilay/froh: Das! Lass das genau da hängen.
+{bs_gut==0} nilay: Hm. Du malst gerade für jemand anderen, oder? Nicht schlimm.
+* Was fehlt dir denn?
+    ~ v.nilay += 3
+    nilay: Blau. Und dass man sieht, dass du dich mal getraut hast.
+* Bleib ruhig länger.
+    ~ v.nilay += 4
+    erzaehler: Aus zehn Minuten werden zwanzig. Irgendwo piept ein Trockner.
+-> ende
+
+== besuch_tomek
+! thema Besuch: Tomek
+wenn bs_mal>0 -> besuch_tomek_2
+tomek: Tür klemmt. Hab sie gerade gemacht.
+erzaehler: Er hat noch den Schraubenzieher in der Hand. Dann bleibt er vor der Wand stehen. Lange.
+! bs_bild
+{bs_gut==2} tomek/staunen: Das ist gut. Das ist sehr gut.
+{bs_gut==1} tomek: Das. Ja.
+{bs_gut==0} tomek: Hm. Hängt gerade.
+* Das ist aus deinem Mund ein langer Satz.
+    ~ v.tomek += 4
+    tomek/froh: Heute Sonntag.
+* {bs_gut>=1} Es gehört dir. Für die Tür. [das Bild gehört dann ihm]
+    ! bs_schenken
+    tomek: Zu viel für eine Tür. Ich mach noch das Fenster.
+* {bs_gut>=1} Kaufst du es? [er zahlt fast ohne zu handeln]
+    ! bs_verkauf
+    tomek: Ja. Stimmt so.
+{bs_topf==1} tomek: Topf ist auch gut. Dicke Wand. Hält.
+-> ende
+== besuch_tomek_2
+tomek: Wollte schauen, ob Tür noch geht.
+! bs_bild
+erzaehler: Er schaut nicht zur Tür.
+{bs_gut>=1} tomek: Neu. Gut.
+{bs_gut==0} tomek: Tür geht noch.
+* Du darfst auch ohne Tür kommen.
+    ~ v.tomek += 5
+    tomek/verlegen: Hm. Gut.
+* Sie quietscht ein bisschen. [ihn etwas reparieren lassen]
+    ~ v.tomek += 3
+    erzaehler: Er ölt sie, bis man sie nicht mehr hört. Dann schaut er noch einmal die Bilder an.
+-> ende
+
+== besuch_wuttke
+! thema Besuch: Wuttke
+wenn bs_mal>0 -> besuch_wuttke_2
+wuttke: Kontrolle. Also, nein. Privat. Ich weiß gerade nicht, wie man das sagt.
+erzaehler: Er hat die Hände auf dem Rücken wie im Museum.
+! bs_bild
+{bs_gut==2} wuttke/staunen: Hier stimmt jede Linie. Haben Sie ein Lineal benutzt? Nein? Unglaublich.
+{bs_gut==1} wuttke: Dieses hier ist ordentlich. Das meine ich als Lob.
+{bs_gut==0} wuttke/skeptisch: Ganz schön durcheinander. Aber bitte. Es ist ja Ihre Wand.
+* Wollen Sie einen Tee?
+    ~ v.wuttke += 5
+    wuttke: Gern. Ich spüle die Tasse danach selbst.
+* {bs_gut>=1} Für Ihre Pforte. Geschenkt. [das Bild gehört dann ihm]
+    ! bs_schenken
+    wuttke/verlegen: Darf ich das annehmen? Ich schreibe mir selbst eine Quittung.
+* {bs_gut>=1} Sie können es kaufen. [er zahlt gut]
+    ! bs_verkauf
+    wuttke: Ausgezeichnet. Mit Quittung, bitte. Ich habe einen Block dabei.
+-> ende
+== besuch_wuttke_2
+wuttke: Ich war zufällig in der Nähe. Seit einer halben Stunde.
+! bs_bild
+{bs_gut>=1} wuttke/froh: Ah. Das hängt noch. Ich habe schon befürchtet, jemand hat es gekauft.
+{bs_gut==0} wuttke: Das linke hängt zwei Millimeter schief. Ich sage nur Bescheid.
+* Rücken Sie es ruhig gerade.
+    ~ v.wuttke += 5
+    erzaehler: Er rückt. Er tritt zurück. Er rückt noch einmal. Dann ist er glücklich.
+* Bei mir darf es schief sein.
+    ~ v.wuttke += 2
+    wuttke: Ich versuche, damit zu leben.
+-> ende
+
+== besuch_kiki
+! thema Besuch: Kiki
+wenn bs_mal>0 -> besuch_kiki_2
+kiki: Boah! Du hast eine eigene Höhle! Und keiner sagt, wann du ins Bett musst?
+! bs_bild
+{bs_gut==2} kiki/staunen: DAS! Das ist das Beste! Das sieht aus, als würde es gleich losrennen!
+{bs_gut==1} kiki: Das da ist ziemlich cool. Aber da fehlt noch ein Monster.
+{bs_gut==0} kiki/skeptisch: Die sind alle so leise. Hast du geschlafen beim Malen?
+* Wo würdest du das Monster hinmalen?
+    ~ v.kiki += 5
+    erzaehler: Sie zeigt genau auf die Stelle, die dich auch schon gestört hat.
+* {bs_gut>=1} Kannst du haben. [das Bild gehört dann ihr]
+    ! bs_schenken
+    kiki/froh: Wirklich?! Ich sag Onkel Dennis, ich hab es gewonnen!
+* Weiß dein Onkel, dass du hier bist?
+    ~ v.kiki += 1
+    kiki: Der weiß, dass ich nicht zu Hause bin. Das ist fast das Gleiche.
+-> ende
+== besuch_kiki_2
+kiki: Ich wollte nur schauen, ob die Höhle noch da ist!
+! bs_bild
+{bs_gut>=1} kiki/froh: Das ist neu! Das ist voll wild!
+{bs_gut==0} kiki: Mal mal was mit Zähnen.
+* Zeig mir, wie Zähne gehen.
+    ~ v.kiki += 4
+    erzaehler: Sie malt mit dem Finger Zähne in den Staub. Es sind sehr viele.
+* Nächstes Mal mit Zähnen. Versprochen.
+    ~ v.kiki += 3
+    kiki: Ich zähl die nach!
+-> ende
+
+== besuch_adomeit
+! thema Besuch: Herr Adomeit
+wenn bs_mal>0 -> besuch_adomeit_2
+adomeit: Guten Tag. Der Hund wollte wissen, wo Sie arbeiten. Ich bin nur mitgekommen.
+erzaehler: Der Hund legt sich genau in die Mitte vom Raum.
+! bs_bild
+{bs_gut==2} adomeit/staunen: Darf ich die Brille wechseln? ... Ja. Da ist ja noch viel mehr drin.
+{bs_gut==1} adomeit: Dieses hier würde ich gern länger anschauen. Man entdeckt immer noch etwas.
+{bs_gut==0} adomeit: Für meine Augen geht das alles etwas schnell. Aber der Kollegin gefällt der Boden.
+* Lassen Sie sich Zeit.
+    ~ v.adomeit += 5
+    erzaehler: Er schaut jedes Bild genau gleich lang an. Damit keins beleidigt ist.
+* {bs_gut>=1} Nehmen Sie es mit in die Pforte. [das Bild gehört dann ihm]
+    ! bs_schenken
+    adomeit/verlegen: Dann habe ich dort endlich etwas Wertvolles zu bewachen.
+* {bs_gut>=1} Es ist zu verkaufen. [er zahlt ehrlich]
+    ! bs_verkauf
+    adomeit: Sehr gern. Ich trage es quer, dann passt es durch die Tür.
+-> ende
+== besuch_adomeit_2
+adomeit: Wir haben unsere Runde ein bisschen verlängert. Bis hierher.
+! bs_bild
+{bs_gut>=1} adomeit/froh: Ich habe an dieses hier gedacht. Gestern, beim Kaffee.
+{bs_gut==0} adomeit: Die Kollegin schnüffelt an dem da unten. Das ist ein gutes Zeichen, glaube ich.
+* Soll ich eine Decke für den Hund hinlegen?
+    ~ v.adomeit += 5
+    adomeit/froh: Hören Sie das, Kollegin? Sie bekommen hier einen Dienstplatz.
+* Schön, dass Sie da sind.
+    ~ v.adomeit += 4
+    adomeit: Das sagt sonst nur die Uhr zu mir. Wenn sie schlägt.
+-> ende
+
+== besuch_sandmann
+! thema Besuch: Frau Sandmann
+wenn bs_mal>0 -> besuch_sandmann_2
+sandmann: Interessant. Sie wohnen also in einem Bogen unter der Bahn. Freiwillig.
+erzaehler: Sie sucht einen Platz für ihre Tasche. Es gibt keinen sauberen. Sie behält sie in der Hand.
+! bs_bild
+{bs_gut==2} sandmann/staunen: Das. Sagen Sie nichts dazu. Sonst wird es kleiner.
+{bs_gut==1} sandmann: Dieses hat eine Idee. Die anderen haben Mut. Das ist auch etwas.
+{bs_gut==0} sandmann: Ich sehe viel Arbeit. Ich suche noch das Bild, für das sie gut war.
+* Hören Sie den Zug? Dann wackelt alles.
+    ~ v.sandmann += 5
+    erzaehler: Ihr wartet. Der Zug kommt. Die Bilder zittern, und Frau Sandmann lächelt ganz kurz.
+* {bs_gut>=1} Es ist zu verkaufen. [sie zahlt viel, wenn es gut ist]
+    ! bs_verkauf
+    sandmann: Gut. Lassen Sie es noch bis morgen hängen. In meinem Büro wackelt nichts.
+* Wollen Sie den Bogen auch kaufen?
+    ~ v.sandmann += 1
+    sandmann/skeptisch: Den habe ich schon. Sie zahlen Ihre Miete an mich. Wussten Sie das nicht?
+-> ende
+== besuch_sandmann_2
+sandmann: Ich hatte einen Termin in der Nähe. Er ist langweiliger als Ihre Wand.
+! bs_bild
+{bs_gut>=1} sandmann: Dieses hier wird besser, je öfter ich komme. Ärgerlich.
+{bs_gut==0} sandmann: Heute nichts. Das passiert. Mir auch.
+* Was machen Sie, wenn es Ihnen passiert?
+    ~ v.sandmann += 5
+    sandmann/muede: Ich kaufe etwas. Danach geht es mir genauso, aber ich habe etwas.
+* Dann schauen Sie einfach nur.
+    ~ v.sandmann += 3
+    erzaehler: Das tut sie. Man merkt, dass sie es nicht gewohnt ist.
+-> ende
+
+== besuch_juri
+! thema Besuch: Juri
+wenn bs_mal>0 -> besuch_juri_2
+juri: Die Tür war offen. Also fast. Ich hab nur ein bisschen gedrückt.
+! bs_bild
+{bs_gut==2} juri/staunen: Das ist das schönste Bild von allen Bildern, die ich kenne! Ich kenne schon ungefähr zwanzig!
+{bs_gut==1} juri: Das da mag ich. Da ist viel los.
+{bs_gut==0} juri: Bei denen passiert nicht so viel. Vielleicht passiert es ja noch.
+* Willst du auch mal eins aufhängen?
+    ~ v.juri += 5
+    erzaehler: Er holt einen gefalteten Zettel aus dem Schuh. Es ist ein Bagger. Er hängt jetzt neben der Tür.
+* {bs_gut>=1} Schenk ich dir. [das Bild gehört dann ihm]
+    ! bs_schenken
+    juri/froh: Ich häng es über mein Bett! Dann seh ich es sogar, wenn ich krank bin!
+* Machst du dir die Schuhe ab?
+    ~ v.juri += 1
+    juri: Die haben schon Farbe. Von hier. Ich bring sie nur zurück.
+-> ende
+== besuch_juri_2
+juri: Darf ich wieder gucken? Ich fass auch nichts an! Fast nichts!
+! bs_bild
+{bs_gut>=1} juri/froh: Ich hab das Beste gefunden! In drei Sekunden!
+{bs_gut==0} juri: Mein Bagger ist immer noch das Lauteste hier.
+* Dein Bagger ist auch gut.
+    ~ v.juri += 5
+    juri/verlegen: Die Schaufel ist zu klein. Aber da war der Zettel zu Ende.
+* Erzähl, was du siehst.
+    ~ v.juri += 4
+    erzaehler: Er sieht einen Fisch, zwei Riesen und eine kaputte Heizung. Du hattest nichts davon gemalt.
+-> ende
+
+# ================================================================ Jemand lernt bei dir
+# lehrling: 5 Kiki, 8 Juri. lehr_stufe zählt das Spiel. ! schueler_bild: das Kind malt dein bestes Bild nach, jedes Mal ein bisschen genauer
+== lehre_frage_kiki
+! thema Kiki will malen lernen
+kiki: Ich will das auch können! Nicht so Kinderkram. Richtig!
+kiki/verlegen: Ich hab auch schon geübt. Auf Onkel Dennis' Quittungen. Auf der Rückseite!
+* Gut. Du kommst alle paar Tage zu mir. [Kiki lernt bei dir, fünf Stunden]
+    ~ lehrling = 5
+    ~ v.kiki += 10
+    kiki/froh: JA! Ich bring eigene Stifte mit! Also Onkel Dennis' Stifte!
+    erzaehler: Sie kommt in den nächsten Tagen, wenn du im Atelier bist.
+* Ich habe keine Zeit für Unterricht. [sie fragt nicht noch einmal]
+    ~ lehr_nein = 1
+    ~ v.kiki -= 4
+    kiki/traurig: Ach so. Dann ... schau ich halt nur zu. Von weiter weg.
+-> ende
+== lehre_kiki_1
+! thema Erste Stunde
+kiki: Also! Was ist das Geheimnis?
+* Hinschauen. Erst schauen, dann malen. [sie malt genauer nach]
+    ~ lehr_genau += 1
+    erzaehler: Sie starrt dein Bild an, bis ihr die Augen tränen. Dann legt sie los.
+* Es gibt keins. Mal einfach los. [sie findet ihren eigenen Stil]
+    ~ lehr_eigen += 1
+    erzaehler: Das lässt sie sich nicht zweimal sagen.
+! schueler_bild
+kiki/skeptisch: Das sollte so aussehen wie deins. Sieht aus wie ein Unfall.
+* Es ist ein sehr guter Unfall.
+    ~ v.kiki += 4
+    kiki/froh: Stimmt. Guck mal, da, das ist richtig explodiert!
+* Meine ersten waren schlimmer.
+    ~ v.kiki += 4
+    kiki: Hast du die noch? Zeig! ... Du hast sie verbrannt?! Gemein!
+-> ende
+== lehre_kiki_2
+! thema Zweite Stunde
+kiki: Ich hab geübt! Onkel Dennis sagt, die Quittungen sind jetzt ungültig.
+kiki: Aber wie machst du, dass das dunkel wird, ohne dass es dreckig aussieht?
+* Zwei Farben übereinander. Kein Schwarz. [dein Trick]
+    ~ lehr_genau += 1
+    kiki/staunen: Lila und Grün wird dunkel? Wer hat sich das denn ausgedacht!
+* Dreckig ist auch gut. Dann sieht man, dass du da warst.
+    ~ lehr_eigen += 1
+    kiki/froh: Dann bin ich richtig gut!
+! schueler_bild
+erzaehler: Diesmal erkennt man schon, welches Bild von dir sie angeschaut hat.
+-> ende
+== lehre_kiki_3
+! thema Dritte Stunde
+kiki/wuetend: Heute geht gar nichts! Alles doof! Ich zerreiß das!
+* Warte. Leg es weg und mal daneben ein neues.
+    ~ lehr_genau += 1
+    ~ v.kiki += 3
+    erzaehler: Sie schnaubt wie ein kleiner Stier. Aber sie zerreißt nichts.
+* Zerreiß es ruhig. Dann hast du Papier für unten drunter.
+    ~ lehr_eigen += 1
+    ~ v.kiki += 3
+    erzaehler: Ratsch. Danach geht es ihr besser. Aus den Fetzen wird ein Himmel.
+! schueler_bild
+kiki: Hm. Okay. Das ist nicht doof. Das ist sogar das Gegenteil.
+-> ende
+== lehre_kiki_4
+! thema Vierte Stunde
+kiki: In der Schule hat einer gesagt, ich mal dich nur nach. Stimmt das?
+* Ja. So fängt jeder an. [ehrlich]
+    ~ lehr_genau += 1
+    ~ v.kiki += 4
+    kiki: Wen hast du denn nachgemalt? ... Echt? Den Typen von der Suppendose?
+* Dann mach heute etwas, das ich nie machen würde.
+    ~ lehr_eigen += 2
+    ~ v.kiki += 5
+    kiki/froh: Ich weiß schon was. Dreh dich um! Nicht gucken!
+! schueler_bild
+erzaehler: Du schaust zweimal hin. Man könnte es für eins von dir halten. Fast.
+-> ende
+== lehre_kiki_5
+! thema Letzte Stunde
+kiki: Heute bin ich dran. Du sagst nichts, und ich mal.
+erzaehler: Eine Stunde lang hört man nur Kreide. Dann dreht sie das Blatt um.
+! schueler_bild
+wenn lehr_eigen>lehr_genau -> lehre_kiki_eigen
+-> lehre_kiki_genau
+== lehre_kiki_eigen
+kiki: Das ist ein bisschen von dir. Aber der Rest ist von mir. Der große Rest.
+* Der Rest ist das Beste daran.
+    ~ v.kiki += 12
+    kiki/verlegen: Sag das nochmal, wenn Onkel Dennis dabei ist.
+* Jetzt kann ich dir nichts mehr zeigen.
+    ~ v.kiki += 10
+    kiki/froh: Dann zeig ich ab jetzt DIR was!
+erzaehler: Das Bild hängt sie in Halle 9 auf, höher als alle Quittungen.
+-> ende
+== lehre_kiki_genau
+kiki/froh: Siehst du? Genau wie du! Sogar der Fehler unten ist drin!
+* Den Fehler hättest du weglassen dürfen.
+    ~ v.kiki += 8
+    kiki: Nein. Daran erkennt man dich doch.
+* Und was hättest du anders gemacht?
+    ~ v.kiki += 10
+    erzaehler: Sie überlegt lange. Dann malt sie unten in die Ecke einen winzigen Zahn.
+erzaehler: Das Bild hängt sie in Halle 9 auf. Wer es sieht, fragt nach dir.
+-> ende
+
+== lehre_frage_juri
+! thema Juri will malen lernen
+juri: Kann man das lernen? Oder kann man das nur, wenn man es schon kann?
+juri/verlegen: Meine Bagger sehen immer aus wie Schuhe.
+* Das kann man lernen. Komm alle paar Tage vorbei. [Juri lernt bei dir, fünf Stunden]
+    ~ lehrling = 8
+    ~ v.juri += 10
+    juri/froh: Kostet das was? Ich hab vierzig Cent und einen guten Stein.
+    erzaehler: Er kommt in den nächsten Tagen, wenn du im Atelier bist.
+* Vielleicht, wenn du größer bist. [er fragt nicht noch einmal]
+    ~ lehr_nein = 1
+    ~ v.juri -= 4
+    juri/traurig: Das sagen immer alle. Ich werd aber ganz langsam größer.
+-> ende
+== lehre_juri_1
+! thema Erste Stunde
+juri: Ich hab den Stein mitgebracht. Falls du ihn doch willst.
+* Leg ihn hin. Wir malen heute, was wir sehen. [er malt genauer nach]
+    ~ lehr_genau += 1
+    erzaehler: Er schaut erst den Stein an, dann dein Bild, dann wieder den Stein.
+* Wir malen heute, was der Stein denkt. [er findet seinen eigenen Stil]
+    ~ lehr_eigen += 1
+    juri/staunen: Der denkt an Kuchen. Das weiß ich ganz sicher.
+! schueler_bild
+juri: Fertig! Oben ist da, wo der Fleck ist.
+* Der Fleck macht es gut.
+    ~ v.juri += 4
+    juri/froh: Der war Absicht. Also danach.
+* Mal noch deinen Namen drunter.
+    ~ v.juri += 4
+    erzaehler: Das J ist falsch herum. Er merkt es und malt es extra dick.
+-> ende
+== lehre_juri_2
+! thema Zweite Stunde
+juri: Warum ist dein Himmel nicht blau? Himmel ist doch blau.
+* Schau mal raus. Welche Farbe siehst du? [hinschauen üben]
+    ~ lehr_genau += 1
+    juri/staunen: Grau. Und da hinten orange. Der Himmel lügt ja die ganze Zeit!
+* Auf meinem Papier bestimme ich.
+    ~ lehr_eigen += 1
+    juri/froh: Dann ist meiner heute gestreift!
+! schueler_bild
+erzaehler: Seine Zunge schaut beim Malen aus dem Mund. Er merkt es nicht.
+-> ende
+== lehre_juri_3
+! thema Dritte Stunde
+juri/traurig: Ich hab das Bild meinem Papa am Telefon erklärt. Er hat gesagt, er kann es sich nicht vorstellen.
+* Dann mal eins, das man ihm schicken kann.
+    ~ lehr_genau += 1
+    ~ v.juri += 5
+    juri: Mit allem drauf? Mit dem Hof und mit mir? Dann brauch ich viel Papier.
+* Dann erzähl es ihm noch mal, aber mit Geräuschen.
+    ~ lehr_eigen += 1
+    ~ v.juri += 5
+    erzaehler: Er übt gleich. Der Hof macht "tropf". Der Bagger macht "krrrk". Du machst angeblich "hmmm".
+! schueler_bild
+juri/froh: Das versteht er bestimmt.
+-> ende
+== lehre_juri_4
+! thema Vierte Stunde
+juri: Wann ist ein Bild fertig?
+* Wenn du nichts mehr findest, das fehlt.
+    ~ lehr_genau += 1
+    juri: Mir fehlt immer ein Bagger.
+* Wenn du Hunger bekommst.
+    ~ lehr_eigen += 1
+    juri/froh: Dann hab ich schon ganz viele fertige!
+! schueler_bild
+erzaehler: Du musst nicht mehr fragen, was es ist. Man sieht es.
+-> ende
+== lehre_juri_5
+! thema Letzte Stunde
+juri: Heute mal ich ganz alleine. Du darfst nur atmen.
+erzaehler: Du atmest. Er malt. Einmal sagt er leise "Mist", dann malt er weiter.
+! schueler_bild
+wenn lehr_eigen>lehr_genau -> lehre_juri_eigen
+-> lehre_juri_genau
+== lehre_juri_eigen
+juri: Das ist nicht wie deins. Ist das schlimm?
+* Das ist genau richtig so.
+    ~ v.juri += 12
+    juri/froh: Dann bin ich jetzt auch einer! Ein Maler! Mit Schule!
+* Ich hätte das nie so gekonnt.
+    ~ v.juri += 12
+    juri/staunen: Echt nicht? Soll ich es dir zeigen?
+erzaehler: Das Bild hängt jetzt in der Küche von Frau Brzoska. Sie zeigt es jedem.
+-> ende
+== lehre_juri_genau
+juri/froh: Guck! Wie von dir! Nur dass bei mir einer winkt!
+* Wer winkt da?
+    ~ v.juri += 12
+    juri/verlegen: Na, du. Du winkst mir, weil du gleich malen musst.
+* Du hast wirklich hingeschaut.
+    ~ v.juri += 10
+    juri: Ich hab so viel geschaut, dass mir die Augen wehtun. Aber gut wehtun.
+erzaehler: Das Bild hängt jetzt in der Küche von Frau Brzoska. Sie zeigt es jedem.
+-> ende

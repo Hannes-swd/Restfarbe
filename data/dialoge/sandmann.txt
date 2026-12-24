@@ -15,7 +15,7 @@
   wenn brzoska_fort==1 & haus_gerettet==0 & !sandmann_raeumung -> raeumung
   wenn adomeit_hallenschluessel==1 & ding_schluessel==1 -> uebergabe
   wenn kapitel>=5 & weg==0 & !werk_sandmann -> werk
-  wenn tag==sandmann_tag -> plausch
+  wenn tag==sandmann_tag | ruhig_sandmann==1 -> plausch
   wenn abend_fertig==1 & !sandmann_abend -> abend
   wenn weg>=1 & !sandmann_weg -> weg_reaktion
   wenn !sandmann_plan -> plan
@@ -1174,9 +1174,9 @@ Ein kühles Blau. Es passt zu mir, fürchte ich.
 Violett wie das Pförtnerhaus. Das wollte ich nie abreißen.
 Violett ist mutig. Mir gefällt das.
 %% handel_angebot
-Ich biete Ihnen {preis} Euro. Das ist ein fairer Preis.
-{preis} Euro. Ich habe genau gerechnet.
-Es ist mir {preis} Euro wert. Einverstanden?
+Ich biete Ihnen {preis}. Das ist ein fairer Preis.
+{preis}. Ich habe genau gerechnet.
+Es ist mir {preis} wert. Einverstanden?
 %% handel_ja
 Einverstanden. So schnell geht es sonst nie.
 Gut, abgemacht. Danke.

@@ -23,7 +23,7 @@
   wenn abend_fertig==1 & !kiki_abend -> abend
   wenn kiki_frau==1 & werk_brzoska==1 & tag!=kiki_tag -> frau
   wenn dreh==2 & kapitel>=5 & !kiki_kessel & weg==0 -> kessel
-  wenn tag==kiki_tag -> plausch
+  wenn tag==kiki_tag | ruhig_kiki==1 -> plausch
   wenn !kiki_test -> test
   wenn kapitel==5 & weg==0 & dreh!=2 & !kiki_abriss -> abriss
   wenn !kiki_ertappt & (phase>=2 | v.kiki>=14) -> ertappt
@@ -1191,9 +1191,9 @@ Kaltes Blau. Aber gut kalt.
 Violett? Grün wäre besser. Aber es steht dir.
 Violett wie das Häuschen von Herrn Adomeit.
 %% handel_angebot
-{preis} Euro. Und du hast mich nie gesehen.
-{preis} Euro. Mehr hab ich nicht im Schuh.
-Ich geb dir {preis} Euro. Sag einfach ja.
+{preis}. Und du hast mich nie gesehen.
+{preis}. Mehr hab ich nicht im Schuh.
+Ich geb dir {preis}. Sag einfach ja.
 %% handel_ja
 Gekauft! Schnell, bevor ich nachdenke.
 Abgemacht. Guck nicht so froh.

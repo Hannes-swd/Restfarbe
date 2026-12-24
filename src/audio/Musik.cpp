@@ -3,29 +3,42 @@
 namespace tn {
 int tagesphase(float s) { s = std::fmod(s + 48.f, 24.f); return s < 6.f ? 3 : s < 11.f ? 0 : s < 17.f ? 1 : s < 21.f ? 2 : 3; }
 
+int klanglage(const Umgebung& u) { return u.stadt > 0.5f ? 4 : u.laune < -0.45f ? 3 : tagesphase(u.stunde); }
+
 static int leiter(int platz) { static constexpr int H[7] = { 0, 2, 4, 5, 7, 9, 11 }; return 12 * (platz / 7 + 1) + H[platz % 7]; }   // weisse Tasten
 static int buchstabe(char c) { return c == 'C' ? 0 : c == 'D' ? 1 : c == 'E' ? 2 : c == 'F' ? 3 : c == 'G' ? 4 : c == 'A' ? 5 : 6; }
 
 struct Tagesklang { int tonika; float bpm, laut, hell; const char* a; const char* a2; const char* b; };
-static const Tagesklang TAG[4] = {
+static const Tagesklang TAG[5] = {
     { 7 * 4 + 3, 69, 0.95f, 7000, "FCGFFGCF", "FCGFFGCD", "DCFGAGFC" },     // Morgen: F lydisch, offen
     { 7 * 4 + 4, 75, 0.90f, 6500, "GCFGGCDG", "GCFGGCDE", "CGFCECDG" },     // Tag: G mixolydisch, trottet
     { 7 * 4 + 1, 62, 1.00f, 5000, "DGCDDGAD", "DGCDDGAF", "FCGDFAGD" },     // Abend: D dorisch
     { 7 * 3 + 5, 54, 0.95f, 3600, "ACGAADEF", "ACGAADEA", "FGAADFEA" },     // Nacht: A aeolisch, dunkel
+    { 7 * 4 + 0, 88, 0.90f, 7500, "CFGCCFGC", "CFGCAFGC", "AFCGFCDG" },     // Innenstadt: C dur, hat es eilig
 };
 // Motiv in Stufen (0 = Stufe unter dem Grundton, 8 = Oktave). '-' ist Luft. Drei Schlaege je Takt.
-static const char* MOTIV[5] = {
+static const char* MOTIV[8] = {
     "1:1.5 5:.5 6:1 5:2 -:1 3:.5 4:.5 2:1 -:1 1:2 -:1 1:1.5 5:.5 7:1 6:1 4:1 -:1 5:.5 3:.5 2:1 0:1 1:2 -:1",
     "1:1.5 5:.5 6:1 5:1 -:2 3:.5 4:.5 2:1 -:1 -:3 1:1 -:.5 5:.5 7:1 6:1.5 5:.5 4:1 5:.5 3:.5 2:1 -:1 1:2 -:1",      // zoegert
     "1:1 1:.5 5:.5 6:1 5:.5 6:.5 5:1 -:1 3:.5 4:.5 2:.5 4:.5 2:1 1:1 -:2 1:1 1:.5 5:.5 8:1 7:.5 6:.5 4:1 -:1 5:.5 3:.5 2:1 0:1 -:1.5 1:1.5",   // stolpert, Schluss kommt zu spaet
     "1:1.5 5:.5 6:1 5:3 -:3 -:3 1:1.5 5:.5 7:1 6:3 -:3 -:1 1:2",                                                    // nur die Frage
     "5:1.5 6:.5 5:1 1:2 -:1 2:.5 4:.5 3:1 -:1 1:2 -:1 5:1 7:.5 6:.5 5:1 4:1 6:1 -:1 2:1 3:.5 2:.5 0:1 1:2 -:1",      // vom Ende her gedacht
+    "1:3 5:3 6:2 5:1 -:3 3:3 4:1 2:2 1:3 -:3",                                                                       // ganz breit, wie im Schnee
+    "1:.5 5:.5 1:.5 5:.5 6:1 5:1 3:1 -:1 3:.5 4:.5 3:.5 4:.5 2:1 1:1 -:2 1:.5 5:.5 1:.5 5:.5 7:1 8:1 6:1 -:1 5:.5 4:.5 3:.5 2:.5 0:1 1:2 -:1",      // kreiselt
+    "8:1 7:.5 6:.5 5:1 6:2 -:1 4:1 3:.5 2:.5 3:1 5:2 -:1 8:1 7:.5 6:.5 4:1 5:1 3:1 -:1 2:1.5 0:.5 1:1 -:3",          // von oben herunter
 };
-static const char* LIED[4] = {
+static const char* LIED[10] = {
     "A4:1.5 F4:.5 A4:1 G4:2 -:1 C5:1.5 A4:.5 F4:1 G4:2 -:1 C5:1 B4:.5 A4:.5 E5:1 D5:2 -:1 C5:.5 A4:.5 F4:1 A4:1 G4:2 -:1",
     "E5:1 D5:.5 C5:.5 E5:1 D5:1 B4:1 -:1 C5:.5 C5:.5 A4:1 F4:1 G4:2 -:1 B4:1 E5:.5 D5:.5 B4:1 C5:1 E5:1 -:1 D5:.5 C5:.5 A4:1 F4:1 -:1 G4:2",
     "A4:2 C5:1 C5:.5 G4:.5 E4:1 -:1 D4:1.5 G4:.5 B4:1 A4:2 -:1 C5:1.5 A4:.5 F4:1 E4:1 C5:1 -:1 B4:1 A4:.5 G4:.5 F4:1 D4:2 -:1",
     "C4:1.5 A3:.5 F4:1 D4:2 -:1 E4:1 C4:1 -:1 -:3 F4:1.5 E4:.5 D4:1 C4:2 -:1 B3:1 E4:1 D4:.5 B3:.5 A3:2 -:1",
+    "E5:.5 C5:.5 A4:1 C5:1 A4:.5 C5:.5 F5:1 C5:1 E5:1.5 G5:.5 -:1 D5:1 B4:1 G4:1 A4:.5 A4:.5 C5:1 A4:1 G4:1 C5:1 -:1 D5:.5 F5:.5 A5:1 F5:1 D5:2 -:1",
+    // die zweiten Strophen, gleiche Akkorde
+    "A4:1 F4:1 A4:1 G4:2 E4:1 A4:.5 C5:.5 F5:2 D5:1.5 B4:.5 -:1 C5:1 E5:1 C5:1 B4:1 D5:2 C5:.5 A4:.5 F4:1 A4:1 G4:2 -:1",
+    "E5:1.5 G5:.5 E5:1 D5:1 B4:1 -:1 C5:.5 A4:.5 C5:1 A4:1 G4:2 -:1 B4:.5 E5:.5 G5:1 E5:1 C5:1 E5:1 -:1 D5:.5 F5:.5 D5:1 A4:1 B4:1 G4:1 -:1",
+    "C5:1 A4:2 G4:1 E4:1 G4:1 B4:1.5 D5:.5 -:1 A4:2 -:1 A4:1 C5:1 F5:1 E5:2 C5:1 D5:1 B4:.5 G4:.5 B4:1 A4:1 D4:1 -:1",
+    "A3:1 C4:1 F4:1 D4:2 -:1 E4:1 C4:1 A3:1 -:1 E4:1 A4:1 F4:1.5 D4:.5 A3:1 C4:2 -:1 B3:1 E4:.5 D4:.5 B3:1 A3:2 -:1",
+    "C5:1 E5:.5 D5:.5 C5:1 A4:2 -:1 G4:.5 C5:.5 E5:1 G5:1 D5:2 -:1 F5:1 E5:.5 C5:.5 A4:1 E5:1 C5:1 -:1 F5:1 D5:1 A4:1 B4:.5 D5:.5 G4:1 -:1",
 };
 
 Musik::Phrase Musik::lies(const char* s) {
@@ -46,8 +59,8 @@ Musik::Phrase Musik::lies(const char* s) {
 }
 
 Musik::Musik(uint32_t seed) : orch(seed + 11), rn(seed + 3) {
-    for (int i = 0; i < 5; ++i) motiv[i] = lies(MOTIV[i]);
-    for (int i = 0; i < 4; ++i) lied[i] = lies(LIED[i]);
+    for (int i = 0; i < 8; ++i) motiv[i] = lies(MOTIV[i]);
+    for (int i = 0; i < 10; ++i) lied[i] = lies(LIED[i]);
     pt.set(210.f); hell.a = hell.b = 5000.f; laut.a = laut.b = 1.f;
 }
 
@@ -152,13 +165,15 @@ void Musik::begleitung(const bool* an, const char* akk, int takte, bool ruht) {
 
 void Musik::plane(const Umgebung& u) {
     nNoten = naechste = nMel = 0; beat = 0;
-    const int altePhase = phase; phase = tagesphase(u.stunde); const Tagesklang& tk = TAG[phase];
-    tonPlatz = tk.tonika; tonika = leiter(tonPlatz); bpm = tk.bpm; atelier = u.atelier; const int tief = tonika > 59 ? tonika - 12 : tonika;
+    const int altePhase = phase; phase = klanglage(u); const Tagesklang& tk = TAG[phase];
+    tonPlatz = tk.tonika; tonika = leiter(tonPlatz); bpm = tk.bpm * (1.f + 0.05f * std::max(u.laune, 0.f) - 0.10f * std::max(-u.laune, 0.f)) * (1.f - 0.05f * u.schnee) * (1.f + 0.06f * u.fest); atelier = u.atelier; const int tief = tonika > 59 ? tonika - 12 : tonika;
     bool da[8]; int n = 0; for (int i = 0; i < 8; ++i) { da[i] = u.freund[i] > 0.06f; n += da[i]; }
     enum { MOTIV_, LIED_, LUFT_ }; static constexpr int FOLGE[8] = { MOTIV_, LUFT_, LIED_, MOTIV_, LUFT_, MOTIV_, LIED_, LUFT_ };
     int form = FOLGE[zaehler % 8]; if (altePhase != phase || neu >= 0) form = MOTIV_;
     // Wer spielt mit? Wer am laengsten geschwiegen hat, ist zuerst dran. Jeder vierte Abschnitt gehoert allen.
     bool an[8]{}; int platz = form == LUFT_ ? 2 : form == LIED_ ? 5 : (zaehler % 8 == 3 ? 8 : zaehler % 8 == 5 ? 4 : 3);
+    if (u.fest > 0.5f && form == LUFT_) form = LIED_;
+    if (u.fest > 0.5f) platz = 8; else if (u.laune < -0.3f) platz = std::min(platz, 2); else if (u.laune > 0.3f) ++platz;      // Wuetende spielen nicht mit
     if (u.atelier) platz = std::min(platz, 2);
     if (neu >= 0) { an[neu] = true; platz = std::min(2, n); }
     for (int c = neu >= 0 ? 1 : 0; c < std::min(platz, n); ++c) {
@@ -182,9 +197,9 @@ void Musik::plane(const Umgebung& u) {
     } else {
         laenge = 24.f + (n ? 1.5f : 3.f) + (u.atelier ? 6.f : 0.f);
         const bool istMotiv = form == MOTIV_; int v = 0;
-        if (istMotiv && zaehler > 0 && neu < 0) v = rn.chance(0.35f) ? 0 : 1 + rn.i(4);
+        if (istMotiv && zaehler > 0 && neu < 0) v = u.schnee > 0.5f && rn.chance(0.4f) ? 5 : rn.chance(0.28f) ? 0 : 1 + rn.i(7);
         if (u.atelier && istMotiv && rn.chance(0.5f)) v = 3;
-        const Phrase& p = istMotiv ? motiv[v] : lied[phase];
+        const Phrase& p = istMotiv ? motiv[v] : lied[phase + (rn.chance(0.5f) ? 5 : 0)];
         // Melodie: meist die Dose, sonst ein Freund; die zweite Haelfte darf ein anderer uebernehmen
         int traeger[2] = { DOSE, DOSE }; static constexpr int SINGT[4] = { 1, 5, 6, 7 };
         for (int h = 0; h < 2; ++h) if (rn.chance(h ? 0.55f : 0.30f)) { int k = SINGT[rn.i(4)]; if (an[k]) traeger[h] = k + 1; }
@@ -202,17 +217,18 @@ void Musik::plane(const Umgebung& u) {
     neu = -1; ++zaehler;
 }
 
-void Musik::block(const Umgebung& u, float zurueck, Bus& bus) {
+void Musik::block(const Umgebung& echt, float zurueck, Bus& bus) {
+    Umgebung u = echt; if (u.stadt > 0.5f) { static constexpr float S[8] = { .55f, .5f, 0.f, .85f, .7f, .3f, .9f, .5f }; for (int i = 0; i < 8; ++i) u.freund[i] = S[i]; }      // in der Stadt spielt eine fremde Kapelle
     // Neue Freundschaft: der laufende Abschnitt endet mit dem naechsten Takt, dann stellt sich das Instrument vor
     for (int i = 0; i < 8; ++i) {
-        if (gesehen[i] <= 0.5f && u.freund[i] > 0.5f && zaehler > 0 && neu < 0) { neu = i; laenge = std::min(laenge, (std::floor(beat / 3.f) + 1.f) * 3.f); }
-        gesehen[i] = u.freund[i];
+        if (u.stadt < 0.5f && gesehen[i] <= 0.5f && echt.freund[i] > 0.5f && zaehler > 0 && neu < 0) { neu = i; laenge = std::min(laenge, (std::floor(beat / 3.f) + 1.f) * 3.f); }
+        gesehen[i] = echt.freund[i];
     }
-    const Tagesklang& tk = TAG[tagesphase(u.stunde)]; const float sp = clamp01(u.spannung);
+    const Tagesklang& tk = TAG[klanglage(u)]; const float boese = std::max(-u.laune, 0.f), sp = clamp01(u.spannung);
     spann.weiter(sp, 0.7f); laut.weiter((u.atelier ? 0.52f : 1.f) * tk.laut * (1.f - 0.45f * clamp01(zurueck)), 0.8f);
-    hell.weiter(tk.hell * (u.atelier ? 0.55f : 1.f) * (1.f - 0.6f * sp), 0.9f);
+    hell.weiter(tk.hell * (u.atelier ? 0.55f : 1.f) * (1.f - 0.6f * sp) * (1.f - 0.35f * boese) * (1.f - 0.25f * u.innen), 0.9f);
     static constexpr float WEG[INST_N] = { 1.f, 0.72f, 0.92f, 0.6f, 0.25f, 0.6f, 1.f, 0.95f, 1.f };        // Gefahr nimmt die Melodie weg
-    for (int i = 0; i < INST_N; ++i) { float f = i == DOSE ? 1.f : smooth01(0.f, 1.f, u.freund[i - 1]); staerke[i].weiter(f * (1.f - WEG[i] * sp), 1.1f); }
+    for (int i = 0; i < INST_N; ++i) { float f = i == DOSE ? 1.f : smooth01(0.f, 1.f, u.freund[i - 1]); if (i == FLOETE || i == GLOCKE || i == BESEN) f *= 1.f - 0.7f * boese; staerke[i].weiter(f * (1.f - WEG[i] * sp), 1.1f); }
 
     if (warte > 0) { warte -= BDT; if (warte <= 0) plane(u); }
     else {

@@ -1,0 +1,32 @@
+neu
+tag 6
+zeit 12
+zonen 1
+hgspiel entwirren 1
+warte 3
+bild q_h_entwirren.png
+hgbot
+warte 22
+hgstand
+hgspiel entwirren 2
+hgbot
+warte 24
+hgstand
+hgspiel entwirren 3
+hgbot
+warte 24
+hgstand
+hgspiel giessen 1
+warte 3
+bild q_h_giessen.png
+hgbot
+warte 22
+hgstand
+hgspiel giessen 2
+hgbot
+warte 24
+hgstand
+hgspiel giessen 3
+hgbot
+warte 24
+hgstand

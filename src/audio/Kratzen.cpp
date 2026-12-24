@@ -3,20 +3,21 @@
 namespace tn {
 // mitte/hub: Klanghoehe in Ruhe und Zuwachs mit dem Tempo; korn: Anteil einzelner Papierfasern; dichte: Fasern je Sekunde;
 // koernung: wie stark das Rauschen flattert; tief: Reiben des Handballens; oben: Hoehengrenze
-const Kratzen::Satz Kratzen::SATZ[5] = {
+const Kratzen::Satz Kratzen::SATZ[6] = {
     //  mitte  hub  guete  korn  dichte koern  tief  oben  laut
     {  820, 1150, 0.75f, 0.55f, 1100, 0.65f, 0.35f, 4600, 1.00f },     // Oelkreide: wachsig, warm
     { 1500, 1700, 0.70f, 1.00f, 1900, 0.80f, 0.20f, 6200, 0.80f },     // Kohle: trocken, koernig
     {  520,  620, 0.60f, 0.10f,  600, 0.35f, 0.25f, 2900, 0.85f },     // Pinsel: weich, streichend
     {  300,  430, 0.70f, 0.06f,  350, 0.45f, 0.80f, 1900, 1.15f },     // Finger: dumpfes Reiben
     {  460,  780, 1.10f, 0.22f,  700, 0.75f, 1.00f, 2700, 1.10f },     // Radierer: gummig, der Tisch rubbelt mit
+    { 2300, 1500, 1.60f, 0.90f, 2600, 0.60f, 0.12f, 7000, 0.62f },     // Feder: Stahlspitze, duenn und spitz
 };
 Kratzen::Kratzen() {
     tisch.set(0, 168, 0.06f, 0.5f); tisch.set(1, 287, 0.05f, 0.4f); tisch.set(2, 455, 0.035f, 0.25f); tisch.set(3, 742, 0.02f, 0.15f);
     wumm.set(210.f, 0.9f); langsam.set(7.f); breite.set(3100.f, 0.6f);
 }
 void Kratzen::block(float tempo, int werkzeug, float druck, Bus& b) {
-    tempo = clamp01(tempo); druck = clamp01(druck); const float* z = &SATZ[std::clamp(werkzeug, 0, 4)].mitte;
+    tempo = clamp01(tempo); druck = clamp01(druck); const float* z = &SATZ[std::clamp(werkzeug, 0, 5)].mitte;
     for (int i = 0; i < 9; ++i) w[i] = erst ? z[i] : w[i] + (z[i] - w[i]) * BDT / 0.05f; erst = false;
     v.weiter(tempo, tempo > v.b ? 0.022f : 0.050f); dr.weiter(druck, 0.05f);
     const float t = v.b, d = dr.b;

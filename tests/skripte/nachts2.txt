@@ -1,0 +1,10 @@
+neu
+zonen 1
+tag 8
+zeit 22.5
+geh -13
+warte 1
+bild q_g2.png
+gespraech leben ng_mantel1
+warte 2
+bild q_k1.png

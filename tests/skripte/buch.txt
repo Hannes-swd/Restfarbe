@@ -1,0 +1,47 @@
+neu
+tag 14
+zeit 12
+kennt brzoska
+kennt nilay
+kennt tomek
+kennt wuttke
+kennt kiki
+kennt adomeit
+kennt juri
+setze v.brzoska 90
+setze v.nilay 50
+setze v.tomek 30
+setze v.wuttke -30
+setze v.kiki 12
+setze v.juri 64
+setze nilay_geheimnis 1
+setze tomek_schulden 1
+setze adomeit_liebe 1
+setze juri_suppe 1
+setze v.sandmann 0
+taste TAB
+warte .6
+bild q_p0.png
+klick 231 308
+maus 1600 900
+warte .3
+bild q_p1.png
+taste TAB
+warte .4
+kennt sandmann
+kennt vogt
+kennt quint
+kennt pohl
+setze war_stadt 1
+setze paar 2
+setze bz_4 1
+setze bz_0 2
+taste TAB
+warte .5
+klick 1098 308
+maus 1600 900
+warte .3
+bild q_p2.png
+maus 1150 72
+warte .3
+bild q_p3.png

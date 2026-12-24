@@ -1,0 +1,10 @@
+// Holt eine Ebene samt Transparenz aus der PSD: node psd_ebene.js datei.psd "Layer 2" aus.png
+const fs=require('fs'),z=require('zlib'),[,,d,name,aus]=process.argv,b=fs.readFileSync(d);let o=26;const u32=()=>{const v=b.readUInt32BE(o);o+=4;return v},u16=()=>{const v=b.readUInt16BE(o);o+=2;return v},sp=()=>{const v=u32();o+=v},i32=()=>{const v=b.readInt32BE(o);o+=4;return v};
+sp();sp();u32();u32();let n=Math.abs(b.readInt16BE(o));o+=2;const L=[];
+for(let i=0;i<n;i++){const t=i32(),l=i32(),u=i32(),r=i32(),c=u16(),ch=[];for(let k=0;k<c;k++){const id=b.readInt16BE(o);o+=2;ch.push([id,u32()])}o+=12;const x=u32(),e=o+x;sp();sp();const s=b[o];const nm=b.toString('latin1',o+1,o+1+s);o=e;L.push({t,l,u,r,ch,nm})}
+for(const q of L){const w=q.r-q.l,h=q.u-q.t;q.p={};for(const [id,len] of q.ch){const s=o;const k=u16();const px=Buffer.alloc(w*h);if(k===0)b.copy(px,0,o,o+w*h);else if(k===1){let a=o+2*h,zi=0;while(zi<w*h&&a<s+len){let c=b.readInt8(a++);if(c>=0){b.copy(px,zi,a,a+c+1);a+=c+1;zi+=c+1}else if(c>-128){px.fill(b[a++],zi,zi+1-c);zi+=1-c}}}else if(len>2){z.inflateSync(b.subarray(o,s+len)).copy(px)}q.p[id]=px;o=s+len}}
+console.log(L.map(q=>q.nm+' '+(q.r-q.l)+'x'+(q.u-q.t)));const q=L.find(q=>q.nm===name),w=q.r-q.l,h=q.u-q.t,raw=Buffer.alloc((w*4+1)*h);
+for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,j=y*(w*4+1)+1+x*4;raw[j]=q.p[0][i];raw[j+1]=q.p[1][i];raw[j+2]=q.p[2][i];raw[j+3]=q.p[-1]?q.p[-1][i]:255}
+const T=[];for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[i]=c>>>0}const crc=b=>{let c=0xffffffff;for(const v of b)c=T[(c^v)&255]^(c>>>8);return(c^0xffffffff)>>>0};
+const stk=(t,d)=>{const k=Buffer.concat([Buffer.from(t),d]),a=Buffer.alloc(4),e=Buffer.alloc(4);a.writeUInt32BE(d.length);e.writeUInt32BE(crc(k));return Buffer.concat([a,k,e])},ih=Buffer.alloc(13);ih.writeUInt32BE(w);ih.writeUInt32BE(h,4);ih[8]=8;ih[9]=6;
+fs.writeFileSync(aus,Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),stk('IHDR',ih),stk('IDAT',z.deflateSync(raw)),stk('IEND',Buffer.alloc(0))]));

@@ -225,11 +225,11 @@ void Renderer::drawPicture(unsigned tex, const vec3 c[4], vec3 normal) {
     glActiveTexture(GL_TEXTURE2); glBindTexture(GL_TEXTURE_2D, tex); glBindVertexArray(picVao_); glDrawArrays(GL_TRIANGLES, 0, 6); glActiveTexture(GL_TEXTURE0);
 }
 
-void Renderer::end(float dim) {
+void Renderer::end(float dim, const Blick& b) {
     glBindFramebuffer(GL_READ_FRAMEBUFFER, fboMs_); glBindFramebuffer(GL_DRAW_FRAMEBUFFER, fboRes_);
     glBlitFramebuffer(0, 0, rw_, rh_, 0, 0, rw_, rh_, GL_COLOR_BUFFER_BIT, GL_NEAREST);
     glBindFramebuffer(GL_FRAMEBUFFER, fboFin_); glViewport(0, 0, w_, h_); glDisable(GL_DEPTH_TEST);
-    glUseProgram(pPost_); glUniform1f(glGetUniformLocation(pPost_, "uDim"), dim);
+    glUseProgram(pPost_); glUniform1f(glGetUniformLocation(pPost_, "uDim"), dim); glUniform4f(glGetUniformLocation(pPost_, "uBlick"), b.satt, b.hell, b.rand, b.licht); glUniform3f(glGetUniformLocation(pPost_, "uTon"), b.ton.x, b.ton.y, b.ton.z);
     glActiveTexture(GL_TEXTURE1); glBindTexture(GL_TEXTURE_2D, texRes_); glBindVertexArray(emptyVao_); glDrawArrays(GL_TRIANGLES, 0, 3); glActiveTexture(GL_TEXTURE0);
 }
 
@@ -247,7 +247,7 @@ void Renderer::drawUi(const UiList& ui, float time, float jitter) {
         if (c.type == UiCmd::Solid) { glUseProgram(pSolid_); glBindVertexArray(dynVaoV_); glDrawArrays(GL_TRIANGLES, c.first, c.count); }
         else if (c.type == UiCmd::Strokes) { glUseProgram(pStroke_); glBindVertexArray(dynVaoS_); glDrawArraysInstancedBaseInstance(GL_TRIANGLE_STRIP, 0, STRIP, c.count, GLuint(c.first)); }
         else {
-            vec3 p[4] = { {c.rect.x,c.rect.y,0}, {c.rect.x + c.rect.z,c.rect.y,0}, {c.rect.x + c.rect.z,c.rect.y + c.rect.w,0}, {c.rect.x,c.rect.y + c.rect.w,0} };
+            vec3 p[4] = { {c.rect.x,c.rect.y,0}, {c.rect.x + c.rect.z,c.rect.y,0}, {c.rect.x + c.rect.z,c.rect.y + c.rect.w,0}, {c.rect.x,c.rect.y + c.rect.w,0} }; if (c.frei) for (int k = 0; k < 4; k++) p[k] = vec3(c.ecke[k], 0);
             struct V { vec3 p; vec2 t; } v[6] = { {p[0],{0,0}}, {p[1],{1,0}}, {p[2],{1,1}}, {p[0],{0,0}}, {p[2],{1,1}}, {p[3],{0,1}} };
             glBindBuffer(GL_ARRAY_BUFFER, picVbo_); glBufferData(GL_ARRAY_BUFFER, sizeof v, v, GL_STREAM_DRAW);
             glUseProgram(pPic_); glUniform1f(glGetUniformLocation(pPic_, "uAlpha"), c.alpha);

@@ -1,0 +1,50 @@
+neu
+tag 14
+zeit 13
+geh 10
+warte .5
+kamera
+warte .6
+klick 960 1010
+warte .6
+bild q_c0.png
+taste ESCAPE
+collage
+warte .4
+bild q_c1.png
+klick 120 290
+warte .3
+ziehe 600 300 1300 700
+warte .3
+bild q_c2.png
+klick 280 460
+warte .3
+klick 1730 888
+warte .3
+rad -4
+halte E .4
+ziehe 960 520 700 700
+warte .2
+klick 120 630
+warte .3
+klick 1730 888
+warte .2
+rad -6
+ziehe 960 520 1250 300
+warte .2
+klick 1720 340
+bild q_c3.png
+klick 1720 972
+warte .4
+bild q_c4.png
+taste 6
+ziehe 500 400 1400 420
+ziehe 500 440 1400 460
+klick 1720 100
+ziehe 700 200 900 800
+warte .3
+bild q_c5.png
+schirm 8
+warte .5
+bild q_c6.png
+melde

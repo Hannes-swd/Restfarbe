@@ -1,0 +1,220 @@
+# Marlies Quint, 54, fährt seit 26 Jahren die Linie 4. Laut, schnell, duzt alle. Hat zwölf Minuten Pause und macht damit alles.
+# Eigene Schalter: quint_tag, quint_fund (Fundsachen), quint_strecke, quint_lied, quint_bahn (1 sie will ein Bild für die Bahn)
+@auftrag orange>=0.15 wild>=0.3 | Etwas mit Orange und Schwung für vorne in die Bahn.
+
+@einstieg
+  wenn !kennt_quint -> erste
+  wenn tag>quint_tag & !quint_fund -> fund
+  wenn tag>quint_tag & !quint_strecke & v.quint>=10 -> strecke
+  wenn tag>quint_tag & !quint_lied & v.quint>=18 -> lied
+  wenn auftrag_quint==0 & v.quint>=8 & !quint_bahn -> bahn
+  sonst -> plausch
+
+== erste
+! thema Zwölf Minuten Pause
+~ kennt_quint = 1
+~ quint_tag = tag
+quint/froh: Halt! Stehen bleiben! Hast du mal eine Uhr? Meine geht vor, damit ich nie zu spät bin. Jetzt weiß ich nie, wie spät es ist!
+* Keine Ahnung, ich gehe nach der Sonne.
+    ~ v.quint += 6
+    quint: Nach der Sonne! Das sag ich ab jetzt meinen Fahrgästen. Marlies Quint. Linie 4.
+* Fährst du die Bahn da?
+    ~ v.quint += 4
+    quint: Seit 26 Jahren! Immer geradeaus! Ich hab in meinem Leben noch nie gelenkt! Marlies Quint.
+* Tut mir leid, ich muss weiter.
+    quint: Musst du nicht! Die Bahn steht doch hier! Na gut. Marlies Quint. Falls du mal mitfahren willst.
+quint: Ich hab zwölf Minuten Pause. Elf davon rede ich. Und du? Was machst du hier mit dem Wagen?
+* Ich male Bilder und verkaufe sie.
+    ~ v.quint += 4
+    quint/froh: Bilder! Endlich mal einer, der was Richtiges verkauft! Zeig her, wenn ich wieder da bin!
+* Ich schaue mich nur um.
+    ~ v.quint += 1
+    quint: Umschauen ist umsonst. Alles andere kostet hier.
+-> ende
+
+== fund
+! thema Was in der Bahn liegen bleibt
+~ quint_fund = 1
+~ quint_tag = tag
+quint: Rate, was heute in der Bahn lag! Ein linker Schuh, ein Gebiss und eine Torte. Alles auf einem Sitz!
+* Gehört das alles einer Person?
+    ~ v.quint += 5
+    quint/froh: Das frag ich mich seit sieben Uhr! Wer steigt denn so aus?
+* Was ist mit der Torte passiert?
+    ~ v.quint += 5
+    quint: Die hat bis zur Endstation gehalten. Dann war sie alle. Ich hab nur aufgepasst. Mit der Gabel.
+-> ende
+
+== strecke
+! thema Immer geradeaus
+~ quint_strecke = 1
+~ quint_tag = tag
+quint: Früher ging die Linie 4 bis Unterwerk. Bis vor die Halle Rot. Wusstest du das?
+quint/traurig: An einem Montag haben sie gesagt: Ab heute hältst du an der Brücke. Da standen drüben noch Leute und haben gewinkt.
+* Was hast du gemacht?
+    ~ v.quint += 6
+    quint: Geklingelt. Mehr kann ich ja nicht. Ich klingel da heute noch. Jedes Mal, wenn ich an der Brücke wende.
+* Vielleicht fährt sie irgendwann wieder.
+    ~ v.quint += 5
+    quint/froh: Dann fahr ich die Erste! Ohne Pause! Und du sitzt vorne!
+-> ende
+
+== lied
+! thema Das Lied ohne Ende
+~ quint_lied = 1
+~ quint_tag = tag
+quint/verlegen: Ich sing beim Fahren. Immer dasselbe Lied. Ich kenn aber nur die erste Strophe.
+quint: Mein Mann kannte die zweite. Seit er weg ist, hör ich an der Stelle halt auf. Mitten im Satz. Jeden Tag.
+* Sing es mal.
+    ~ v.quint += 7
+    erzaehler: Sie singt, laut und schief. Dann hört sie auf. Ein Mann an der Haltestelle summt einfach weiter.
+    quint/staunen: ... Hast du das gehört? Der kann die zweite!
+* Denk dir die zweite selber aus.
+    ~ v.quint += 5
+    quint/froh: Selber! Darf man das? Mir reimt sich aber nur was auf Haltestelle.
+-> ende
+
+== bahn
+! thema Ein Bild für die Linie 4
+~ quint_bahn = 1
+quint: Vorne bei mir hängt ein Zettel: Nicht mit dem Fahrer sprechen. Den will ich weg haben. Da soll ein Bild hin!
+quint: Mit Orange. Und mit Schwung! So, dass man denkt, es fährt!
+* Mach ich! [Auftrag: Orange und Schwung]
+    ! auftrag quint
+    ~ v.quint += 3
+    quint/froh: Super! Und der Zettel kommt hinten hin. Da liest ihn keiner.
+* Diesmal nicht.
+    quint: Schade! Dann rede ich halt weiter trotz Zettel.
+-> ende
+
+== plausch
+~ quint_tag = tag
+-> p1 | p2 | p3 | p4
+
+== p1
+! thema Zu spät, zu früh
+quint: Ich bin drei Minuten zu früh. Drei! Die Leute rennen, als wär ich pünktlich!
+-> wahl
+
+== p2
+! thema Der Mann mit dem Fisch
+quint: Heute ist einer mit einem Fisch eingestiegen. Der Fisch hatte auch eine Karte. Ich hab beide gelocht.
+-> wahl
+
+== p3
+! thema Endstation Hafenbad
+quint: Weißt du, dass es am Hafenbad gar kein Bad gibt? Und keinen Hafen? Da ist ein Parkplatz! Ein schöner!
+-> wahl
+
+== p4
+! thema Klingeln
+quint: Einmal klingeln heißt Vorsicht. Zweimal heißt Hallo. Dreimal heißt, ich hab mich mit dem Ellbogen draufgelehnt.
+-> wahl
+
+== wahl
+* Ein Bild zeigen. [sie mag Orange und wilde Bilder]
+    ! zeigen
+* {auftrag_quint==1 & bilder>0} Hier ist das Bild für die Bahn. [Auftrag abgeben]
+    ! abliefern quint
+    {ergebnis==1} ~ v.quint += 8
+    {ergebnis==1} quint/froh: Das FÄHRT ja! Das überholt mich! Das kommt sofort nach vorne!
+    {ergebnis==0} quint: Hm. Das steht. Ich brauch was, das fährt. Mit Orange!
+* {auftrag_quint==0 & quint_bahn==1} Soll ich noch ein Bild für die Bahn malen? [Auftrag: Orange und Schwung]
+    ! auftrag quint
+    quint: Klar! Ich hab noch elf Zettel, die weg können!
+* Wie war die Fahrt?
+    ~ v.quint += 2
+    quint: Geradeaus! Wie immer! Aber gut geradeaus!
+* Tschüss, Marlies.
+    quint: Tschüss! Und nicht bei Rot! Ich kann nicht ausweichen!
+-> ende
+
+%% bild_liebt
+JA! Das kommt vorne in die Bahn! Sofort!
+Boah! Da will man ja klingeln!
+%% bild_mag
+Das hat Fahrt! Das mag ich!
+Schön! Da guck ich gern dreimal hin!
+%% bild_egal
+Joa. Ist da. Tut nichts.
+Das ist wie Haltestelle Nummer sieben. Da steigt keiner aus.
+%% bild_nichts
+Nee du. Das bremst.
+Das ist mir zu kalt. Da friert man ja beim Gucken.
+%% bild_faul
+Zwei Striche? Das sind Schienen! Mal noch was drauf!
+Bist du beim Malen ausgestiegen?
+%% bild_gekritzel
+Hast du das während der Fahrt gemalt?
+Da hat wohl die Bahn gewackelt!
+%% bild_kopie
+Das hatten wir schon! Ich fahr dieselbe Strecke, aber du musst das nicht!
+Moment, das kenn ich! Das ist dasselbe!
+%% zug_dunkel
+Das ist ja wie im Tunnel! Mach mal Licht an!
+Dunkel. Wie Schicht um fünf Uhr früh.
+%% zug_hell
+Hell wie bei der Ausfahrt aus dem Depot!
+Da brauch ich ja meine Sonnenbrille!
+%% zug_bunt
+So viele Farben, das ist ja wie Samstag in der Bahn!
+Bunt! Ja! Wer hat gesagt, dass alles grau sein muss?
+%% zug_ruhig
+Das ist ruhig. Wie Sonntag um sechs. Da bin ich immer allein.
+Da schläft man ja ein. Im guten Sinn! Glaub ich.
+%% zug_wild
+Festhalten! Das geht ja ab!
+So wild! Das ist wie Notbremse, nur schön!
+%% zug_detail
+Guck mal, da hinten ist ja auch noch was! Und da!
+So viele kleine Sachen! Da brauch ich zwei Pausen!
+%% zug_leer
+Da ist aber viel Platz. Da könnten noch zwanzig Leute rein!
+Bisschen leer, oder? Kommt da noch wer?
+%% zug_rot
+Rot heißt stehen bleiben. Hat geklappt!
+So ein Rot! Da bremst man automatisch!
+%% zug_gelb
+Gelb wie der Blinker!
+Das Gelb macht richtig wach!
+%% zug_gruen
+Grün! Freie Fahrt!
+Bei Grün fahr ich los, das ist drin bei mir.
+%% zug_blau
+Blau wie die Sitze. Die hab ich nie gemocht. Hier geht es!
+Bisschen kühl, das Blau. Hol dir eine Jacke!
+%% zug_violett
+Violett! Wie meine Oma auf Hochzeiten!
+Diese Farbe hatte mal ein Fahrgast als Haare!
+%% handel_angebot
+Ich geb dir {preis}! Schnell, ich muss los!
+{preis}! Das ist mein Kuchengeld für zwei Wochen!
+Wie wär es mit {preis}?
+%% handel_ja
+Abgemacht! Her damit!
+Super! Das fährt heute noch mit!
+%% handel_nein
+Nee, so viel hab ich nicht im Wechsler!
+Zu teuer! Dafür fahr ich ja drei Tage!
+%% handel_beleidigt
+Sag mal! Seh ich aus wie die erste Klasse?
+Bei dem Preis steig ich aus!
+%% handel_billiger
+Billiger? Einfach so? Du bist mir ja einer!
+Weniger? Pass auf, sonst nehm ich zwei!
+%% handel_geschenk
+GESCHENKT? Du fährst ab jetzt umsonst! Für immer!
+Für mich? Ich klingel gleich!
+%% handel_zuarm
+Ich bin blank! Morgen gibt es wieder was!
+Mein Geld ist im Kuchen. Und der Kuchen ist in mir.
+%% vorbei
+Hallo! Noch acht Minuten!
+Nicht auf die Schienen! Die sind bissig!
+Na? Geradeaus?
+%% betteln
+Klar! Hier! Aber kauf dir was Warmes!
+Hier hast du was. Und wenn dir kalt ist, setz dich bei mir rein.
+%% regen
+Regen! Da stinkt die ganze Bahn nach Hund! Herrlich!
+Komm unter das Dach, du wirst ja ganz nass!

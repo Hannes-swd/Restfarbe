@@ -1,0 +1,8 @@
+neu
+extra
+tag 14
+schirm 11
+warte .3
+klick 1500 80
+warte .3
+bild q_o0.png

@@ -1,0 +1,18 @@
+neu
+extra
+tag 14
+zeit 10
+zonen 1
+kennt vogt
+kennt quint
+kennt pohl
+raum stadt
+geh 566
+warte .5
+bild q_t0.png
+geh 584
+warte .5
+bild q_t1.png
+geh 597
+warte .5
+bild q_t2.png

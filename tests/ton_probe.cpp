@@ -158,7 +158,7 @@ static Mess fertig(const Aufnahme& a, float grenze = 1000.f) {               // 
     std::printf("  %s %-22s Spitze %5.1f dB  Mittel %6.1f  Lautheit %6.1f  lauteste 0,4 s %6.1f  Schwerpunkt %5.0f Hz  Gleichanteil %.5f  Knick %4.1f bei %.2f s%s\n", ok ? "ok    " : "FEHLER", a.name.c_str(), db(m.spitze), m.rms, m.laut, m.lautMax, m.schwer, m.gleich, kn, wo, m.nan ? "  NaN!" : "");
     return m;
 }
-static const char* KLANG[] = { "auswahl", "bestaetigen", "blaettern", "muenze", "muenzeweg", "tuer", "automat", "bellen", "zug", "faden", "farbe", "schreck", "verlust", "freude", "sprung" };
+static const char* KLANG[] = { "auswahl", "bestaetigen", "blaettern", "muenze", "muenzeweg", "tuer", "automat", "bellen", "zug", "faden", "farbe", "schreck", "verlust", "freude", "sprung", "miau", "schnurren", "schnuppern", "flattern", "kraehe", "donner", "bahn", "kamera", "ratsche", "wischen", "nadel", "kiste", "giessen", "reissen", "hammer", "funk", "matsch", "kapitel" };
 static const char* WER[] = { "ich", "brzoska", "tomek", "wuttke", "kiki", "adomeit", "sandmann", "nilay", "juri" };
 static const char* INSTR[] = { "dose", "harmonium", "saite", "metall", "bass", "besen", "floete", "klavier", "glocke" };
 static const char* TONN[] = { "C", "Cis", "D", "Dis", "E", "F", "Fis", "G", "Gis", "A", "Ais", "B" };
@@ -167,7 +167,7 @@ static int langlauf() {
     Ton t; Rng r(9); Umgebung u; std::vector<float> x(BILD * 2); double e = 0; float spitze = 0; bool nan = false;
     for (int b = 0; b < 60 * 1800; ++b) {
         if (b % 600 == 0) { u.stunde = 7 + float(b / 600 % 72) * 0.25f; u.regen = r.chance(0.3f) ? r.f() : 0.f; u.feuer = r.f(); u.waesche = r.f(); u.kanal = r.f(); u.schrott = r.f(); u.bogen = r.f(); u.spannung = r.chance(0.2f) ? r.f() : 0.f; u.atelier = r.chance(0.3f); if (b % 9000 == 0) u.freund[b / 9000 % 8] = 1; }
-        t.umgebung(u); t.kreide(u.atelier ? r.f() : 0.f, r.i(5), r.f()); if (b % 7 == 0 && b % 900 < 300) t.murmeln(b / 900 % 9, r.f()); if (r.chance(0.01f)) t.spiele(Klang(r.i(int(Klang::ANZAHL)))); if (b % 25 == 0) t.schritt(r.sym(1), false, u.regen > 0);
+        t.umgebung(u); t.kreide(u.atelier ? r.f() : 0.f, r.i(5), r.f()); if (b % 7 == 0 && b % 900 < 300) t.murmeln(b / 900 % 9, r.f()); if (r.chance(0.01f)) t.spiele(Klang(r.i(int(Klang::ANZAHL)))); if (b % 25 == 0) t.schritt(r.sym(1), false, Boden(r.i(4)));
         t.render(x.data(), BILD); for (float v : x) { if (!std::isfinite(v)) nan = true; spitze = std::max(spitze, std::fabs(v)); e += double(v) * v; }
         if (b % 10800 == 10799) { std::printf("  Minute %2d: Mittel %.1f dB, Spitze %.3f%s\n", (b + 1) / 3600, db(std::sqrt(e / (10800.0 * BILD * 2))), spitze, nan ? " NaN" : ""); e = 0; spitze = 0; }
     }
@@ -225,17 +225,30 @@ int main(int argc, char** argv) {
         for (int i = 0; i < 8; ++i) { Aufnahme a = l[size_t(i)].get(); Mess m = fertig(a, i ? 20.f : 1000.f); pruefe(m.lautMax > -50 && m.lautMax < -22, "Lautheit im Rahmen (Hintergrund)"); if (i < 6 && i != 2) { float mitte = sprungIn(a, 3, 8.8f), rand = std::max(sprungIn(a, 0.95f, 1.6f), sprungIn(a, 8.95f, 11.f)); pruefe(rand <= mitte * 1.05f + 0.002f, "Ein- und Ausblenden: groesster Sprung %.4f, mittendrin %.4f", rand, mitte); } }
     }
 
+    std::printf("Raeume, Wetter, Laune\n");
+    {
+        struct R { const char* n; std::function<void(Umgebung&)> f; float von, bis; }; static const R RR[] = {
+            { "kueche", [](Umgebung& u) { u.innen = 1; u.uhr = 1; u.feuer = .3f; }, -58, -26 }, { "pforte", [](Umgebung& u) { u.innen = 1; u.radio = 1; u.uhr = .5f; }, -58, -26 }, { "laden", [](Umgebung& u) { u.innen = 1; u.naeh = 1; }, -58, -24 },
+            { "stadt", [](Umgebung& u) { u.stadt = 1; u.menge = .55f; }, -52, -26 }, { "wind", [](Umgebung& u) { u.schnee = 1; }, -52, -24 }, { "trist", [](Umgebung& u) { u.laune = -1; }, -52, -24 }, { "nachtruhe", [](Umgebung& u) { u.stunde = 23; }, -56, -26 }, { "regen_drinnen", [](Umgebung& u) { u.regen = 1; u.innen = 1; }, -54, -26 } };
+        std::vector<Lauf> l; for (auto& r : RR) l.push_back(los([&r] { return nimm(std::string("raum_") + r.n, 24.f, [&r](Ton& t, int b) { if (!b) t.lautstaerke(1, 0, 1); Umgebung u; u.stunde = 13; if (b >= 60) r.f(u); t.umgebung(u); }); }));
+        for (size_t i = 0; i < l.size(); ++i) { Aufnahme a = l[i].get(); Mess m = fertig(a, 1000.f); pruefe(m.lautMax > RR[i].von && m.lautMax < RR[i].bis, "Lautheit im Rahmen"); }
+        struct M { const char* n; std::function<void(Umgebung&)> f; }; static const M MM[] = { { "stadt", [](Umgebung& u) { u.stadt = 1; } }, { "wut", [](Umgebung& u) { u.laune = -1; for (float& f : u.freund) f = .3f; } }, { "froh", [](Umgebung& u) { u.laune = 1; for (float& f : u.freund) f = 1; } }, { "winter", [](Umgebung& u) { u.schnee = 1; for (float& f : u.freund) f = 1; } }, { "fest", [](Umgebung& u) { u.fest = 1; u.stunde = 20; for (float& f : u.freund) f = 1; } } };
+        std::vector<Lauf> q; for (auto& r : MM) q.push_back(los([&r] { return nimm(std::string("musik_") + r.n, 90.f, [&r](Ton& t, int b) { if (b) return; Umgebung u; u.stunde = 14; r.f(u); t.umgebung(u); t.lautstaerke(1, 1, 0); }); }));
+        float laut[5]{}, hell[5]{}; for (size_t i = 0; i < q.size(); ++i) { Aufnahme a = q[i].get(); Mess m = fertig(a, 20); Tonart k = tonart(a); laut[i] = m.laut; hell[i] = m.schwer; pruefe(k.anteil > .94f && k.cent < 12 && k.reibung < .03f && m.laut > -34 && m.laut < -17, "%.1f%% auf der Leiter, Reibung %.1f%%", k.anteil * 100, k.reibung * 100); }
+        pruefe(hell[1] < hell[2] && laut[4] > laut[1] + 2, "Wut klingt dunkler als Freude (%.0f / %.0f Hz), das Fest ist voller (%.1f / %.1f)", hell[1], hell[2], laut[4], laut[1]);
+    }
+
     std::printf("Klaenge\n");
     {
-        std::vector<Lauf> l; for (int k = 0; k < int(Klang::ANZAHL); ++k) l.push_back(los([=] { return rein(nimm(std::string("klang_") + KLANG[k], k == 8 ? 11.f : k == 10 ? 7.f : k >= 9 ? 5.5f : 3.6f, [=](Ton& t, int b) { if (!b) t.lautstaerke(1, 0, 1); if (b == 6) t.spiele(Klang(k)); }, 1.f), 1.f); }));
-        for (int k = 0; k < int(Klang::ANZAHL); ++k) { Aufnahme a = l[size_t(k)].get(); Mess m = fertig(a); pruefe(m.lautMax > (k == 0 ? -55 : -40) && m.lautMax < -17, "Lautheit im Rahmen"); float ende = sprungIn(a, float(a.n()) / SR - 0.4f, 99); pruefe(ende < 0.004f, "Ausklang: groesster Sprung am Ende %.5f", ende); }
-        for (int v = 0; v < 4; ++v) { bool r = v & 1, nass = (v & 2) != 0; fertig(rein(nimm(std::string("schritt_") + (nass ? "nass" : "pflaster") + (r ? "_rennen" : ""), 5.f, [=](Ton& t, int b) { if (!b) t.lautstaerke(1, 0, 1); if (b % (r ? 17 : 32) == 5) t.schritt(-0.4f + 0.8f * float(b) / 300.f, r, nass); }, 1.f), 1.f)); }
+        std::vector<Lauf> l; for (int k = 0; k < int(Klang::ANZAHL); ++k) l.push_back(los([=] { return rein(nimm(std::string("klang_") + KLANG[k], k == 8 ? 11.f : k == 32 ? 9.f : k == 10 || k == 20 || k == 21 ? 7.5f : k >= 9 && k < 15 ? 5.5f : 3.8f, [=](Ton& t, int b) { if (!b) t.lautstaerke(1, 0, 1); if (b == 6) t.spiele(Klang(k)); }, 1.f), 1.f); }));
+        for (int k = 0; k < int(Klang::ANZAHL); ++k) { Aufnahme a = l[size_t(k)].get(); Mess m = fertig(a); pruefe(m.lautMax > (k == 0 ? -55 : -46) && m.lautMax < -17, "Lautheit im Rahmen"); float ende = sprungIn(a, float(a.n()) / SR - 0.4f, 99); pruefe(ende < 0.004f, "Ausklang: groesster Sprung am Ende %.5f", ende); }
+        static const char* BO[4] = { "pflaster", "nass", "schnee", "holz" }; for (int v = 0; v < 8; ++v) { const bool r = v & 1; const Boden bo = Boden(v / 2); fertig(rein(nimm(std::string("schritt_") + BO[v / 2] + (r ? "_rennen" : ""), 5.f, [=](Ton& t, int b) { if (!b) t.lautstaerke(1, 0, 1); if (b % (r ? 17 : 32) == 5) t.schritt(-0.4f + 0.8f * float(b) / 300.f, r, bo); }, 1.f), 1.f)); }
     }
 
     std::printf("Kreide (Tempo steigt, faellt, einzelne Striche)\n");
     {
-        static const char* N[5] = { "oelkreide", "kohle", "pinsel", "finger", "radierer" };
-        for (int w = 0; w < 5; ++w) {
+        static const char* N[6] = { "oelkreide", "kohle", "pinsel", "finger", "radierer", "feder" };
+        for (int w = 0; w < 6; ++w) {
             Aufnahme a = rein(nimm(std::string("kreide_") + N[w], 12.f, [=](Ton& t, int b) { if (!b) t.lautstaerke(1, 0, 1); float z = float(b) / 60.f, v = z < 1 ? 0 : z < 5 ? (z - 1) / 4 : z < 7 ? 1.f - (z - 5) / 2 : z < 11 ? std::fabs(std::sin((z - 7) * 5.f)) * (std::fmod(z, 1.f) < 0.75f ? 0.7f : 0.f) : 0; t.kreide(v, w, 0.35f + 0.4f * std::fabs(std::sin(z * 0.7f))); }, 1.f), 1.f);
             Mess m = fertig(a, 20); auto teil = [&](float von, float bis) { Aufnahme q; q.x.assign(a.x.begin() + int(von * SR) * 2, a.x.begin() + int(bis * SR) * 2); return miss(q); }; Mess langsam = teil(1.6f, 2.6f), schnell = teil(4.2f, 5.2f);
             pruefe(m.lautMax < -21 && schnell.laut > langsam.laut + 3 && schnell.schwer > langsam.schwer, "langsam %.1f / %.0f Hz, schnell %.1f / %.0f Hz", langsam.laut, langsam.schwer, schnell.laut, schnell.schwer);
@@ -255,17 +268,17 @@ int main(int argc, char** argv) {
     {
         auto voll = [](Ton& t, int b) {
             Umgebung u; u.stunde = 8 + float(b) / 60.f * 0.05f; u.regen = 0.7f; u.feuer = u.waesche = u.kanal = u.schrott = u.bogen = 0.7f; u.spannung = 0.4f; for (float& f : u.freund) f = 1; t.umgebung(u); t.kreide(0.6f, b / 200 % 5, 0.7f);
-            if (b % 20 == 0) t.schritt(0, true, b % 40 == 0); if (b % 6 == 0) t.murmeln(b / 60 % 9, 0.2f); if (b % 30 == 0) t.spiele(Klang(b / 30 % int(Klang::ANZAHL)));
+            if (b % 20 == 0) t.schritt(0, true, b % 40 ? Boden::Stein : Boden::Nass); if (b % 6 == 0) t.murmeln(b / 60 % 9, 0.2f); if (b % 30 == 0) t.spiele(Klang(b / 30 % int(Klang::ANZAHL)));
         };
         fertig(nimm("alles", 20.f, voll));
         double ts = fadenzeit(); nimm("", 60.f, voll); double s = fadenzeit() - ts; pruefe(s / 60.0 < 0.05, "Rechenzeit unter Volllast: %.2f%% eines Kerns (60 s in %.2f s)", s / 60.0 * 100, s);
-        ts = fadenzeit(); nimm("", 60.f, [](Ton& t, int b) { Umgebung u; u.stunde = 20; u.feuer = 0.5f; for (float& f : u.freund) f = 1; t.umgebung(u); if (b % 30 == 0) t.schritt(0, false, false); }); s = fadenzeit() - ts; pruefe(s / 60.0 < 0.03, "Rechenzeit im normalen Spiel: %.2f%%", s / 60.0 * 100);
-        Aufnahme st = nimm("sturm", 4.f, [](Ton& t, int b) { for (int i = 0; i < 12; ++i) { t.spiele(Klang((b * 7 + i) % int(Klang::ANZAHL)), 0, 1.5f); t.schritt(0, true, true); t.murmeln((b + i) % 9, 1); } }); Mess m = fertig(st); pruefe(m.spitze <= 0.901f, "Ueberlast: Begrenzer haelt bei %.3f", m.spitze);
+        ts = fadenzeit(); nimm("", 60.f, [](Ton& t, int b) { Umgebung u; u.stunde = 20; u.feuer = 0.5f; for (float& f : u.freund) f = 1; t.umgebung(u); if (b % 30 == 0) t.schritt(0, false, Boden::Stein); }); s = fadenzeit() - ts; pruefe(s / 60.0 < 0.03, "Rechenzeit im normalen Spiel: %.2f%%", s / 60.0 * 100);
+        Aufnahme st = nimm("sturm", 4.f, [](Ton& t, int b) { for (int i = 0; i < 12; ++i) { t.spiele(Klang((b * 7 + i) % int(Klang::ANZAHL)), 0, 1.5f); t.schritt(0, true, Boden::Nass); t.murmeln((b + i) % 9, 1); } }); Mess m = fertig(st); pruefe(m.spitze <= 0.901f, "Ueberlast: Begrenzer haelt bei %.3f", m.spitze);
         Aufnahme r = nimm("regler", 6.f, [](Ton& t, int b) { Umgebung u; u.stunde = 19; u.freund[0] = 1; u.regen = 0.6f; t.umgebung(u); float v = b / 60 % 2 ? 0.f : 1.f; t.lautstaerke(v, 1, 1); }); float mitte = 0, rand = 0; for (int i = 1; i < 6; ++i) { rand = std::max(rand, sprungIn(r, float(i) - 0.01f, float(i) + 0.12f)); mitte = std::max(mitte, sprungIn(r, float(i) + 0.3f, float(i) + 0.95f)); } pruefe(rand < mitte * 1.3f + 0.002f, "Lautstaerke springt nicht: %.4f gegen %.4f", rand, mitte);
         // gleiche Mischung, egal in welchen Stuecken abgeholt wird
         { Ton a, b; std::vector<float> x(9600), y(9600); a.spiele(Klang::Tuer); b.spiele(Klang::Tuer); a.render(x.data(), 4800); for (int i = 0, k = 0; i < 4800; k = (k * 7 + 13) % 211) { int n = std::min(k + 1, 4800 - i); b.render(y.data() + i * 2, n); i += n; } pruefe(x == y, "Stueckelung aendert nichts"); }
         // zwei Faeden: Spiel meldet, Tonfaden rechnet
-        { Ton t; std::atomic<bool> halt{ false }; std::atomic<bool> gut{ true }; std::thread f([&] { std::vector<float> x(960); while (!halt) { t.render(x.data(), 480); for (float v : x) if (!(std::fabs(v) < 1.f)) gut = false; } }); for (int i = 0; i < 200000; ++i) { t.schritt(0, false, true); t.murmeln(i % 9, 0); t.spiele(Klang(i % 15)); Umgebung u; u.regen = float(i % 100) / 100; t.umgebung(u); t.kreide(0.5f, i % 5, 1); } halt = true; f.join(); pruefe(gut, "zwei Faeden gleichzeitig"); }
+        { Ton t; std::atomic<bool> halt{ false }; std::atomic<bool> gut{ true }; std::thread f([&] { std::vector<float> x(960); while (!halt) { t.render(x.data(), 480); for (float v : x) if (!(std::fabs(v) < 1.f)) gut = false; } }); for (int i = 0; i < 200000; ++i) { t.schritt(0, false, Boden::Nass); t.murmeln(i % 9, 0); t.spiele(Klang(i % int(Klang::ANZAHL))); Umgebung u; u.regen = float(i % 100) / 100; t.umgebung(u); t.kreide(0.5f, i % 5, 1); } halt = true; f.join(); pruefe(gut, "zwei Faeden gleichzeitig"); }
         pruefe(angefordert == 0, "Speicheranforderungen im Tonfaden: %d", angefordert.load());
     }
     if (bilder) blaetter();

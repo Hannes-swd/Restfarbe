@@ -1,0 +1,47 @@
+neu
+tag 8
+zeit 13
+zonen 1
+farben
+kennt brzoska
+kennt tomek
+raum kueche
+warte 1
+kamera
+taste F
+taste T
+warte .8
+bild q_r1.png
+taste LEER
+warte .3
+taste ENTER
+warte .4
+raum strasse
+geh 38
+person tomek 40
+warte .8
+kamera
+taste F
+zoomfoto 3 40 1.5
+warte .9
+taste LEER
+warte .3
+bild q_r2.png
+taste ENTER
+warte 1
+bild q_r3.png
+malort 0
+warte .6
+bild q_r4.png
+taste E
+warte .8
+klick 1700 38
+warte .4
+klick 300 300
+warte .5
+bild q_r5.png
+ziehe 700 400 1100 500 .4
+taste V
+warte .2
+bild q_r6.png
+melde

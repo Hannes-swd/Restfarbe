@@ -1,0 +1,79 @@
+// Kaufhaus Ehmke und der Kopierladen von innen. Das Kaufhaus ist halb leer: was schon verkauft ist, sieht man an den hellen Flecken.
+#include "world/Raum_Bau.h"
+
+namespace raum {
+static const vec3 N(0, 0, 1), X(1, 0, 0), Y(0, 1, 0), Z(0, 0, 1);
+
+// Holzhand mit Handschuh, wie sie auf dem Handschuhtresen steht
+static void handStaender(Bau& b, vec3 m, uint32_t farbe) {
+    const Pigment p(farbe, 0x6A4858, .3f, .06f); b.rolle(m, m + vec3(0, .05f, 0), .055f, .045f, Pigment(0xA87848, 0x805848, .3f), 260, .03f, hex(0xE0B080)); b.rolle(m + vec3(0, .05f, 0), m + vec3(0, .20f, 0), .032f, .040f, p, 420, .03f, p.main * 1.3f); b.knaeuel(m + vec3(0, .235f, 0), { .044f, .050f, .024f }, p, 40, .05f, .024f, 1.1f);
+    for (int i = 0; i < 4; i++) { const float x = -.033f + .022f * float(i); b.strich(m + vec3(x, .27f, .012f), m + vec3(x * 1.35f, .36f - .012f * std::abs(float(i) - 1.3f), .012f), .019f, N, p.main * b.r.range(.95f, 1.15f), 1.1f, Kind::Line, 0); } b.strich(m + vec3(.038f, .21f, .015f), m + vec3(.078f, .275f, .015f), .019f, N, p.main, 1.1f, Kind::Line, 0);
+}
+static void schild(Bau& b, const std::string& t, vec3 m, float br, float ho, float gr, bool gelb) {      // Maras Preisschilder: zwei Farben, fuenf Minuten
+    const Flaeche f = Flaeche::front(m.z); feld(b, f, m.x - br * .5f, m.y - ho * .5f, m.x + br * .5f, m.y + ho * .5f, gelb ? Pigment(0xF8D840, 0xF0C030, .3f, .04f) : Pigment(0xD8342E, 0xB82838, .3f, .05f), .5f, .07f, 3, {}, 1.9f); schrift3d(b, t, { m.x, m.y - gr * .36f, m.z + .03f }, gr, gelb ? hex(0xC82420) : hex(0xFFF0C0), gr * .17f, 1.2f, Kind::Text);
+}
+
+void kaufhaus(RaumSzene& s, const RaumInfo& in) {
+    Bau b(s.geo, 6, 7801); Rng& r = b.r; const float o = in.x0, L = o - WAND, R = in.x1 + WAND, H = 4.1f; const Flaeche F = Flaeche::front(ZH);
+    const Pigment wand(0x9CC8B4, 0x84B0AC, .3f, .06f), sockel(0x2E6E78, 0x28586E, .3f, .07f), holz(0xA86C44, 0x80504A, .3f, .08f), messing(0xE8BC54, 0xC0903C, .3f, .06f), stein(0xE4D4C8, 0xC8B4BC, .35f, .05f);
+    schale(b, in, H, {}, wand, Pigment(0x88B4A4, 0x709C9C, .3f, .06f), Pigment(0xF0E4D4, 0xD8C8C8, .3f, .04f), Pigment(0xD0C0BC), Pigment(0x8AB8AC, 0x6C9898, .3f, .08f));
+    feld(b, F, L, 1.05f, R, H, wand, .7f, .10f, 88, {}, 1.9f, false); feld(b, F, L, .02f, R, 1.05f, sockel, .6f, .09f, 1, {}, 1.9f, false); b.linie(F.p(L, 1.07f, .02f), F.p(R, 1.07f, .02f), .045f, hex(0xF0D080)); b.linie(F.p(L, 3.55f, .02f), F.p(R, 3.55f, .02f), .035f, hex(0xF0D080), .8f);
+    karo(b, L, R, .62f, stein, Pigment(0x6E9C98, 0x5C8890, .35f, .06f));
+    // Hier standen Regale: helle Flecken an der Wand, Duebelloecher
+    for (float x : { 9.55f }) { feld(b, F, o + x - .5f, 1.12f, o + x + .5f, 2.7f, Pigment(0xB8DCC8, 0xA8D0C0, .3f, .03f), .6f, .1f, 88, {}, 1.6f, false); for (int i = 0; i < 6; i++) b.strich(F.p(o + x - .4f + .8f * float(i % 2), 1.35f + .5f * float(i / 2), .03f), F.p(o + x - .39f + .8f * float(i % 2), 1.36f + .5f * float(i / 2), .03f), .035f, N, hex(0x2A4448), 1.f, Kind::Line, 0); }
+    tuer(b, o + .8f, 2.3f, Pigment(0xF0E8D8, 0xC8D8D8, .3f, .05f), hex(0xE8BC54), true);
+    // vier alte Plakatrahmen, daraus sind die Plakate weg
+    for (const Platz& p : plaetze(Raum::Kaufhaus)) rahmen(b, o + p.x, p.y, p.b + .16f, p.h + .16f, messing, hex(0xC8DCD0));
+    // Handschuhtresen
+    { const float x = o + 4.2f, z = -1.95f; kasten(b, { x, .42f, z }, { 1.55f, .42f, .32f }, holz); kasten(b, { x, .87f, z }, { 1.62f, .03f, .38f }, Pigment(0xF0E0C8, 0xD0B8B0, .3f, .04f)); for (int i = 0; i < 6; i++) { const vec3 q(x - 1.28f + .51f * float(i), .42f, z + .33f); kasten(b, q, { .22f, .32f, .012f }, Pigment(0xB87A4C, 0x8C5A4C, .3f, .05f)); b.strich(q + vec3(-.05f, .05f, .03f), q + vec3(.05f, .05f, .03f), .025f, N, hex(0xF0CC68), 1.f, Kind::Line, 0); }
+      static const uint32_t H1[] = { 0x7A2E48, 0xE8E0D8, 0x34406A, 0xC84A3C, 0x3E6A58 }; for (int i = 0; i < 5; i++) if (i < 3) handStaender(b, { x - 1.2f + .58f * float(i), .90f, z + .05f }, H1[i]); b.zone = 0; schild(b, "HANDSCHUHE -70%", { x + .78f, 1.16f, z + .10f }, 1.25f, .26f, .13f, true); b.zone = 6; }
+    // Rundbank um die Saeule
+    { const vec3 m(o + 7.15f, 0, -1.55f); b.rolle(m, m + vec3(0, H, 0), .17f, .17f, stein, 60, .10f, hex(0xFFF8F0)); for (float y : { .55f, 3.7f }) b.ring(m + vec3(0, y, 0), X, Z, .19f, .06f, messing.main, 1.f, 0, 360, 14); b.rolle(m, m + vec3(0, .40f, 0), .56f, .60f, Pigment(0x9A3048, 0x74284C, .3f, .06f), 130, .09f, hex(0xD86878)); for (int i = 1; i < 7; i++) b.ring(m + vec3(0, .42f, 0), X, Z, .10f * float(i), .11f, Pigment(0xB83C52, 0x8E2E4E, .3f, .06f).pick(r), 1.1f, 0, 360, 18); }
+    // Der Aufzug: Gitter, Zeiger ueber der Tuer, die Kabine steht unten
+    { const float x = o + 12.0f, w = .92f, ho = 2.45f; const Flaeche t = Flaeche::front(ZH + .06f); b.zone = 0; feld(b, t, x - w, 0, x + w, ho, Pigment(0x6A3438, 0x54283C, .3f, .06f), .6f, .1f, 88); feld(b, t, x - w + .12f, 1.0f, x + w - .12f, ho - .25f, Pigment(0xD8A070, 0xB07860, .3f, .06f), .5f, .09f, 88, {}, 1.8f, false); s.leuchte({ x, 2.1f, -2.4f }, 3.6f, { 1.35f, 1.0f, .6f }, 0, 24).zug = 1.f; for (int i = 0; i < 5; i++) s.glow(r, t.p(x - .34f + .17f * float(i), ho - .14f, .05f), t.p(x - .25f + .17f * float(i), ho - .14f, .05f), .08f, hex(0xFFE8B0), 1.f, .01f);
+      // Scherengitter, halb offen
+      const Flaeche g = Flaeche::front(ZH + .22f); for (int i = 0; i <= 5; i++) { const float u = x - w + .17f * float(i); b.linie(g.p(u, .02f), g.p(u, ho - .06f), .022f, hex(0xE8BC54)); if (i < 5) for (int k = 0; k < 7; k++) { const float y = .10f + .32f * float(k); b.linie(g.p(u, y), g.p(u + .17f, y + .32f), .013f, hex(0xD0A048)); b.linie(g.p(u + .17f, y), g.p(u, y + .32f), .013f, hex(0xC09040)); } } b.zone = 6;
+      for (float q : { -1.f, 1.f }) kasten(b, { x + q * (w + .10f), ho * .5f, ZH + .14f }, { .10f, ho * .5f, .14f }, messing, 90); kasten(b, { x, ho + .10f, ZH + .14f }, { w + .20f, .10f, .16f }, messing);
+      const vec3 z(x, ho + .24f, ZH + .20f); b.zone = 0; for (int k = 0; k < 9; k++) { const float a = PI * (float(k) + .5f) / 9.f; b.strich(z, z + vec3(std::cos(a), std::sin(a), 0) * .52f, .19f, N, Pigment(0xF8EED8, 0xE8D8C8, .3f, .03f).pick(r), 1.1f); } b.ring(z, X, Y, .54f, .05f, messing.main, 1.1f, 0, 180, 18); static const char* E[] = { "4", "3", "2", "1", "E" }; for (int k = 0; k < 5; k++) { const float a = PI * (.12f + .19f * float(k)); schrift3d(b, E[k], z + vec3(std::cos(a) * .41f, std::sin(a) * .41f - .035f, .03f), .11f, hex(0x5A2838), .022f, 1.2f, Kind::Text); } b.linie(z + vec3(0, 0, .04f), z + vec3(-.33f, .10f, .04f), .028f, hex(0xB82830)); b.zone = 6;
+      // Hocker fuer Frau Ehmke
+      const vec3 h(o + 10.45f, 0, -2.1f); for (float q : { -.13f, .13f }) b.linie(h + vec3(q, 0, .05f), h + vec3(q * .7f, .62f, 0), .03f, hex(0xE8BC54)); b.rolle(h + vec3(0, .62f, 0), h + vec3(0, .70f, 0), .20f, .20f, Pigment(0x9A3048, 0x74284C, .3f, .06f), 200, .05f, hex(0xD86878)); }
+    b.zone = 0; schrift3d(b, "ERDGESCHOSS", { o + 4.9f, 3.68f, ZH + .06f }, .22f, hex(0x2E6E78), .036f, 1.1f, Kind::Text); b.zone = 6;
+    haengelampe(s, b, { o + 2.6f, 3.3f, -1.4f }, H, .30f, Pigment(0xF0E4C8, 0xD8B890, .3f, .04f), { 1.5f, 1.25f, .95f }, 7.5f, .42f); haengelampe(s, b, { o + 9.4f, 3.3f, -1.4f }, H, .30f, Pigment(0xF0E4C8, 0xD8B890, .3f, .04f), { 1.5f, 1.25f, .95f }, 7.5f, .42f);
+}
+void kaufhausAlt(RaumSzene& s, const RaumInfo& in) {      // solange alles raus muss
+    Bau b(s.geo, 0, 7811); const float o = in.x0; for (float x : { 6.05f, 8.35f }) for (float q : { -.55f, .55f }) b.linie({ o + x + q, 3.2f, -1.0f }, { o + x + q, 4.1f, -1.0f }, .010f, hex(0xE8E0D8)); schild(b, "ALLES MUSS RAUS", { o + 7.2f, 3.0f, -1.0f }, 2.6f, .42f, .27f, false); schild(b, "LETZTE TAGE", { o + 2.35f, 2.98f, ZH + .10f }, 1.0f, .30f, .15f, true);
+    for (int i = 0; i < 3; i++) kasten(b, { o + 9.2f + .06f * float(i % 2), .16f + .31f * float(i), -2.55f }, { .34f - .03f * float(i), .15f, .25f }, farbe::Pappe, 0, i == 1 ? 9.f : -5.f);
+}
+void kaufhausNeu(RaumSzene& s, const RaumInfo& in) {      // gerettet: Lichterketten, Baenke, wieder Ware
+    Bau b(s.geo, 0, 7821); const float o = in.x0; s.leuchte({ o + 6.f, 3.2f, -.8f }, 7.f, { 1.2f, .85f, .5f }, 0, 24); lichterkette(s, b, { o + .4f, 3.7f, -1.f }, { o + 7.1f, 3.75f, -1.f }, .35f, 14); lichterkette(s, b, { o + 7.1f, 3.75f, -1.f }, { o + 13.6f, 3.7f, -1.f }, .35f, 14);
+    for (float q : { -.9f, .9f }) b.linie({ o + 7.2f + q, 3.2f, -1.0f }, { o + 7.2f + q, 4.1f, -1.0f }, .010f, hex(0xE8E0D8)); schild(b, "BITTE NUR SCHAUEN", { o + 7.2f, 3.0f, -1.0f }, 2.8f, .42f, .27f, true); { const float x = o + 9.4f; kasten(b, { x, .36f, -2.55f }, { .46f, .36f, .24f }, Pigment(0xE8A85C, 0xC07C50, .3f, .06f)); static const uint32_t F[] = { 0xD84A44, 0x3E7AB0, 0xF0C040, 0x5AA070 }; for (int i = 0; i < 4; i++) dose(b, { x - .33f + .22f * float(i), .73f, -2.5f }, .08f, .16f + .04f * float(i % 2), Pigment(F[i], 0x6A4858, .25f, .06f)); }
+}
+
+void kopierladen(RaumSzene& s, const RaumInfo& in) {
+    Bau b(s.geo, 6, 7851); Rng& r = b.r; const float o = in.x0, L = o - WAND, R = in.x1 + WAND, H = 2.85f; const Flaeche F = Flaeche::front(ZH); const Pigment wand(0x6E6494, 0x5A5488, .3f, .07f), grau(0xDCD8E0, 0xB4B0C8, .3f, .05f), dunkel(0x4A4668, 0x3A3A5C, .3f, .06f), tuerk(0x4C7A6C, 0x3E5E6C, .3f, .06f);
+    schale(b, in, H, {}, wand, Pigment(0x5E5888, 0x4C4A7A, .3f, .07f), Pigment(0xB8B0C8, 0xA098B8, .3f, .05f), Pigment(0x7A7888), Pigment(0xE8A07C, 0xD0808A, .35f, .08f)); feld(b, F, L, .02f, R, H, wand, .6f, .10f, 87, {}, 1.9f, false); karo(b, L, R, .42f, Pigment(0x9C9AAC, 0x8886A0, .3f, .05f), Pigment(0x86849C, 0x74728C, .3f, .05f));
+    tuer(b, o + .8f, 2.1f, tuerk, hex(0xF0D070), true); for (const Platz& p : plaetze(Raum::Kopierladen)) rahmen(b, o + p.x, p.y, p.b + .12f, p.h + .12f, Pigment(0x3A3650), hex(0x7C74A0));
+    // Hundert graue Haende: jeder legt am ersten Tag die Hand aufs Glas
+    b.zone = 0; for (int i = 0; i < 24; i++) { const vec3 m(o + 1.72f + .30f * float(i % 6), 2.42f - .34f * float(i / 6), ZH + .03f); const float g = r.range(.85f, 1.05f), sch = r.sym(.02f); for (int k = 0; k < 4; k++) b.strich(m + vec3(-.115f, -.12f + .078f * float(k), 0), m + vec3(.115f, -.12f + .078f * float(k) + sch, 0), .082f, N, vec3(.86f, .85f, .88f) * r.range(.92f, 1.05f), 1.1f, Kind::Fill, .003f);
+        const vec3 h = m + vec3(0, -.05f, .02f); const vec3 c = vec3(.30f, .29f, .36f) * r.range(.7f, 1.5f); b.strich(h + vec3(-.035f, 0, 0) * g, h + vec3(.035f, 0, 0) * g, .075f * g, N, c, 1.1f, Kind::Fill, 0); for (int k = 0; k < 4; k++) { const float x = (-.036f + .024f * float(k)) * g; b.strich(h + vec3(x, .03f, .003f), h + vec3(x * 1.5f, .105f * g, .003f), .017f * g, N, c, 1.1f, Kind::Line, 0); } b.strich(h + vec3(.035f, -.01f, .003f) * g, h + vec3(.078f, .035f, .003f) * g, .017f * g, N, c, 1.1f, Kind::Line, 0); } b.zone = 6;
+    // Das grosse Geraet, Fach drei steht offen
+    { const vec3 m(o + 4.95f, 0, -2.25f); kasten(b, m + vec3(0, .48f, 0), { .92f, .46f, .42f }, grau); kasten(b, m + vec3(0, 1.00f, 0), { .96f, .06f, .45f }, dunkel); kasten(b, m + vec3(-.12f, 1.11f, -.08f), { .62f, .045f, .34f }, grau, 0); for (int i = 0; i < 4; i++) { const float z = i == 2 ? .62f : .43f, y = .80f - .20f * float(i); kasten(b, m + vec3(-.28f, y, z), { .54f, .080f, i == 2 ? .20f : .012f }, Pigment(0xC8C4D4, 0xA8A4C0, .3f, .04f)); b.linie(m + vec3(-.42f, y, z + (i == 2 ? .22f : .03f)), m + vec3(-.14f, y, z + (i == 2 ? .22f : .03f)), .028f, hex(0x4A4668)); schrift3d(b, std::to_string(i + 1), m + vec3(.13f, y - .03f, z + (i == 2 ? .23f : .04f)), .10f, hex(i == 2 ? 0xD83A34 : 0x4A4668), .02f, 1.1f, Kind::Text); }
+      for (int i = 0; i < 6; i++) b.strich(m + vec3(-.72f, .50f + .008f * float(i), .60f), m + vec3(.10f, .50f + .008f * float(i), .62f), .03f, N, hex(0xF8F6F0), 1.f, Kind::Line, 0); b.zone = 0; Leuchte& u = s.leuchte(m + vec3(.62f, 1.25f, .5f), 1.8f, { .25f, 1.0f, .5f }, 0, 24); u.zug = .6f; b.ring(m + vec3(.70f, 1.08f, .30f), X, Z, .05f, .08f, hex(0x48E080), 1.3f, 0, 360, 8); s.glow(r, m + vec3(.65f, 1.09f, .47f), m + vec3(.75f, 1.09f, .47f), .06f, hex(0x70FFA0), 1.f, 0); schrift3d(b, "START", m + vec3(.70f, .93f, .47f), .075f, hex(0xF0F0E0), .015f, 1.1f, Kind::Text); b.zone = 6;
+      s.leuchte(m + vec3(-.1f, 1.3f, .4f), 2.6f, { .7f, 1.0f, 1.0f }, 0, 24, .25f).zug = .7f; }
+    // Papierstapel und die Kasse
+    for (int k = 0; k < 3; k++) for (int i = 0; i < 9 - 2 * k; i++) { const vec3 q(o + 6.25f + .30f * float(k), .03f + .055f * float(i), -2.55f + .05f * float(k % 2)); kasten(b, q + vec3(r.sym(.015f), 0, 0), { .135f, .026f, .19f }, Pigment(i % 3 ? 0xF4F0EC : 0x9CC4D8, 0xD0CCD8, .3f, .04f)); }
+    tisch(b, { o + 7.75f, 0, -2.05f }, { .62f, .86f, .30f }, Pigment(0xB88458, 0x8E6054, .3f, .07f)); b.zone = 0; { const vec3 k(o + 7.45f, .87f, -2.0f); kasten(b, k + vec3(0, .09f, 0), { .16f, .09f, .12f }, dunkel); schrift3d(b, "5 CENT", k + vec3(0, .06f, .14f), .075f, hex(0xFFE890), .016f, 1.1f, Kind::Text); }
+    { const vec3 k(o + 8.1f, .87f, -2.05f); b.linie(k, k + vec3(0, .72f, 0), .025f, hex(0xB0ACC4)); for (int i = 0; i < 6; i++) { const vec3 q = k + vec3(-.11f + .22f * float(i % 2), .14f + .22f * float(i / 2), .05f); static const uint32_t C[] = { 0xF07A34, 0x4E8AC0, 0xF4D048, 0xC84A6A, 0x5AA880, 0x8A6AC0 }; for (int j = 0; j < 3; j++) b.strich(q + vec3(-.08f, -.045f + .045f * float(j), 0), q + vec3(.08f, -.045f + .045f * float(j), 0), .048f, N, hex(C[i]) * r.range(.85f, 1.15f), 1.1f, Kind::Fill, 0); } schrift3d(b, "POSTKARTEN", k + vec3(0, .78f, .05f), .075f, hex(0xF8F0E0), .016f, 1.1f, Kind::Text); } b.zone = 6;
+    schrift3d(b, "ENTSCHULDIGUNG, FACH 3 KLEMMT", { o + 5.0f, 2.62f, ZH + .05f }, .10f, hex(0xF8E890), .020f, 1.1f, Kind::Text); haengelampe(s, b, { o + 2.9f, 2.42f, -1.3f }, H, .22f, Pigment(0xE8F0F0, 0xB8C8D8, .3f), { 1.05f, 1.2f, 1.25f }, 6.2f, .34f); haengelampe(s, b, { o + 6.9f, 2.42f, -1.3f }, H, .22f, Pigment(0xE8F0F0, 0xB8C8D8, .3f), { 1.05f, 1.2f, 1.25f }, 6.2f, .34f, .1f);
+}
+
+// Maras Stand: zwei Boecke, ein Brett, ein Schild. pos = Mitte auf dem Boden
+}
+void maraStand(vec3 m, std::vector<Stroke>& o, bool zusammen) {
+    Rng r(917); auto st = [&](vec3 a, vec3 b, float w, vec3 f, Kind k = Kind::Fill, float d = 1.05f, vec3 n = vec3(0, 0, 1)) { o.push_back(makeStroke(m + a, m + (a + b) * .5f, m + b, w, n, f, d, r.f() * 50, k)); };
+    for (float s : { -1.f, 1.f }) for (float q : { -.17f, .17f }) st({ s * .95f + q, 0, .05f }, { s * .95f, .78f, 0 }, .045f, hex(0xC89858), Kind::Line); for (int i = 0; i < 4; i++) st({ -1.25f, .80f, -.18f + .11f * float(i) }, { 1.25f, .80f, -.18f + .11f * float(i) }, .13f, hex(0xD8A868) * r.range(.9f, 1.05f), Kind::Fill, 1.1f, { 0, 1, 0 }); st({ -1.27f, .77f, .20f }, { 1.27f, .77f, .20f }, .07f, hex(0xA87848), Kind::Line);
+    for (int i = 0; i < 6; i++) st({ -1.0f, .36f + .062f * float(i), .24f }, { .0f, .36f + .062f * float(i), .24f }, .07f, hex(0xF8D840) * r.range(.95f, 1.04f)); st({ -.9f, .60f, .27f }, { -.1f, .60f, .27f }, .05f, hex(0xC82420), Kind::Line); st({ -.75f, .47f, .27f }, { -.25f, .47f, .27f }, .04f, hex(0xC82420), Kind::Line);
+    // zwei Bilder von ihr: Flaeche, Flaeche, fertig
+    for (int b = 0; b < 2; b++) { const float x = -.55f + 1.1f * float(b), B = .42f, H = .56f; const vec3 g = b ? hex(0xF8D840) : hex(0xD8342E), v = b ? hex(0xD8342E) : hex(0x241E2C); for (int i = 0; i < 9; i++) { const float y = .86f + H * (float(i) + .5f) / 9.f; st({ x - B, y, -.06f }, { x + B, y, -.06f }, H / 7.5f, g * r.range(.95f, 1.05f), Kind::Fill, 1.15f); if (b ? i < 4 : i > 2 && i < 7) { const float w = b ? B * .95f : .30f - .09f * std::abs(float(i) - 4.5f); st({ x - w, y, -.045f }, { x + w, y, -.045f }, H / 7.5f, v * r.range(.95f, 1.1f), Kind::Fill, 1.15f); } } }
+    if (zusammen) for (int i = 0; i < 5; i++) { static const uint32_t C[] = { 0x4E8AC0, 0xF07A34, 0x5AA880, 0xC84A6A, 0x8A6AC0 }; st({ .35f + .17f * float(i), .72f, .25f }, { .43f + .17f * float(i), .52f, .25f }, .10f, hex(C[i])); }
+}

@@ -1,0 +1,746 @@
+# Malaufgaben: jemand bittet dich, etwas Echtes zu bemalen. Es bleibt danach wirklich so.
+# mal_<wer>: 1 zugesagt, 2 bemalt, 3 darüber geredet. mal_gut (0 kaum etwas, 1 gut, 2 sehr gut) und mal_passt setzt das Spiel vor fertig_<wer> und danach_<wer>.
+@extern bitte_juri bitte_nilay bitte_brzoska bitte_tomek bitte_kiki bitte_adomeit bitte_wuttke bitte_sandmann
+@extern fertig_juri fertig_nilay fertig_brzoska fertig_tomek fertig_kiki fertig_adomeit fertig_wuttke fertig_sandmann
+@extern danach_juri danach_nilay danach_brzoska danach_tomek danach_kiki danach_adomeit danach_wuttke danach_sandmann
+
+# ================================================================ Juri: die Mauer im Hinterhof
+== bitte_juri
+! thema Die Mauer im Hinterhof
+juri: Im Hof ist eine Mauer. Über der grünen Bank. Da passiert nichts.
+juri: Ich sitze da jeden Tag, bis Mama kommt. Ich kenne schon jeden Stein.
+juri: Kannst du da was hinmalen? Etwas, das auch wartet. Dann warten wir zu zweit.
+* Ja. Was wartet denn gut? [Aufgabe: die Hofmauer bemalen]
+    ~ mal_juri = 1
+    juri: Ein Drache. Drachen haben Zeit. Und er muss grün sein, sonst glaubt es keiner.
+    {hat_kanalgruen==0} ! farbe kanalgruen
+    {hat_kanalgruen==0} juri: Das Stück hab ich gefunden. Es war nur ein bisschen im Kanal.
+* Heute nicht, Juri. [er fragt dich wieder]
+    juri: Okay. Die Mauer geht ja nicht weg.
+-> ende
+== fertig_juri
+! thema Etwas, das auch wartet
+wenn mal_gut==0 -> fertig_juri_wenig
+juri/staunen: Der ist ja GROSS. Der geht ja über ganz viele Steine!
+{mal_passt==1} juri/froh: Und grün! Jetzt ist er echt.
+{mal_passt!=1} juri: Er ist nicht grün. Dann ist er eben noch jung. Die werden später grün.
+* Wie heißt er?
+    juri: Gleich. Weil Mama immer sagt, sie kommt gleich.
+    erzaehler: Er setzt sich auf die Bank. Er rückt ein Stück, damit Gleich auch sehen kann.
+* Gefällt er dir?
+    juri: Pscht. Er schläft vielleicht.
+~ v.juri += 10
+-> ende
+== fertig_juri_wenig
+juri: Ist der noch nicht da?
+ich: Das ist er schon.
+juri: Dann ist er sehr weit weg. Ich warte, bis er näher kommt.
+~ v.juri += 3
+-> ende
+== danach_juri
+! thema Der Drache an der Mauer
+~ mal_juri = 3
+juri: Gestern hat Mama ihn gesehen. Sie ist stehen geblieben, mit allen Tüten in der Hand.
+juri: Dann hat sie sich zu mir auf die Bank gesetzt. Einfach so. Ganz lange.
+juri/froh: Wir haben alle drei gewartet. Aber es gab gar nichts mehr zum Warten.
+~ v.juri += 6
+-> ende
+
+# ================================================================ Nilay: Maschine sieben
+== bitte_nilay
+! thema Maschine sieben
+nilay: Du kennst doch die blaue Maschine, oder? Ganz rechts. Nummer sieben. Die ist kaputt.
+nilay: Mein Vater hat die gekauft. Als Erste. Ich kann die nicht wegwerfen, verstehst du?
+nilay: Aber alle stopfen Wäsche rein und schimpfen dann. Dabei kann sie nichts dafür!
+* Soll ich sie anmalen? [Aufgabe: die Maschine im Waschraum bemalen]
+    ~ mal_nilay = 1
+    nilay/froh: JA! Bunt! So bunt, dass man merkt: Die arbeitet nicht mehr. Die hat jetzt frei!
+* Wirf sie doch weg. [sie bittet dich später noch mal]
+    ~ v.nilay -= 3
+    nilay/traurig: Das sagt mein Bruder auch. Und den habe ich auch nicht weggeworfen.
+-> ende
+== fertig_nilay
+! thema Maschine sieben hat frei
+wenn mal_gut==0 -> fertig_nilay_wenig
+nilay/staunen: Oh. Oh! Guck dir die AN! Die anderen sechs sind ja jetzt neidisch!
+{mal_passt==1} nilay/froh: So viele Farben! Wie das eine Mal, als ich die roten Socken vergessen habe!
+{mal_passt!=1} nilay: Gar nicht so bunt. Eher vornehm. Sie ist ja auch die Älteste.
+* Was hätte dein Vater gesagt?
+    nilay: Er hätte gesagt: Und wer putzt das? Und dann hätte er es allen gezeigt. ALLEN.
+* Sie läuft trotzdem nicht.
+    nilay: Muss sie auch nicht. Sie ist jetzt in Rente. Mit Aussicht auf meine Kunden!
+~ v.nilay += 10
+-> ende
+== fertig_nilay_wenig
+nilay: Das ist ... ein Anfang? Oder hast du nur den Pinsel ausprobiert?
+nilay: Macht nichts! Sie hat ja Zeit. Du kannst jederzeit weitermalen.
+~ v.nilay += 3
+-> ende
+== danach_nilay
+! thema Post für Maschine sieben
+~ mal_nilay = 3
+nilay: Weißt du, was heute in Maschine sieben lag? Keine Wäsche. Ein ZETTEL!
+nilay: "Danke für die Pause", stand da. Ich weiß nicht, von wem. Ich habe zwölf Verdächtige!
+nilay/verlegen: Mein Vater hat nie frei gehabt. Keinen Tag. Jetzt hat wenigstens die Maschine frei.
+~ v.nilay += 6
+-> ende
+
+# ================================================================ Brzoska: die Küchentür
+== bitte_brzoska
+! thema Frau Brzoskas Küchentür
+brzoska: Sie kennen doch meine Küchentür. Die weiße.
+brzoska: Mein Mann hat sie jedes Jahr im Mai gestrichen. Immer weiß. Ich habe nie etwas gesagt.
+brzoska: Ich mag Weiß nicht. Vierzig Jahre lang. Ich sag das nur.
+* Welche Farbe hätten Sie denn gern? [Aufgabe: ihre Küchentür bemalen]
+    ~ mal_brzoska = 1
+    brzoska/verlegen: Gelb. Damit ich sie auch ohne Brille finde. Und was drauf, was blüht.
+    {hat_schwefelgelb==0} ! farbe schwefelgelb
+    {hat_schwefelgelb==0} brzoska: Das hier ist noch aus dem Werk. Es ist mir mal in die Schürze gefallen.
+* Weiß ist doch schön. [sie fragt dich später noch mal]
+    brzoska: Ja, ja. Das hat er auch gesagt.
+-> ende
+== fertig_brzoska
+! thema Nicht mehr weiß
+wenn mal_gut==0 -> fertig_brzoska_wenig
+erzaehler: Frau Brzoska geht ganz nah heran. Dann legt sie die flache Hand auf die Tür.
+{mal_passt==1} brzoska/froh: Gelb. Das sehe ich. Das sehe ich sogar mit den Augen zu.
+{mal_passt!=1} brzoska: Gelb ist es nicht. Aber weiß ist es auch nicht. Das reicht mir.
+* Wäre Ihr Mann böse?
+    brzoska: Der hätte im Mai den Eimer geholt. Und dann hätte er ihn wieder weggestellt.
+* Gefällt sie Ihnen?
+    brzoska/verlegen: Ich mache sie jetzt immer zu. Dann habe ich mehr davon.
+~ v.brzoska += 10
+-> ende
+== fertig_brzoska_wenig
+brzoska: Haben Sie schon angefangen? Ich frage, weil ich so schlecht sehe.
+ich: Ich bin schon fertig.
+brzoska: Ach so. Na, dann sehe ich besser, als ich dachte.
+~ v.brzoska += 3
+-> ende
+== danach_brzoska
+! thema Besuch an der Tür
+~ mal_brzoska = 3
+brzoska: Heute hat es geklopft. Die Nachbarin von oben. Neun Jahre hat die nicht geklopft.
+brzoska: Sie hat gesagt, sie braucht Salz. Dabei hatte sie das Salz in der Hand.
+brzoska/froh: Sie wollte die Tür sehen. Wir haben dann Kaffee getrunken. Mit Salz, vor Aufregung.
+~ v.brzoska += 6
+-> ende
+
+# ================================================================ Tomek: der Zaun aus Türen
+== bitte_tomek
+! thema Tomeks Zaun
+tomek: Mein Zaun. Neun Türen.
+tomek: Die Leute sagen, das ist Schrott. Stimmt nicht. Hinter jeder hat einer gewohnt.
+* Soll man das sehen können? [Aufgabe: den Zaun aus Türen bemalen]
+    ~ mal_tomek = 1
+    tomek: Hm. Ja. Mach Licht rein. Orange. So wie abends, wenn einer zu Hause ist.
+    {hat_orange==0} ! farbe orange
+    {hat_orange==0} tomek: Da. War im Handschuhfach.
+* Es ist aber doch Schrott. [er fragt dich später noch mal]
+    ~ v.tomek -= 4
+    tomek: Hm.
+-> ende
+== fertig_tomek
+! thema Jemand ist zu Hause
+wenn mal_gut==0 -> fertig_tomek_wenig
+erzaehler: Tomek geht die Türen entlang. Vor der mittleren bleibt er stehen und klopft an.
+{mal_passt==1} tomek/froh: Licht an.
+{mal_passt!=1} tomek: Kein Orange. Macht nichts. Manche haben anderes Licht.
+* Und? Macht einer auf?
+    tomek: Nee. Die sitzen gerade beim Essen.
+* Ist es noch Schrott?
+    tomek: War es nie. Jetzt sieht man es nur.
+~ v.tomek += 10
+-> ende
+== fertig_tomek_wenig
+tomek: Da ist noch Platz.
+erzaehler: Er sagt es freundlich. Er meint ungefähr den ganzen Zaun.
+~ v.tomek += 3
+-> ende
+== danach_tomek
+! thema Der Mann mit der Tür
+~ mal_tomek = 3
+tomek: War einer da. Alter Mann. Stand eine Stunde am Zaun.
+tomek: Die dritte Tür war seine. Früher, Haus Nummer vier. Haben sie abgerissen.
+tomek/verlegen: Wollte sie nicht mitnehmen. Hat gesagt, jetzt wohnt da ja wieder wer.
+~ v.tomek += 6
+-> ende
+
+# ================================================================ Kiki: die Tonnen im Hof
+== bitte_kiki
+! thema Zwei Mülltonnen
+kiki: Ich hab ein Problem mit zwei Mülltonnen.
+ich: Mit Mülltonnen.
+kiki: Im Hinterhof. Mein Onkel stellt sich da immer hin und raucht. Heimlich! Alle wissen es!
+kiki: Ich will, dass die ihn angucken. Mit Gesicht. Richtig wild. Aber wenn ich das male, weiß er, dass ich es war.
+* Also male ich es. [Aufgabe: die Tonnen im Hinterhof bemalen]
+    ~ mal_kiki = 1
+    kiki/froh: Endlich versteht mal jemand, wofür Kunst da ist.
+* Red doch einfach mit ihm. [sie fragt dich später noch mal]
+    kiki: Hab ich. Er hat gesagt: Welche Zigarette?
+-> ende
+== fertig_kiki
+! thema Die Tonnen gucken zurück
+wenn mal_gut==0 -> fertig_kiki_wenig
+{mal_passt==1} kiki/staunen: Alter. Vor denen hab ja ICH Angst.
+{mal_passt!=1} kiki: Ein bisschen brav. Aber brav und unheimlich geht auch. Wie mein Mathelehrer.
+* Wie viele Punkte?
+    kiki: Links achtzig. Rechts neunzig. Rechts weiß, was du getan hast.
+* Und wenn er fragt, wer das war?
+    kiki: Dann sag ich: Welche Tonne?
+~ v.kiki += 10
+-> ende
+== fertig_kiki_wenig
+kiki/skeptisch: Das soll gucken? Das blinzelt nicht mal.
+kiki: Vier Punkte. Mal weiter. Ich hab hier einen Ruf zu verlieren.
+~ v.kiki += 2
+-> ende
+== danach_kiki
+! thema Was der Onkel gesagt hat
+~ mal_kiki = 3
+kiki: Er hat sich hingestellt. Zigarette raus. Hochgeguckt. Und dann hat er sich ENTSCHULDIGT. Bei der Tonne!
+kiki: Und danach hat er mich gefragt, ob ich glaube, dass er zu wenig zu Hause ist.
+kiki/verlegen: Das war gar nicht der Plan. Aber war okay. Wir haben Nudeln gemacht.
+~ v.kiki += 6
+{v.wuttke>-20} ~ v.wuttke += 3
+-> ende
+
+# ================================================================ Adomeit: die Wand beim Hund
+== bitte_adomeit
+! thema Die Aussicht der Kollegin
+adomeit: Es geht um die Kollegin. Den Hund, meine ich. Das heißt, für mich ist sie eine Kollegin.
+adomeit: Ihr Korb steht im Pförtnerhaus an der violetten Wand. Sie schaut den ganzen Tag dorthin.
+adomeit/traurig: Ich habe ein Fenster. Sie hat eine Wand. Das kommt mir ungerecht vor.
+* Dann bekommt sie eine Aussicht. [Aufgabe: die Wand am Hundekorb bemalen]
+    ~ mal_adomeit = 1
+    adomeit/froh: Wunderbar! Etwas Rotes vielleicht. Sie mag die Farbe von Wurst.
+    {hat_werkrot==0} ! farbe werkrot
+    {hat_werkrot==0} adomeit: Bitte sehr. Das lag im Fundbuch unter "Rot, niemand vermisst".
+* Hunde sehen doch kaum Farben. [er fragt dich später noch mal]
+    adomeit: Das mag sein. Aber sie merken, ob sich jemand Mühe gibt.
+-> ende
+== fertig_adomeit
+! thema Ein Fenster für die Kollegin
+wenn mal_gut==0 -> fertig_adomeit_wenig
+erzaehler: Der Hund kommt, riecht an der Wand und legt sich hin. Mit dem Gesicht zu deinem Bild.
+{mal_passt==1} adomeit: Rot! Sehen Sie, sie leckt sich das Maul. Das ist die höchste Bewertung.
+{mal_passt!=1} adomeit: Keine Wurst. Sie nimmt es sportlich.
+* Bekomme ich einen Eintrag ins Buch?
+    adomeit/froh: Selbstverständlich. "Ein Fenster eingebaut. Ohne Lärm."
+* Schaut sie jetzt immer so?
+    adomeit: So hat sie noch nie geschaut. Ich sitze jetzt neben ihr auf dem Boden. Dienstlich.
+~ v.adomeit += 10
+-> ende
+== fertig_adomeit_wenig
+erzaehler: Der Hund sieht die Wand an. Dann sieht er dich an. Dann wieder die Wand.
+adomeit: Sie ist höflich. Ich wäre es auch. Aber es dürfte ein wenig mehr sein.
+~ v.adomeit += 3
+-> ende
+== danach_adomeit
+! thema Zwei Stühle, eine Aussicht
+~ mal_adomeit = 3
+adomeit: Heute Nacht konnte ich nicht schlafen. Da bin ich hinuntergegangen, zur Kollegin.
+adomeit: Wir haben beide Ihr Bild angesehen. Bis zum ersten Zug.
+adomeit: Neun Jahre schaue ich auf ein leeres Tor. Es war schön, einmal woandershin zu schauen.
+~ v.adomeit += 6
+-> ende
+
+# ================================================================ Wuttke: das Tor von Halle 9
+== bitte_wuttke
+! thema Das Tor von Halle 9
+wuttke: Ich habe eine Anfrage. Sie ist etwas unüblich. Es geht um unser Tor. Das mit der Neun.
+wuttke: Kinder wechseln davor die Straßenseite. Ich habe es gezählt. Elf von elf.
+wuttke/verlegen: Ich möchte nicht, dass man vor uns Angst hat. Wir sitzen da drin und lösen Kreuzworträtsel.
+* Was soll drauf? [Aufgabe: das Tor von Halle 9 bemalen]
+    ~ mal_wuttke = 1
+    wuttke: Blau, bitte. Blau ist laut Handbuch beruhigend. Und die Neun muss erkennbar bleiben. Ungefähr.
+    {hat_nachtblau==0} ! farbe nachtblau
+    {hat_nachtblau==0} wuttke: Dienstmaterial. Quittieren müssen Sie nicht. Ausnahmsweise.
+* Ich habe auch Angst vor Ihnen. [er fragt dich später noch mal]
+    wuttke/traurig: Das notiere ich nicht. Aber ich merke es mir.
+-> ende
+== fertig_wuttke
+! thema Elf von elf
+wenn mal_gut==0 -> fertig_wuttke_wenig
+erzaehler: Wuttke steht stramm vor dem Tor. Dann vergisst er es und steht einfach nur da.
+{mal_passt==1} wuttke/froh: Blau. Mein Puls ist gesunken. Ich habe nachgemessen.
+{mal_passt!=1} wuttke: Es ist nicht blau. Das Handbuch ist allerdings auch von 1974.
+* Und wenn es verboten ist?
+    wuttke: Es ist verboten. Ich habe es genehmigt. In dieser Reihenfolge.
+* Traut sich jetzt jemand her?
+    wuttke: Ein Kind hat gewinkt. Ich habe zurückgewinkt. Das war im Ablauf nicht vorgesehen.
+~ v.wuttke += 10
+-> ende
+== fertig_wuttke_wenig
+wuttke: Ich stelle fest: Das Tor ist zu etwa drei Prozent weniger bedrohlich.
+wuttke: Dürfte ich um eine Nachbesserung bitten? Ohne Frist.
+~ v.wuttke += 3
+-> ende
+== danach_wuttke
+! thema Null von elf
+~ mal_wuttke = 3
+wuttke: Neue Zählung. Null von elf wechseln die Straßenseite. Null!
+wuttke: Eines hat geklopft. Es wollte wissen, ob hier der Mann wohnt, dem das Tor gehört.
+wuttke/verlegen: Ich habe Ja gesagt. Es hat gesagt: Schönes Tor. Ich musste kurz nach hinten gehen.
+~ v.wuttke += 6
+-> ende
+
+# ================================================================ Sandmann: ihr Werbeschild
+== bitte_sandmann
+! thema Das große Schild
+sandmann: An der Ausfahrt steht ein Schild. "Lofts im Unterwerk." Mit meinem Namen.
+sandmann: Ich fahre jeden Abend daran vorbei. Seit einiger Zeit schaue ich dabei aufs Lenkrad.
+sandmann: Übermalen Sie es. Ich bezahle Sie nicht dafür. Es soll kein Geschäft sein.
+* Gern. Und was soll da stehen? [Aufgabe: das große Schild übermalen]
+    ~ mal_sandmann = 1
+    sandmann: Nichts zu verkaufen. Etwas Warmes. Rot, Gelb, Orange. Ich habe genug Glas gemalt bekommen.
+* Ist das nicht Ihr Beruf? [sie fragt dich später noch mal]
+    sandmann: Ja. Darum bitte ich ja jemand anderen.
+-> ende
+== fertig_sandmann
+! thema Nichts zu verkaufen
+wenn mal_gut==0 -> fertig_sandmann_wenig
+erzaehler: Frau Sandmann steht neben dir und legt den Kopf in den Nacken. Sehr lange.
+{mal_passt==1} sandmann/froh: Es ist warm. Von einem Schild hätte ich das nicht erwartet.
+{mal_passt!=1} sandmann: Kühler, als ich dachte. Aber es gehört niemandem. Das ist mir neu.
+* Man sieht Ihren Namen nicht mehr.
+    sandmann: Ja. Es ist erstaunlich leise ohne ihn.
+* Was sagt Ihre Firma dazu?
+    sandmann: Sie wird anrufen. Ich werde nicht hören, dass es klingelt. Ich schaue gerade.
+~ v.sandmann += 10
+-> ende
+== fertig_sandmann_wenig
+sandmann: Man kann den Preis noch lesen. Bitte seien Sie mutiger. Ich bin es ja auch gerade.
+~ v.sandmann += 3
+-> ende
+== danach_sandmann
+! thema Jemand hat angerufen
+~ mal_sandmann = 3
+sandmann: Gestern hat jemand wegen des Schildes angerufen. Eine Familie. Sie wollten wissen, was es kostet.
+sandmann: Ich sagte: Das ist kein Angebot, das ist ein Bild. Da fragte das Kind, ob sie es besuchen dürfen.
+sandmann/verlegen: Sie kommen am Sonntag. Ich habe Kuchen bestellt. Ich wusste nicht, wie viel ein Kind isst.
+~ v.sandmann += 6
+-> ende
+
+# ================================================================ Zwei Leute, eine Wand
+# st<k>: 1 im Gang, 2 bemalt. st<k>_a / _b: 1 angehört, 2 versprochen. st<k>_ok_a / _ok_b und st<k>_gut setzt das Spiel nach dem Malen.
+@extern st0_erst st0_zweit st0_fertig st0_da_a st0_da_b
+@extern st1_erst st1_zweit st1_fertig st1_da_a st1_da_b
+@extern st2_erst st2_zweit st2_fertig st2_da_a st2_da_b
+
+# ---------------------------------------------------------------- Bauzaun: Juri will einen Drachen, Frau Sandmann will Ruhe
+== st0_erst
+! thema Der Bauzaun unter dem großen Schild
+juri: Kennst du den Zaun hinten an der Ausfahrt? Unter dem riesigen Schild?
+juri: Da gehe ich jeden Morgen vorbei, wenn ich zur Schule muss. Der Weg ist lang. Und der Zaun ist nur Zaun.
+juri/froh: Mal da einen Drachen hin! Einen grünen! Dann bin ich morgens nicht allein.
+~ st0 = 1
+* Versprochen, du kriegst deinen Drachen. [du gibst dein Wort]
+    ~ st0_a = 2
+    juri/staunen: Echt? Großes Ehrenwort? Okay. Ich sag es ihm schon mal.
+* Wem gehört denn der Zaun? [du versprichst noch nichts]
+    ~ st0_a = 1
+    juri: Der Frau mit dem Zollstock. Aber die guckt nur auf ihr Papier. Die merkt das gar nicht.
+-> ende
+== st0_zweit
+! thema Frau Sandmanns Bauzaun
+sandmann: Man hat mir zugetragen, dass Sie meinen Zaun bemalen möchten. Ein Drache, höre ich.
+sandmann: Bitte nicht. Ich stehe jeden Tag davor, und hinter mir ist eine Baustelle, die mich anschreit.
+sandmann: Ich hätte dort gern eine Fläche, die still ist. Eine einzige. Ist das zu viel?
+* Sie bekommen Ihre Ruhe, versprochen. [du gibst dein Wort]
+    ~ st0_b = 2
+    sandmann: Gut. Ich verlasse mich darauf. Das tue ich nicht oft.
+* Und wenn der Drache schläft? [eine Idee für beide]
+    ~ st0_b = 1
+    ~ v.sandmann += 2
+    sandmann/skeptisch: Ein Drache, der schläft.
+    sandmann: Grün, meinetwegen. Aber große, ruhige Flächen. Und wehe, er wacht auf.
+* Der Junge geht da jeden Morgen allein vorbei. [du sagst ihr, warum]
+    ~ st0_b = 1
+    ~ v.sandmann += 3
+    sandmann/verlegen: Allein. Ach so.
+    sandmann: Machen Sie, was Sie für richtig halten. Aber wenn es geht: ruhig.
+erzaehler: Du hast jetzt beide gehört. Der Zaun wartet.
+-> ende
+== st0_fertig
+! thema Der Bauzaun
+wenn st0_gut==0 -> st0_nichts
+wenn st0_ok_a==1 & st0_ok_b==1 -> st0_beide
+wenn st0_ok_a==1 -> st0_juri
+wenn st0_ok_b==1 -> st0_sandmann
+-> st0_keiner
+== st0_beide
+juri: Der schläft ja!
+sandmann: Leise. Sonst wacht er auf.
+juri/staunen: Die hat geflüstert. Die spielt mit!
+sandmann/verlegen: Ich spiele nicht. Ich halte die Baustellenordnung ein.
+erzaehler: Juri geht auf Zehenspitzen am Zaun entlang. Frau Sandmann auch, ein kleines Stück.
+-> ende
+== st0_juri
+juri/froh: DA IST ER! Er ist grün, und er guckt mich an!
+sandmann: Er guckt mich ebenfalls an. Genau das wollte ich nicht.
+wenn st0_b==2 -> st0_wort_b
+* Er braucht ihn mehr als Sie.
+    sandmann: Das mag sein. Fragen hätten Sie mich trotzdem können. Nach dem Fragen, meine ich.
+* Es tut mir leid. Beides ging nicht.
+    ~ v.sandmann += 2
+    sandmann: Doch. Es wäre gegangen. Aber gut.
+-> ende
+== st0_wort_b
+sandmann/wuetend: Sie haben es mir versprochen. Mit dem Wort versprochen.
+* Ich habe es ihm auch versprochen.
+    sandmann: Dann haben Sie es niemandem versprochen.
+* Ja. Das war falsch von mir.
+    ~ v.sandmann += 4
+    sandmann: Wenigstens reden Sie nicht herum.
+-> ende
+== st0_sandmann
+sandmann/froh: Ah. Da kann man ausatmen.
+juri/traurig: Wo ist der Drache?
+wenn st0_a==2 -> st0_wort_a
+* Es ist eine Wiese. Er ist gerade nicht da.
+    ~ v.juri += 2
+    juri: Kommt er wieder?
+    sandmann: ... Bestimmt. Drachen müssen auch mal einkaufen.
+* Es ist ihr Zaun, Juri.
+    juri: Aber es ist mein Weg.
+-> ende
+== st0_wort_a
+juri/traurig: Du hast es versprochen. Großes Ehrenwort.
+* Ich weiß. Ich hab es verbockt.
+    ~ v.juri += 4
+    juri: Okay. ... Ich geh ab jetzt auf der anderen Straßenseite.
+* So schlimm ist das nicht.
+    ~ v.juri -= 3
+    juri: Du gehst da ja auch nicht jeden Morgen.
+-> ende
+== st0_keiner
+juri: Das ist kein Drache.
+sandmann: Und ruhig ist es auch nicht.
+erzaehler: Die beiden sehen sich an. Zum ersten Mal sind sie sich einig.
+-> ende
+== st0_nichts
+juri: Bist du schon fertig?
+sandmann: Ich fürchte, ja.
+erzaehler: Auf dem Zaun ist fast nichts. Du kannst ihn jederzeit neu bemalen.
+-> ende
+== st0_da_a
+! thema Morgens am Bauzaun
+~ st0_da_a = 1
+wenn st0_ok_a==1 & st0_ok_b==1 -> st0_da_a_beide
+wenn st0_ok_a==1 -> st0_da_a_gut
+juri: Ich gehe morgens jetzt schneller am Zaun vorbei. Da ist ja nichts.
+* Ich kann ihn noch mal übermalen. [du kannst jederzeit an die Wand]
+    juri: Mit Grün?
+* Man kann nicht immer alles haben.
+    juri: Das sagt Mama auch. Immer wenn was teuer ist.
+-> ende
+== st0_da_a_beide
+juri: Heute Morgen stand die Frau mit dem Zollstock am Zaun. Sie hat gewartet, bis ich komme!
+juri/froh: Dann sind wir zusammen vorbeigeschlichen. Damit er nicht aufwacht. Sie kann das richtig gut.
+~ v.juri += 5
+-> ende
+== st0_da_a_gut
+juri: Ich sag dem Drachen jetzt jeden Morgen Guten Morgen. Er sagt nichts. Er ist ein Morgenmuffel.
+juri: Aber die Frau schimpft immer, wenn sie vorbeigeht. Das hört er doch!
+~ v.juri += 4
+-> ende
+== st0_da_b
+! thema Der Zaun, einen Tag später
+~ st0_da_b = 1
+wenn st0_ok_a==1 & st0_ok_b==1 -> st0_da_b_beide
+wenn st0_ok_b==1 -> st0_da_b_gut
+sandmann: Ich nehme jetzt den Eingang auf der anderen Seite. Dort ist die Wand grau. Grau ist ehrlich.
+* Ich kann ihn noch mal übermalen. [du kannst jederzeit an die Wand]
+    sandmann: Dann fragen Sie vorher, was ich gesagt habe. Ruhig, sagte ich.
+* Gewöhnen Sie sich daran.
+    ~ v.sandmann -= 2
+    sandmann: Ich gewöhne mich an nichts. Das ist mein Beruf.
+-> ende
+== st0_da_b_beide
+sandmann: Meine Arbeiter reden leiser, seit der Drache da schläft. Erwachsene Männer.
+sandmann/froh: Und der Junge winkt mir. Ich habe zurückgewinkt. Zweimal.
+~ v.sandmann += 5
+-> ende
+== st0_da_b_gut
+sandmann: Ich trinke meinen Kaffee jetzt vor dem Zaun. Zehn Minuten, ohne Telefon.
+sandmann: Der Junge ist vorbeigegangen. Er hat nicht hochgeschaut. Das hat mich mehr gestört, als ich dachte.
+~ v.sandmann += 4
+-> ende
+
+# ---------------------------------------------------------------- Alte Werbung: Nilay will Rot, Herr Adomeit will die Schrift behalten
+== st1_erst
+! thema Die alte Werbung über dem Kleiderladen
+nilay: Hast du mal hochgeguckt, über meinem Laden? Da steht FARBWERK. Seit hundert Jahren!
+nilay: Die Leute gehen vorbei und denken, hier gibt es nur tote Fabrik. Hier gibt es MICH!
+nilay/froh: Mal das über. Rot! So rot, dass der Bus bremst!
+~ st1 = 1
+* Rot. Versprochen. [du gibst dein Wort]
+    ~ st1_a = 2
+    nilay/froh: Ja! Ich hole schon mal die Leiter. Nein, du holst die Leiter. Ich habe Kunden!
+* Stört das niemanden? [du versprichst noch nichts]
+    ~ st1_a = 1
+    nilay: Wen denn? Na gut, Heinz vielleicht. Der grüßt die Wand. Ich habe es gesehen!
+-> ende
+== st1_zweit
+! thema FARBWERK, für alles, was grau ist
+adomeit: Sie wollen da oben malen, höre ich. Über die Schrift.
+adomeit: Die Buchstaben hat mein Bruder nachgezogen. In dem Sommer, bevor er gegangen ist.
+adomeit: Das F ist schief, weil ich an der Leiter gewackelt habe.
+adomeit: Ich komme jeden Tag da vorbei. Ich gucke nur kurz, ob das F noch da ist.
+* Ich fasse die Schrift nicht an, versprochen. [du gibst dein Wort]
+    ~ st1_b = 2
+    adomeit: Danke. Dann halte ich diesmal die Leiter still.
+* Und wenn ich Rot drumherum male? [eine Idee für beide]
+    ~ st1_b = 1
+    ~ v.adomeit += 2
+    adomeit: Drumherum. Das ginge. Lassen Sie viel frei, dann bleibt das F ein F.
+* Sie sollten loslassen, Herr Adomeit.
+    ~ st1_b = 1
+    ~ v.adomeit -= 2
+    adomeit: Losgelassen habe ich schon einmal. Da ist die Leiter gekippt.
+erzaehler: Du hast jetzt beide gehört. Wo du auf der Wand nichts malst, bleibt die alte Schrift stehen.
+-> ende
+== st1_fertig
+! thema Die Wand über dem Kleiderladen
+wenn st1_gut==0 -> st1_nichts
+wenn st1_ok_a==1 & st1_ok_b==1 -> st1_beide
+wenn st1_ok_a==1 -> st1_nilay
+wenn st1_ok_b==1 -> st1_adomeit
+-> st1_keiner
+== st1_beide
+nilay/staunen: Rot! Und die alte Schrift ist noch da. Das sieht ja aus, als hätte sie auf mich gewartet!
+adomeit: Das F ist noch schief.
+nilay: Warum ist das eigentlich schief?
+adomeit: Das erzähle ich Ihnen. Haben Sie Kaffee?
+erzaehler: Nilay hat Kaffee. Sie macht dafür sogar den Laden zu.
+-> ende
+== st1_nilay
+nilay/froh: ROT! Das sieht man bis zum Mond! Heinz, guck mal!
+adomeit/traurig: Ja. Ich sehe es. Das F ist weg.
+wenn st1_b==2 -> st1_wort_b
+* Unter dem Rot ist es noch da.
+    ~ v.adomeit += 2
+    adomeit: Unter dem Rot. Gut. Dann weiß ich, wo ich hingucken muss.
+* Es war doch nur alte Werbung.
+    ~ v.adomeit -= 3
+    adomeit: Ja. Das war es wohl.
+-> ende
+== st1_wort_b
+adomeit: Sie hatten gesagt, Sie fassen die Schrift nicht an.
+* Es tut mir leid. Das hätte ich nicht tun dürfen.
+    ~ v.adomeit += 4
+    adomeit: Nein. ... Aber Sie sagen es mir ins Gesicht. Das ist mehr, als er getan hat.
+* Ich habe es Nilay auch versprochen.
+    adomeit: Dann waren es zwei halbe Worte.
+-> ende
+== st1_adomeit
+adomeit/froh: Das F steht. Und schief ist es auch noch.
+nilay: Schön. Wirklich. Aber wo ist mein ROT?
+wenn st1_a==2 -> st1_wort_a
+* Ihm bedeutet die Schrift viel.
+    ~ v.nilay += 3
+    nilay: Ach. ... Das hätte er mir auch sagen können. Ich rede doch genug für zwei!
+* Rot hat nicht gepasst.
+    nilay: Rot passt IMMER.
+-> ende
+== st1_wort_a
+nilay/wuetend: Du hast ROT gesagt! Ich habe es schon allen erzählt! ALLEN!
+* Das war mein Fehler, nicht seiner.
+    ~ v.nilay += 4
+    nilay: Ja. War es. Gut. Dann bin ich nur auf dich sauer. Bis morgen Mittag.
+* Du redest ja auch viel.
+    ~ v.nilay -= 3
+    nilay: Und du versprichst viel.
+-> ende
+== st1_keiner
+nilay: Das ist nicht rot.
+adomeit: Und das F ist weg.
+erzaehler: Herr Adomeit nimmt die Leine kürzer. Nilay geht wieder rein, ohne etwas zu sagen. Das kommt selten vor.
+-> ende
+== st1_nichts
+nilay: Und wann fängst du an?
+adomeit: Ich glaube, das war es schon.
+erzaehler: An der Wand hat sich fast nichts geändert. Du kannst sie jederzeit neu bemalen.
+-> ende
+== st1_da_a
+! thema Unter der alten Werbung
+~ st1_da_a = 1
+wenn st1_ok_a==1 & st1_ok_b==1 -> st1_da_a_beide
+wenn st1_ok_a==1 -> st1_da_a_gut
+nilay: Der Bus ist wieder einfach vorbeigefahren. Ich hab gewinkt. Nichts.
+* Ich kann noch mal hoch auf die Leiter. [du kannst jederzeit an die Wand]
+    nilay/froh: Mit Rot? Sag, dass du Rot dabeihast!
+* Es kommen doch auch so Leute.
+    nilay: Ja. Die drei, die immer kommen. Ich mag sie. Aber es sind drei.
+-> ende
+== st1_da_a_beide
+nilay: Eine Frau aus dem Bus ist ausgestiegen! Nur wegen der Wand! Und weißt du, wer ihr alles erklärt hat?
+nilay/froh: HEINZ! Eine halbe Stunde! Ich wusste nicht, dass der so viele Wörter hat!
+~ v.nilay += 5
+-> ende
+== st1_da_a_gut
+nilay: Der Bus hat GEBREMST! Ich schwöre! Drei neue Kunden!
+nilay/traurig: Nur Heinz geht jetzt außen rum. Hab ich was falsch gemacht?
+~ v.nilay += 4
+-> ende
+== st1_da_b
+! thema Das schiefe F
+~ st1_da_b = 1
+wenn st1_ok_a==1 & st1_ok_b==1 -> st1_da_b_beide
+wenn st1_ok_b==1 -> st1_da_b_gut
+adomeit: Sicherung bleibt immer noch an der Wand stehen. Hunde merken nicht, wenn etwas übermalt ist.
+* Ich kann die Stelle wieder frei machen. [du kannst jederzeit an die Wand]
+    adomeit: Das geht? ... Lassen Sie einfach viel Platz. Dann finde ich es schon.
+* Erzählen Sie mir von Ihrem Bruder.
+    ~ v.adomeit += 4
+    adomeit: Er hat gepfiffen beim Malen. Immer dasselbe Lied, immer falsch. Ich habe es ihm nie gesagt.
+-> ende
+== st1_da_b_beide
+adomeit: Das Mädchen aus der Wäscherei hat gefragt, wie er hieß. Mein Bruder.
+adomeit: Das hat lange keiner gefragt. Rolf. Er hieß Rolf.
+~ v.adomeit += 5
+-> ende
+== st1_da_b_gut
+adomeit: Ich habe heute zweimal hochgeguckt. Einmal für mich, einmal für ihn.
+~ v.adomeit += 4
+-> ende
+
+# ---------------------------------------------------------------- Kikis Reiher: Kiki will es wild, Herr Wuttke will es blau
+== st2_erst
+! thema Kikis halber Vogel
+kiki: Der Vogel an der Halle ist von mir. Ich weiß, dass er nur einen Flügel hat!
+kiki: Ich krieg den zweiten nicht hin. Seit einem Jahr. Jeden Abend steh ich davor und trau mich nicht.
+kiki/froh: Mach DU was draus! Aber wild! Mit richtig Krach! Kein Schulbild!
+~ st2 = 1
+* Wild wie ein Sturm, versprochen. [du gibst dein Wort]
+    ~ st2_a = 2
+    kiki/froh: JA! Und wenn Dennis meckert, sag, das ist Kunst!
+* Ist das nicht die Wand von deinem Onkel? [du versprichst noch nichts]
+    ~ st2_a = 1
+    kiki: Der bewacht die nur. Bewachen ist nicht besitzen.
+-> ende
+== st2_zweit
+! thema Die Außenwand der Nachtschicht
+wuttke: Diese Wand ist Dienstfläche. Darauf steht ein halber Vogel. Ich habe das nie gemeldet.
+wuttke: Aber wenn schon Farbe, dann Blau. Dienstblau. Es gibt dafür einen Grund.
+wuttke/verlegen: Blau sieht man nachts am längsten. Der Kanal ist gleich daneben. Und Kiki läuft hier im Dunkeln herum.
+* Blau. Sie haben mein Wort. [du gibst dein Wort]
+    ~ st2_b = 2
+    wuttke: Ich notiere: Wort erhalten, elf Uhr. Oder später.
+* Dann wird es ein blauer Sturm. [eine Idee für beide]
+    ~ st2_b = 1
+    ~ v.wuttke += 2
+    wuttke/skeptisch: Sturm ist im Formular nicht vorgesehen. Aber blau ist blau.
+* Haben Sie Kiki das mal so gesagt? [du sagst ihm deine Meinung]
+    ~ st2_b = 1
+    ~ v.wuttke += 3
+    wuttke: Ich habe ihr eine Taschenlampe gegeben. Das ist dasselbe.
+{hat_nachtblau==0} ! farbe nachtblau
+{hat_nachtblau==0} wuttke: Hier. Aus dem Materialschrank. Quittung brauche ich nicht. Ausnahmsweise.
+erzaehler: Du hast jetzt beide gehört. Die Wand mit dem halben Vogel wartet.
+-> ende
+== st2_fertig
+! thema Die Wand mit dem halben Vogel
+wenn st2_gut==0 -> st2_nichts
+wenn st2_ok_a==1 & st2_ok_b==1 -> st2_beide
+wenn st2_ok_a==1 -> st2_kiki
+wenn st2_ok_b==1 -> st2_wuttke
+-> st2_keiner
+== st2_beide
+kiki/staunen: Boah. Das ist ja ein UNWETTER.
+wuttke: In Dienstblau.
+kiki: Warum wolltest du eigentlich unbedingt Blau?
+wuttke/verlegen: Weil man es nachts sieht. Wegen dem Kanal. Und wegen dir.
+erzaehler: Kiki sagt nichts. Dann haut sie ihm gegen den Arm, ziemlich fest. Er sieht aus, als hätte er eine Medaille bekommen.
+-> ende
+== st2_kiki
+kiki/froh: KRACH! Genau so! Guck mal, Dennis, das ist KUNST!
+wuttke: Das ist nicht blau.
+wenn st2_b==2 -> st2_wort_b
+* Sagen Sie ihr doch, warum Sie Blau wollten.
+    ~ v.wuttke += 3
+    wuttke: Das gehört nicht in den Bericht.
+    kiki: Was gehört nicht in den Bericht? Dennis? DENNIS?
+* Kunst fragt nicht nach Dienstfarben.
+    wuttke: Der Kanal auch nicht.
+-> ende
+== st2_wort_b
+wuttke: Ich hatte notiert: Wort erhalten. Ich streiche das jetzt durch.
+* Streichen Sie. Sie haben recht.
+    ~ v.wuttke += 4
+    wuttke: Ich habe mit Bleistift geschrieben. Für alle Fälle.
+* Es war nur eine Farbe.
+    ~ v.wuttke -= 3
+    wuttke: Es war nur ein Wort. Richtig.
+-> ende
+== st2_wuttke
+wuttke/froh: Blau. Vorschriftsmäßig. Man sieht es bis zum Geländer.
+kiki/skeptisch: Das ist ja voll brav.
+wenn st2_a==2 -> st2_wort_a
+* Er wollte Blau, damit du nicht in den Kanal fällst.
+    ~ v.kiki += 4
+    kiki/verlegen: ... Hat er das gesagt? Echt? Der Blödmann.
+* Brav ist auch mal schön.
+    kiki: Sagen Leute, die brav sind.
+-> ende
+== st2_wort_a
+kiki/wuetend: Du hast STURM gesagt! Das ist höchstens Nieselregen!
+* Stimmt. Ich hab dich hängen lassen.
+    ~ v.kiki += 4
+    kiki: Ja, hast du. ... Aber den Flügel hast du auch nicht hingekriegt. Dann sind wir zu zweit.
+* Dein Onkel hatte gute Gründe.
+    kiki: Der hat immer Gründe. Mit Nummern dran.
+-> ende
+== st2_keiner
+kiki: Das ist nicht wild.
+wuttke: Und nicht blau.
+kiki: Wenigstens sind wir mal einer Meinung.
+-> ende
+== st2_nichts
+kiki: Das ist alles?
+wuttke: Ich sehe keinen Vorgang.
+erzaehler: An der Wand ist fast nichts passiert. Du kannst sie jederzeit neu bemalen.
+-> ende
+== st2_da_a
+! thema Abends vor der Wand
+~ st2_da_a = 1
+wenn st2_ok_a==1 & st2_ok_b==1 -> st2_da_a_beide
+wenn st2_ok_a==1 -> st2_da_a_gut
+kiki: Ich setz mich jetzt immer mit dem Rücken zur Wand. Dann muss ich das nicht sehen.
+* Ich kann noch mal ran. [du kannst jederzeit an die Wand]
+    kiki: Dann aber mit KRACH.
+* Mal du doch weiter.
+    ~ v.kiki += 3
+    kiki/verlegen: Ich? ... Hab ich gestern überlegt. Ganz kurz.
+-> ende
+== st2_da_a_beide
+kiki: Dennis steht jetzt nachts vor der Wand und leuchtet mit der Lampe drüber. Er denkt, keiner sieht das.
+kiki/froh: Ich hab ihm nicht gesagt, dass ich dahinter saß. Ich hab gewartet, bis er fertig war.
+~ v.kiki += 5
+-> ende
+== st2_da_a_gut
+kiki/froh: Zwei aus der Schicht haben gefragt, wer das war. Ich hab gesagt: jemand Gefährliches!
+~ v.kiki += 4
+-> ende
+== st2_da_b
+! thema Bericht über die Wand
+~ st2_da_b = 1
+wenn st2_ok_a==1 & st2_ok_b==1 -> st2_da_b_beide
+wenn st2_ok_b==1 -> st2_da_b_gut
+wuttke: Ich habe am Geländer eine zweite Laterne beantragt. Weil man die Wand nachts nicht sieht.
+* Ich kann sie noch mal blau machen. [du kannst jederzeit an die Wand]
+    wuttke: Das würde den Antrag überflüssig machen. Und mich beruhigen.
+* Kiki passt schon auf sich auf.
+    wuttke: Das hat ihre Mutter auch gesagt. Über sich selbst.
+-> ende
+== st2_da_b_beide
+wuttke: Ich habe die Wand in den Rundgang aufgenommen. Jede Nacht, null Uhr zehn. Es dauert fünf Minuten.
+wuttke/verlegen: Im Bericht steht: Kontrolle. Eigentlich gucke ich nur.
+~ v.wuttke += 5
+-> ende
+== st2_da_b_gut
+wuttke: Keine Vorfälle am Kanal. Ich führe das auf das Blau zurück.
+wuttke: Kiki grüßt mich seit gestern mit "Herr Wuttke". Das ist kein gutes Zeichen, oder?
+~ v.wuttke += 4
+-> ende

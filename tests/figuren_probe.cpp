@@ -6,7 +6,7 @@
 #include <cstring>
 // Zeichnet alle Figuren in allen Lagen nach vorschau/figuren_*.png. Mit Argument nur die passenden Bilder.
 static Vorschau v; static Figuren f; static std::string nur;
-static const char* NAME[] = { "ich", "brzoska", "nilay", "tomek", "wuttke", "kiki", "adomeit", "sandmann", "juri", "hund" };
+static const char* NAME[] = { "ich", "brzoska", "nilay", "tomek", "wuttke", "kiki", "adomeit", "sandmann", "juri", "hund", "vogt", "quint", "pohl", "mara", "ehmke", "zaehler", "kaefig", "mantel" };
 
 struct Bild {
     FrameInfo fr; std::vector<Stroke> dyn;
@@ -36,6 +36,8 @@ int main(int n, char** a) {
     logLine("Aufbau: " + std::to_string(std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count()) + " s");
     static const float xs[] = { -4.02f, -3.12f, -2.22f, -1.24f, -0.22f, 0.70f, 1.58f, 2.44f, 3.20f, 3.90f };
     for (int i = 0; i < 3; i++) { static const char* nm[] = { "alle_nacht", "alle_tag", "alle_skizze" }; if (!will(nm[i])) continue; Bild b({ -0.05f, 0.95f, 0 }, 1.56f, i == 2 ? 0.1f : 1.f, i == 1); if (i != 1) { b.lampe({ -2.2f, 2.9f, 1.6f }); b.lampe({ 2.4f, 2.9f, 1.6f }); } b.los(); for (int w = 0; w < WER_ANZAHL; w++) b.figur(Wer(w), zu(xs[w], w == 9 ? 55.f : (w % 2 ? 22.f : -14.f))); b.fertig(nm[i]); }
+    if (will("lagen")) { Bild b({ 0, 1.0f, 0 }, 1.9f); b.lampe({ -2.2f, 2.9f, 2.4f }); b.lampe({ 2.4f, 2.9f, 2.4f }); b.los(); static const Wer W[] = { Wer::Brzoska, Wer::Nilay, Wer::Tomek, Wer::Wuttke, Wer::Kiki, Wer::Adomeit, Wer::Sandmann, Wer::Juri }; for (int i = 0; i < 8; i++) { FigurZustand z = zu(-3.5f + float(i), i % 2 ? 40.f : -15.f); z.schal = 1 + i % 2; z.blume = i % 2 == 0; z.baender = W[i] == Wer::Wuttke || W[i] == Wer::Kiki; z.schirm = i == 0 || i == 6; b.figur(W[i], z); } b.fertig("lagen"); }
+    if (will("nachtvolk")) { Bild b({ 0, 1.1f, 0 }, 2.4f); b.lampe({ -2.2f, 2.9f, 2.4f }); b.lampe({ 2.4f, 2.9f, 2.4f }); b.los(); for (int i = 0; i < 6; i++) { FigurZustand z = zu(-2.6f + 1.05f * float(i), i % 2 ? 60.f : 0.f); z.schirm = i / 2 < 2; b.figur(Wer(int(Wer::Zaehler) + i / 2), z); } b.fertig("nachtvolk"); }
     if (will("spielzoom")) { Bild b({ 0, 2.2f, 0 }, 1.f); b.lampe({ -2.5f, 3.4f, 1.f }); b.lampe({ 4.f, 3.4f, 1.f }); b.los(); for (int w = 0; w < WER_ANZAHL; w++) { FigurZustand z = zu(-6.f + 1.3f * float(w), w % 2 ? 90.f : -90.f, Tun::Gehen); z.schritt = 0.3f * float(w); z.lampe = w == 4 || w == 5 || w == 6; b.figur(Wer(w), z); } b.fertig("spielzoom"); }
     for (int w = 0; w < WER_ANZAHL; w++) {
         std::string nm = std::string("dreh_") + NAME[w]; if (!will(nm)) continue; float g = f.groesse(Wer(w)); Bild b({ 0, g * 0.52f, 0 }, 5.6f / std::max(0.75f, g)); b.lampe({ -1.2f, g + 0.9f, 2.0f }); b.lampe({ 2.6f, g + 0.7f, 1.4f }, 6, { .7f, .55f, .45f }); b.los();

@@ -65,7 +65,7 @@ void Leinwand::neu(Papier p, uint32_t seed) {
     lage_.assign(size_t(w_) * h_, Pigm{ 1, 1, 1, 0 }); lageVor_ = lage_;
     kachelAn_.assign(size_t((w_ + KACHEL - 1) / KACHEL) * ((h_ + KACHEL - 1) / KACHEL), 0);
     spanA_.assign(size_t(h_), 1 << 30); spanB_.assign(size_t(h_), -1); spanY0_ = 1 << 30; spanY1_ = -1;
-    log_.clear(); rueck_.clear(); gesamt_ = aktiv_ = tempo_ = 0; zeichnet_ = false; ruhe_ = 1; weg_ = 0; strichSaat_ = hashU(seed + 77u);
+    log_.clear(); rueck_.clear(); vor2_.clear(); gesamt_ = aktiv_ = tempo_ = 0; zeichnet_ = false; ruhe_ = 1; weg_ = 0; strichSaat_ = hashU(seed + 77u);
     d0_ = d1_ = 1 << 30; d2_ = d3_ = -1; merke(0, 0, w_ - 1, h_ - 1);
 }
 
@@ -113,28 +113,58 @@ void Leinwand::ablegen(bool geleert) {
         kachelAn_[size_t(k)] = 0;
     }
     if (geleert) { r.log = log_; r.aktiv = aktiv_; }
-    rueck_.push_back(std::move(r));
+    rueck_.push_back(std::move(r)); vor2_.clear();
     size_t sum = 0; for (const Rueck& x : rueck_) sum += x.bytes();
     while (rueck_.size() > 1 && (sum > (size_t(128) << 20) || rueck_.size() > 100)) { sum -= rueck_.front().bytes(); rueck_.erase(rueck_.begin()); }
 }
 
-bool Leinwand::zurueck() {
-    if (zeichnet_) strichEnde();
-    if (rueck_.empty()) return false;
-    Rueck r = std::move(rueck_.back()); rueck_.pop_back();
+// Kacheln zwischen Blatt und Ablage tauschen: danach liegt in r, was eben noch zu sehen war
+void Leinwand::tausche(Rueck& r) {
     int kw = (w_ + KACHEL - 1) / KACHEL; size_t q = 0;
     for (int k : r.kachel) {
         int x0 = k % kw * KACHEL, y0 = k / kw * KACHEL, n = std::min(KACHEL, w_ - x0), y1 = std::min(y0 + KACHEL, h_);
         for (int y = y0; y < y1; y++, q += size_t(n)) {
             auto i = ptrdiff_t(size_t(y) * w_ + x0), s = ptrdiff_t(q);
-            std::copy_n(r.lage.begin() + s, n, lage_.begin() + i); std::copy_n(r.lage.begin() + s, n, lageVor_.begin() + i);
-            std::copy_n(r.px.begin() + s * 4, n * 4, px_.begin() + i * 4); std::copy_n(r.px.begin() + s * 4, n * 4, pxVor_.begin() + i * 4);
+            std::swap_ranges(r.lage.begin() + s, r.lage.begin() + s + n, lage_.begin() + i); std::copy_n(lage_.begin() + i, n, lageVor_.begin() + i);
+            std::swap_ranges(r.px.begin() + s * 4, r.px.begin() + (s + n) * 4, px_.begin() + i * 4); std::copy_n(px_.begin() + i * 4, n * 4, pxVor_.begin() + i * 4);
         }
         merke(x0, y0, x0 + n - 1, y1 - 1);
     }
-    if (r.geleert) { log_ = std::move(r.log); aktiv_ += r.aktiv; }
-    else if (!log_.empty()) log_.pop_back();
+}
+
+bool Leinwand::zurueck() {
+    if (zeichnet_) strichEnde();
+    if (rueck_.empty()) return false;
+    Rueck r = std::move(rueck_.back()); rueck_.pop_back(); tausche(r);
+    if (r.geleert) { std::swap(log_, r.log); aktiv_ += r.aktiv; }
+    else if (!log_.empty()) { r.log.assign(1, log_.back()); log_.pop_back(); }
+    vor2_.push_back(std::move(r));
     return true;
+}
+
+bool Leinwand::wieder() {
+    if (zeichnet_ || vor2_.empty()) return false;
+    Rueck r = std::move(vor2_.back()); vor2_.pop_back(); tausche(r);
+    if (r.geleert) { std::swap(log_, r.log); aktiv_ -= r.aktiv; }
+    else { log_.insert(log_.end(), r.log.begin(), r.log.end()); r.log.clear(); }
+    rueck_.push_back(std::move(r));
+    return true;
+}
+
+void Leinwand::kleben(const std::vector<uint8_t>& q, float sekunden) {
+    if (zeichnet_) strichEnde();
+    if (px_.empty() || q.size() != px_.size()) return;
+    size_t da = 0; StrichLog l; l.lo = vec2(1e9f); l.hi = vec2(-1e9f); vec3 mittel(0);
+    for (int y = 0; y < h_; y++) for (int x = 0; x < w_; x++) {
+        const size_t i = size_t(y) * w_ + x; const float a = float(q[i * 4 + 3]) / 255.f; if (a <= 0.01f) continue;
+        const vec3 c = vec3(q[i * 4], q[i * 4 + 1], q[i * 4 + 2]) / 255.f, p = zuQ(c); Pigm& z = lage_[i];
+        if (z.m <= 0.001f) z = { p.r, p.g, p.b, a > 0.98f ? 1.f : 1.f - std::sqrt(1.f - a) }; else { z.r += (p.r - z.r) * a; z.g += (p.g - z.g) * a; z.b += (p.b - z.b) * a; z.m = lerp(z.m, 1.f, a); }
+        spanA_[size_t(y)] = std::min(spanA_[size_t(y)], x); spanB_[size_t(y)] = std::max(spanB_[size_t(y)], x); spanY0_ = std::min(spanY0_, y); spanY1_ = std::max(spanY1_, y);
+        if (a > 0.9f) { da++; mittel += c; l.lo = glm::min(l.lo, vec2(float(x), float(y))); l.hi = glm::max(l.hi, vec2(float(x), float(y))); }
+    }
+    if (spanY1_ < spanY0_) return;
+    zeigen(); ablegen(false); if (!da) { l.lo = l.hi = vec2(0); da = 1; }
+    l.start = gesamt_; l.dauer = sekunden; l.farbe = mittel / float(da); l.werkzeug = int(Werkzeug::Marker); l.radius = 10; l.von = l.lo; l.bis = l.hi; l.laenge = 2.f * (l.hi.x - l.lo.x + l.hi.y - l.lo.y); l.kleb = std::max(1e-4f, float(da) / (float(w_) * float(h_))); log_.push_back(l); aktiv_ += sekunden;
 }
 
 void Leinwand::leeren() {
@@ -215,11 +245,55 @@ void Leinwand::strichWeiter(vec2 p, float druck) {
 
 void Leinwand::strichEnde() {
     if (!zeichnet_) return;
-    if (!amZiel_) bogen(ort_, letzter_, letzter_, ortDruck_, letzterDruck_);
+    if (!amZiel_) bogen(ort_, letzter_, letzter_, ortDruck_, letzterDruck_ * (1.f - 0.6f * smooth01(500.f, 1800.f, tempo_)));      // aus dem Schwung abheben: laeuft duenn aus
     zeigen();
     zeichnet_ = false; amZiel_ = true;
     strich_.dauer = float(double(gesamt_) - strich_.start);
     log_.push_back(strich_); ablegen(false);
+}
+
+// ---- Hilfen: gerade Linie und gefuellte Flaeche. Beide sehen aus wie von Hand und zaehlen als ein Strich. ----
+void Leinwand::gebraucht(float s) { strich_.start -= s; aktiv_ += s; }
+
+void Leinwand::zug(vec2 a, vec2 b, float druck) {
+    const vec2 d = b - a; const float l = glm::length(d); if (l < 0.5f) return;
+    const vec2 n(-d.y / l, d.x / l); const int k = std::max(2, int(l / 45.f)); vec2 alt = a;
+    for (int i = 1; i <= k; i++) {       // ein Lineal wackelt nicht, eine ruhige Hand schon ein bisschen
+        float t = float(i) / float(k); vec2 q = a + d * t; if (i < k) q += n * (hashF(hashU(strichSaat_ + uint32_t(i))) - 0.5f) * 1.1f;
+        bogen(alt, (alt + q) * 0.5f, q, druck, druck); alt = q;
+    }
+}
+
+void Leinwand::gerade(vec2 a, vec2 b, Werkzeug w, vec3 farbe, float radius, float druck, float sekunden) {
+    strichStart(a, w, farbe, radius, druck); if (!zeichnet_) return;
+    a = glm::clamp(a, vec2(-150.f), vec2(float(w_), float(h_)) + 150.f); b = glm::clamp(b, vec2(-150.f), vec2(float(w_), float(h_)) + 150.f);
+    gebraucht(sekunden); zug(a, b, clamp01(druck));
+    const vec2 g{ float(w_ - 1), float(h_ - 1) }, bi = glm::clamp(b, vec2(0.f), g);
+    strich_.laenge = glm::length(bi - glm::clamp(a, vec2(0.f), g)); strich_.lo = glm::min(strich_.lo, bi); strich_.hi = glm::max(strich_.hi, bi); strich_.bis = b;
+    letzter_ = b; strichEnde();
+}
+
+void Leinwand::fuellen(const std::vector<vec2>& roh, Werkzeug w, vec3 farbe, float radius, float druck, float sekunden) {
+    if (px_.empty() || !maltFarbe(int(w))) return;
+    const vec2 g{ float(w_), float(h_) }; std::vector<vec2> P; vec2 lo(1e9f), hi(-1e9f); float umfang = 0;
+    for (vec2 p : roh) { if (!std::isfinite(p.x + p.y)) continue; p = glm::clamp(p, vec2(-20.f), g + 20.f); if (P.empty() || glm::length(p - P.back()) > 2.5f) { if (!P.empty()) umfang += glm::length(p - P.back()); P.push_back(p); lo = glm::min(lo, p); hi = glm::max(hi, p); } }
+    if (P.size() < 3 || hi.x - lo.x < 5.f || hi.y - lo.y < 5.f) return;
+    const float dick = std::clamp(radius, 3.f, 40.f), rand = std::min(dick * 0.55f, 7.f);
+    strichStart(P[0], w, farbe, rand, druck); if (!zeichnet_) return; gebraucht(sekunden); druck = clamp01(druck);
+    for (size_t i = 1; i <= P.size(); i++) { vec2 a = P[i - 1], b = P[i % P.size()]; bogen(a, (a + b) * 0.5f, b, druck, druck); if (w == Werkzeug::Pinsel && weite_ > 200.f) weite_ = 0; }
+    // Schraffur schraeg wie bei einer rechten Hand, jede Bahn ein kleines Stueck anders
+    const float win = -0.62f + (hashF(strichSaat_ + 9u) - 0.5f) * 0.3f; const vec2 u(std::cos(win), std::sin(win)), v(-u.y, u.x);
+    float v0 = 1e9f, v1 = -1e9f; for (vec2 p : P) { v0 = std::min(v0, glm::dot(p, v)); v1 = std::max(v1, glm::dot(p, v)); }
+    radius_ = dick; const float schritt = dick * (w == Werkzeug::Pinsel ? 1.15f : 1.05f), einzug = std::max(dick * 0.8f - rand * 0.6f, 0.5f); int bahn = 0; std::vector<float> s;
+    for (float y = v0 + dick * 0.75f; y < v1; y += schritt, bahn++) {
+        s.clear(); for (size_t i = 0; i < P.size(); i++) { vec2 a = P[i], b = P[(i + 1) % P.size()]; float ya = glm::dot(a, v), yb = glm::dot(b, v); if ((ya <= y) == (yb <= y)) continue; s.push_back(lerp(glm::dot(a, u), glm::dot(b, u), (y - ya) / (yb - ya))); }
+        std::sort(s.begin(), s.end());
+        for (size_t i = 0; i + 1 < s.size(); i += 2) {
+            float a = s[i] + einzug, b = s[i + 1] - einzug; if (b - a < 1.f) continue; if (bahn & 1) std::swap(a, b);
+            letzteRichtung_ = vec2(0.f); rest_ = 0; if (w == Werkzeug::Pinsel) weite_ = dick * 2.f; float n = druck * (0.90f + 0.14f * hashF(hashU(strichSaat_ + uint32_t(bahn) * 31u))); ort_ = u * a + v * y; zug(ort_, u * b + v * y, n);
+        }
+    }
+    radius_ = rand; strich_.radius = dick; strich_.laenge = umfang; strich_.lo = glm::clamp(lo, vec2(0.f), g - 1.f); strich_.hi = glm::clamp(hi, vec2(0.f), g - 1.f); strich_.bis = P.back(); letzter_ = ort_; amZiel_ = true; strichEnde();
 }
 
 // Dicke Werkzeuge stempeln etwas seltener und dafuer kraeftiger, das spart Zeit und faellt nicht auf
@@ -230,6 +304,7 @@ float Leinwand::abstand() const {
     switch (werkzeug_) {
     case Werkzeug::Finger: return std::max(1.f, radius_ * (0.125f + 0.03f * smooth01(16.f, 36.f, radius_)));
     case Werkzeug::Pinsel: return std::max(0.7f, radius_ * 0.13f * dichte());
+    case Werkzeug::Feder: return std::max(0.45f, radius_ * 0.18f);
     default: return std::max(0.7f, radius_ * 0.17f * dichte());
     }
 }
@@ -271,6 +346,8 @@ void Leinwand::stempel(vec2 p, vec2 t, float druck) {
     case Werkzeug::Kreide: kreide(p, t, druck); if (radius_ > 3.f && hashF(hashU(uint32_t(weite_ * 4.f)) + strichSaat_) < abstand() * (0.004f + 0.012f * druck)) kruemel(p, t, druck); break;
     case Werkzeug::Kohle: kohle(p, t, druck); break;
     case Werkzeug::Pinsel: pinsel(p, t, druck); break;
+    case Werkzeug::Feder: feder(p, t, druck); break;
+    case Werkzeug::Marker: marker(p); break;
     case Werkzeug::Finger: wischen(p, druck); break;
     default: radieren(p, t, druck); break;
     }
@@ -347,6 +424,28 @@ void Leinwand::kohle(vec2 p, vec2 t, float druck) {
         float weich = std::min(rand * kante, 1.f);
         if (k > 0) auflegen(&lage_[i].r, q, std::min(k * 2.4f, 1.f) * fluss * weich, 0.55f, voll);
         if (lage_[i].m < 0.22f) auflegen(&lage_[i].r, q, staub * rand, 0.5f, 0.55f);     // feiner Staub in den Taelern
+    }
+}
+
+// Feder: klare Tinte, die auch dicke Kreide deckt. Quer zum Zug breiter als laengs, darum lebt die Linie in Kurven.
+void Leinwand::feder(vec2 p, vec2 t, float druck) {
+    const float quer = std::abs(t.x * 0.80f + t.y * 0.60f), r = std::max(radius_ * (0.42f + 0.62f * druck) * (1.f - 0.24f * quer), 0.55f);
+    int x0, y0, x1, y1; if (!kasten(p, r + 1.f, x0, y0, x1, y1)) return;
+    const __m128 q = _mm_setr_ps(spitze_.r, spitze_.g, spitze_.b, 0.f); const float trocken = smooth01(1500.f, 3600.f, tempo_);
+    for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++) {
+        float a = clamp01(r + 0.5f - glm::length(vec2(float(x) + 0.5f, float(y) + 0.5f) - p)); if (a <= 0) continue;
+        size_t i = size_t(y) * w_ + x; a *= 0.62f * (1.f - trocken * smooth01(0.45f, 0.85f, 1.f - korn_[i]));
+        if (a > 0.004f) auflegen(&lage_[i].r, q, a, 0.10f, 0.92f);
+    }
+}
+
+// Marker: durchsichtig und ganz gleichmaessig. Gerechnet wird immer gegen den Stand vor dem Strich, darum wird er beim Drueberfahren nicht dunkler.
+void Leinwand::marker(vec2 p) {
+    const float r = std::max(radius_, 1.5f); int x0, y0, x1, y1; if (!kasten(p, r + 1.f, x0, y0, x1, y1)) return;
+    for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++) {
+        const float dx = float(x) + .5f - p.x, dy = float(y) + .5f - p.y; if (std::abs(dx) * .55f + std::abs(dy) * .45f > r * .62f || std::abs(dy) > r) continue;      // schraege Filzspitze
+        const size_t i = size_t(y) * w_ + x; const Pigm& v = lageVor_[i]; const float neu = 0.46f, m = std::min(1.f, v.m + neu * (1.f - 0.45f * std::min(v.m, 1.f))), a = v.m <= 0.001f ? 1.f : neu * 1.05f;
+        lage_[i] = { v.r + (spitze_.r - v.r) * a, v.g + (spitze_.g - v.g) * a, v.b + (spitze_.b - v.b) * a, std::max(m, v.m) };
     }
 }
 

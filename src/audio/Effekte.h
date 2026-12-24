@@ -7,7 +7,7 @@ class Effekte {
 public:
     Effekte();
     void spiele(Klang k, float pan, float laut);
-    void schritt(float pan, bool rennen, bool nass);
+    void schritt(float pan, bool rennen, Boden boden, float laut);
     void block(Bus& b);
     float platz() const { return platzHalt; }      // 0..1: Musik soll zuruecktreten
 private:

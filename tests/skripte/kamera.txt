@@ -1,0 +1,64 @@
+neu
+tag 5
+zeit 14
+farben
+schirm 8
+warte .8
+bild q_k0.png
+schirm 1
+person nilay -8
+geh -10
+warte 1
+kamera
+warte .4
+zoomfoto 2.4 -8 1.2
+warte .8
+bild q_k1.png
+taste LEER
+warte .3
+ziehe 300 200 1000 800 .3
+taste 3
+bild q_k2.png
+taste ENTER
+warte .3
+bild q_k3.png
+kamera
+zoomfoto .8 -28 3
+warte .8
+taste LEER
+warte .3
+taste 4
+bild q_k4.png
+taste 5
+taste ENTER
+kamera
+zoomfoto 2.2 -8 1.2
+warte .8
+taste LEER
+warte .3
+taste ENTER
+album
+warte .3
+bild q_k5.png
+klick 300 300
+klick 600 1018
+warte .2
+bild q_k6.png
+taste ESC
+taste ESC
+schirm 3
+warte .4
+klick 325 520
+warte .5
+klick 1700 38
+warte .4
+klick 1180 300
+warte .4
+bild q_k7.png
+klick 1700 38
+warte .2
+bild q_k8.png
+klick 1700 38
+warte .2
+bild q_k9.png
+melde

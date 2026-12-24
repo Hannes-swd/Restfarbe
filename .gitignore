@@ -29,3 +29,6 @@ Thumbs.db
 desktop.ini
 .DS_Store
 .claude/
+
+# Steam: das Video ist fuer GitHub zu gross (ueber 100 MB)
+steam/trailer/*.mp4

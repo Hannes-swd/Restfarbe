@@ -1,0 +1,46 @@
+neu
+tag 6
+zeit 12
+zonen 1
+hgspiel wellen 1
+warte 3
+bild q_h_wellen.png
+hgbot
+warte 22
+hgstand
+hgspiel wellen 2
+hgbot
+warte 24
+hgstand
+hgspiel wellen 3
+hgbot
+warte 24
+hgstand
+hgspiel puzzle 1
+warte 3
+bild q_h_puzzle.png
+hgbot
+warte 22
+hgstand
+hgspiel puzzle 2
+hgbot
+warte 24
+hgstand
+hgspiel puzzle 3
+hgbot
+warte 24
+hgstand
+hgspiel merken 1
+warte 3
+bild q_h_merken.png
+hgbot
+warte 22
+hgstand
+hgspiel merken 2
+hgbot
+warte 24
+hgstand
+hgspiel merken 3
+hgbot
+warte 24
+hgstand

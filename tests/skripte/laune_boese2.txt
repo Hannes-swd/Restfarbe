@@ -1,0 +1,33 @@
+neu
+tag 6
+kennt brzoska
+setze v.brzoska -40
+setze naehe_brzoska 3
+kennt nilay
+setze v.nilay -40
+setze naehe_nilay 3
+kennt tomek
+setze v.tomek -40
+setze naehe_tomek 3
+kennt wuttke
+setze v.wuttke -40
+setze naehe_wuttke 3
+kennt kiki
+setze v.kiki -40
+setze naehe_kiki 3
+kennt adomeit
+setze v.adomeit -40
+setze naehe_adomeit 3
+kennt sandmann
+setze v.sandmann -40
+setze naehe_sandmann 3
+kennt juri
+setze v.juri -40
+setze naehe_juri 3
+zonen 1
+zeit 10
+geh -5
+person nilay -3.6
+person tomek -6.8
+warte .4
+bild q_c0.png

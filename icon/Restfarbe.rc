@@ -1,0 +1,2 @@
+// GLFW nimmt GLFW_ICON von selbst fuer Fenster und Taskleiste
+GLFW_ICON ICON "Restfarbe.ico"

@@ -1,0 +1,29 @@
+neu
+tag 6
+zeit 12
+zonen 1
+kennt tomek
+geh 36
+person tomek 41
+warte .3
+zufall 3
+warte .6
+bild q_z1.png
+geh 39.6
+warte 9
+bild q_z2.png
+taste E
+warte .4
+hgbot
+warte 24
+bild q_z3.png
+hgstand
+geh 0
+zufall 14
+warte .8
+bild q_z4.png
+geh 12
+zufall 15
+warte .8
+bild q_z5.png
+melde

@@ -26,7 +26,7 @@
   wenn weg==3 & !nilay_meinung -> weg3
   wenn abend_fertig==1 & !nilay_abend -> abend
   wenn nilay_kassette==1 & tomek_kassette==1 & paar==0 -> kassette_da
-  wenn tag==nilay_tag -> plausch
+  wenn tag==nilay_tag | ruhig_nilay==1 -> plausch
   wenn kapitel==5 & weg==0 & !nilay_abriss -> abriss
   wenn !nilay_regal -> regal
   wenn nilay_rat==1 & !nilay_schrauben & paar==0 -> schrauben
@@ -1667,9 +1667,9 @@ Blau! So sah hier früher das Waschwasser aus.
 Rot und Blau in einer Maschine! Beim Waschen schlimm, hier super.
 Violett! Wie das Häuschen von Herrn Adomeit.
 %% handel_angebot
-{preis} Euro! Und ich wasch dir den Mantel.
-Warte, ich zähl mein Trinkgeld. {preis} Euro!
-{preis} Euro? Sag schnell ja!
+{preis}! Und ich wasch dir den Mantel.
+Warte, ich zähl mein Trinkgeld. {preis}!
+{preis}? Sag schnell ja!
 %% handel_ja
 Ja! Hand drauf! Oh, meine ist nass.
 Gekauft! Ich hab Kunst gekauft! Ich!

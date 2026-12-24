@@ -1,0 +1,19 @@
+neu
+tag 30
+setze kapitel 8
+setze abend_fertig 1
+setze weg 1
+atelier 127
+halle 2
+farben
+setze k8_tag 30
+zeit 12
+geh -55
+warte 2
+bild q_s_lager.png
+karte 8
+warte 2
+bild q_s_karte.png
+taste E
+warte 1
+bild q_s_k8.png

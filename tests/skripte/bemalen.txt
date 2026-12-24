@@ -1,0 +1,37 @@
+neu
+tag 8
+zeit 12
+farben
+bemalen fahrrad
+warte .6
+bild q_b0.png
+maledemo
+warte .5
+bild q_b1.png
+bemalenfertig
+warte .3
+raum werkstatt
+warte 1.5
+bild q_b2.png
+setze juri_rad 1
+raum strasse
+geh -30
+warte 1.5
+bild q_b3.png
+bemalen suppe
+maledemo
+warte .5
+bild q_b4.png
+bemalenfertig
+raum kueche
+warte 1.5
+bild q_b5.png
+bemalen kanne
+maledemo
+warte .5
+bild q_b6.png
+bemalenfertig
+bemalen kopfhoerer
+maledemo
+warte .5
+bild q_b7.png

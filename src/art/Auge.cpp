@@ -163,6 +163,9 @@ Gutachten begutachte(const Leinwand& l, const std::vector<std::array<uint8_t, 19
     float sinn = 0.30f + 0.70f * smooth01(0.4f, 3.2f, m.formenWert), halt = 0.30f + 0.70f * smooth01(0.10f, 0.62f, m.ordnung);
     g.koennen = 100.f * clamp01(bild * sinn * halt * reicht * (1.f - 0.55f * m.chaos));
 
+    // Zeichnung: viele ruhige Linien, die zusammen Formen umschliessen, brauchen weder Flaeche noch zweite Farbe. Verstreute Striche umschliessen nichts.
+    if (!ohneLog) g.koennen += (92.f - g.koennen) * std::max(0.f, 0.62f * smooth01(3.f, 12.f, m.loecher) * smooth01(20.f, 60.f, m.ruhigeStriche) * (1.f - m.chaos) * (1.f - smooth01(0.16f, 0.40f, m.bedeckt)) * (g.koennen < 92.f ? 1.f : 0.f));
+
     // Muehe: was getan wurde. Zeit saettigt, Warten zaehlt nicht, Hektik kaum.
     float tz = 1.f - std::exp(-m.arbeit / 70.f), ts = 1.f - std::exp(-std::min(m.striche, m.arbeit * 1.5f) / 38.f);
     g.muehe = ohneLog ? std::min(g.koennen, 55.f) : 100.f * clamp01((0.44f * tz + 0.32f * ts + 0.24f * m.vielfalt * clamp01(tun * 0.5f)) * smooth01(0.f, 0.06f, m.bedeckt) * (1.f - 0.45f * m.hektik));
@@ -181,6 +184,11 @@ Gutachten begutachte(const Leinwand& l, const std::vector<std::array<uint8_t, 19
         m.aehnlich = best; g.kopie = best > 0.885f;
     }
     if (g.kopie) g.wert *= 0.35f;
+    float kleb = 0; int teile = 0; for (auto& q : l.log()) if (q.kleb > 0) { kleb += q.kleb; teile++; }
+    if (teile) {      // ein aufgeklebtes Foto ist noch keine Collage
+        const int gemalt = int(l.log().size()) - teile; if (teile < 3 && kleb > .35f && gemalt < 12) { g.wert = std::min(g.wert, 16.f + 4.f * float(teile)); g.notizen.insert(g.notizen.begin(), "Das ist fast nur ein Foto. Kleb mehr Teile dazu oder mal etwas darüber."); }
+        else { g.faul = g.gekritzel = false; g.wert += std::min(10.f, float(teile)) * .9f + (gemalt >= 8 ? 5.f : 0.f); g.notizen.insert(g.notizen.begin(), gemalt >= 8 ? "Geklebt und darüber gemalt. Man will jedes Teil einzeln anschauen." : std::to_string(teile) + " Teile. Ein paar Striche darüber würden sie noch verbinden."); }
+    }
     g.wert = std::clamp(g.wert, 0.f, 100.f);
 
     uint32_t saat = uint32_t(g.striche) * 31u + uint32_t(l.aktivSekunden()); for (uint8_t v : g.signatur) saat = saat * 16777619u ^ v;

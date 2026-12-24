@@ -1,0 +1,13 @@
+neu
+gespraech geschichte einleitung
+setze bot_art 1
+setze bot_geht 1
+spiele 1 45
+bild q_ende4a.png
+warte 2
+taste E
+warte 3
+bild q_ende4b.png
+taste E
+warte 2
+bild q_ende4c.png

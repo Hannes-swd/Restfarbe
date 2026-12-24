@@ -1,0 +1,7 @@
+neu
+zonen 1
+tag 9
+zeit 22
+geh -29
+warte 9
+bild q_t0.png

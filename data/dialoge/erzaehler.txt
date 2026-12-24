@@ -1,6 +1,6 @@
 # Erzähler: wenige, kurze Sätze. Spricht dich mit "du" an und weiß nicht alles.
 # ausfahrt_wahl: 1 man fährt wirklich über die Brücke, 0 man bleibt noch
-@extern anfang nacht_1 nacht_2 nacht_3 nacht_4 nacht_5 nacht_6 nacht_7 nacht_8 nacht_9 nacht_10 wagen_gekauft erwischt_weglaufen ausfahrt_zu ausfahrt_offen
+@extern anfang stadt_erste kunsthaus nacht_1 nacht_2 nacht_3 nacht_4 nacht_5 nacht_6 nacht_7 nacht_8 nacht_9 nacht_10 wagen_gekauft erwischt_weglaufen ausfahrt_zu ausfahrt_offen
 
 # kommt direkt nach der Einleitung: der erste Morgen
 == anfang
@@ -88,10 +88,26 @@ erzaehler: Es ist glatt. Du liegst auf dem Pflaster.
 -> ende
 
 == ausfahrt_zu
-{wagen==0} erzaehler: Hinter der Brücke liegt die Stadt. Der Weg ist lang, und es gibt keinen Gehweg.
-{wagen==0} ich: Dafür brauch ich einen Wagen.
-{wagen!=0} erzaehler: Die Schranke ist unten. Ein Zettel hängt dran: "Noch nicht. Komme gleich wieder."
-{wagen!=0} ich: Dann noch nicht. Ich hab hier eh noch zu tun.
+erzaehler: Hinter der Brücke liegt die Stadt. Der Weg ist lang, und es gibt keinen Gehweg.
+ich: Dafür brauch ich einen Wagen.
+-> ende
+
+== kunsthaus
+! thema Das Kunsthaus
+{entschluss==0 & kapitel<9} erzaehler: Hinter dem Glas hängen große Bilder. Auf keinem Schild steht ein Name, den du kennst.
+{kapitel>=9 & entschluss==0} erzaehler: Hier kommt der Brief her. Innen ist ein Haken frei. Er hat genau deine Höhe.
+{entschluss==1} erzaehler: Der freie Haken ist noch da. Du hast dich anders entschieden. Er stört dich gar nicht.
+{entschluss==2} erzaehler: Neben dem freien Haken klebt schon ein kleiner Zettel. Darauf steht dein Name, falsch geschrieben.
+* Eine Weile schauen.
+    erzaehler: Drinnen niest jemand. Alle schauen hin. Das Bild daneben hätte das auch gern geschafft.
+* Weitergehen.
+    erzaehler: Die Tür geht von selbst auf, wenn du vorbeigehst. Und dann wieder zu.
+-> ende
+
+== stadt_erste
+erzaehler: Hinter der Brücke ist alles hell und glatt. Die Leute hier haben noch nie von dir gehört.
+ich: Gut. Dann fang ich hier nochmal von vorne an.
+erzaehler: Häng Bilder an deinen Wagen oder rede mit den Leuten. Am Wagen kommst du auch wieder zurück nach Unterwerk.
 -> ende
 
 == ausfahrt_offen

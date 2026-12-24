@@ -1,7 +1,7 @@
 #include "Effekte.h"
 
 namespace tn {
-enum { SCHRITT = 100, SCHRITT_NASS = 101 };
+enum { SCHRITT = 100, SCHRITT_NASS = 101, SCHRITT_SCHNEE = 102 };
 Effekte::Effekte() { for (Rampe& r : voll) r.a = r.b = 1.f; }
 
 Effekte::Platz& Effekte::neu(int art, float sek, float o, float laut, float hall) {
@@ -18,15 +18,18 @@ void Effekte::note(float nach, int inst, int midi, float laut, float dauer, floa
     for (Note& t : no) if (t.warte < 0) { t.warte = int(nach / BDT); t.inst = inst; t.midi = midi; t.laut = laut; t.dauer = dauer; t.biege = biege; return; }
 }
 
-void Effekte::schritt(float o, bool rennen, bool nass) {
-    links = !links; const float v = zf.r(0.82f, 1.12f) * (rennen ? 1.35f : 1.f), g = zf.r(0.90f, 1.10f) * (links ? 1.03f : 0.97f);
-    Platz& p = neu(nass ? SCHRITT_NASS : SCHRITT, nass ? 0.34f : 0.24f, o + (links ? -0.04f : 0.04f), v, 0.16f); p.a.hart = rennen ? 0.12f : 0.08f; p.t1.set(4200.f);
+void Effekte::schritt(float o, bool rennen, Boden boden, float laut) {
+    const bool nass = boden == Boden::Nass, schnee = boden == Boden::Schnee, holz = boden == Boden::Holz;
+    links = !links; const float v = laut * zf.r(0.82f, 1.12f) * (rennen ? 1.35f : 1.f), g = zf.r(0.90f, 1.10f) * (links ? 1.03f : 0.97f);
+    Platz& p = neu(schnee ? SCHRITT_SCHNEE : nass ? SCHRITT_NASS : SCHRITT, schnee ? 0.36f : nass ? 0.34f : 0.24f, o + (links ? -0.04f : 0.04f), v, 0.16f); p.a.hart = rennen ? 0.12f : 0.08f; p.t1.set(4200.f);
     p.a.set(0, 88 * g, 0.075f, 0.9f); p.a.set(1, 163 * g, 0.05f, 0.7f); p.a.set(2, 322 * g, 0.028f, 0.35f); p.a.set(3, 710 * g, 0.014f, 0.16f);
     const float zehe = (rennen ? 0.034f : 0.082f) * zf.um(0.18f);
     p.stoss(0, 0.115f, 1 | 8); p.stoss(zehe, 0.058f * zf.r(0.7f, 1.2f), 1 | 16);
     p.f1.set((nass ? 620.f : 980.f) * g, 0.7f); p.d1 = zerfall(0.035f); p.f2.set((nass ? 1500.f : 2300.f) * g, 0.6f); p.d2 = zerfall(rennen ? 0.05f : 0.08f);
     p.x = zehe; p.f3.set((nass ? 2500.f : 3600.f) * g, 0.6f);
     if (nass) for (int i = 0; i < 4; ++i) { p.b.set(i, zf.r(900.f, 2500.f), 0.045f, 0.5f); p.b.set(i + 4, zf.r(700.f, 1700.f), 0.05f, 0.5f); if (i < 2) p.stoss(zf.r(0.05f, 0.15f), 0.010f * v, i ? 2 : 4); }
+    if (holz) { p.a.set(0, 104 * g, 0.11f, 0.62f); p.a.set(1, 187 * g, 0.08f, 0.60f); p.a.set(2, 301 * g, 0.06f, 0.38f); p.a.set(3, 520 * g, 0.03f, 0.2f); p.f2.set(1200 * g, 0.7f); }      // Dielen: hohl und warm
+    if (schnee) { p.a.set(0, 74 * g, 0.06f, 0.5f); p.f1.set(1150 * g, 0.9f); p.f2.set(2700 * g, 0.8f); p.x = zehe; }
     std::sort(p.st, p.st + p.nStoss, [](const Stoss& a, const Stoss& b) { return a.n < b.n; });
 }
 
@@ -114,6 +117,33 @@ void Effekte::spiele(Klang k, float o, float laut) {
     case Klang::Sprung: {                       // Sohle scharrt, der Mantel flattert
         Platz& p = neu(int(k), 0.44f, o, laut, 0.07f); p.f1.set(1500 * r(0.1f), 0.7f); p.d1 = zerfall(0.06f); p.stoss(0, 0.16f, 8); p.f2.set(600, 0.8f); p.a.set(0, 118, 0.05f, 0.6f); p.stoss(0.002f, 0.07f, 1); p.y = r(0.15f);
         break; }
+    // ---- Tiere
+    case Klang::Miau: { Platz& p = neu(int(k), 0.72f, o, laut, 0.22f); p.x = r(0.10f); p.t1.set(4200); break; }
+    case Klang::Schnurren: { Platz& p = neu(int(k), 3.0f, o, laut, 0.05f); p.f1.set(165, 0.9f); p.f2.set(420, 0.8f); p.x = 24.f * r(0.06f); break; }
+    case Klang::Schnuppern: { Platz& p = neu(int(k), 1.15f, o, laut, 0.08f); p.x = r(0.12f); break; }
+    case Klang::Flattern: { Platz& p = neu(int(k), 1.4f, o, laut, 0.18f); p.panZiel = std::clamp(o * 2.2f, -1.f, 1.f); p.f1.set(520, 0.7f); p.f2.set(1500, 0.7f); p.x = r(0.08f); break; }
+    case Klang::Kraehe: { Platz& p = neu(int(k), 1.05f, o, laut, 0.40f); p.f1.set(1180 * r(0.05f), 1.6f); p.f2.set(1900, 1.8f); p.x = 470.f * r(0.07f); p.t1.set(3600); break; }
+    // ---- Welt
+    case Klang::Donner: { Platz& p = neu(int(k), 6.0f, o, laut, 0.25f); p.f1.set(72, 0.7f); p.f2.set(230, 0.6f); p.f3.set(35, 0.7f); p.t1.set(420); p.x = zf.f() * 50.f; break; }
+    case Klang::Bahn: {                        // zwei Glockenschlaege, dann surrt der Motor vorbei
+        Platz& p = neu(int(k), 6.5f, o - 0.7f, laut, 0.20f); p.panZiel = o + 0.7f; p.b.hart = 0.5f; static constexpr float B[4] = { 1046, 1770, 2810, 4110 }; for (int i = 0; i < 4; ++i) p.b.set(i, B[i], 0.9f - 0.18f * float(i), 0.6f / (1.f + 0.7f * float(i))); p.stoss(0.9f, 0.055f, 2); p.stoss(1.35f, 0.055f, 2); p.f1.set(210, 0.7f); p.f2.set(1300, 0.8f); p.t1.set(700); break; }
+    // ---- Handgriffe
+    case Klang::Kamera: {                      // Verschluss, dann wird der Film weitergedreht
+        Platz& p = neu(int(k), 0.95f, o, laut, 0.08f); p.a.set(0, 1460, 0.02f, 0.5f); p.a.set(1, 2650, 0.014f, 0.4f); p.a.set(2, 610, 0.03f, 0.4f); p.f1.set(3000, 0.8f); p.d1 = zerfall(0.016f); p.stoss(0, 0.10f, 1 | 8); p.stoss(0.045f, 0.13f, 1 | 8); float t = 0.34f; for (int i = 0; i < 9; ++i) { p.stoss(t, 0.030f * r(0.2f), 1 | 8); t += 0.052f - 0.002f * float(i); } break; }
+    case Klang::Ratsche: { Platz& p = neu(int(k), 0.30f, o, laut, 0.08f); float g = r(0.06f); p.a.set(0, 1180 * g, 0.05f, 0.5f); p.a.set(1, 1990 * g, 0.035f, 0.4f); p.a.set(2, 3170 * g, 0.02f, 0.2f); p.a.set(3, 430 * g, 0.04f, 0.4f); p.f1.set(2600, 0.8f); p.d1 = zerfall(0.01f); for (int i = 0; i < 4; ++i) p.stoss(0.042f * float(i) * r(0.08f), 0.055f * r(0.2f), 1 | 8); break; }
+    case Klang::Wischen: { Platz& p = neu(int(k), 0.34f, o, laut, 0.07f); p.x = r(0.14f); p.y = zf.chance(0.35f) ? 1.f : 0.15f; break; }
+    case Klang::Nadel: { Platz& p = neu(int(k), 0.36f, o, laut, 0.05f); p.a.set(0, 240, 0.03f, 0.6f); p.a.set(1, 420, 0.02f, 0.4f); p.stoss(0, 0.10f, 1); p.x = r(0.1f); break; }
+    case Klang::Kiste: { Platz& p = neu(int(k), 0.60f, o, laut, 0.16f); p.a.hart = 0.22f; float g = r(0.07f); static constexpr float H[8] = { 112, 196, 318, 471, 688, 940, 1310, 254 }; for (int i = 0; i < 8; ++i) p.a.set(i, H[i] * g, 0.13f / (1.f + 0.35f * float(i % 7)), 0.8f / (1.f + 0.5f * float(i % 7))); p.f1.set(900, 0.7f); p.d1 = zerfall(0.03f); p.stoss(0, 0.26f, 1 | 8); p.stoss(0.075f, 0.09f, 1); p.stoss(0.125f, 0.04f, 1); break; }
+    case Klang::Giessen: { Platz& p = neu(int(k), 0.42f, o, laut, 0.06f); p.x = zf.r(300.f, 430.f); p.f1.set(1500, 0.7f); break; }
+    case Klang::Reissen: { Platz& p = neu(int(k), 0.75f, o, laut, 0.10f); p.panZiel = o + 0.2f; p.x = r(0.1f); break; }
+    case Klang::Hammer: { Platz& p = neu(int(k), 0.95f, o, laut, 0.38f); p.a.hart = 0.45f; static constexpr float H[4] = { 296, 583, 961, 1490 }; for (int i = 0; i < 4; ++i) p.a.set(i, H[i], 0.13f - 0.02f * float(i), 0.9f / (1.f + 0.6f * float(i))); p.f1.set(1700, 0.8f); p.d1 = zerfall(0.015f); p.stoss(0, 0.20f, 1 | 8); p.stoss(0.24f, 0.30f, 1 | 8); break; }
+    case Klang::Funk: { Platz& p = neu(int(k), 0.55f, o, laut, 0.04f); p.f1.set(1700, 0.9f); p.x = zf.r(700.f, 1900.f); break; }
+    case Klang::Matsch: { Platz& p = neu(int(k), 0.42f, o, laut, 0.05f); p.x = r(0.18f); p.y = zf.f() * 90.f; break; }
+    case Klang::Kapitel:                       // das Motiv, einmal gross: D A H A, darunter wandert der Bass
+        note(0.f, BASS, 38, 0.8f * laut, 1.4f); note(0.f, HARMONIUM, 57, 0.5f * laut, 2.0f); note(0.f, HARMONIUM, 62, 0.5f * laut, 2.0f); note(0.02f, KLAVIER, 62, 0.7f * laut, 1.8f); note(0.62f, KLAVIER, 69, 0.75f * laut, 1.6f); note(0.62f, SAITE, 57, 0.6f * laut, 1.6f);
+        note(1.02f, KLAVIER, 71, 0.75f * laut, 1.4f); note(1.02f, BASS, 43, 0.75f * laut, 1.3f); note(1.02f, HARMONIUM, 59, 0.5f * laut, 1.2f); note(1.75f, KLAVIER, 69, 0.8f * laut, 3.2f); note(1.75f, BASS, 38, 0.85f * laut, 3.f); note(1.75f, HARMONIUM, 57, 0.55f * laut, 3.f); note(1.75f, HARMONIUM, 65, 0.45f * laut, 3.f);
+        for (int i = 0; i < 4; ++i) { static constexpr int G[4] = { 50, 57, 62, 65 }; note(1.75f + 0.05f * float(i), SAITE, G[i], 0.6f * laut, 2.6f); } note(2.2f, GLOCKE, 86, 0.40f * laut, 2.f); note(2.55f, GLOCKE, 93, 0.32f * laut, 2.f); platzZeit = 4.2f;
+        break;
     default: break;
     }
 }
@@ -136,9 +166,16 @@ void Effekte::block(Bus& bus) {
         case int(Klang::Farbe): p.f1.set(1000.f + 900.f * noise1(t0 * 6.f, 3) + 500.f * u0, 0.8f); break;
         case int(Klang::Schreck): p.f2.set(700.f + 2100.f * clamp01(t0 / 0.18f), 1.1f); break;
         case int(Klang::Sprung): p.f2.set(lerp(420.f, 980.f, fenster(u0)) * p.y, 0.8f); break;
+        case int(Klang::Miau): { float m = fenster(std::pow(u0, 0.7f)); p.f1.set((480.f + 620.f * m) * p.x, 2.6f); p.f2.set((1500.f + 700.f * m) * p.x, 3.f); break; }
+        case int(Klang::Schnuppern): p.f1.set((1250.f + 900.f * fenster(t0 * 5.2f - std::floor(t0 * 5.2f))) * p.x, 1.1f); break;
+        case int(Klang::Bahn): p.t1.set(260.f + 1300.f * fenster(u0)); break;
+        case int(Klang::Wischen): p.f1.set(lerp(700.f, 1900.f, u0) * p.x, 0.8f); break;
+        case int(Klang::Nadel): p.f1.set(lerp(1700.f, 3900.f, u0) * p.x, 1.1f); break;
+        case int(Klang::Reissen): p.f1.set(lerp(1500.f, 3300.f, u0) * p.x, 0.8f); break;
+        case int(Klang::Matsch): p.f1.set((260.f + 520.f * noise1(t0 * 17.f + p.y, 4)) * p.x, 1.8f); break;
         default: break;
         }
-        const float mal = p.art >= SCHRITT ? 1.75f : p.art == int(Klang::Auswahl) ? 1.7f : p.art == int(Klang::MuenzeWeg) ? 1.7f : p.art == int(Klang::Sprung) ? 1.6f : p.art == int(Klang::Bellen) ? 0.72f : p.art == int(Klang::Zug) ? 0.62f : 1.f;
+        const float mal = p.art >= SCHRITT ? 1.75f : p.art == int(Klang::Auswahl) ? 1.7f : p.art == int(Klang::MuenzeWeg) ? 1.7f : p.art == int(Klang::Sprung) ? 1.6f : p.art == int(Klang::Bellen) ? 0.72f : p.art == int(Klang::Zug) ? 0.62f : p.art == int(Klang::Kamera) || p.art == int(Klang::Ratsche) ? 2.1f : 1.f;
         const float rausAb = float(p.ende) - 480.f;
         for (int i = 0; i < BLOCK && p.an; ++i) {
             const float t = float(p.n) * DT, w = rn.tick(); float y = 0;
@@ -151,6 +188,8 @@ void Effekte::block(Bus& bus) {
             switch (p.art) {
             case SCHRITT: { float k = zf.f() < 0.02f ? zf.tick() * expS(-std::fabs(t - p.x) / 0.03f) : 0.f; y = p.a.tick() + p.f1.bp(w * p.e1) * 1.1f + p.f2.bp(w * p.e2) * 1.0f + p.f3.bp(p.t1.tick(k)) * 0.17f; break; }
             case SCHRITT_NASS: { float sp = std::min(t / 0.007f, 1.f) * expS(-t / 0.045f) + 0.6f * (t > p.x ? std::min((t - p.x) / 0.01f, 1.f) * expS(-(t - p.x) / 0.05f) : 0.f); float k = zf.f() < 0.035f ? zf.tick() * 2.2f : w * 0.55f; y = p.a.tick() * 0.75f + p.b.tick() + p.f1.bp(w * p.e1) * 0.9f + p.f2.bp(w * p.e2) * 0.7f + p.f3.bp(k) * sp * 0.050f; break; }
+            case SCHRITT_SCHNEE: {                    // Koerner brechen erst unter der Ferse, dann unter dem Ballen
+                float h = 0.75f * fenster(t / 0.11f) + (t > p.x ? fenster((t - p.x) / 0.17f) : 0.f), k = zf.f() < 0.055f * h ? zf.tick() * (0.4f + zf.f()) : 0.f; y = p.a.tick() * 0.5f + (p.f1.bp(k * 1.1f + w * 0.05f * h) * 0.16f + p.f2.bp(k * 0.8f) * 0.09f) * h; break; }
             case int(Klang::Bestaetigen): y = p.a.tick() + p.f1.bp(w * p.e1) * 0.8f + p.f2.bp(w) * fenster(t / 0.062f) * 0.10f; break;
             case int(Klang::Blaettern): {
                 float h = std::pow(fenster(t / 0.30f), 0.8f) * 0.8f + 0.5f * fenster((t - 0.26f) / 0.17f), k = zf.f() < 0.014f ? zf.tick() * std::fabs(zf.tick()) : 0.f; p.h += 0.01f * (h - p.h);
@@ -173,6 +212,23 @@ void Effekte::block(Bus& bus) {
             case int(Klang::Schreck): { float h = t < 0.19f ? std::pow(t / 0.19f, 1.6f) * std::min((0.19f - t) / 0.012f, 1.f) : 0.f; y = p.f2.bp(w) * h * 0.20f + weich(p.a.tick() * 1.6f) * 0.75f + p.b.tick() + p.f1.bp(w * p.e1) * 0.8f; break; }
             case int(Klang::Verlust): { float h = std::pow(fenster(std::pow(t / 0.75f, 0.6f)), 0.8f) * (0.35f + 0.65f * noise1(t * 24.f, 7)), k = zf.f() < 0.012f ? zf.tick() * std::fabs(zf.tick()) * 2.f : 0.f; p.h += 0.004f * (h - p.h); y = (p.f1.bp(w) * 0.10f + p.f2.bp(k) * 0.55f) * p.h; break; }
             case int(Klang::Sprung): { float u = clamp01((t - 0.03f) / 0.38f), h = std::pow(fenster(std::pow(u, 0.8f)), 1.1f) * (0.72f + 0.28f * sinus(t * 21.f)); y = p.a.tick() + p.f1.bp(w * p.e1) + p.f2.bp(w) * h * 0.17f; break; }
+            case int(Klang::Miau): {
+                float u = t / 0.62f, h = u < 1.f ? std::min(u / 0.12f, 1.f) * std::pow(1.f - u, 0.7f) : 0.f; p.h += 0.006f * (h - p.h); float f = p.x * (440.f + 330.f * fenster(std::pow(clamp01(u), 0.65f)) - 60.f * u) * (1.f + 0.012f * sinus(t * 7.f));
+                float q = saege(p.p, f * DT) + 0.10f * w; y = p.t1.tick(weich((p.f1.bp(q) * 1.1f + p.f2.bp(q) * 0.6f + 0.15f * sinus(p.p)) * p.h * 1.3f)) * 0.18f; break; }
+            case int(Klang::Schnurren): { bool ein = std::fmod(t, 1.5f) < 0.75f; dreh(p.p, p.x * (ein ? 1.f : 0.88f) * DT); float a = std::pow(1.f - p.p, 3.f), at = std::pow(fenster(std::fmod(t, 0.75f) / 0.75f), 0.4f) * (ein ? 1.f : 0.75f) * fenster(std::pow(u0, 0.8f) * 0.999f + 0.0005f); p.h += 0.02f * (a * at - p.h); y = (p.f1.bp(w) * 0.62f + p.f2.bp(w) * 0.22f) * p.h; break; }
+            case int(Klang::Schnuppern): { float z = t * 5.2f, n = std::floor(z), f = z - n, h = n < 5.f && n != 3.f ? std::pow(fenster(f / 0.62f), 1.3f) : 0.f; p.h += 0.01f * (h - p.h); y = p.f1.bp(w) * p.h * 0.13f; break; }
+            case int(Klang::Flattern): { float z = t * (13.f - 3.f * t) * p.x, f = z - std::floor(z), h = std::pow(fenster(f * 1.25f), 1.6f) * std::exp(-1.7f * t); p.h += 0.01f * (h - p.h); y = (p.f1.bp(w) * 0.30f + p.f2.bp(w) * 0.13f) * p.h; break; }
+            case int(Klang::Kraehe): {
+                bool zwei = t > 0.42f; float u = (zwei ? t - 0.42f : t) / 0.31f, h = u < 1.f ? std::min(u / 0.10f, 1.f) * std::pow(1.f - u, 0.6f) * (zwei ? 0.8f : 1.f) : 0.f; p.h += 0.008f * (h - p.h);
+                float f = p.x * (1.12f - 0.30f * u) * (1.f + 0.05f * w), q = saege(p.p, f * DT); dreh(p.p2, 63.f * DT); q = q * (0.55f + 0.45f * sinus(p.p2)) + 0.30f * w; y = p.t1.tick(weich((p.f1.bp(q) + p.f2.bp(q) * 0.7f) * p.h * 2.f)) * 0.20f; break; }
+            case int(Klang::Donner): { float h = std::min(t / 0.10f, 1.f) * std::exp(-0.62f * t) * (0.35f + 1.1f * noise1(t * 3.1f + p.x, 5) * noise1(t * 9.f + p.x, 6) * 2.f); p.h += 0.0015f * (h - p.h); float q = p.t1.tick(w); y = p.f3.hp((p.f1.lp(q) * 3.4f + p.f2.bp(q) * 1.5f * std::exp(-1.2f * t)) * p.h); break; }      // unter 35 Hz hoert man nichts, es frisst nur Platz
+            case int(Klang::Bahn): { float n = std::pow(fenster(float(p.n) / float(p.ende)), 1.3f), f = 82.f + 46.f * fenster(t / 6.5f * 0.8f); float q = saege(p.p, f * DT) * 0.5f + sinus(p.p) * 0.4f; dreh(p.p2, f * 6.02f * DT); y = p.t1.tick(q * 0.10f + p.f1.bp(w) * 0.55f) * n + p.f2.bp(w) * n * 0.020f + sinus(p.p2) * n * 0.006f + p.b.tick(); break; }
+            case int(Klang::Wischen): { p.h += 0.01f * (std::pow(fenster(t / 0.33f), 0.8f) - p.h); dreh(p.p, (900.f + 500.f * t / 0.34f) * p.x * DT); y = (p.f1.bp(w) * 0.13f + sinus(p.p) * 0.018f * p.y * (0.6f + 0.4f * w)) * p.h; break; }
+            case int(Klang::Nadel): { float h = t > 0.05f ? fenster((t - 0.05f) / 0.30f) : 0.f; p.h += 0.01f * (h - p.h); y = p.a.tick() + p.f1.bp(w) * p.h * 0.080f; break; }
+            case int(Klang::Giessen): { p.h += 0.008f * (fenster(t / 0.41f) - p.h); dreh(p.p, p.x * (1.f + 1.6f * t + 0.10f * sinus(t * 19.f)) * DT); y = (sinus(p.p) * 0.075f * (0.55f + 0.45f * sinus(t * 13.f)) + p.f1.bp(w) * 0.035f) * p.h; break; }
+            case int(Klang::Reissen): { float u = t / 0.72f, h = std::pow(fenster(std::pow(clamp01(u), 1.5f)), 0.7f), kn = zf.f() < 0.010f + 0.07f * h ? zf.tick() * (0.5f + zf.f()) : 0.f; p.h += 0.01f * (h - p.h); y = p.f1.bp(kn * 1.2f + w * 0.13f) * p.h * 0.36f; break; }
+            case int(Klang::Funk): { p.h += 0.01f * ((t < 0.5f ? 0.6f + 0.6f * noise1(t * 23.f + p.x, 8) : 0.f) - p.h); dreh(p.p, p.x * (1.f + 0.5f * sinus(t * 1.9f)) * DT); y = (p.f1.bp(w) * 0.13f + sinus(p.p) * 0.014f) * p.h; break; }
+            case int(Klang::Matsch): { p.h += 0.008f * (fenster(std::pow(t / 0.42f, 0.7f)) - p.h); float kn = zf.f() < 0.006f ? zf.tick() * 1.6f : 0.f; y = p.f1.bp(w * 0.8f + kn) * p.h * 0.24f; break; }
             default: y = p.a.tick() + p.b.tick() + p.f1.bp(w * p.e1) + p.f2.bp(w * p.e2); break;
             }
             if (p.dRaus > 0) { p.raus -= p.dRaus; if (p.raus <= 0) { p.raus = 0; p.an = false; } }

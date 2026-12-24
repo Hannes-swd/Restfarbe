@@ -16,6 +16,7 @@ struct Modell {
     vec3 farbe{ 1 };
     mat4 schau{ 1 }; float hoch = 14.f;                               // Haltung und Blickhoehe fuer das grosse Bild
     bool duenn = false;                                               // Blatt oder Platte: nicht hineinruecken
+    std::vector<TeilMarke> marken; void teil(const char* name, bool glanz = false) { marken.push_back({ name, glanz, g.strokes.size(), g.solids.size() }); }      // Namen nur bei Sachen, die man bemalen kann
     explicit Modell(uint32_t seed) : b(g, 0, seed), r(b.r) {}
 
     vec3 t(vec3 p) const { return vec3(T * vec4(verzug ? verzug(p) : p, 1.f)); }
@@ -49,6 +50,6 @@ const std::vector<DingPlan>& dingPlaene();
 namespace ding {
     void brief(Modell&); void suppe(Modell&); void foto(Modell&); void brille(Modell&); void klinke(Modell&); void schraube(Modell&); void horn(Modell&); void schluessel(Modell&); void uhr(Modell&); void quittung(Modell&); void spraydose(Modell&);
     void mietvertrag(Modell&); void kanne(Modell&); void kopfhoerer(Modell&); void fahrrad(Modell&); void kronkorken(Modell&); void nagel(Modell&); void visitenkarte(Modell&); void plakat(Modell&); void muetze(Modell&); void jacke(Modell&); void mantel(Modell&);
-    void hut(Modell&); void lichterkette(Modell&); void schild(Modell&); void palette(Modell&); void kreide(Modell&); void mischkreide(Modell&); void papier(Modell&); void pinsel(Modell&); void radierer(Modell&); void geld(Modell&); void lampe(Modell&);
-    void staffelei(Modell&); void regal(Modell&); void ofen(Modell&); void sofa(Modell&); void bauplan(Modell&); void kassette(Modell&); void teller(Modell&); void wagenrad(Modell&); void wasserhahn(Modell&); void hundeleine(Modell&);
+    void hut(Modell&); void lichterkette(Modell&); void schild(Modell&); void palette(Modell&); void kamera(Modell&); void kreide(Modell&); void mischkreide(Modell&); void papier(Modell&); void pinsel(Modell&); void radierer(Modell&); void geld(Modell&); void lampe(Modell&);
+    void staffelei(Modell&); void regal(Modell&); void ofen(Modell&); void sofa(Modell&); void bauplan(Modell&); void kassette(Modell&); void teller(Modell&); void wagenrad(Modell&); void wasserhahn(Modell&); void hundeleine(Modell&); void schere(Modell&); void marker(Modell&);
 }

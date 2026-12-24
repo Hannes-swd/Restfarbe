@@ -1,0 +1,34 @@
+neu
+tag 6
+zeit 11
+extra
+geh 2
+warte .5
+taste Q
+warte .2
+bild q_u0.png
+warte .25
+bild q_u1.png
+warte .15
+bild q_u2.png
+warte .15
+bild q_u3.png
+warte .35
+bild q_u4.png
+warte .25
+bild q_u5.png
+warte 1.5
+bild q_u6.png
+melde
+geh -3
+zeit 9.79
+warte .4
+bild q_u7.png
+warte .5
+bild q_u8.png
+warte .5
+bild q_u9.png
+warte .5
+bild q_u10.png
+warte .4
+bild q_u11.png

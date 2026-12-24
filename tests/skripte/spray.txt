@@ -1,0 +1,31 @@
+neu
+tag 14
+zeit 21.5
+setze spray 1
+waende
+spruehtest
+zeit 13
+geh -40
+warte .3
+bild q_s0.png
+geh -22
+warte .3
+bild q_s1.png
+geh -6
+warte .3
+bild q_s2.png
+geh 10
+warte .3
+bild q_s3.png
+geh 28
+warte .3
+bild q_s4.png
+geh 44
+warte .3
+bild q_s5.png
+geh 62
+warte .3
+bild q_s6.png
+geh 78
+warte .3
+bild q_s7.png

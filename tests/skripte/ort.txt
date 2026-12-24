@@ -1,0 +1,29 @@
+neu
+extra
+tag 14
+zeit 11
+zonen 1
+kennt mara
+setze v.mara 20
+setze mara 2
+setze mara_ab 14
+geh -9.6
+warte 12
+bild q_o0.png
+kennt ehmke
+setze v.ehmke 20
+setze kh 6
+raum stadt
+geh 577
+warte 1
+bild q_o1.png
+schirm 7
+warte .3
+bild q_o2.png
+warte .2
+klick 780 75
+warte .4
+bild q_o3.png
+schirm 13
+warte .3
+bild q_o4.png

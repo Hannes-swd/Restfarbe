@@ -153,8 +153,11 @@ const std::vector<Platz>& plaetze(Raum r) {
         { { 5.92f, 1.95f, .70f, .72f }, { 6.74f, 1.95f, .70f, .72f }, { 7.56f, 1.95f, .70f, .72f } },                // Pforte
         { { 5.1f, 2.0f, 1.02f, 1.0f }, { 6.3f, 2.0f, 1.02f, 1.0f }, { 7.5f, 2.0f, 1.02f, 1.0f }, { 8.7f, 2.0f, 1.02f, 1.0f }, { 12.1f, 2.0f, 1.02f, 1.0f }, { 13.3f, 2.0f, 1.02f, 1.0f }, { 14.5f, 2.0f, 1.02f, 1.0f }, { 15.7f, 2.0f, 1.02f, 1.0f } },     // Halle
         { { 2.55f, 1.80f, .86f, .78f }, { 3.6f, 1.80f, .86f, .78f }, { 4.65f, 1.80f, .86f, .78f } },                 // Halle 9
-        { { 1.98f, 1.72f, .82f, .80f }, { 2.92f, 1.80f, .82f, .80f }, { 3.86f, 1.88f, .82f, .80f }, { 8.14f, 1.88f, .82f, .80f }, { 9.08f, 1.80f, .82f, .80f }, { 10.02f, 1.72f, .82f, .80f } } };     // Atelier
-    switch (r) { case Raum::Kueche: return p[0]; case Raum::Waschraum: return p[1]; case Raum::Werkstatt: return p[2]; case Raum::Pforte: return p[3]; case Raum::Halle: return p[4]; case Raum::Halle9: return p[5]; case Raum::Atelier: return p[6]; default: return kein; }
+        { { 1.98f, 1.72f, .82f, .80f }, { 2.92f, 1.80f, .82f, .80f }, { 3.86f, 1.88f, .82f, .80f }, { 8.14f, 1.88f, .82f, .80f }, { 9.08f, 1.80f, .82f, .80f }, { 10.02f, 1.72f, .82f, .80f } },
+        { { 7.85f, 1.80f, 1.25f, 1.05f }, { 11.55f, 1.80f, 1.25f, 1.05f }, { 27.95f, 1.82f, .85f, .80f }, { 35.0f, 1.75f, 1.2f, 1.1f } },
+        { { 2.55f, 2.05f, 1.0f, .95f }, { 4.0f, 2.05f, 1.0f, .95f }, { 5.45f, 2.05f, 1.0f, .95f }, { 8.35f, 2.05f, 1.0f, .95f } },      // Kaufhaus
+        { { 6.55f, 1.85f, .80f, .74f }, { 7.75f, 2.05f, .80f, .60f } } };      // Innenstadt: Schaufenster, Kopierladen, Kunsthaus     // Atelier
+    switch (r) { case Raum::Stadt: return p[7]; case Raum::Kaufhaus: return p[8]; case Raum::Kopierladen: return p[9]; case Raum::Kueche: return p[0]; case Raum::Waschraum: return p[1]; case Raum::Werkstatt: return p[2]; case Raum::Pforte: return p[3]; case Raum::Halle: return p[4]; case Raum::Halle9: return p[5]; case Raum::Atelier: return p[6]; default: return kein; }
 }
 void naegel(Bau& b, Raum r) { float x0 = raumInfo(r).x0; for (const Platz& p : plaetze(r)) { vec3 q(x0 + p.x, p.y + .12f, ZH + .03f); b.strich(q, q + vec3(.004f, .03f, .02f), .022f, { 0, 0, 1 }, hex(0xE8C880), 1.f, Kind::Line, 0); } }
 }

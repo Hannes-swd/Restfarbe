@@ -1,0 +1,33 @@
+neu
+tag 9
+zeit 12
+zonen 1
+farben
+zeit 12
+malort 8 1
+warte .5
+bild q_st8a.png
+malortfertig
+warte 3
+bild q_st8b.png
+schirm 1
+warte .3
+zeit 12
+malort 9 1
+warte .5
+bild q_st9a.png
+malortfertig
+warte 3
+bild q_st9b.png
+schirm 1
+warte .3
+zeit 12
+malort 10 1
+warte .5
+bild q_st10a.png
+malortfertig
+warte 3
+bild q_st10b.png
+schirm 1
+warte .3
+melde

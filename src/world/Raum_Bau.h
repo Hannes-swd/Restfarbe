@@ -52,6 +52,8 @@ void lichterkette(RaumSzene& s, Bau& b, vec3 a, vec3 c, float hang, int n);
 
 void kueche(RaumSzene& s, const RaumInfo& i); void waschraum(RaumSzene& s, const RaumInfo& i); void werkstatt(RaumSzene& s, const RaumInfo& i); void pforte(RaumSzene& s, const RaumInfo& i);
 void halle(RaumSzene& s, const RaumInfo& i); void halleKaputt(RaumSzene& s, const RaumInfo& i); void halleSauber(RaumSzene& s, const RaumInfo& i); void halleAusstellung(RaumSzene& s, const RaumInfo& i);
+void stadt(RaumSzene& s, const RaumInfo& i); void stadtBahn(RaumSzene& s, const RaumInfo& i); void toepferscheibe(RaumSzene& s, const RaumInfo& i);      // Raum_Stadt.cpp
+void kaufhaus(RaumSzene& s, const RaumInfo& i); void kaufhausAlt(RaumSzene& s, const RaumInfo& i); void kaufhausNeu(RaumSzene& s, const RaumInfo& i); void kopierladen(RaumSzene& s, const RaumInfo& i);      // Raum_Stadtinnen.cpp
 void hof(RaumSzene& s, const RaumInfo& i); void halle9(RaumSzene& s, const RaumInfo& i);
 void laden(RaumSzene& s, const RaumInfo& i); void kleid(Bau& b, vec3 haken, int nr, float gr = 1.f); void hut(Bau& b, vec3 m, int nr);      // Raum_Laden.cpp
 float gewoelbe(float x);                                  // Hoehe des Ziegelgewoelbes im Atelier, x ab x0

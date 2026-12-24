@@ -13,6 +13,9 @@ Umwelt::Umwelt() {
     static constexpr float B[8] = { 87, 134, 171, 238, 316, 409, 533, 702 }; for (int i = 0; i < 8; ++i) blech.set(i, B[i], 0.075f - 0.004f * float(i), 0.018f);
     static constexpr float Q[8] = { 520, 790, 1240, 1710, 2350, 3100, 980, 340 }; for (int i = 0; i < 8; ++i) quietsch.set(i, Q[i], 0.05f, 0.25f / (1.f + 0.3f * float(i)));
     for (int i = 0; i < 5; ++i) { kF[i].a = kF[i].b = 300.f + 230.f * float(i); }
+    wB[0].set(310.f, 1.2f); wB[1].set(390.f, 1.1f); uhrM.set(0, 1720.f, 0.030f, 0.5f); uhrM.set(1, 2890.f, 0.018f, 0.3f); uhrM.set(2, 640.f, 0.045f, 0.5f); uhrM.set(3, 4300.f, 0.012f, 0.12f);
+    naehM.hart = 0.4f; naehM.set(0, 148.f, 0.045f, 0.8f); naehM.set(1, 410.f, 0.028f, 0.5f); naehM.set(2, 1130.f, 0.016f, 0.25f); naehM.set(3, 2260.f, 0.010f, 0.12f); raB.set(1250.f, 1.1f); raR.set(2100.f, 0.8f); naB.set(720.f, 1.0f);
+    for (int i = 0; i < 6; ++i) mB[i].set(360.f + 135.f * float(i), 2.6f);
     for (int i = 0; i < 3; ++i) { vo[i].luecke = 1.5f + 2.6f * float(i); vo[i].art = i; }
 }
 
@@ -31,14 +34,65 @@ void Umwelt::block(const Umgebung& u, Bus& b) {
     const float morgen = smooth01(5.f, 6.6f, s) * (1.f - smooth01(8.6f, 11.2f, s));
     sStadt.weiter(0.55f + 0.45f * nacht, 1.f); sRegen.weiter(clamp01(u.regen), 0.9f); sFeuer.weiter(clamp01(u.feuer), 0.35f); sWaesche.weiter(clamp01(u.waesche), 0.35f);
     sKanal.weiter(clamp01(u.kanal), 0.4f); sSchrott.weiter(clamp01(u.schrott), 0.4f); sBogen.weiter(clamp01(u.bogen), 0.5f); sVogel.weiter(morgen * (1.f - 0.8f * clamp01(u.regen * 1.5f)) * (1.f - 0.4f * u.bogen), 1.f);
-    stadt(u, b);
-    if (!sRegen.still()) regen(b);
+    sInnen.weiter(clamp01(u.innen), 0.12f); const float trist = clamp01(-u.laune), warm = clamp01(1.f - 1.4f * u.schnee) * (1.f - clamp01(u.regen * 2.f)) * (1.f - u.stadt);
+    sWind.weiter(std::max(0.60f * u.schnee, 0.55f * trist) * (1.f - 0.5f * u.stadt), 1.2f); sNachtT.weiter(nacht * warm * (1.f - 0.6f * trist), 1.5f); sMenge.weiter(clamp01(u.menge), 0.6f);
+    sUhr.weiter(clamp01(u.uhr), 0.25f); sRadio.weiter(clamp01(u.radio), 0.25f); sNaeh.weiter(clamp01(u.naeh), 0.25f);
+    aussen.leer(); Bus& strasse = aussen;
+    stadt(u, strasse);
+    if (!sRegen.still()) regen(strasse);
     if (!sFeuer.still()) feuer(b);
     if (!sWaesche.still()) waesche(b);
-    if (!sKanal.still()) kanal(b);
-    if (!sSchrott.still()) schrott(b);
+    if (!sKanal.still()) kanal(strasse);
+    if (!sSchrott.still()) schrott(strasse);
     if (!sBogen.still()) bogen(b);
-    if (!sVogel.still()) voegel(u, b);
+    if (!sVogel.still()) voegel(u, strasse);
+    if (!sWind.still()) wind(strasse);
+    if (!sNachtT.still()) nachttiere(strasse);
+    if (!sMenge.still()) menge(b);
+    if (!sUhr.still()) uhr(b);
+    if (!sRadio.still()) radio(b);
+    if (!sNaeh.still()) naeh(b);
+    // Durch die Wand kommt nur, was tief ist
+    const float f = 20000.f * std::pow(0.026f, sInnen.b); for (Tief* t : { &iL[0], &iL[1], &iR[0], &iR[1] }) t->set(f);
+    for (int i = 0; i < BLOCK; ++i) { const float n = sInnen.bei(i), g = 1.f + n * (1.9f * sRegen.b - 0.35f), l = iL[1].tick(iL[0].tick(aussen.l[i])), r = iR[1].tick(iR[0].tick(aussen.r[i])); b.l[i] += lerp(aussen.l[i], l, n) * g; b.r[i] += lerp(aussen.r[i], r, n) * g; b.h[i] += aussen.h[i] * (1.f - 0.8f * n); }
+}
+
+// Wind um die Hausecken: zwei wandernde Baender, dazu ein leises Pfeifen in starken Boeen
+void Umwelt::wind(Bus& b) {
+    wT -= BDT; if (wT < 0) { wT = zf.r(2.f, 6.5f); wZ = zf.f(); } wBoe.weiter(0.25f + 0.75f * wZ, 1.6f); const float w0 = wBoe.b;
+    wB[0].set(240.f + 300.f * w0 + 60.f * noise1(zeit * 0.7f, 90), 1.3f); wB[1].set(300.f + 360.f * w0 + 70.f * noise1(zeit * 0.6f, 91), 1.2f); wB[2].set(820.f + 260.f * w0 + 40.f * noise1(zeit * 1.9f, 92), 11.f);
+    for (int i = 0; i < BLOCK; ++i) { const float g = sWind.bei(i) * wBoe.bei(i), w = rn.tick(), w2 = rn.tick(), p = wB[2].bp(w) * wBoe.b * wBoe.b * 0.030f; const float l = wB[0].bp(w) * 0.200f + p * 2.f, r = wB[1].bp(w2) * 0.200f + p * 1.4f; b.l[i] += l * g; b.r[i] += r * g; b.h[i] += (l + r) * 0.10f * g; }
+}
+// Warme Naechte: eine Grille im Unkraut, weit weg ein Kauz
+void Umwelt::nachttiere(Bus& b) {
+    kauzT -= BDT; if (kauzT < -3.4f) { kauzT = zf.r(16.f, 42.f); kauzO = zf.tick() * 0.8f; kauzF = zf.um(0.05f); } const Pan o = pan(kauzO), go = pan(0.45f);
+    for (int i = 0; i < BLOCK; ++i) {
+        const float g = sNachtT.bei(i); grT += DT; if (grT > 0.86f + 0.5f * grN) { grT = 0; grN = zf.f(); }      // drei Zirper, Pause
+        const float z = grT / 0.052f, c = z < 3.f ? fenster((z - std::floor(z)) * 1.35f) : 0.f; dreh(grP, (3900.f + 60.f * grN) * DT); const float gr = sinus(grP) * c * 0.0045f;
+        float h = 0, f = 640.f; if (kauzT < 0) { const float t = -kauzT + float(i) * DT; if (t < 0.75f) { h = fenster(t / 0.75f); f = 640.f - 50.f * t; } else if (t > 1.7f && t < 1.86f) h = fenster((t - 1.7f) / 0.16f) * 0.6f; else if (t > 1.95f && t < 3.2f) { h = std::pow(fenster(std::pow((t - 1.95f) / 1.25f, 0.6f)), 0.8f) * (0.75f + 0.25f * sinus(t * 9.f)); f = 665.f - 45.f * (t - 1.95f); } }
+        kauzH += 0.003f * (h - kauzH); dreh(kauzP, f * kauzF * DT); const float k = (sinus(kauzP) + 0.06f * sinus(kauzP * 2.f)) * kauzH * 0.030f;
+        b.l[i] += (gr * go.l + k * o.l) * g; b.r[i] += (gr * go.r + k * o.r) * g; b.h[i] += (k * 1.5f + gr * 0.3f) * g;
+    }
+}
+// Viele Leute reden, keiner ist zu verstehen
+void Umwelt::menge(Bus& b) {
+    for (int k = 0; k < 6; ++k) { const float a = noise1(zeit * (3.6f + 0.55f * float(k)), 100u + uint32_t(k)), satz = smooth01(0.32f, 0.55f, noise1(zeit * (0.31f + 0.05f * float(k)), 110u + uint32_t(k))); mA[k].weiter(a * a * satz * 1.6f, 0.03f); mB[k].set((330.f + 130.f * float(k)) * (0.8f + 0.5f * noise1(zeit * 2.3f, 120u + uint32_t(k))), 2.8f); }
+    for (int i = 0; i < BLOCK; ++i) { const float g = sMenge.bei(i), w = rn.tick(), w2 = rn.tick(); float l = 0, r = 0; for (int k = 0; k < 6; ++k) { const float y = mB[k].bp(k & 1 ? w : w2) * mA[k].bei(i); l += y * (k < 3 ? 1.f : 0.35f); r += y * (k < 3 ? 0.35f : 1.f); } b.l[i] += l * 0.130f * g; b.r[i] += r * 0.130f * g; b.h[i] += (l + r) * 0.018f * g; }
+}
+void Umwelt::uhr(Bus& b) {
+    uhrT -= BDT; if (uhrT < 0) { uhrT += 0.5f; uhrHin = !uhrHin; uhrM.schlag(uhrHin ? 0.030f : 0.021f); }
+    for (int i = 0; i < BLOCK; ++i) { const float y = uhrM.tick() * sUhr.bei(i); b.l[i] += y * 0.45f; b.r[i] += y * 0.85f; b.h[i] += y * 0.25f; }
+}
+// Ein kleines Radio spielt eine alte Fassung vom Lied der Strasse
+void Umwelt::radio(Bus& b) {
+    static constexpr int8_t M[32] = { 0, -1, 7, 9, 7, -1, -1, 4, 5, 2, -1, 0, -1, -1, 0, 7, 11, 9, -1, 5, 7, 4, 2, -1, -5, 0, -1, -1, -1, -1, -1, -1 };
+    raT -= BDT; if (raT < 0) { raT += 0.34f; const int n = M[raN++ % 32]; if (n > -20 && n != -1) { raF = hz(float(67 + n)); raH = 1; } } const float d = zerfall(1.5f);
+    for (int i = 0; i < BLOCK; ++i) { raH *= d; const float q = saege(raP, raF * (1.f + 0.004f * sinus(zeit * 5.f)) * DT) * raH, w = rn.tick(); const float y = (raB.bp(weich(q * 1.5f)) * 0.034f + raR.bp(w) * 0.0040f * (0.6f + 0.8f * noise1(zeit * 1.3f, 130))) * sRadio.bei(i); b.l[i] += y * 0.8f; b.r[i] += y * 0.4f; b.h[i] += y * 0.25f; }
+}
+// Naehmaschine: laeuft an, rattert eine Naht lang, bleibt stehen
+void Umwelt::naeh(Bus& b) {
+    naT -= BDT; if (naT < -naL) { naT = zf.r(2.5f, 8.f); naL = zf.r(1.2f, 4.f); } const float ziel = naT < 0 ? smooth01(0.f, 0.35f, -naT) * smooth01(0.f, 0.3f, naL + naT) : 0.f; const float vor = naP; naP += 12.5f * ziel * BDT; if (std::floor(naP) != std::floor(vor)) naehM.schlag(0.075f * (0.7f + 0.3f * zf.f())); if (naP > 1024.f) naP -= 1024.f;
+    for (int i = 0; i < BLOCK; ++i) { const float g = sNaeh.bei(i), y = (naehM.tick() + naB.bp(rn.tick()) * 0.018f * ziel) * g; b.l[i] += y * 0.85f; b.r[i] += y * 0.5f; b.h[i] += y * 0.20f; }
 }
 
 // Ferne Stadt: tiefes Brummen, ab und zu ein Auto weit weg

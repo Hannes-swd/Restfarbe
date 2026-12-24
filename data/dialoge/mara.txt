@@ -1,0 +1,214 @@
+# Mara Dietz, 29. Hat elf Jahre Preisschilder für das Kaufhaus gemalt, jetzt fünf Bilder am Tag. Schnell, laut, ehrlich. Duzt.
+# mara: 1 Konkurrenz, 2 ihr arbeitet zusammen, 3 Streit. Wette, Streit und Freundschaft stehen in leben.txt. Eigene Schalter: mara_tag_t, mara_uhr, mara_schild
+@auftrag flaechig>=0.4 rot>=0.25 | Große rote Flächen. Kein Klein-Klein.
+
+@einstieg
+  wenn !kennt_mara -> erste
+  wenn mara==3 -> streit
+  wenn mara_sieg!=0 -> nach_wette
+  wenn tag>mara_tag_t & !mara_uhr & v.mara>=8 -> uhr
+  wenn auftrag_mara==0 & v.mara>=12 & !mara_schild -> schild
+  sonst -> plausch
+
+== erste
+! thema Fünf Bilder am Tag
+~ kennt_mara = 1
+~ mara = 1
+~ mara_tag_t = tag
+mara/froh: Vier Euro das Stück! Zwei für sieben! Hallo! Willst du eins?
+* Du malst auch?
+    ~ v.mara += 4
+    mara: Fünf am Tag. Zehn Minuten pro Bild. Rot, gelb, fertig. Mara Dietz.
+* Sind das echte Bilder?
+    ~ v.mara -= 3
+    mara/skeptisch: Klar sind die echt. Fass mal an. Noch nass. Ich bin Mara.
+* Dein Preisschild hängt noch dran.
+    ~ v.mara += 6
+    mara/froh: Das ist angenäht! Ich hab elf Jahre Schilder gemalt. Da wird man selber eins. Mara.
+mara: Du bist die Person aus Unterwerk, oder? Mit der Kreide? Ich stell mich da jetzt auch ab und zu hin.
+* Da ist Platz für zwei.
+    ~ v.mara += 6
+    mara/staunen: Echt? Die meisten sagen: Hau ab.
+* Das ist mein Viertel.
+    mara: Dann verkauf halt schneller.
+-> ende
+
+== nach_wette
+! thema Wer hat gewonnen?
+{mara_sieg>0} mara/skeptisch: Du hast gewonnen. Ich hab dreimal nachgezählt. Mit Fingern und ohne.
+{mara_sieg<0} mara/froh: Gewonnen! Von deinen zwanzig Euro hab ich mir neues Rot gekauft!
+~ mara_sieg = 0
+* Gutes Spiel.
+    ~ v.mara += 6
+    mara/froh: Du auch! Beim nächsten Mal mal ich mit beiden Händen!
+* Ich war froh, als der Tag vorbei war.
+    ~ v.mara += 4
+    mara/verlegen: ... Ich auch. Sag das keinem.
+-> ende
+
+== uhr
+! thema Maras Eieruhr
+~ mara_uhr = 1
+~ mara_tag_t = tag
+erzaehler: In Maras Hosentasche piept etwas. Sie legt sofort den Pinsel weg.
+mara: Zehn Minuten. Fertig. Nächstes!
+* Aber da fehlt noch die Hälfte.
+    ~ v.mara += 5
+    mara: Das ist die Hälfte, die keiner bezahlt.
+* Wer hat sich die Zeit ausgedacht?
+    ~ v.mara += 6
+    mara/skeptisch: Mein Chef im Lager. Der ist seit vier Jahren in Rente. ... Komisch, oder?
+-> ende
+
+== schild
+! thema Etwas in Rot
+~ mara_schild = 1
+mara: Du, mal mir mal was. Große rote Flächen. Ich will sehen, wie du das machst.
+* Ich male dir etwas. [Auftrag: große rote Flächen]
+    ! auftrag mara
+    ~ v.mara += 3
+    mara/froh: Aber ohne Uhr! Ich will wissen, wie lange du brauchst.
+* Gerade nicht.
+    mara: Okay. Ich hab ja auch noch vier heute.
+-> ende
+
+== streit
+! thema Streit mit Mara
+mara/wuetend: Was willst du? Meine Preise siehst du ja.
+* Ein Bild zeigen. [sie mag große rote Flächen]
+    ! zeigen
+* Nichts. Ich geh schon.
+    mara/skeptisch: Geh ruhig. Dann hab ich mehr Platz.
+-> ende
+
+== plausch
+~ mara_tag_t = tag
+-> p1 | p2 | p3 | p4
+
+== p1
+! thema Rabatt
+mara: Heute hat einer gefragt, was das Bild zeigt. Ich hab gesagt: vier Euro.
+-> wahl
+
+== p2
+! thema Rot
+mara: Rot verkauft sich dreimal so gut wie Blau. Blau kaufen nur Leute, die lange davor stehen.
+-> wahl
+
+== p3
+! thema Das Schild im Kaufhaus
+mara: Im Kaufhaus hängt noch ein Schild von mir. "NUR HEUTE". Das hängt da seit sechs Jahren.
+-> wahl
+
+== p4
+! thema Farbe an der Bank
+mara/froh: Auf der Bank da drüben ist ein roter Handabdruck. Meiner. Der ist nicht zu verkaufen, der klebt.
+-> wahl
+
+== wahl
+* Ein Bild zeigen. [sie mag große rote Flächen]
+    ! zeigen
+* {auftrag_mara==1 & bilder>0} Hier ist dein Bild. [Auftrag abgeben]
+    ! abliefern mara
+    {ergebnis==1} ~ v.mara += 8
+    {ergebnis==1} mara/staunen: Wie lange? ... Nein, sag es nicht. Ich will es nicht wissen.
+    {ergebnis==0} mara: Zu wenig Rot, zu viel Gefummel. Noch mal!
+* {auftrag_mara==0 & mara_schild==1} Willst du noch ein Bild? [Auftrag: große rote Flächen]
+    ! auftrag mara
+    mara: Rot! Groß! Du weißt schon.
+* Wie läuft das Geschäft?
+    ~ v.mara += 3
+    {mara==2} mara/froh: Gut! Die Leute fragen jetzt, wer die langsamen Bilder macht. Also dich.
+    {mara!=2} mara: Fünf gemalt, fünf weg. Wie immer. ... Wie immer.
+* Bis dann.
+    mara: Zwei für sieben! Äh. Tschüss!
+-> ende
+
+%% bild_liebt
+Wow. Das schreit ja. Das will ich haben!
+Rot, groß, fertig. Du kannst es ja doch!
+%% bild_mag
+Das würde ich neben meins hängen. Mit Abstand.
+Gut. Richtig gut. Mist.
+%% bild_egal
+Geht. Verkauft sich an einem Dienstag.
+Mach ein Schild dran, dann wird es was.
+%% bild_nichts
+Da schlaf ich ja beim Gucken ein.
+Nee. Das ist mir zu viel Gefummel.
+%% bild_faul
+Das sind zwei Striche. Selbst ich mache mehr. Und ich hab eine Uhr!
+Ha! Du warst ja schneller als ich!
+%% bild_gekritzel
+Hast du da den Pinsel ausprobiert?
+Das nehm ich als Unterlage.
+%% bild_kopie
+Das hatten wir schon. Zweimal dasselbe mach nur ich!
+Schon wieder das? Dann gib wenigstens Rabatt.
+%% zug_dunkel
+Dunkel. Da braucht man ein gelbes Schild davor.
+So dunkel. Aber es zieht einen rein.
+%% zug_hell
+Hell. Das sieht man auch von der Bahn aus.
+Das leuchtet ja von allein.
+%% zug_bunt
+So viele Farben! Ich hab immer nur zwei offen.
+Bunt verkauft sich samstags gut.
+%% zug_ruhig
+Das ist mir zu still. Da hör ich meine Uhr.
+Ganz ruhig. Wie hältst du das aus?
+%% zug_wild
+Ja! Das hat Tempo!
+Das ist ja noch schneller als ich.
+%% zug_detail
+Hast du das alles einzeln gemalt? Einzeln?!
+Da ist noch was. Und da. Wann hast du geschlafen?
+%% zug_leer
+Da ist Platz für einen Preis.
+Halb leer. Mutig. Das trau ich mich nicht.
+%% zug_rot
+ROT! Endlich versteht mich jemand.
+Das ist mein Rot. Woher hast du mein Rot?
+%% zug_gelb
+Gelb! Damit fing jedes Schild an.
+Schönes Gelb. Das schreit: Komm her!
+%% zug_gruen
+Grün. Das hat bei uns immer "Bio" geheißen.
+So ein Grün hab ich gar nicht.
+%% zug_blau
+Blau. Da bleiben die Leute lange stehen.
+Blau kann ich nicht. Bei mir sieht das immer nach Fisch aus.
+%% zug_violett
+Violett! Dafür müsste ich zwei Farben mischen. Keine Zeit.
+Das ist ja Rot in müde. Schön.
+%% handel_angebot
+{preis}. Sofort. Bar.
+Ich geb dir {preis}. Letztes Wort. Vorletztes.
+%% handel_ja
+Verkauft! Oh, das sag sonst immer ich.
+Deal! Hand drauf. Vorsicht, nass.
+%% handel_nein
+Dafür mal ich ja zwei Tage!
+Nee. Da müsste ich zehn Stück verkaufen.
+%% handel_beleidigt
+Willst du mich veräppeln? Ich kenn mich aus mit Preisen!
+So ein Preisschild hab ich nie gemalt. Und ich hab viele gemalt.
+%% handel_billiger
+Du machst Rabatt? Bei MIR?
+Billiger? Du lernst schnell!
+%% handel_geschenk
+Ohne Preis? Wo ist das Schild? ... Echt geschenkt?
+Mir schenkt nie jemand ein Bild. Ich verkauf ja welche.
+%% handel_zuarm
+Ich hab heute erst drei verkauft. Morgen!
+Kasse leer. Alles in Rot angelegt.
+%% vorbei
+Zwei für sieben!
+Noch nass, nicht anfassen!
+Nur heute! Und morgen!
+%% betteln
+Hier, das Wechselgeld. Los, Kopf hoch.
+Nimm. Und mal was damit!
+%% regen
+Regen ist schlecht. Mein Rot läuft weg.
+Bei Regen gibt es zwanzig Prozent. Auf alles, was noch erkennbar ist.

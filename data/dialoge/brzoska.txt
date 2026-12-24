@@ -33,7 +33,7 @@
   wenn weg>0 & abend_fertig==0 & !brzoska_meinung -> meinung
   wenn weg==1 & kapitel==6 & !dabei_brzoska & brzoska_dabei_tag!=tag -> dabei
   wenn sandmann_augen==1 & !brzoska_augen_post & brzoska_fort==0 & haus_gerettet==0 -> grosse_schrift
-  wenn tag==brzoska_tag -> plausch
+  wenn tag==brzoska_tag | ruhig_brzoska==1 -> plausch
   wenn !brzoska_suppe -> suppe
   wenn brief_gelesen==0 & haus_gerettet==0 & brzoska_brief>=2 -> brief_juri
   wenn brief_gelesen==0 & haus_gerettet==0 -> brief
@@ -1911,9 +1911,9 @@ Schönes Blau. Die Leute aus Halle Blau waren immer etwas eingebildet.
 Violett! Das hab ich mal aus Versehen gemacht. 800 Liter.
 Schönes Violett. Das passiert, wenn man nicht aufpasst.
 %% handel_angebot
-Ich kann Ihnen {preis} Euro geben. Mehr hab ich nicht.
-{preis} Euro. Die hab ich noch in der Schürze.
-Für {preis} Euro nehm ich es. Einverstanden?
+Ich kann Ihnen {preis} geben. Mehr hab ich nicht.
+{preis}. Die hab ich noch in der Schürze.
+Für {preis} nehm ich es. Einverstanden?
 %% handel_ja
 Abgemacht! Hand drauf.
 Gut, gekauft. Ich zahle in Kleingeld.

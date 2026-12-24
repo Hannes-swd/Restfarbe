@@ -1,0 +1,66 @@
+bild q_e0.png
+schirm 13
+warte .4
+bild q_e1.png
+neu
+tag 9
+zeit 13
+farben
+kennt alle
+zonen 1
+geld 18650
+wagen 2
+kapitel 5
+geh 15
+warte 9
+bild q_e2.png
+taste TAB
+warte .6
+bild q_e3.png
+klick 700 330
+warte .5
+bild q_e4.png
+taste ESCAPE
+warte .4
+plan
+warte .4
+bild q_e5.png
+schirm 1
+schirm 20
+warte 1
+bild q_e6.png
+schirm 1
+schirm 8
+warte .6
+bild q_e7.png
+schirm 1
+mal 10
+handel tomek
+warte 2
+bild q_e8.png
+schirm 1
+gespraech brzoska suppe
+warte 4
+bild q_e9.png
+taste E
+warte 3
+taste E
+warte 4
+taste E
+warte 3
+bild q_e10.png
+schirm 1
+raum stadt
+geh 584
+warte 8
+bild q_e11.png
+schirm 1
+schirm 9
+warte .6
+bild q_e12.png
+schirm 10
+warte .5
+bild q_e13.png
+schirm 12
+warte .5
+bild q_e14.png

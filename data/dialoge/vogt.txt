@@ -1,0 +1,230 @@
+# Benedikt Vogt, 58, räumt nachts die Schaufenster vom Kaufhaus Ehmke um. Geht in Socken, weil man im Schaufenster keine Schuhe trägt. Siezt, redet weich.
+# Eigene Schalter: vogt_tag, vogt_puppe (Name der Puppe erfragt), vogt_nacht, vogt_fenster (1 er will Bilder von hier drüben), vogt_socken
+@auftrag hell>=0.45 ruhig>=0.3 dunkel<0.4 | Ein helles, ruhiges Bild für das große Schaufenster.
+
+@einstieg
+  wenn !kennt_vogt -> erste
+  wenn tag>vogt_tag & !vogt_puppe -> puppe
+  wenn tag>vogt_tag & !vogt_socken & v.vogt>=10 -> socken
+  wenn tag>vogt_tag & !vogt_nacht & v.vogt>=18 -> nacht
+  wenn auftrag_vogt==0 & v.vogt>=8 & !vogt_fenster -> fenster
+  sonst -> plausch
+
+== erste
+! thema Der Mann im Schaufenster
+~ kennt_vogt = 1
+~ vogt_tag = tag
+erzaehler: Ein großer Mann in rosa Socken ärgert sich. Der Puppe im Schaufenster ist schon wieder ein Arm abgefallen.
+vogt: Verzeihung. Könnten Sie kurz ihren anderen Arm halten? Nein, nicht meinen. Ihren.
+* Den Arm halten. [du hilfst]
+    ~ v.vogt += 8
+    erzaehler: Der Arm geht sofort ab. Du hältst ihn weiter.
+    vogt/froh: Das macht sie bei allen. Danke. Benedikt Vogt, Schaufenster.
+* Warum haben Sie keine Schuhe an?
+    ~ v.vogt += 4
+    vogt/verlegen: Im Fenster sieht man jeden Abdruck. Man gewöhnt es sich ab. Benedikt Vogt, Schaufenster.
+* Keine Zeit.
+    ~ v.vogt -= 2
+    vogt: Natürlich. Hier hat nie jemand Zeit. Darum mache ich ja die Fenster.
+vogt: Sie sind nicht von hier. Hier drüben schaut sonst keiner die Leute an. Nur die Preise.
+* Ich komme von der anderen Seite der Brücke. Ich male.
+    ~ v.vogt += 3
+    vogt/staunen: Aus Unterwerk? Ich dachte, da wäre schon lange niemand mehr. Zeigen Sie mir mal etwas.
+* Ich will hier Bilder verkaufen.
+    ~ v.vogt += 1
+    vogt: Dann hängen Sie sie an Ihren Wagen. Und lächeln Sie nicht zu viel. Das macht die Leute hier nervös.
+-> ende
+
+== puppe
+! thema Wie die Puppe heißt
+~ vogt_puppe = 1
+~ vogt_tag = tag
+vogt: Sie haben ihr geholfen. Dann sollten Sie auch wissen, wie sie heißt. Das ist Annegret.
+vogt: Sie steht seit 1988 hier. Sie hatte schon alles an. Bademantel, Skihose, einmal nur eine Lampe.
+* Reden Sie mit ihr?
+    ~ v.vogt += 5
+    vogt/verlegen: Nachts. Nur das Nötigste. "Etwas nach links, Annegret."
+* Das ist eine Puppe.
+    ~ v.vogt -= 1
+    vogt: Das weiß ich. Sie weiß es, glaube ich, auch.
+* Guten Tag, Annegret.
+    ~ v.vogt += 7
+    vogt/froh: Sehen Sie. Sie können das. Die meisten sagen nur: Was kostet die Hose?
+-> ende
+
+== socken
+! thema Woher die Socken kommen
+~ vogt_socken = 1
+~ vogt_tag = tag
+vogt: Meine Mutter hat sie gestrickt. Achtzehn Paar. Alle rosa. Die Wolle war im Angebot.
+vogt/traurig: Das hier ist Paar sechzehn. Ich laufe inzwischen sehr vorsichtig.
+* Man kann Socken stopfen. Ich kenne jemanden.
+    ~ v.vogt += 6
+    vogt/staunen: Stopfen? Dann ist es ja gar nicht das vorletzte. ... Sie haben mir gerade zehn Jahre geschenkt.
+* Heben Sie das letzte Paar auf.
+    ~ v.vogt += 5
+    vogt: Das hat Annegret an. Unter den Stiefeln. Da ist es sicher.
+* Es gibt auch neue Socken.
+    vogt: Ja. Das sagt das Kaufhaus auch immer.
+-> ende
+
+== nacht
+! thema Nachts im Kaufhaus
+~ vogt_nacht = 1
+~ vogt_tag = tag
+vogt: Wissen Sie, warum ich nachts arbeite? Tags schauen die Leute durch mich hindurch. Auf den Preis hinter mir.
+vogt: Nachts bleibt manchmal jemand stehen und schaut wirklich. Einer hat mal geweint. Vor einem Toaster.
+* Was haben Sie da gemacht?
+    ~ v.vogt += 6
+    vogt: Ich habe den Toaster stehen lassen. Drei Wochen. Er kam jeden Abend. Dann kam er nicht mehr.
+    vogt/froh: Und dann doch noch einmal, mit seiner Frau. Sie haben den Toaster gekauft.
+* Bei mir schauen auch manche lange.
+    ~ v.vogt += 5
+    vogt: Dann verstehen Sie es. Man darf nicht winken. Man muss so tun, als wäre man eine Puppe.
+-> ende
+
+== fenster
+! thema Ein Bild für das Schaufenster
+~ vogt_fenster = 1
+vogt: Ich habe eine leere Stelle. Im gelben Fenster, neben Annegret. Seit Wochen. Alles sieht dort aus wie Werbung.
+vogt: Ich suche ein helles, ruhiges Bild. Etwas, neben dem man atmen kann. Und ich zahle ordentlich.
+* Ich male Ihnen eins. [Auftrag: hell und ruhig]
+    ! auftrag vogt
+    ~ v.vogt += 3
+    vogt/froh: Wunderbar. Annegret rückt ein Stück.
+* Im Moment nicht.
+    vogt: Dann bleibt die Stelle leer. Leer ist auch schön. Es verkauft nur nichts.
+-> ende
+
+== plausch
+~ vogt_tag = tag
+-> p1 | p2 | p3 | p4
+
+== p1
+! thema Neues Fenster
+vogt: Heute mache ich Frühling. Draußen sind vier Grad. Das Fenster ist immer eine Jahreszeit zu früh.
+-> wahl
+
+== p2
+! thema Der Abdruck
+vogt: Jemand hat seine Nase an die Scheibe gedrückt. Ein Kind, schätze ich. Ich putze drum herum.
+-> wahl
+
+== p3
+! thema Schief stehen
+vogt/skeptisch: Steht Annegret schief? Oder steht der Platz schief? Sagen Sie jetzt bitte: der Platz.
+-> wahl
+
+== p4
+! thema Drüben in Unterwerk
+vogt: Wie ist es drüben? Hat man da auch Schaufenster? Oder schaut man bei Ihnen einfach in die Fenster?
+-> wahl
+
+== wahl
+* Ein Bild zeigen. [er kauft gern helle, ruhige Bilder]
+    ! zeigen
+* {auftrag_vogt==1 & bilder>0} Das Bild für Ihr Fenster ist fertig. [Auftrag abgeben]
+    ! abliefern vogt
+    {ergebnis==1} ~ v.vogt += 8
+    {ergebnis==1} vogt/froh: Ja. Ja! Schauen Sie, Annegret steht gleich viel gerader.
+    {ergebnis==0} vogt: Es ist schön. Aber es ist nicht hell und ruhig. Annegret würde blinzeln.
+* {auftrag_vogt==0 & vogt_fenster==1} Brauchen Sie wieder ein Bild? [Auftrag: hell und ruhig]
+    ! auftrag vogt
+    vogt: Ein Schaufenster braucht immer etwas. Hell und ruhig, bitte.
+* Ihr Fenster sieht gut aus.
+    ~ v.vogt += 2
+    vogt/verlegen: Danke. Das sage ich Annegret. Sie macht die meiste Arbeit.
+* Bis bald.
+    vogt: Kommen Sie gut über die Schienen.
+-> ende
+
+%% bild_liebt
+Oh. Da wird man ja ganz leise. Das gehört in ein Fenster.
+Dafür räume ich alles andere raus. Alles.
+Bitte nicht bewegen. Genau so hängen lassen.
+%% bild_mag
+Das hat Platz zum Atmen. Das mag ich.
+Schön. Daneben würde ich nichts stellen.
+%% bild_egal
+Das ist nett. Man geht aber daran vorbei.
+Ordentlich. Es würde in die Abteilung für Gardinen passen.
+%% bild_nichts
+Das ist mir zu laut. Ich höre es bis hierher.
+Verzeihung. Da bekommt Annegret Kopfschmerzen.
+%% bild_faul
+Ist das die Verpackung? Wo ist das Bild?
+Zwei Striche. Selbst mir ist das zu leer.
+%% bild_gekritzel
+Hat da jemand den Stift ausprobiert?
+Das sieht aus wie mein Kabelfach.
+%% bild_kopie
+Das kenne ich schon. Ich vergesse kein Fenster.
+Noch einmal dasselbe? Das machen bei uns nur die Socken.
+%% zug_dunkel
+So dunkel. Da müsste ich drei Lampen dazustellen.
+Es ist, als hätte jemand das Licht ausgemacht.
+%% zug_hell
+Dieses Licht! Da spare ich mir die Lampe.
+So hell. Das zieht die Leute über die Straße.
+%% zug_bunt
+Viele Farben. Da weiß man nicht, wo man stehen bleiben soll.
+Bunt. Sehr bunt. Ich setze mich kurz.
+%% zug_ruhig
+Diese Ruhe. Hören Sie das? Eben.
+Es ist so still, dass man flüstern möchte.
+%% zug_wild
+Das springt ja aus dem Rahmen. Ich halte mal die Scheibe fest.
+So wild. Da wackelt mir die Puppe.
+%% zug_detail
+So viele Kleinigkeiten. Man muss sehr nah herangehen.
+Da hat jemand Geduld gehabt.
+%% zug_leer
+Dieser leere Platz ist das Beste daran.
+Sie haben sich getraut, etwas wegzulassen.
+%% zug_rot
+Rot bleibt am längsten im Kopf. Alte Schaufensterregel.
+Dieses Rot sieht man noch von der Haltestelle.
+%% zug_gelb
+Gelb wie Lampenlicht um fünf Uhr.
+Das Gelb macht den ganzen Platz wärmer.
+%% zug_gruen
+Grün. Fast wie mein Kittel.
+Dieses Grün beruhigt sogar Kunden.
+%% zug_blau
+Das Blau ist kühl wie eine Scheibe im Winter.
+Blau geht immer. Fragen Sie die Bettwäsche.
+%% zug_violett
+Violett verkauft sich schlecht. Darum mag ich es.
+Diese Farbe hatte Annegret 1994 an.
+%% handel_angebot
+Ich kann Ihnen {preis} geben. Aus der Fensterkasse.
+{preis}. Dafür bekommt man hier eine halbe Hose.
+Wären {preis} in Ordnung?
+%% handel_ja
+Wunderbar. Ich trage es selbst hinein.
+Abgemacht. Annegret freut sich.
+%% handel_nein
+Das ist mir zu viel. Leider.
+So viel gibt die Fensterkasse nicht her.
+%% handel_beleidigt
+Bitte. Ich arbeite im Kaufhaus. Ich erkenne einen Mondpreis.
+Bei dem Preis fällt sogar Annegret der Arm ab.
+%% handel_billiger
+Sie machen es billiger? Ganz ohne rotes Schild?
+Weniger? Das nehme ich, bevor Sie es merken.
+%% handel_geschenk
+Geschenkt? Ich habe gar kein Preisschild dafür.
+Für mich? Einfach so? Ich muss mich kurz zu Annegret stellen.
+%% handel_zuarm
+Die Fensterkasse ist leer. Morgen wieder.
+Heute habe ich schon alles für Seidenpapier ausgegeben.
+%% vorbei
+Vorsicht, frisch geputzt.
+Schönen Tag. Gehen Sie ruhig nah ran.
+Links ist heute besser als rechts.
+%% betteln
+Oh. Natürlich. Hier, bitte.
+Nehmen Sie. Ich weiß, wie es ist, hinter der Scheibe zu stehen.
+%% regen
+Regen. Da spiegelt der ganze Platz.
+Meine Socken mögen das gar nicht.

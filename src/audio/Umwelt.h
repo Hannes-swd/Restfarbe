@@ -15,6 +15,7 @@ private:
     template <size_t N> void tropf(std::array<Tropfen, N>& t, float f, float steig, float t60, float laut, float ort);
     template <size_t N> void tropfenBlock(std::array<Tropfen, N>& t, Bus& b, float hall);
     void stadt(const Umgebung& u, Bus& b); void regen(Bus& b); void feuer(Bus& b); void waesche(Bus& b); void kanal(Bus& b); void schrott(Bus& b); void bogen(Bus& b); void voegel(const Umgebung& u, Bus& b);
+    void wind(Bus& b); void nachttiere(Bus& b); void menge(Bus& b); void uhr(Bus& b); void radio(Bus& b); void naeh(Bus& b);
 
     Rauschen rn{ 901 }, zf{ 902 };               // rn: Klang, zf: Zufall der Ereignisse
     float zeit = 0;
@@ -33,6 +34,12 @@ private:
     Svf sW[2], sP; Rampe boe, flatter; float boeZ = 0.3f, boeT = 0; Modi<8> kl[4], blech; Pan klO[4]{}; float klT = 2, qT = 6, qN = 0, qP = 0; Modi<8> quietsch;
     // Bogen
     Tief bT; Svf bM[4]; std::array<Tropfen, 3> bTr; float bTropf = 3;
+    // Haus: was draussen ist, klingt drinnen dumpf
+    Bus aussen; Rampe sInnen; Tief iL[2], iR[2];
+    // Wind (Winter, schlechte Laune), Grillen und Kauz, Stimmengewirr
+    Rampe sWind, sNachtT, sMenge, wBoe; Svf wB[4]; float wZ = 0.4f, wT = 0; float grP = 0, grT = 0, grN = 0, kauzT = 9, kauzP = 0, kauzH = 0, kauzO = 0, kauzF = 1; Svf mB[6]; Rampe mA[6];
+    // Wanduhr, Radio, Naehmaschine
+    Rampe sUhr, sRadio, sNaeh; Modi<4> uhrM, naehM; float uhrT = 0, raT = 0, raP = 0, raH = 0, raF = 0; int raN = 0; bool uhrHin = false; Svf raB, raR; float naT = 2, naP = 0, naL = 0; Svf naB;
     // Voegel
     Vogel vo[3]; Tief vT[2];
 };

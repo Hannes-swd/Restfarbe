@@ -51,7 +51,7 @@ namespace farbe {
 }
 
 // Abschnitte der Strasse
-void baueStrasse(Szene& s); void baueBahnbogen(Szene& s); void baueMietshaus(Szene& s); void baueWaescherei(Szene& s);
+void bauePlanschild(Szene& s, float x, uint32_t seed); void baueStrasse(Szene& s); void baueBahnbogen(Szene& s); void baueMietshaus(Szene& s); void baueWaescherei(Szene& s);
 void baueWerktor(Szene& s); void baueSchrott(Szene& s); void baueKanal(Szene& s); void baueAusfahrt(Szene& s); void baueFerne(Szene& s);
 void baueWagen(Geo& g, int stufe); void bauePlane(Geo& g); void baueDecke(Geo& g);
 

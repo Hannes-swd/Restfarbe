@@ -1,0 +1,15 @@
+neu
+zonen 1
+tag 6
+zeit 22.5
+geh -34
+warte 1
+bild q_g0.png
+tag 7
+zeit 22.5
+geh 67
+warte 1
+bild q_g1.png
+gespraech leben ng_kaefig1
+warte 2
+bild q_k0.png

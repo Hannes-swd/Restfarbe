@@ -1,7 +1,7 @@
 // x 58..80: Kanal mit Lastkahn, Gelaender, Halle 9 der Nachtschicht mit Kikis angefangenem Bild
 #include "world/Szene.h"
 
-void baueKanal(Szene& s) {
+void baueKanal(Szene& s) { bauePlanschild(s, 63.2f, 913);
     Bau b(s.geo, 5, 606); Rng& r = b.r; const float Z = -3.2f, WY = -.55f; const Flaeche F = Flaeche::front(Z); const Pigment G = farbe::Halle9;
     // ===== Wasser: dunkle Platte, ruhige waagrechte Striche; Lichter kommen als Bahnen dazu
     for (float x = 56.f; x < 124.f; x += 4.f) for (float z = -3.3f; z > -23.f; z -= 4.95f) b.viereck({ x, WY, z }, { x + 4, WY, z }, { x + 4, WY, z - 4.95f }, { x, WY, z - 4.95f }, { 0, 1, 0 }, hex(0x2E5A6A));

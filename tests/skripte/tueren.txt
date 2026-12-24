@@ -1,0 +1,38 @@
+neu
+farben
+tag 6
+zeit 12
+extra
+kennt brzoska
+kennt nilay
+kennt tomek
+kennt adomeit
+kennt kiki
+kennt wuttke
+geh -40.8
+warte .7
+bild q_t0.png
+geh -27
+warte .7
+bild q_t1.png
+geh -17.5
+warte .7
+bild q_t2.png
+geh -5
+warte .7
+bild q_t3.png
+geh 1.2
+warte .7
+bild q_t4.png
+geh 20
+warte .7
+bild q_t5.png
+geh 25
+warte .7
+bild q_t6.png
+geh 41.5
+warte .7
+bild q_t7.png
+geh 72
+warte .7
+bild q_t8.png

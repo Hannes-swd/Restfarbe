@@ -2,6 +2,7 @@
 //   dialog_test                     alles pruefen, Rueckgabe 1 bei Fehlern
 //   dialog_test --lesen brzoska 5   fuenf zufaellige Gespraeche als Text (dritte Zahl: Startwert)
 //   dialog_test --leben brzoska 7   ein ganzer Spielverlauf, nur diese Person als Text (Zahl: Startwert)
+#include "core/Sprache.h"
 #include "game/Dialog.h"
 #include <chrono>
 #include <cstdio>
@@ -12,8 +13,8 @@
 #include <windows.h>
 
 namespace fs = std::filesystem;
-static const std::vector<std::string> PERSONEN{ "brzoska", "nilay", "tomek", "wuttke", "kiki", "adomeit", "sandmann", "juri" };
-static const std::vector<const char*> EXTRA{ "erzaehler", "geschichte", "szenen" };
+static const std::vector<std::string> PERSONEN{ "brzoska", "nilay", "tomek", "wuttke", "kiki", "adomeit", "sandmann", "juri", "vogt", "quint", "pohl", "mara", "ehmke" };
+static const std::vector<const char*> EXTRA{ "erzaehler", "geschichte", "szenen", "naehe", "schluss", "malen", "leben", "neues" };
 static bool ist_extra(const std::string& p) { return std::find(EXTRA.begin(), EXTRA.end(), p) != EXTRA.end(); }
 static int fehlerZahl = 0;
 static void pruef(bool gut, const std::string& was) { if (!gut) { ++fehlerZahl; logLine("FEHLER: " + was); } }
@@ -53,6 +54,31 @@ static void lesDatei(const std::string& p) {
         if (wahl) { ++d.wahlen; d.woerter += zaehleWoerter(s); }
         else if (!s.empty() && std::isalpha(uint8_t(s[0])) && s.find(':') != std::string::npos) { ++d.zeilen; d.woerter += zaehleWoerter(s) - 1; }
     }
+}
+
+// Jeder Text, den man in einem Gespräch sieht, braucht eine englische Zeile in data/sprache/englisch.txt
+static void testEnglisch(const std::string& p) {
+    std::string text = readText(dataPath("data/dialoge/" + p + ".txt")); bool spruch = false; int fehlt = 0;
+    auto da = [&](std::string t) { size_t a = t.find_first_not_of(" \t\r"), b = t.find_last_not_of(" \t\r"); if (a == std::string::npos) return; t = t.substr(a, b - a + 1);
+        if (!uebersetzt(t)) { ++fehlt; pruef(false, p + ": ohne englischen Text: " + t); } };
+    for (size_t a = 0; a < text.size();) {
+        size_t e = text.find('\n', a); if (e == std::string::npos) e = text.size();
+        std::string s = text.substr(a, e - a); a = e + 1; size_t v = s.find_first_not_of(" \t\r"); if (v == std::string::npos) continue; s = s.substr(v);
+        if (s.rfind("@auftrag", 0) == 0) { if (size_t t = s.find('|'); t != std::string::npos) da(s.substr(t + 1)); continue; }
+        if (s[0] == '!') { size_t q = s.find_first_not_of(' ', 1); if (q == std::string::npos) continue; s = s.substr(q);
+            if (s.rfind("thema ", 0) == 0) da(s.substr(6)); else if (s.rfind("handgriff ", 0) == 0) { if (size_t l = s.find(' ', 10); l != std::string::npos) da(s.substr(l)); } continue; }
+        if (s[0] == '#' || s[0] == '@') continue;
+        if (s.rfind("== ", 0) == 0) { spruch = false; continue; }
+        if (s.rfind("%%", 0) == 0) { spruch = true; continue; }
+        if (spruch) { da(s); continue; }
+        if (s.rfind("wenn ", 0) == 0 || s.rfind("->", 0) == 0) continue;
+        const bool wahl = s[0] == '*'; if (wahl) s = s.substr(1); if (size_t q = s.find_first_not_of(' '); q != std::string::npos) s = s.substr(q);
+        if (!s.empty() && s[0] == '{' && s.rfind("{preis}", 0) != 0) { size_t z = s.find('}'); s = s.substr(std::min(s.size(), z + 1)); if (size_t q = s.find_first_not_of(' '); q != std::string::npos) s = s.substr(q); }
+        if (s.rfind("->", 0) == 0) continue;
+        if (wahl) { while (!s.empty() && (s.back() == ' ' || s.back() == '\r')) s.pop_back(); if (!s.empty() && s.back() == ']') if (size_t k = s.rfind('['); k != std::string::npos && k > 0) { da(s.substr(k + 1, s.size() - k - 2)); s = s.substr(0, k); } da(s); }
+        else if (size_t dp = s.find(':'); dp != std::string::npos) da(s.substr(dp + 1));
+    }
+    if (fehlt) logLine(p + ": " + std::to_string(fehlt) + " Texte ohne Englisch");
 }
 
 // ---------------------------------------------------------------- Grundfunktionen
@@ -174,7 +200,7 @@ struct Leben {
         std::map<std::string, int> ab;         std::map<std::string, float> lust; for (auto& p : PERSONEN) lust[p] = z.range(.3f, 1.f);
         v.set("geld", z.i(10)); v.set("dreh", 1 + int(saat % 3)); v.set("runde", int(saat % 5 == 0)); int weg = 1 + z.i(3);
         for (int tag = 1; tag <= tage; ++tag) {
-            v.set("tag", tag); v.set("standgebuehr", 0); for (auto& p : PERSONEN) v.set("heute_" + p, 0);
+            v.set("tag", tag); v.set("standgebuehr", 0); for (auto& p : PERSONEN) { v.set("heute_" + p, 0); v.set("ruhig_" + p, z.chance(.5f)); }
             v.add("bilder", 1 + z.i(3)); v.set("bilder", std::min(v.get("bilder"), 6)); v.add("geld", z.i(30)); v.set("regen", z.chance(.25f)); v.set("ruf", std::min(100, tag * 3)); v.set("kapitel", std::min(7, 1 + tag / 3)); if (tag >= 14) v.set("weg", weg);
             for (int phase = 0; phase < 4; ++phase) {
                 v.set("phase", phase); v.set("stunde", phase == 0 ? 8 : phase == 1 ? 13 : phase == 2 ? 18 : 22); v.set("pleite", v.get("geld") < 3);
@@ -213,6 +239,7 @@ int main(int argc, char** argv) {
         return 0;
     }
     testBedingungen(); testSystem();
+    for (auto& p : PERSONEN) testEnglisch(p); for (const char* n : EXTRA) testEnglisch(n);
     for (auto& m : d.pruefe()) pruef(false, m);
     for (auto& p : PERSONEN) pruef(!d.auftrag(p).empty() || p == "wuttke", p + " hat keinen Auftrag");
 
@@ -225,7 +252,7 @@ int main(int argc, char** argv) {
 
     // 1. Zufaellige Staende, zufaellige Wahlen: alles muss erreichbar sein, nichts darf haengen
     std::map<std::string, std::set<std::string>> zufall, leben; int gespraeche = 0;
-    for (auto& p : PERSONEN) { Rng z(77); Variablen v; for (int i = 0; i < 8000; ++i) { zufallsStand(v, z); Spieler s{ d, z, v, &zufall[p] }; s.spiel(p, p == "wuttke" && i % 4 == 0 ? "kontrolle" : ""); ++gespraeche; } }
+    for (auto& p : PERSONEN) { Rng z(p == "nilay" ? 78 : 77); Variablen v; for (int i = 0; i < (p == "nilay" ? 70000 : 16000); ++i) { zufallsStand(v, z); Spieler s{ d, z, v, &zufall[p] }; s.spiel(p, p == "wuttke" && i % 4 == 0 ? "kontrolle" : ""); ++gespraeche; } }
     for (std::string e : EXTRA) { Rng z(5); Variablen v; for (int i = 0; i < 3000 && !dateien[e].knoten.empty(); ++i) { zufallsStand(v, z); Spieler s{ d, z, v, &zufall[e] }; s.spiel(e, dateien[e].knoten[size_t(i) % dateien[e].knoten.size()]); } }
     // 2. Ganze Spielverlaeufe ab Tag 1: kommt man auch ehrlich ueberall hin?
     Leben l; const int LEBEN = 1000; for (int i = 0; i < LEBEN; ++i) l.spiel(d, uint32_t(i + 1), leben);

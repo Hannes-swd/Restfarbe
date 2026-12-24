@@ -1,0 +1,70 @@
+neu
+extra
+tag 14
+zeit 15
+atelier 127
+kennt brzoska
+kennt nilay
+kennt tomek
+kennt wuttke
+kennt kiki
+kennt sandmann
+setze v.brzoska 40
+setze v.nilay 40
+setze v.tomek 40
+setze v.wuttke 20
+setze v.kiki 40
+setze v.sandmann 40
+mal 0
+mal 1
+mal 2
+mal 3
+mal 4
+raum 8
+setze deko_an 0
+taste ESCAPE
+deko
+taste ESCAPE
+besuch tomek
+warte 4
+taste E
+warte 2
+taste E
+warte 2
+bild q_v0.png
+neuknoten
+setze lehrling 5
+setze lehr_stufe 0
+sag neues lehre_kiki_1 5
+warte 3
+taste E
+warte 1
+taste 1
+warte 2.5
+taste E
+warte 2.5
+bild q_v1.png
+sag neues lehre_kiki_5 5
+warte 3
+taste E
+warte 3
+taste E
+warte 3
+taste E
+warte 2
+bild q_v5.png
+raum 8
+schau
+warte .3
+klick 660 260
+klick 860 260
+klick 1060 260
+klick 660 480
+warte .2
+bild q_v2.png
+klick 1700 1000
+warte 4
+bild q_v3.png
+warte 45
+bild q_v4.png
+melde

@@ -1,0 +1,221 @@
+# Emil Pohl, 51, Kopierladen am Platz. Redet leise und entschuldigt sich viel. Schwarze Finger vom Toner. Siezt.
+# Eigene Schalter: pohl_tag, pohl_erste_kopie, pohl_gesicht, pohl_nachts, pohl_schild (1 er will ein Bild fürs Fenster). faelscher siehe leben.txt
+@auftrag detail>=0.4 kontrast>=0.25 | Etwas mit vielen Einzelheiten, das man lange anschauen kann.
+
+@einstieg
+  wenn !kennt_pohl -> erste
+  wenn tag>pohl_tag & !pohl_erste_kopie -> kopie
+  wenn tag>pohl_tag & !pohl_gesicht & v.pohl>=10 -> gesicht
+  wenn tag>pohl_tag & !pohl_nachts & v.pohl>=18 -> nachts
+  wenn auftrag_pohl==0 & v.pohl>=8 & !pohl_schild -> schild
+  sonst -> plausch
+
+== erste
+! thema Kopien, 5 Cent
+~ kennt_pohl = 1
+~ pohl_tag = tag
+pohl: Kopien fünf Cent. Entschuldigung. Farbe zwanzig. Entschuldigung.
+* Wofür entschuldigen Sie sich?
+    ~ v.pohl += 6
+    pohl/verlegen: Das ist nur so ein Geräusch, das ich mache. Pohl. Emil Pohl.
+* Kann man hier auch Bilder drucken lassen?
+    ~ v.pohl += 4
+    pohl: Als Postkarten. Acht Euro. Ich stelle sie an die Kasse, und Sie bekommen das Geld. Pohl ist mein Name.
+* Ihre Finger sind ganz schwarz.
+    ~ v.pohl += 2
+    pohl: Toner. Das geht nicht mehr ab. Ich habe auf allem Abdrücke. Man könnte mir jedes Verbrechen nachweisen. Pohl.
+pohl: Sie haben auch Farbe an den Händen. Aber bunte. Das ist schöner.
+* Ich male. Drüben in Unterwerk.
+    ~ v.pohl += 4
+    pohl/staunen: Selbst? Ohne Vorlage? ... Und woher wissen Sie, wann es fertig ist?
+* Das geht auch nicht mehr ab.
+    ~ v.pohl += 4
+    pohl/froh: Dann sind wir schon zwei.
+-> ende
+
+== kopie
+! thema Die allererste Kopie
+~ pohl_erste_kopie = 1
+~ pohl_tag = tag
+pohl: Ich habe die erste Kopie aus diesem Gerät noch. Von 1991. Es ist meine Hand.
+pohl: Man legt sie auf das Glas und drückt. Das machen alle am ersten Tag. Aber niemand hebt es auf.
+* Zeigen Sie mal. [ansehen]
+    ~ v.pohl += 6
+    erzaehler: Ein graues Blatt mit einer jungen Hand. Sie sieht aus, als würde sie winken.
+    pohl/verlegen: Damals dachte ich, ich mache das nur einen Sommer.
+* Ich hätte mein Gesicht draufgelegt.
+    ~ v.pohl += 5
+    pohl/froh: Das machen alle am zweiten Tag.
+-> ende
+
+== gesicht
+! thema Was die Leute kopieren
+~ pohl_gesicht = 1
+~ pohl_tag = tag
+pohl: Man sieht viel, wenn man kopiert. Kündigungen. Liebesbriefe. Eine Frau kopiert jede Woche denselben Brief.
+pohl: Sie schickt ihn nie ab. Sie sagt, sie braucht ihn immer frisch.
+* Haben Sie ihn gelesen?
+    ~ v.pohl += 4
+    pohl/verlegen: Nur den Anfang. Man sieht ihn ja. "Lieber Rolf, der Garten ist gut." ... Mehr nicht.
+* Schenken Sie ihr einen Umschlag.
+    ~ v.pohl += 7
+    pohl/staunen: Einen Umschlag. Mit Marke. ... Ja. Den lege ich einfach dazu.
+-> ende
+
+== nachts
+! thema Wenn der Laden zu ist
+~ pohl_nachts = 1
+~ pohl_tag = tag
+pohl: Abends lasse ich ein Gerät an. Es wird sonst so still. Es kopiert dann nichts. Ein leeres Blatt nach dem anderen.
+* Das klingt traurig.
+    ~ v.pohl += 5
+    pohl: Ja? Ich finde, es klingt wie Regen. Wie sehr ordentlicher Regen.
+* Und was machen Sie mit den leeren Blättern?
+    ~ v.pohl += 7
+    pohl/verlegen: Die sind nicht ganz leer. Wenn man genau hinsieht, ist da immer ein Fussel. Ich habe eine Mappe mit Fusseln.
+-> ende
+
+== schild
+! thema Etwas für das Fenster
+~ pohl_schild = 1
+pohl: Mein Fenster ist langweilig. Da hängt eine Preisliste. Und eine Fliege, aber die ist echt.
+pohl: Ich hätte gern etwas mit vielen Einzelheiten. Damit man beim Warten etwas zu tun hat.
+* Ich male etwas. [Auftrag: viele Einzelheiten]
+    ! auftrag pohl
+    ~ v.pohl += 3
+    pohl/froh: Danke. Entschuldigung. Danke.
+* Gerade nicht.
+    pohl: Verständlich. Die Fliege ist ja auch noch da.
+-> ende
+
+== plausch
+~ pohl_tag = tag
+-> p1 | p2 | p3 | p4
+
+== p1
+! thema Papierstau
+pohl/muede: Papierstau. Fach drei. Es ist immer Fach drei. Ich glaube, Fach drei ist unglücklich.
+-> wahl
+
+== p2
+! thema Eine Kopie von einer Kopie
+pohl: Wenn man eine Kopie kopiert und die wieder kopiert, sieht am Ende jedes Gesicht gleich aus. Freundlich und ohne Augen.
+-> wahl
+
+== p3
+! thema Suchzettel
+pohl: Jemand hat vierzig Zettel kopiert. "Katze gefunden. Wer will sie nicht zurück?" Ich glaube, da fehlt etwas.
+-> wahl
+
+== p4
+! thema Die Fliege
+pohl: Die Fliege im Fenster lebt noch. Seit September. Ich lasse ihr abends das Licht an.
+-> wahl
+
+== wahl
+* Ein Bild zeigen. [er mag viele Einzelheiten]
+    ! zeigen
+* {auftrag_pohl==1 & bilder>0} Ich habe das Bild für Ihr Fenster. [Auftrag abgeben]
+    ! abliefern pohl
+    {ergebnis==1} ~ v.pohl += 8
+    {ergebnis==1} pohl/staunen: Da ist ja überall etwas. Ich habe schon drei Kunden warten lassen, um es anzusehen.
+    {ergebnis==0} pohl: Entschuldigung. Es sind zu wenig Einzelheiten. Man ist so schnell fertig mit Schauen.
+* {auftrag_pohl==0 & pohl_schild==1} Brauchen Sie noch ein Bild? [Auftrag: viele Einzelheiten]
+    ! auftrag pohl
+    pohl: Wenn es keine Umstände macht. Mit vielen Einzelheiten. Entschuldigung.
+* Wie geht es Ihnen?
+    ~ v.pohl += 3
+    pohl/staunen: Mir? ... Gut. Danke. Das fragt hier sonst nur das Gerät, wenn der Toner leer ist.
+* Auf Wiedersehen.
+    pohl: Auf Wiedersehen. Vorsicht, die Tür klemmt. Entschuldigung.
+-> ende
+
+%% bild_liebt
+Entschuldigung. Ich kann gerade nicht wegschauen.
+So etwas kann kein Gerät. Kein einziges.
+%% bild_mag
+Da entdeckt man immer noch etwas. Das ist schön.
+Das würde ich nicht kopieren wollen. Das ist ein Kompliment.
+%% bild_egal
+Das ist gut lesbar. Entschuldigung. Ich meine, es ist nett.
+Das könnte auch aus Fach zwei kommen.
+%% bild_nichts
+Entschuldigung. Ich sehe es leider nicht.
+Das ist nicht meins. Es liegt bestimmt an mir.
+%% bild_faul
+Ist da der Toner ausgegangen?
+Zwei Striche. Das macht mein Gerät auch, wenn es kaputt ist.
+%% bild_gekritzel
+Das ist ein Papierstau. Damit kenne ich mich aus.
+Haben Sie da den Stift leer gemacht?
+%% bild_kopie
+Das ist eine Kopie. Entschuldigung. Ich merke so etwas.
+Dasselbe noch einmal. Fünf Cent, bitte.
+%% zug_dunkel
+Schön dunkel. Da hätte ich viel Toner gebraucht.
+So schwarz wie meine Finger.
+%% zug_hell
+Das ist sehr hell. Fast wie ein leeres Blatt mit Fussel.
+So hell. Da müsste ich eine Stufe dunkler stellen.
+%% zug_bunt
+Das wäre Farbe. Das kostet zwanzig Cent. Entschuldigung.
+So viele Farben. Ich habe nur vier.
+%% zug_ruhig
+So ruhig ist es hier nie. Schön.
+Das summt gar nicht. Sehr angenehm.
+%% zug_wild
+Das ist aber schnell. Mir wird etwas schwindelig.
+So viel Bewegung. Hoffentlich staut sich das nicht.
+%% zug_detail
+Da ist noch etwas. Und da. Und da auch!
+So viele Einzelheiten. Ich brauche meine Lupe.
+%% zug_leer
+Da ist viel leer. Ich suche den Fussel.
+Haben Sie die andere Hälfte noch da?
+%% zug_rot
+Rot wie die Lampe, wenn etwas klemmt.
+Das Rot erschreckt mich ein bisschen. Ein schönes bisschen.
+%% zug_gelb
+Gelb. Das ist immer als Erstes leer.
+So ein warmes Gelb. Wie altes Papier.
+%% zug_gruen
+Grün heißt bei mir: bereit.
+Dieses Grün leuchtet wie mein Startknopf.
+%% zug_blau
+Blau wie die Schrift auf Durchschlägen.
+Das Blau ist sehr sauber. Entschuldigung. Ich meine schön.
+%% zug_violett
+Violett. So rochen früher die Schulblätter.
+Das ist die Farbe, die mein Gerät nie trifft.
+%% handel_angebot
+Wären {preis} in Ordnung? Entschuldigung.
+Ich habe {preis}. Es ist Kleingeld dabei.
+{preis}? Ich kann auch leiser fragen.
+%% handel_ja
+Danke. Danke. Entschuldigung. Danke.
+Ich hole eine Hülle. Eine gute.
+%% handel_nein
+Das kann ich nicht. Das sind sehr viele Kopien.
+Entschuldigung. Das ist zu viel für mich.
+%% handel_beleidigt
+Oh. ... Nein. Ich glaube, das war ein Scherz.
+Dafür müsste ich bis zur Rente kopieren.
+%% handel_billiger
+Weniger? Aber dann haben Sie ja weniger.
+Billiger? Sind Sie sicher? Ich frage lieber zweimal.
+%% handel_geschenk
+Für mich? Es steht kein Name drauf. ... Ach so. Meiner.
+Geschenkt? Dann mache ich Ihnen eine Kopie. Von irgendetwas.
+%% handel_zuarm
+In der Kasse sind noch elf Cent. Entschuldigung.
+Morgen vielleicht. Heute war nur eine Seite.
+%% vorbei
+Entschuldigung.
+Kopien fünf Cent. Immer noch.
+Guten Tag. Das Gerät läuft.
+%% betteln
+Hier. Es ist etwas Toner dran.
+Nehmen Sie bitte. Und entschuldigen Sie sich nicht. Das mache ich.
+%% regen
+Regen. Dann wellt sich das Papier.
+Es klingt wie das große Gerät. Sehr ordentlich.

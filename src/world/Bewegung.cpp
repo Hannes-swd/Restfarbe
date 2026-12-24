@@ -83,7 +83,11 @@ void Viertel::dynamisch(float camX, const WeltZustand& w, std::vector<Stroke>& s
     }
 
     // Regen: lange duenne Striche, auf dem Boden kleine Kronen und Ringe
-    if (w.regen > 0.02f) {
+    if (w.schnee) {         // Schnee: weiche Tupfer, am Boden bleibt er in kurzen Strichen liegen
+        const float halb = 19.f * d.blick + 1.5f, feld = halb * 2.f; const vec3 c = misch(vec3(.90f, .94f, 1.f), st.rand, .2f); auto um = [&](float x) { return camX - halb + fr((x - camX) / feld) * feld; };
+        for (int i = 0; i < int(900.f * w.regen); i++) { uint32_t h = uint32_t(i) * 1973u; float z = lerp(-3.f, 5.5f, hashF(h + 2u)), tk = t * lerp(.10f, .19f, hashF(h + 3u)) + hashF(h + 1u) * 7.f, y = 8.5f * (1.f - fr(tk)), x = um(hashF(h + uint32_t(int(std::floor(tk))) * 31u) * feld + .5f * std::sin(t * .8f + float(i))), g = lerp(.03f, .08f, hashF(h + 5u)); p.gerade({ x - g, y, z }, { x + g, y + g * .4f, z }, g * 1.3f, { 0, .2f, 1 }, c * 1.35f, .9f, float(i), Kind::Line); }
+        for (int i = 0; i < 620; i++) { uint32_t h = uint32_t(i) * 811u + 5000u; float x = um(hashF(h) * feld), z = lerp(-2.9f, 3.2f, hashF(h + 1u)), l = lerp(.10f, .42f, hashF(h + 2u)); if (x > 57.f && z < -2.f) continue; p.gerade({ x - l, .02f, z }, { x + l, .025f, z + .04f }, lerp(.05f, .12f, hashF(h + 3u)), { 0, 1, 0 }, c * .95f, .8f, float(i), Kind::Line); }
+    } else if (w.regen > 0.02f) {
         const float halb = 19.f * d.blick + 1.5f; int n = int(1300.f * w.regen); const float feld = halb * 2.f; vec3 col = misch(vec3(0.62f, 0.70f, 0.92f), st.rand, 0.25f);
         for (int i = 0; i < n; i++) {
             uint32_t h = uint32_t(i) * 1973u; float h1 = hashF(h + 1u), h2 = hashF(h + 2u), h3 = hashF(h + 3u), z = lerp(-3.0f, 5.5f, h2), tk = t * lerp(1.15f, 1.55f, h3) + h1 * 7.f, ph = fr(tk), run = std::floor(tk);

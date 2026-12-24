@@ -1,5 +1,13 @@
 neu
 gespraech geschichte einleitung
+setze bot_art 2
+setze bot_geht 0
 spiele 2 45
-warte 1
-bild q_ende2.png
+bild q_ende2a.png
+warte 2
+taste E
+warte 3
+bild q_ende2b.png
+taste E
+warte 2
+bild q_ende2c.png

@@ -1,8 +1,9 @@
 #pragma once
 #include "gfx/Renderer.h"
 // Alle Figuren sind von Hand entworfen. Niemand wird zufaellig erzeugt.
-enum class Wer : int { Ich = 0, Brzoska, Nilay, Tomek, Wuttke, Kiki, Adomeit, Sandmann, Juri, Hund, ANZAHL };
+enum class Wer : int { Ich = 0, Brzoska, Nilay, Tomek, Wuttke, Kiki, Adomeit, Sandmann, Juri, Hund, Vogt, Quint, Pohl, Mara, Ehmke, Zaehler, Kaefig, Mantel, ANZAHL };
 constexpr int WER_ANZAHL = int(Wer::ANZAHL);
+inline bool ausDerStadt(Wer w) { return w >= Wer::Vogt && w < Wer::ANZAHL; }      // wohnt hinter der Bruecke
 enum class Tun : int { Stehen, Gehen, Rennen, Sitzen, Betteln, Reden, Zeichnen, Verstecken, Betrachten, Winken, Arbeiten };
 enum class Miene : int { Neutral, Froh, Traurig, Wuetend, Muede, Staunen, Verlegen, Skeptisch };
 
@@ -17,7 +18,7 @@ struct FigurZustand {
     int kleidung = 0;          // nur Ich: 0 alter Mantel, 1 Arbeitsjacke, 2 gelber Regenmantel, 3 Samtjacke mit Schal, 4 Ringelpulli, 5 Latzhose
     int hut = 0;               // nur Ich: 0 nichts, 1 Muetze, 2 Hut mit Krempe, 3 Kopftuch, 4 Schiebermuetze
     int kleidFarbe = 0, hutFarbe = 0;      // 0 wie gefunden, 1..7 gefaerbt
-    bool lampe = false;        // Taschenlampe in der Hand (Wuttke, Kiki, Adomeit)
+    bool lampe = false; bool schirm = false, baender = false, blume = false; int schal = 0; vec3 blumeF{ 1.f, .85f, .35f };        // Taschenlampe in der Hand (Wuttke, Kiki, Adomeit)
     float hoch = 0;            // z.B. am Fenster stehen
 };
 

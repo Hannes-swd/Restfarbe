@@ -1,4 +1,5 @@
 // Kleidung, Hausrat, Moebel und was sonst noch zum Atelier und zum Wagen gehoert
+#include "core/Sprache.h"
 #include "world/Gegenstand_Modell.h"
 
 static const Pigment STAHL(0x9CA6B6, 0x7C8498, 0.35f, 0.08f), HOLZ(0xB07A48, 0x94623A, 0.35f, 0.10f), HELLHOLZ(0xCE9C62, 0xB4824E, 0.35f, 0.09f), MESSING(0xC99A3E, 0xE4BE62, 0.35f, 0.10f), GUMMI(0x4C4C60, 0x5E5E74, 0.35f, 0.07f);
@@ -8,52 +9,53 @@ static Weg reif(float R, float y, float x = 0.f, float z = 0.f, int n = 18) { We
 void ding::kanne(Modell& m) {
     Pigment rot(0xB8402E, 0xA23628, 0.25f, 0.05f), creme(0xF0E6CC, 0xDED2B4, 0.3f, 0.04f);
     vec3 gr = hex(0x3E6A54);      // Karo wie auf jeder Werkskanne
-    m.dreh({ { 0.f, -1.f }, { 0.36f, -1.f }, { 0.39f, -0.97f }, { 0.39f, -0.88f } }, STAHL);
-    m.fein(0.05f, 0.16f, [&] { for (int j = 0; j < 7; j++) for (int i = 0; i < 14; i++) { bool a = i % 2 == 0, q = j % 2 == 0; Pigment p = a && q ? pig(gr, gr * 0.86f) : a || q ? rot : creme; float u0 = float(i) / 14.f, y0 = -0.88f + 1.22f * float(j) / 7.f; m.haut([=](float u, float v) { float w = (u0 + u / 14.f) * 2.f * PI; return vec3(std::sin(w) * 0.385f, y0 + v * 1.22f / 7.f, std::cos(w) * 0.385f); }, 2, 1, p, true); } });
-    m.dreh({ { 0.39f, 0.34f }, { 0.40f, 0.38f }, { 0.36f, 0.46f }, { 0.31f, 0.50f }, { 0.31f, 0.54f } }, STAHL); m.dreh({ { 0.33f, 0.52f }, { 0.34f, 0.56f }, { 0.31f, 0.92f }, { 0.28f, 0.98f }, { 0.f, 1.f } }, creme);
-    for (float y : { 0.60f, 0.66f, 0.72f }) m.linie(reif(0.338f - (y - 0.56f) * 0.08f, y), 0.020f, hex(0xA89C84), true, true);
-    m.rohr({ { 0.38f, 0.24f, 0 }, { 0.58f, 0.28f, 0 }, { 0.66f, 0.10f, 0 }, { 0.64f, -0.32f, 0 }, { 0.54f, -0.50f, 0 }, { 0.38f, -0.48f, 0 } }, 0.065f, 0.065f, creme);
-    m.rohr({ { 0.33f, 0.86f, 0 }, { 0.48f, 0.86f, 0 }, { 0.49f, 0.68f, 0 }, { 0.34f, 0.65f, 0 } }, 0.042f, 0.042f, creme);
-    m.linie({ { -0.22f, -0.80f, 0.33f }, { -0.22f, 0.28f, 0.33f } }, 0.05f, hex(0xFFE4CC), false, true, { -.6f, 0, .8f }); m.linie({ { -0.18f, 0.58f, 0.30f }, { -0.16f, 0.90f, 0.27f } }, 0.045f, GLANZ, false, true, { -.6f, 0, .8f });
-    m.linie({ { 0.10f, 0.40f, 0.385f }, { 0.16f, 0.36f, 0.37f }, { 0.22f, 0.41f, 0.345f } }, 0.03f, hex(0x565E78), false, true);
+    m.teil("Boden"); m.dreh({ { 0.f, -1.f }, { 0.36f, -1.f }, { 0.39f, -0.97f }, { 0.39f, -0.88f } }, STAHL);
+    m.teil("Bauch"); m.fein(0.05f, 0.16f, [&] { for (int j = 0; j < 7; j++) for (int i = 0; i < 14; i++) { bool a = i % 2 == 0, q = j % 2 == 0; Pigment p = a && q ? pig(gr, gr * 0.86f) : a || q ? rot : creme; float u0 = float(i) / 14.f, y0 = -0.88f + 1.22f * float(j) / 7.f; m.haut([=](float u, float v) { float w = (u0 + u / 14.f) * 2.f * PI; return vec3(std::sin(w) * 0.385f, y0 + v * 1.22f / 7.f, std::cos(w) * 0.385f); }, 2, 1, p, true); } });
+    m.teil("Hals"); m.dreh({ { 0.39f, 0.34f }, { 0.40f, 0.38f }, { 0.36f, 0.46f }, { 0.31f, 0.50f }, { 0.31f, 0.54f } }, STAHL); m.teil("Deckel"); m.dreh({ { 0.33f, 0.52f }, { 0.34f, 0.56f }, { 0.31f, 0.92f }, { 0.28f, 0.98f }, { 0.f, 1.f } }, creme);
+    m.teil("Deckel", true); for (float y : { 0.60f, 0.66f, 0.72f }) m.linie(reif(0.338f - (y - 0.56f) * 0.08f, y), 0.020f, hex(0xA89C84), true, true);
+    m.teil("Griff"); m.rohr({ { 0.38f, 0.24f, 0 }, { 0.58f, 0.28f, 0 }, { 0.66f, 0.10f, 0 }, { 0.64f, -0.32f, 0 }, { 0.54f, -0.50f, 0 }, { 0.38f, -0.48f, 0 } }, 0.065f, 0.065f, creme);
+    m.teil("Deckelgriff"); m.rohr({ { 0.33f, 0.86f, 0 }, { 0.48f, 0.86f, 0 }, { 0.49f, 0.68f, 0 }, { 0.34f, 0.65f, 0 } }, 0.042f, 0.042f, creme);
+    m.teil("Bauch", true); m.linie({ { -0.22f, -0.80f, 0.33f }, { -0.22f, 0.28f, 0.33f } }, 0.05f, hex(0xFFE4CC), false, true, { -.6f, 0, .8f }); m.teil("Deckel", true); m.linie({ { -0.18f, 0.58f, 0.30f }, { -0.16f, 0.90f, 0.27f } }, 0.045f, GLANZ, false, true, { -.6f, 0, .8f });
+    m.teil("Hals", true); m.linie({ { 0.10f, 0.40f, 0.385f }, { 0.16f, 0.36f, 0.37f }, { 0.22f, 0.41f, 0.345f } }, 0.03f, hex(0x565E78), false, true);
     m.schau = gedreht(0, 0, -6);
 }
 void ding::kopfhoerer(Modell& m) {
     Pigment tk(0x3E94A0, 0x2E7486, 0.35f, 0.08f), po(0xE88A3C, 0xCC702C, 0.35f, 0.08f); Weg bg, pl; for (int i = 0; i <= 16; i++) { float a = PI * (1.f - float(i) / 16.f); bg.push_back({ std::cos(a) * 0.80f, 0.12f + std::sin(a) * 0.82f, 0 }); if (i > 3 && i < 13) pl.push_back({ std::cos(a) * 0.74f, 0.12f + std::sin(a) * 0.76f, 0 }); }
-    m.mit(glm::scale(mat4(1), vec3(1, 1, 1.6f)), [&] { m.rohr(bg, 0.05f, 0.05f, STAHL); m.rohr(pl, 0.095f, 0.095f, po); });
+    m.mit(glm::scale(mat4(1), vec3(1, 1, 1.6f)), [&] { m.teil("Bügel"); m.rohr(bg, 0.05f, 0.05f, STAHL); m.teil("Polster oben"); m.rohr(pl, 0.095f, 0.095f, po); });
     for (float s : { -1.f, 1.f }) {
-        m.rohr({ { s * 0.80f, 0.20f, 0 }, { s * 0.82f, 0.02f, 0 }, { s * 0.84f, -0.18f, 0 } }, 0.075f, 0.075f, tk);
-        m.mit(versetzt(vec3(s * 0.78f, -0.34f, 0)) * gedreht(0, 0, -s * 90.f + s * 6.f), [&] { m.dreh({ { 0.f, -0.22f }, { 0.28f, -0.22f }, { 0.40f, -0.18f }, { 0.43f, -0.08f }, { 0.40f, 0.f }, { 0.36f, 0.02f } }, po); m.dreh({ { 0.36f, 0.f }, { 0.41f, 0.04f }, { 0.41f, 0.13f }, { 0.34f, 0.20f }, { 0.20f, 0.23f }, { 0.f, 0.235f } }, tk); m.linie(reif(0.24f, 0.235f), 0.03f, hex(0xBFE6E6), true, true, { 0, 1, 0 }); m.punkt({ 0, 0.245f, 0 }, 0.09f, hex(0xF2C24A), { 0, 1, 0 }); });
+        const char* mu = s < 0 ? "Linke Muschel" : "Rechte Muschel"; m.teil(mu); m.rohr({ { s * 0.80f, 0.20f, 0 }, { s * 0.82f, 0.02f, 0 }, { s * 0.84f, -0.18f, 0 } }, 0.075f, 0.075f, tk);
+        m.mit(versetzt(vec3(s * 0.78f, -0.34f, 0)) * gedreht(0, 0, -s * 90.f + s * 6.f), [&] { m.teil(s < 0 ? "Linkes Polster" : "Rechtes Polster"); m.dreh({ { 0.f, -0.22f }, { 0.28f, -0.22f }, { 0.40f, -0.18f }, { 0.43f, -0.08f }, { 0.40f, 0.f }, { 0.36f, 0.02f } }, po); m.teil(mu); m.dreh({ { 0.36f, 0.f }, { 0.41f, 0.04f }, { 0.41f, 0.13f }, { 0.34f, 0.20f }, { 0.20f, 0.23f }, { 0.f, 0.235f } }, tk); m.teil(mu, true); m.linie(reif(0.24f, 0.235f), 0.03f, hex(0xBFE6E6), true, true, { 0, 1, 0 }); m.punkt({ 0, 0.245f, 0 }, 0.09f, hex(0xF2C24A), { 0, 1, 0 }); });
     }
     // Kabel mit abgerissenem Ende: die sind seit Mai kaputt
-    m.rohr({ { -0.86f, -0.74f, 0.f }, { -0.82f, -0.92f, 0.10f }, { -0.55f, -1.02f, 0.22f }, { -0.20f, -0.90f, 0.26f }, { 0.05f, -0.96f, 0.28f }, { 0.12f, -1.10f, 0.28f }, { 0.34f, -1.12f, 0.28f } }, 0.036f, 0.036f, Pigment(0x5C5A78, 0x6E6C8C));
+    m.teil("Kabel"); m.rohr({ { -0.86f, -0.74f, 0.f }, { -0.82f, -0.92f, 0.10f }, { -0.55f, -1.02f, 0.22f }, { -0.20f, -0.90f, 0.26f }, { 0.05f, -0.96f, 0.28f }, { 0.12f, -1.10f, 0.28f }, { 0.34f, -1.12f, 0.28f } }, 0.036f, 0.036f, Pigment(0x5C5A78, 0x6E6C8C));
     m.linie({ { 0.33f, -1.12f, 0.28f }, { 0.45f, -1.06f, 0.29f }, { 0.52f, -0.98f, 0.30f } }, 0.03f, ROT, false, true); m.linie({ { 0.33f, -1.12f, 0.28f }, { 0.48f, -1.13f, 0.29f }, { 0.58f, -1.10f, 0.30f } }, 0.03f, hex(0xE8B84A), false, true); m.linie({ { 0.33f, -1.12f, 0.28f }, { 0.44f, -1.19f, 0.29f }, { 0.52f, -1.24f, 0.30f } }, 0.03f, hex(0xF0EAE0), false, true);
     m.schau = gedreht(0, 24, 0);
 }
 void ding::fahrrad(Modell& m) {
     Pigment ra(0xC8442E, 0xAA3628, 0.3f, 0.07f), reifen(0x5A586C, 0x6A687E, 0.35f, 0.06f); const vec3 H(-0.60f, 0.40f, 0), V(0.62f, 0.40f, 0), T(-0.06f, 0.38f, 0), S(-0.22f, 0.86f, 0), K(0.42f, 0.90f, 0), G(0.46f, 0.78f, 0);
     for (vec3 q : { H, V }) {
+        const bool hi = q.x < 0; m.teil(hi ? "Reifen hinten" : "Reifen vorn");
         m.rohr([&] { Weg w; for (int i = 0; i < 24; i++) { float a = float(i) / 24.f * 2.f * PI; w.push_back(q + vec3(std::cos(a), std::sin(a), 0) * 0.355f); } return w; }(), 0.038f, 0.038f, reifen, true);
-        Weg f; for (int i = 0; i < 20; i++) { float a = float(i) / 20.f * 2.f * PI; f.push_back(q + vec3(std::cos(a), std::sin(a), 0) * 0.315f); } m.linie(f, 0.024f, hex(0xD4DAE4), true, true);
+        m.teil(hi ? "Speichen hinten" : "Speichen vorn"); Weg f; for (int i = 0; i < 20; i++) { float a = float(i) / 20.f * 2.f * PI; f.push_back(q + vec3(std::cos(a), std::sin(a), 0) * 0.315f); } m.linie(f, 0.024f, hex(0xD4DAE4), true, true);
         for (int i = 0; i < 14; i++) { float a = float(i) / 14.f * 2.f * PI, c = a + (i % 2 ? 0.25f : -0.25f); m.linie({ q + vec3(std::cos(c) * 0.04f, std::sin(c) * 0.04f, i % 2 ? 0.03f : -0.03f), q + vec3(std::cos(a), std::sin(a), 0) * 0.32f }, 0.011f, hex(0xC4CAD8)); }
         m.mit(versetzt(q) * gedreht(90, 0, 0), [&] { m.dreh({ { 0.f, -0.06f }, { 0.045f, -0.06f }, { 0.045f, 0.06f }, { 0.f, 0.06f } }, STAHL); });
-        m.fein(0.045f, 0.2f, [&] { m.haut([q](float u, float v) { float a = lerp(20.f, 165.f, u) * PI / 180.f; return q + vec3(std::cos(a) * 0.415f, std::sin(a) * 0.415f, lerp(-0.055f, 0.055f, v)); }, 12, 1, Pigment(0xF0E4C8, 0xD8CCB0, 0.3f)); });      // Schutzblech
+        m.teil("Schutzbleche"); m.fein(0.045f, 0.2f, [&] { m.haut([q](float u, float v) { float a = lerp(20.f, 165.f, u) * PI / 180.f; return q + vec3(std::cos(a) * 0.415f, std::sin(a) * 0.415f, lerp(-0.055f, 0.055f, v)); }, 12, 1, Pigment(0xF0E4C8, 0xD8CCB0, 0.3f)); });      // Schutzblech
     }
     m.fein(0.05f, 0.26f, [&] {
-        m.rohr({ T, G }, 0.040f, 0.040f, ra); m.rohr({ T, S }, 0.036f, 0.036f, ra); m.rohr({ S + vec3(0.02f, -0.08f, 0), K + vec3(0.01f, -0.02f, 0) }, 0.034f, 0.034f, ra); m.rohr({ G + vec3(-0.01f, -0.06f, 0), K }, 0.045f, 0.045f, ra);
-        for (float z : { -0.055f, 0.055f }) { m.rohr({ T, H + vec3(0, 0, z) }, 0.022f, 0.022f, ra); m.rohr({ S + vec3(0, -0.08f, 0), H + vec3(0, 0, z) }, 0.022f, 0.022f, ra); m.rohr({ G + vec3(0, -0.06f, z), V + vec3(0, 0, z) }, 0.026f, 0.024f, ra); }
-        m.rohr({ S, S + vec3(-0.03f, 0.10f, 0) }, 0.026f, 0.026f, STAHL); m.rohr({ K, K + vec3(-0.02f, 0.14f, 0) }, 0.026f, 0.026f, STAHL);
-        for (float s : { -1.f, 1.f }) { m.rohr({ K + vec3(-0.02f, 0.14f, 0), K + vec3(0.03f, 0.20f, s * 0.12f), K + vec3(-0.06f, 0.21f, s * 0.24f) }, 0.022f, 0.022f, STAHL); m.rohr({ K + vec3(-0.06f, 0.21f, s * 0.24f), K + vec3(-0.18f, 0.20f, s * 0.27f) }, 0.036f, 0.036f, Pigment(0x3E78A8, 0x2E608E)); }
+        m.teil("Rahmen"); m.rohr({ T, G }, 0.040f, 0.040f, ra); m.rohr({ T, S }, 0.036f, 0.036f, ra); m.rohr({ S + vec3(0.02f, -0.08f, 0), K + vec3(0.01f, -0.02f, 0) }, 0.034f, 0.034f, ra); m.rohr({ G + vec3(-0.01f, -0.06f, 0), K }, 0.045f, 0.045f, ra);
+        for (float z : { -0.055f, 0.055f }) { m.teil("Rahmen"); m.rohr({ T, H + vec3(0, 0, z) }, 0.022f, 0.022f, ra); m.rohr({ S + vec3(0, -0.08f, 0), H + vec3(0, 0, z) }, 0.022f, 0.022f, ra); m.teil("Gabel"); m.rohr({ G + vec3(0, -0.06f, z), V + vec3(0, 0, z) }, 0.026f, 0.024f, ra); }
+        m.teil("Sattel"); m.rohr({ S, S + vec3(-0.03f, 0.10f, 0) }, 0.026f, 0.026f, STAHL); m.teil("Lenker"); m.rohr({ K, K + vec3(-0.02f, 0.14f, 0) }, 0.026f, 0.026f, STAHL);
+        for (float s : { -1.f, 1.f }) { m.teil("Lenker"); m.rohr({ K + vec3(-0.02f, 0.14f, 0), K + vec3(0.03f, 0.20f, s * 0.12f), K + vec3(-0.06f, 0.21f, s * 0.24f) }, 0.022f, 0.022f, STAHL); m.teil("Griffe"); m.rohr({ K + vec3(-0.06f, 0.21f, s * 0.24f), K + vec3(-0.18f, 0.20f, s * 0.27f) }, 0.036f, 0.036f, Pigment(0x3E78A8, 0x2E608E)); }
     });
-    Sdf sa; sa.ball({ -0.28f, 0.985f, 0 }, { 0.16f, 0.045f, 0.10f }, 0, 0.05f).ball({ -0.14f, 0.985f, 0 }, { 0.12f, 0.035f, 0.05f }, 0, 0.05f); m.b.form(sa, { Pigment(0x7A4A32, 0x94603E, 0.3f) }, 0.022f, 900.f, 0.12f, 0.035f);
+    m.teil("Sattel"); Sdf sa; sa.ball({ -0.28f, 0.985f, 0 }, { 0.16f, 0.045f, 0.10f }, 0, 0.05f).ball({ -0.14f, 0.985f, 0 }, { 0.12f, 0.035f, 0.05f }, 0, 0.05f); m.b.form(sa, { Pigment(0x7A4A32, 0x94603E, 0.3f) }, 0.022f, 900.f, 0.12f, 0.035f);
     // Gepaecktraeger: da soll Mama sitzen. Mit Kissen
-    m.quader({ -0.66f, 0.855f, 0 }, { 0.20f, 0.012f, 0.09f }, STAHL); m.linie({ { -0.80f, 0.85f, 0.08f }, H + vec3(0, 0, 0.07f) }, 0.022f, hex(0xBAC2D0)); m.linie({ { -0.80f, 0.85f, -0.08f }, H + vec3(0, 0, -0.07f) }, 0.022f, hex(0x9AA2B4));
-    Sdf ki; ki.box({ -0.66f, 0.915f, 0 }, { 0.17f, 0.045f, 0.105f }, 0.04f, 0); m.b.form(ki, { Pigment(0xF0BE46, 0xE0A434, 0.3f) }, 0.022f, 900.f, 0.12f, 0.035f); for (int i = 0; i < 6; i++) m.punkt({ -0.78f + 0.05f * float(i), 0.90f + 0.03f * float(i % 2), 0.115f }, 0.016f, hex(0xD8542E));
+    m.teil("Gepäckträger"); m.quader({ -0.66f, 0.855f, 0 }, { 0.20f, 0.012f, 0.09f }, STAHL); m.linie({ { -0.80f, 0.85f, 0.08f }, H + vec3(0, 0, 0.07f) }, 0.022f, hex(0xBAC2D0)); m.linie({ { -0.80f, 0.85f, -0.08f }, H + vec3(0, 0, -0.07f) }, 0.022f, hex(0x9AA2B4));
+    m.teil("Kissen"); Sdf ki; ki.box({ -0.66f, 0.915f, 0 }, { 0.17f, 0.045f, 0.105f }, 0.04f, 0); m.b.form(ki, { Pigment(0xF0BE46, 0xE0A434, 0.3f) }, 0.022f, 900.f, 0.12f, 0.035f); m.teil("Punkte am Kissen"); for (int i = 0; i < 6; i++) m.punkt({ -0.78f + 0.05f * float(i), 0.90f + 0.03f * float(i % 2), 0.115f }, 0.016f, hex(0xD8542E));
     // Kettenblatt, Kurbel, Pedale, Kette
-    m.mit(versetzt(T + vec3(0, 0, 0.07f)) * gedreht(90, 0, 0), [&] { m.fein(0.03f, 0.12f, [&] { m.dreh({ { 0.f, -0.012f }, { 0.095f, -0.012f }, { 0.095f, 0.012f }, { 0.f, 0.012f } }, MESSING); }); }); m.linie({ T + vec3(0, 0.09f, 0.08f), H + vec3(0, 0.045f, 0.08f) }, 0.018f, hex(0x6E7690)); m.linie({ T + vec3(0, -0.09f, 0.08f), H + vec3(0, -0.045f, 0.08f) }, 0.018f, hex(0x6E7690));
+    m.teil("Kette und Pedale"); m.mit(versetzt(T + vec3(0, 0, 0.07f)) * gedreht(90, 0, 0), [&] { m.fein(0.03f, 0.12f, [&] { m.dreh({ { 0.f, -0.012f }, { 0.095f, -0.012f }, { 0.095f, 0.012f }, { 0.f, 0.012f } }, MESSING); }); }); m.linie({ T + vec3(0, 0.09f, 0.08f), H + vec3(0, 0.045f, 0.08f) }, 0.018f, hex(0x6E7690)); m.linie({ T + vec3(0, -0.09f, 0.08f), H + vec3(0, -0.045f, 0.08f) }, 0.018f, hex(0x6E7690));
     for (float s : { -1.f, 1.f }) { vec3 e = T + vec3(s * 0.11f, -s * 0.13f, s * 0.11f); m.rohr({ T + vec3(0, 0, s * 0.10f), e }, 0.018f, 0.018f, STAHL); m.quader(e + vec3(0, 0, s * 0.06f), { 0.055f, 0.016f, 0.045f }, GUMMI); }
-    m.mit(versetzt(K + vec3(0.05f, 0.24f, 0.10f)), [&] { m.dreh({ { 0.055f, 0.f }, { 0.045f, 0.035f }, { 0.f, 0.05f } }, STAHL); }); m.kugel({ 0.52f, 0.92f, 0 }, { 0.055f, 0.06f, 0.06f }, Pigment(0xF6D468, 0xF0C04A, 0.3f)); m.punkt({ -0.875f, 0.88f, 0 }, 0.03f, ROT, { -1, 0, 0 });
-    m.linie({ T + vec3(0.06f, 0.10f, 0.045f), G + vec3(-0.10f, -0.05f, 0.045f) }, 0.014f, hex(0xF6A48C)); m.linie({ S + vec3(0.08f, -0.05f, 0.04f), K + vec3(-0.08f, 0.005f, 0.04f) }, 0.014f, hex(0xF6A48C));
+    m.teil("Klingel, Lampe"); m.mit(versetzt(K + vec3(0.05f, 0.24f, 0.10f)), [&] { m.dreh({ { 0.055f, 0.f }, { 0.045f, 0.035f }, { 0.f, 0.05f } }, STAHL); }); m.kugel({ 0.52f, 0.92f, 0 }, { 0.055f, 0.06f, 0.06f }, Pigment(0xF6D468, 0xF0C04A, 0.3f)); m.punkt({ -0.875f, 0.88f, 0 }, 0.03f, ROT, { -1, 0, 0 });
+    m.teil("Rahmen", true); m.linie({ T + vec3(0.06f, 0.10f, 0.045f), G + vec3(-0.10f, -0.05f, 0.045f) }, 0.014f, hex(0xF6A48C)); m.linie({ S + vec3(0.08f, -0.05f, 0.04f), K + vec3(-0.08f, 0.005f, 0.04f) }, 0.014f, hex(0xF6A48C));
     m.schau = gedreht(0, 0, 0); m.hoch = 10.f;
 }
 void ding::muetze(Modell& m) {
@@ -136,7 +138,7 @@ void ding::schild(Modell& m) {
     for (int i = 0; i < 3; i++) { float y = 0.26f - 0.30f * float(i); m.platte({ { -1.f + 0.02f * float(i), y - 0.145f }, { 0.98f + 0.02f * float(i % 2), y - 0.14f }, { 1.f, y + 0.14f }, { -0.98f, y + 0.145f } }, -0.05f, 0.05f, i == 1 ? HELLHOLZ : Pigment(0xC48E56, 0xA87444, 0.35f, 0.08f), 1.5f); m.linie2({ { -0.98f, y - 0.147f }, { 0.98f, y - 0.143f } }, 0.05f, 0.022f, hex(0x5E3E28)); m.linie({ { -0.7f + 0.2f * float(i), y + 0.05f, 0.052f }, { 0.f, y + 0.07f, 0.052f }, { 0.6f, y + 0.04f, 0.052f } }, 0.014f, hex(0x8A5C36), false, true); }
     m.linie2({ { -0.99f, 0.41f }, { 0.99f, 0.41f } }, 0.05f, 0.03f, hex(0xF0CC92)); m.linie2({ { -0.99f, -0.48f }, { 0.99f, -0.48f } }, 0.05f, 0.03f, hex(0x7A5232));
     for (float x : { -0.80f, 0.80f }) { m.fein(0.045f, 0.2f, [&] { m.platte(eck(x - 0.05f, -0.42f, x + 0.05f, 0.34f), -0.09f, -0.05f, HOLZ, 90.f); }); m.punkt({ x, 0.32f, 0.055f }, 0.035f, hex(0x5A6078)); m.punkt({ x, -0.38f, 0.055f }, 0.026f, hex(0x5A6078)); for (int k = 0; k < 5; k++) m.mit(versetzt(vec3(x * (1.f - 0.02f * float(k)), 0.46f + 0.095f * float(k), 0)) * gedreht(0, k % 2 ? 80.f : 0.f, 0), [&] { m.rohr(raum(kreis({ 0, 0 }, 0.042f, 0.066f, 8), 0.f), 0.018f, 0.018f, STAHL, true); }); }
-    static const uint32_t F[] = { 0xC8402E, 0xE8792A, 0x2E7A54, 0x2E68A8, 0x7A3E90, 0xC8402E }; static const char* B[] = { "B", "I", "L", "D", "E", "R" }; const float gr = 0.46f; float ges = 0; for (auto s : B) ges += schrift::breite(s, gr) + 0.13f; float x = -ges * 0.5f + 0.065f;
+    static const uint32_t F[] = { 0xC8402E, 0xE8792A, 0x2E7A54, 0x2E68A8, 0x7A3E90, 0xC8402E }; static const char* D[] = { "B", "I", "L", "D", "E", "R" }; static const char* E[] = { "S", "K", "E", "T", "C", "H" }; const char* const (&B)[6] = sprache() == Sprache::Englisch ? E : D; const float gr = 0.46f; float ges = 0; for (auto s : B) ges += schrift::breite(s, gr) + 0.13f; float x = -ges * 0.5f + 0.065f;
     for (int i = 0; i < 6; i++) { float w = schrift::breite(B[i], gr); vec3 c = hex(F[i]); float y = -0.02f + (i % 2 ? 0.02f : -0.02f); m.text(B[i], { x + w * 0.5f, y, 0.052f }, gr, c, 0.092f); x += w + 0.13f; }
     m.linie({ { -0.62f, -0.36f, 0.056f }, { -0.2f, -0.40f, 0.056f }, { 0.2f, -0.35f, 0.056f }, { 0.62f, -0.39f, 0.056f } }, 0.05f, hex(0xF6E8C4), false, true); m.hoch = 7.f;
 }
@@ -279,5 +281,21 @@ void ding::hundeleine(Modell& m) {
     m.mit(versetzt(vec3(-0.20f, -0.68f, 0.24f)) * gedreht(0, 0, -62), [&] { m.fein(0.045f, 0.14f, [&] { m.dreh({ { 0.f, 0.08f }, { 0.07f, 0.06f }, { 0.085f, -0.02f }, { 0.05f, -0.10f } }, MESSING); m.rohr({ { 0, -0.08f, 0 }, { -0.12f, -0.18f, 0 }, { -0.14f, -0.36f, 0 }, { -0.02f, -0.50f, 0 }, { 0.12f, -0.42f, 0 }, { 0.13f, -0.32f, 0 } }, 0.042f, 0.036f, MESSING); m.rohr({ { 0.02f, -0.09f, 0 }, { 0.13f, -0.20f, 0 }, { 0.13f, -0.34f, 0 } }, 0.028f, 0.028f, STAHL); }); m.linie({ { -0.15f, -0.20f, 0.045f }, { -0.165f, -0.34f, 0.045f } }, 0.02f, GLANZ); });
     // Marke mit dem Namen des Hundes
     m.linie({ { -0.60f, 0.02f, 0.14f }, { -0.66f, -0.16f, 0.16f } }, 0.022f, hex(0xD8DEE8)); m.mit(versetzt(vec3(-0.70f, -0.40f, 0.16f)) * gedreht(0, 0, -6), [&] { Umriss kn; static const vec2 K[] = { { -0.36f, 0.f }, { -0.42f, 0.13f }, { -0.30f, 0.19f }, { -0.22f, 0.11f }, { 0.22f, 0.11f }, { 0.30f, 0.19f }, { 0.42f, 0.13f }, { 0.36f, 0.f }, { 0.42f, -0.13f }, { 0.30f, -0.19f }, { 0.22f, -0.11f }, { -0.22f, -0.11f }, { -0.30f, -0.19f }, { -0.42f, -0.13f } }; for (vec2 p : K) kn.push_back(p); m.fein(0.045f, 0.18f, [&] { m.platte(kn, -0.025f, 0.025f, MESSING, 5.f); }); m.linie2(kn, 0.025f, 0.020f, hex(0xF8E4A4), true); m.text("Sicherung", { 0, 0, 0.03f }, 0.105f, hex(0x4A3420), 0.020f); });
+    m.hoch = 10.f;
+}
+
+void ding::schere(Modell& m) {      // offene Schere mit roten Griffen, dahinter die Klebeflasche
+    Pigment stahl(0xB9C2CC, 0x8792A0, 0.35f, 0.07f), rot(0xC93B2C, 0xA02E24, 0.3f), kleb(0xE9E2CF, 0xCFC6AE, 0.3f), kappe(0xE07A26, 0xB85E1C, 0.3f);
+    for (int s = -1; s <= 1; s += 2) m.mit(versetzt(vec3(-0.18f, 0, 0.06f * float(s))) * gedreht(0, 0, 24.f * float(s)), [&] {
+        m.platte({ { -0.07f, -0.10f }, { 0.08f, -0.10f }, { 0.07f, 0.55f }, { 0.f, 0.98f }, { -0.05f, 0.60f } }, -0.025f, 0.025f, stahl, 80.f);
+        Weg g; for (int i = 0; i <= 16; i++) { const float a = float(i) / 16.f * 2.f * PI; g.push_back({ -0.10f * float(s) + 0.20f * std::sin(a), -0.62f + 0.30f * std::cos(a), 0 }); } m.rohr(g, 0.065f, 0.065f, rot, true); m.rohr({ { 0, -0.05f, 0 }, { -0.04f * float(s), -0.34f, 0 } }, 0.075f, 0.065f, rot);
+    });
+    m.kugel({ -0.18f, 0, 0.12f }, vec3(0.07f), stahl);
+    m.mit(versetzt(vec3(0.62f, -0.30f, -0.05f)) * gedreht(0, 0, -7), [&] { m.dreh({ { 0.25f, -0.60f }, { 0.27f, 0.20f }, { 0.20f, 0.36f }, { 0.08f, 0.42f }, { 0.f, 0.42f } }, kleb); m.dreh({ { 0.10f, 0.40f }, { 0.09f, 0.55f }, { 0.035f, 0.80f }, { 0.f, 0.80f } }, kappe); m.linie({ { -0.16f, -0.05f, 0.25f }, { 0.f, 0.02f, 0.28f }, { 0.16f, -0.04f, 0.25f } }, 0.05f, hex(0x3C5FA8)); m.linie({ { -0.12f, -0.20f, 0.26f }, { 0.12f, -0.19f, 0.26f } }, 0.03f, hex(0x3C5FA8)); });
+    m.hoch = 10.f;
+}
+void ding::marker(Modell& m) {
+    Pigment huelle(0xF0D23A, 0xD8B32A, 0.3f), dunkel(0x2A2730, 0x3A3644, 0.3f), filz(0xE7F04A, 0xC9D23A, 0.3f);
+    m.mit(gedreht(0, 0, -52), [&] { m.dreh({ { 0.f, -0.90f }, { 0.20f, -0.88f }, { 0.22f, 0.30f }, { 0.17f, 0.46f }, { 0.f, 0.46f } }, huelle, true); m.dreh({ { 0.16f, 0.44f }, { 0.11f, 0.62f }, { 0.f, 0.62f } }, dunkel); m.quader({ 0, 0.72f, 0 }, { 0.075f, 0.11f, 0.05f }, filz); m.linie({ { -0.05f, -0.60f, 0.225f }, { -0.05f, 0.12f, 0.225f } }, 0.05f, hex(0x2A2730)); });
     m.hoch = 10.f;
 }

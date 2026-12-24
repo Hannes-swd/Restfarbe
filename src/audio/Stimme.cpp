@@ -13,7 +13,7 @@ struct Person {
     float dauer, laut, hoch, hohl, hall;  // hoch = Tiefpass in Hz
     float vokal[9];              // wie oft welcher Vokal
 };
-static constexpr Person P[9] = {
+static constexpr Person P[] = {
     // f0   spanne rohr  offen hauch rauh  zitt  kipp  dauer laut   hoch  hohl  hall    a  e  i  o  u  ae oe ue @
     { 148, 0.10f, 1.06f, 0.70f, 0.30f, 0.02f, 0.004f, 0.00f, 0.085f, 0.50f, 2500, 0.00f, 0.06f, { 2, 1, 0, 2, 1, 0, 1, 0, 4 } },   // Ich: leise, etwas Luft
     { 278, 0.18f, 1.16f, 0.52f, 0.20f, 0.12f, 0.034f, 0.16f, 0.098f, 0.52f, 3900, 0.00f, 0.08f, { 1, 3, 2, 0, 0, 4, 1, 1, 1 } },   // Brzoska: bruechig, hell
@@ -24,6 +24,12 @@ static constexpr Person P[9] = {
     { 176, 0.05f, 1.08f, 0.56f, 0.12f, 0.00f, 0.001f, 0.00f, 0.102f, 0.60f, 4300, 0.00f, 0.14f, { 1, 4, 2, 0, 0, 1, 0, 3, 0 } },   // Sandmann: kuehl, fast ohne Melodie
     { 236, 0.20f, 1.10f, 0.68f, 0.14f, 0.02f, 0.006f, 0.00f, 0.070f, 0.74f, 2900, 0.00f, 0.07f, { 4, 1, 1, 3, 0, 1, 0, 0, 2 } },   // Nilay: schnell und warm
     { 345, 0.18f, 1.36f, 0.60f, 0.14f, 0.03f, 0.008f, 0.03f, 0.082f, 0.50f, 4600, 0.00f, 0.06f, { 3, 3, 4, 1, 0, 2, 0, 0, 0 } },   // Juri: hoch
+    { 176, 0.05f, 1.08f, 0.56f, 0.12f, 0.00f, 0.001f, 0.00f, 0.102f, 0.00f, 4300, 0.00f, 0.14f, { 1, 1, 1, 1, 1, 1, 1, 1, 1 } },   // Hund: spricht nicht
+    { 132, 0.24f, 0.96f, 0.58f, 0.24f, 0.00f, 0.004f, 0.02f, 0.094f, 0.70f, 3100, 0.00f, 0.10f, { 1, 3, 1, 1, 0, 3, 2, 2, 1 } },   // Vogt: weich, singt fast
+    { 188, 0.16f, 1.04f, 0.78f, 0.06f, 0.10f, 0.003f, 0.00f, 0.078f, 0.98f, 2700, 0.00f, 0.09f, { 4, 0, 1, 3, 1, 1, 0, 0, 1 } },   // Quint: laut, gewohnt gegen Motoren zu reden
+    { 164, 0.07f, 1.10f, 0.44f, 0.42f, 0.04f, 0.010f, 0.08f, 0.072f, 0.42f, 2400, 0.00f, 0.05f, { 0, 2, 3, 0, 2, 0, 0, 2, 3 } },   // Pohl: fast gefluestert
+    { 214, 0.12f, 1.12f, 0.80f, 0.10f, 0.12f, 0.005f, 0.00f, 0.066f, 0.92f, 3500, 0.00f, 0.05f, { 4, 3, 0, 2, 0, 0, 1, 1, 0 } },   // Mara: schnell, knapp, etwas rau
+    { 192, 0.09f, 1.02f, 0.62f, 0.20f, 0.05f, 0.012f, 0.05f, 0.108f, 0.66f, 3300, 0.00f, 0.16f, { 3, 1, 2, 1, 2, 1, 2, 0, 0 } },   // Ehmke: langsam und genau, wie eine Ansage
 };
 
 Stimmen::Stimmen() { for (Sprecher& s : sp) { s.gleich.set(55.f); s.zisch.set(3300.f, 0.8f); s.hauchF.set(1500.f, 0.5f); } }

@@ -1,4 +1,5 @@
 #include "game/Dialog.h"
+#include "core/Sprache.h"
 #include <filesystem>
 #include <set>
 
@@ -87,7 +88,7 @@ bool lies(const std::string& s, DlgAusdruck& a, std::string& fehler) {
 
 // ---------------------------------------------------------------- Was es gibt
 const std::set<std::string>& personen() {
-    static const std::set<std::string> p{ "brzoska", "nilay", "tomek", "wuttke", "kiki", "adomeit", "sandmann", "juri" }; return p;
+    static const std::set<std::string> p{ "brzoska", "nilay", "tomek", "wuttke", "kiki", "adomeit", "sandmann", "juri", "vogt", "quint", "pohl", "mara", "ehmke", "zaehler", "kaefig", "mantel" }; return p;
 }
 bool istSprecher(const std::string& w) { return w == "ich" || w == "erzaehler" || personen().count(w) > 0; }
 const std::set<std::string> MIENEN{ "neutral", "froh", "traurig", "wuetend", "muede", "staunen", "verlegen", "skeptisch" };
@@ -95,16 +96,17 @@ const std::set<std::string> FARBEN{ "kesselruss", "kalkweiss", "rostbraun", "wer
 const std::set<std::string> ZUEGE{ "dunkel", "hell", "bunt", "ruhig", "wild", "warm", "kalt", "detail", "leer", "flaechig", "rot", "orange", "gelb", "gruen", "blau", "violett", "symmetrie", "kontrast" };
 // Dinge aus world/Gegenstand.h, Raeume aus world/Raum.h
 const std::set<std::string> DINGE{ "brief", "suppe", "foto", "brille", "klinke", "schraube", "horn", "schluessel", "uhr", "quittung", "spraydose", "mietvertrag", "kanne", "kopfhoerer", "fahrrad", "kronkorken", "nagel", "visitenkarte", "plakat", "muetze", "jacke", "mantel", "hut", "lichterkette", "schild", "palette", "kreide", "mischkreide", "papier", "pinsel", "radierer", "geld", "lampe", "staffelei", "regal", "ofen", "sofa", "bauplan", "kassette", "teller", "wagenrad", "wasserhahn", "hundeleine" };
-const std::set<std::string> RAEUME{ "strasse", "kueche", "waschraum", "werkstatt", "pforte", "halle", "hof", "halle9", "atelier" };
-const std::set<std::string> HANDGRIFFE{ "schrauben", "wischen", "sortieren", "naehen", "tasten", "takt" };
+const std::set<std::string> RAEUME{ "strasse", "kueche", "waschraum", "werkstatt", "pforte", "halle", "hof", "halle9", "atelier", "laden", "stadt", "kaufhaus", "kopierladen" };
+const std::set<std::string> HANDGRIFFE{ "schrauben", "wischen", "sortieren", "naehen", "tasten", "takt", "entwirren", "giessen", "fangen", "stapeln", "wellen", "puzzle", "merken" };
 const std::vector<std::string> SPRUCHARTEN{ "bild_liebt", "bild_mag", "bild_egal", "bild_nichts", "bild_faul", "bild_gekritzel", "bild_kopie",
     "zug_dunkel", "zug_hell", "zug_bunt", "zug_ruhig", "zug_wild", "zug_detail", "zug_leer", "zug_rot", "zug_gelb", "zug_gruen", "zug_blau", "zug_violett",
     "handel_angebot", "handel_ja", "handel_nein", "handel_beleidigt", "handel_billiger", "handel_geschenk", "handel_zuarm", "vorbei", "betteln", "regen" };
 bool spielVariable(const std::string& n) {
     static const std::set<std::string> f{ "tag", "phase", "stunde", "geld", "ruf", "bilder", "pleite", "wagen", "kleidung", "regen", "verkauft", "ergebnis" };
     if (f.count(n)) return true;
-    if (n == "kapitel" || n == "weg" || n == "runde" || n == "dreh" || n == "atelier" || n == "abend_fertig" || n.rfind("ding_", 0) == 0 || n.rfind("war_", 0) == 0) return true;
-    for (const char* vor : { "auftrag_", "gespraeche_", "heute_" })
+    if (n.rfind("spr_", 0) == 0 || n.rfind("bs_", 0) == 0 || n == "lehr_stufe" || n.rfind("ausst_", 0) == 0) return true;
+    if (n == "schuld" || n == "mal_gut" || n == "mal_passt" || n == "mk_losung" || n == "mk_einkauf" || n == "mk_versteck" || n.rfind("lf_", 0) == 0 || n.rfind("lk_", 0) == 0 || n.rfind("gi_", 0) == 0 || n.rfind("geb_", 0) == 0 || (n.size() > 4 && n[0] == 's' && n[1] == 't' && n[2] >= '0' && n[2] <= '2' && (n.find("_ok_") == 3 || n.find("_gut") == 3)) || n == "freunde" || n.rfind("hier_", 0) == 0 || n == "kapitel" || n == "weg" || n == "runde" || n == "dreh" || n == "atelier" || n == "abend_fertig" || n == "stil_da" || n == "kf_hilfe" || n == "kf_bilder" || n == "kf_bereit" || n == "mara_da" || n == "kiki_kopie" || n == "faelschung" || n == "ton_offen" || n == "toepfe" || n.rfind("ton_passt_", 0) == 0 || n.rfind("ton_schoen_", 0) == 0 || n.rfind("sache_", 0) == 0 || (n.rfind("bz_", 0) == 0 && n.rfind("bz_h_", 0) != 0) || n.rfind("x_", 0) == 0 || n.rfind("ding_", 0) == 0 || n.rfind("war_", 0) == 0 || n.rfind("naehe_", 0) == 0) return true;
+    for (const char* vor : { "auftrag_", "gespraeche_", "heute_", "ruhig_" })
         if (n.rfind(vor, 0) == 0) return personen().count(n.substr(std::char_traits<char>::length(vor))) > 0;
     if (n.rfind("hat_", 0) == 0) return FARBEN.count(n.substr(4)) > 0;
     if (n.rfind("v.", 0) == 0) return personen().count(n.substr(2)) > 0;
@@ -317,7 +319,7 @@ bool Dialoge::hatKnoten(const std::string& person, const std::string& knoten) co
 std::string Dialoge::spruch(const std::string& person, const std::string& art, uint32_t zufall) const {
     auto it = d->p.find(person); if (it == d->p.end()) return {};
     auto l = it->second.sprueche.find(art); if (l == it->second.sprueche.end() || l->second.empty()) return {};
-    return l->second[zufall % l->second.size()];
+    return tr(l->second[zufall % l->second.size()]);
 }
 std::vector<SzenenPlan> Dialoge::szenen() const { std::vector<SzenenPlan> r; for (auto& [n, p] : d->p) r.insert(r.end(), p.szenen.begin(), p.szenen.end()); return r; }
 std::string Dialoge::auftrag(const std::string& person) const {
@@ -335,7 +337,7 @@ std::vector<std::string> Dialoge::pruefe() const {
         };
         auto lang = [&](const std::string& t, int z) { if (zeichen(t) > 130) melde(z, "Zeile hat " + std::to_string(zeichen(t)) + " Zeichen (höchstens 130)"); };
         bool person = personen().count(n) > 0;
-        if (!person && n != "erzaehler" && n != "geschichte" && n != "szenen") melde(1, "unbekannte DlgPerson \"" + n + "\"");
+        if (!person && n != "erzaehler" && n != "geschichte" && n != "szenen" && n != "naehe" && n != "schluss" && n != "malen" && n != "leben" && n != "neues") melde(1, "unbekannte DlgPerson \"" + n + "\"");
         if (person && !p.knoten.count(EINSTIEG)) melde(1, "@einstieg fehlt");
 
         for (const Op& o : p.ops) {
@@ -352,9 +354,11 @@ std::vector<std::string> Dialoge::pruefe() const {
                 for (auto& z : o.ziele) if (z != "ende" && !p.knoten.count(z)) melde(o.zeile, "Knoten \"" + z + "\" gibt es nicht");
             } else if (o.art == Op::Aktion) {
                 auto t = teile(o.aktion, ' '); std::string arg = t.size() > 1 ? t[1] : "";
-                static const std::set<std::string> ohne{ "zeigen", "schenken", "kleidung", "wagen_kaufen", "essen", "pause", "bild_weg", "quittung" };
+                static const std::set<std::string> ohne{ "zeigen", "schenken", "kleidung", "wagen_kaufen", "essen", "pause", "bild_weg", "quittung", "topf", "topf_geben", "topf_weg", "graffiti_weg", "bs_bild", "schueler_bild", "bs_verkauf", "bs_schenken" };
                 bool gut = false;
                 if (ohne.count(t[0])) gut = t.size() == 1;
+                else if (t[0] == "bemalen") gut = t.size() == 2 && DINGE.count(arg) > 0;
+                else if (t[0] == "erinnerung") gut = t.size() == 2 && personen().count(arg) > 0;
                 else if (t[0] == "auftrag" || t[0] == "abliefern") {
                     gut = t.size() == 2 && personen().count(arg) > 0;
                     if (gut && (!d->p.count(arg) || d->p.at(arg).auftrag.empty())) melde(o.zeile, "Aktion \"" + o.aktion + "\", aber " + arg + " hat keine @auftrag-Zeile");
@@ -459,7 +463,7 @@ void Gespraech::lauf() {
         const Op& o = p.ops[pos_];
         if (!o.bed.leer() && !o.bed.wert(*v_)) { ++pos_; continue; }
         switch (o.art) {
-        case Op::Zeile: zeile_ = o.text; art_ = Art::Zeile; return;
+        case Op::Zeile: zeile_ = o.text; zeile_.text = tr(zeile_.text); art_ = Art::Zeile; return;
         case Op::Effekt: {
             int w = o.wert.wert(*v_), n = o.op == '=' ? w : v_->get(o.var) + (o.op == '+' ? w : -w);
             if (o.var.rfind("v.", 0) == 0) n = std::clamp(n, -100, 100);
@@ -477,7 +481,7 @@ void Gespraech::lauf() {
         case Op::Aktion: aktion_ = o.aktion; art_ = Art::Aktion; return;
         case Op::Wahl:
             wahlText_.clear(); wahlIdx_.clear(); hinweise_.clear();
-            for (auto& w : o.optionen) if (w.bed.leer() || w.bed.wert(*v_)) { wahlText_.push_back(w.text); wahlIdx_.push_back(w.start); hinweise_.push_back(w.hinweis); }
+            for (auto& w : o.optionen) if (w.bed.leer() || w.bed.wert(*v_)) { wahlText_.push_back(tr(w.text)); wahlIdx_.push_back(w.start); hinweise_.push_back(tr(w.hinweis)); }
             if (wahlText_.empty()) { pos_ = o.nach; break; }
             art_ = Art::Wahl; return;
         case Op::Gehe: pos_ = o.nach; break;

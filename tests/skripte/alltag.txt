@@ -1,0 +1,67 @@
+neu
+tag 12
+zeit 11
+geld 500
+ruf 40
+wagen 1
+farben
+kapitel 4
+mal 1
+mal 1
+mal 1
+mal 1
+mal 1
+kennt vogt
+kennt quint
+kennt kiki
+setze war_stadt 1
+setze kiki_kopie 9
+setze bz_4 1
+setze bz_0 2
+setze scheibe 1
+setze faelschung 9
+warte .2
+taste TAB
+warte .5
+klick 650 560
+warte .5
+bild q_e0.png
+taste TAB
+warte .4
+geh 71
+warte 1.5
+bild q_e1.png
+raum werkstatt
+geh 286
+warte 1.2
+bild q_e2.png
+raum stadt
+geh 588
+warte 1.5
+bild q_e3.png
+zeit 19
+geh 568
+warte 1.5
+bild q_e4.png
+zeit 12
+bemalen kanne
+maledemo
+bemalenfertig
+bemalen kopfhoerer
+maledemo
+bemalenfertig
+bemalen suppe
+maledemo
+bemalenfertig
+raum pforte
+geh 324
+warte 1.2
+bild q_e5.png
+raum waschraum
+geh 243
+warte 1.2
+bild q_e6.png
+raum kueche
+geh 205
+warte 1.2
+bild q_e7.png

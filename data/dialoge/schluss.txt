@@ -1,0 +1,615 @@
+# Der lange Schluss: Kapitel 8 (Frost), 9 (Der Brief), 10 (Der letzte Abend) und neun Enden.
+# Das Spiel setzt: hier_<wer> (steht in der Szene), schuld (wie viele Leute du verletzt hast), freunde, nah, ende.
+# Gesetzt werden hier: frost (1 alle kostenlos, 2 gegen Geld, 3 Tür zu), entschluss (1 bleiben, 2 gehen), brief_<wer>, sorry_<wer> (1 nicht angenommen, 2 angenommen)
+@extern kapitel_8 kapitel_9 kapitel_10 frost entscheiden schluss_1 schluss_2 schluss_3 schluss_4 schluss_5 schluss_6 schluss_7 schluss_8 schluss_9
+@extern brief_brzoska brief_nilay brief_tomek brief_wuttke brief_kiki brief_adomeit brief_sandmann brief_juri
+@extern sorry_brzoska sorry_nilay sorry_tomek sorry_wuttke sorry_kiki sorry_adomeit sorry_sandmann sorry_juri
+
+== kapitel_8
+! thema Es wird kalt
+erzaehler: Der große Abend ist vorbei. Die Gläser sind gespült, die Stühle wieder weg.
+erzaehler: Und dann kommt der Winter. In Unterwerk kommt er durch die Fenster.
+erzaehler: Manche Leute hast du lange nicht gefragt, wie es ihnen geht.
+erzaehler: Wer mit ihnen am Feuer sitzt, hört mehr als wer nur etwas verkauft.
+{schuld>=1} erzaehler: Und bei manchen hast du etwas gutzumachen. Noch geht das.
+-> ende
+
+== kapitel_9
+! thema Ein Brief für dich
+! ding brief
+erzaehler: Heute liegt ein Brief da. Dickes Papier, dein Name ist richtig geschrieben.
+erzaehler: "Ich stand neulich vor Ihrem Bild und habe meinen letzten Bus verpasst."
+erzaehler: "Ich leite das Kunsthaus in der Stadt. Kommen Sie zu uns. Zimmer, Geld, gutes Licht."
+erzaehler: "Der Platz ist für eine Person. Bitte antworten Sie in vier Tagen."
+ich/staunen: Das ist alles, was ich mal wollte.
+erzaehler: Oben fährt ein Zug. Er fährt in die Stadt. Du hast das noch nie so laut gehört.
+-> ende
+
+== kapitel_10
+! thema Der letzte Abend
+{entschluss==2} erzaehler: Du hast zugesagt. In drei Tagen holt dich jemand ab.
+{entschluss!=2} erzaehler: Du hast abgesagt. Der Brief brannte gut. Dickes Papier.
+{entschluss!=2} erzaehler: In drei Tagen ist das letzte Hoffest vor dem Schnee.
+erzaehler: Mal noch ein Bild. Eins, das hier in Unterwerk bleibt.
+-> ende
+
+# ================================================================ Kapitel 8: Die Heizung im Mietshaus ist geplatzt
+== frost
+! thema Vierzehn Grad unter null
+~ frost = 1
+erzaehler: Es klopft an deinem Tor. Draußen steht das halbe Viertel, mit Decken.
+{hier_adomeit==1} adomeit: Im Mietshaus ist die Heizung geplatzt. Um 18 Uhr 12.
+{hier_juri==1} juri: Meine Zahnbürste ist eingefroren. Ich hab sie dabei, guck!
+{hier_brzoska==1} brzoska: Wir wollen nicht stören. Wir wollen nur nicht erfrieren.
+{hier_brzoska!=1} erzaehler: Keiner sagt, was er will. Man sieht es am Atem.
+erzaehler: Du hast einen Raum, ein Dach und wenig Platz.
+* Kommt rein. Alle. [alle dürfen bleiben, kostet nichts]
+    -> frost_auf
+* Fünf Euro für jeden. Holz kostet auch. [+25 €, sie merken sich das]
+    ~ frost = 2
+    ~ geld += 25
+    -> frost_geld
+* Ich muss malen. Geht woandershin. [du bleibst allein im Warmen]
+    ~ frost = 3
+    -> frost_zu
+== frost_auf
+~ v.brzoska += 6
+~ v.nilay += 6
+~ v.tomek += 6
+~ v.wuttke += 6
+~ v.kiki += 6
+~ v.adomeit += 6
+~ v.sandmann += 6
+~ v.juri += 8
+erzaehler: Es wird sehr eng. Jemand steht auf deinem Fuß und entschuldigt sich bei deinem Schuh.
+{hier_tomek==1} tomek: Ofenrohr ist locker. Halt mal.
+{hier_tomek!=1} erzaehler: Es raucht. Das Ofenrohr ist locker.
+! handgriff schrauben Schraub das Ofenrohr fest
+{hier_sandmann==1} sandmann: Ist hier noch frei? Mein Hotel hat Heizung. Ich bin trotzdem hier.
+{hier_nilay==1} nilay: Ich hab alle Decken aus der Wäscherei! Die gehören zwar Leuten. Aber die Leute sind ja hier!
+erzaehler: Später ist das Licht aus. Überall atmet jemand.
+{hier_juri==1} juri: Schläfst du?
+{hier_juri!=1} erzaehler: Jemand flüstert: "Schläfst du?"
+* Ja.
+    erzaehler: Eine Pause. "Ich auch", flüstert es.
+* Nein. Ich höre zu.
+    erzaehler: Alle schnarchen, jeder in einem anderen Ton. Es ist das schlechteste Lied der Welt.
+    ich/froh: Und das schönste.
+* (noch ein Holz nachlegen)
+    erzaehler: Im Licht vom Ofen siehst du alle Gesichter. Keins davon sieht aus wie am Tag.
+-> ende
+== frost_geld
+~ v.brzoska -= 8
+~ v.nilay -= 8
+~ v.tomek -= 6
+~ v.wuttke -= 4
+~ v.kiki -= 10
+~ v.adomeit -= 5
+~ v.juri -= 6
+erzaehler: Es ist ganz still. Dann suchen alle in ihren Taschen.
+{hier_wuttke==1} wuttke: Ich bezahle für die, die es nicht können. Ich hätte gern eine Quittung.
+{hier_juri==1} juri: Ich hab nur Kronkorken. Zählen die?
+{hier_sandmann==1} sandmann: Korrekt gerechnet. So habe ich auch einmal angefangen.
+erzaehler: Alle schlafen im Warmen. Keiner sagt Gute Nacht zu dir.
+-> ende
+== frost_zu
+~ v.brzoska -= 20
+~ v.nilay -= 20
+~ v.tomek -= 18
+~ v.wuttke -= 15
+~ v.kiki -= 22
+~ v.adomeit -= 15
+~ v.sandmann -= 8
+~ v.juri -= 20
+{hier_kiki==1} kiki/wuetend: Minus tausend Punkte.
+{hier_juri==1} juri/traurig: Aber du hast doch einen Ofen.
+erzaehler: Du machst das Tor zu. Draußen gehen viele Schritte langsam weg.
+erzaehler: Sie schlafen alle in der Wäscherei, zwischen den Trocknern. Das hörst du am nächsten Tag.
+erzaehler: Du malst die ganze Nacht. Das Bild wird gut. Es hilft nichts.
+-> ende
+
+# ================================================================ Etwas gutmachen (ab Kapitel 8)
+== sorry_brzoska
+! thema Du willst dich entschuldigen
+ich: Frau Brzoska. Ich habe Ihnen wehgetan.
+{brzoska_post==3} ich: Die zwanzig Euro von Detlef. Die hab ich genommen.
+{brief_gelesen==2} ich: Und in dem Brief stand etwas anderes, als ich gesagt habe.
+brzoska: Ich weiß. Ich sehe schlecht. Aber blind bin ich nicht.
+* Ich kann es nicht zurückdrehen. Aber es tut mir leid. [ehrlich]
+    -> sorry_brzoska_gut
+* {geld>=20} Hier sind zwanzig Euro. Und es tut mir leid. [kostet 20 €]
+    ~ geld -= 20
+    -> sorry_brzoska_gut
+* So schlimm war es ja nicht. [du redest es klein]
+    ~ sorry_brzoska = 1
+    ~ v.brzoska -= 4
+    brzoska: Doch. Aber danke, dass Sie nachsehen, ob ich noch lebe.
+    -> ende
+== sorry_brzoska_gut
+~ sorry_brzoska = 2
+~ v.brzoska += 18
+erzaehler: Sie sagt lange nichts. Dann schiebt sie dir einen Teller hin.
+brzoska: Essen Sie. Mit leerem Bauch kann man nicht bereuen. Ich sag das nur.
+-> ende
+
+== sorry_nilay
+! thema Du willst dich entschuldigen
+ich: Nilay. Ich war richtig mies zu dir.
+{nilay_erpresst==1} nilay: Du wolltest Geld dafür, dass du den Mund hältst. FÜNF EURO. Nicht mal viel!
+{nilay_erpresst!=1} nilay: Ja. Ich hab mit allen Maschinen darüber geredet. Sie sind auf meiner Seite.
+* Du hast mir vertraut. Das hab ich kaputt gemacht. Es tut mir leid. [ehrlich]
+    ~ sorry_nilay = 2
+    ~ nilay_zu = 0
+    ~ kleid_verdacht = 0
+    ~ v.nilay += 20
+    erzaehler: Nilay öffnet den Mund. Es kommt nichts. Dann haut sie dir ein nasses Handtuch an den Arm.
+    nilay: So. Jetzt sind wir quitt. Und jetzt hilf mir falten.
+* Kannst du nicht einfach wieder normal sein? [das ist keine Entschuldigung]
+    ~ sorry_nilay = 1
+    ~ v.nilay -= 5
+    nilay/traurig: Das bin ich. So bin ich, wenn mir einer wehtut.
+-> ende
+
+== sorry_tomek
+! thema Du willst dich entschuldigen
+ich: Tomek. Wegen damals.
+{tomek_verraten==1} erzaehler: Er schaut an dir vorbei. Seine Klinken hat er nie wiederbekommen.
+{tomek_belogen==1} ich: Das mit Nilay war gelogen. Sie hat keinen anderen.
+tomek: Hm.
+* Ich hab dich verkauft. Das war falsch. [ehrlich, kurz]
+    ~ sorry_tomek = 2
+    ~ tomek_belogen = 0
+    ~ v.tomek += 20
+    erzaehler: Zehn Sekunden. Zwanzig. Er wischt sich die Hände ab und hält dir eine hin.
+    tomek: Passt.
+* Weißt du, das war alles sehr kompliziert, und eigentlich... [du redest dich raus]
+    ~ sorry_tomek = 1
+    ~ v.tomek -= 4
+    tomek: Zu viele Wörter.
+-> ende
+
+== sorry_wuttke
+! thema Du willst dich entschuldigen
+ich: Herr Wuttke, ich möchte mich entschuldigen.
+wuttke: Bitte. Ich höre. Ich schreibe nicht mit.
+* Sie waren immer korrekt zu mir. Ich nicht zu Ihnen. [ehrlich]
+    ~ sorry_wuttke = 2
+    ~ v.wuttke += 20
+    erzaehler: Er nimmt ein Blatt aus seiner Mappe, sieht es an und zerreißt es.
+    wuttke: Das war Ihre Akte. Sie war sehr ordentlich. Jetzt ist sie weg.
+* Gibt es dafür ein Formular? [ein Witz im falschen Moment]
+    ~ sorry_wuttke = 1
+    ~ v.wuttke -= 3
+    wuttke: Ja. Aber man füllt es mit dem Gesicht aus. Guten Abend.
+-> ende
+
+== sorry_kiki
+! thema Du willst dich entschuldigen
+{kiki_nie==1} kiki: Ich rede nicht mit dir. Das hier ist kein Reden. Das ist Schimpfen.
+{kiki_nie!=1} kiki: Was willst du?
+{kiki_verraten>=1} ich: Ich hab dich verpfiffen.
+{kiki_erpresst==1} ich: Ich hab dich erpresst.
+* Du hattest recht mit null Punkten. Es tut mir leid. [ehrlich]
+    ~ sorry_kiki = 2
+    ~ kiki_nie = 0
+    ~ v.kiki += 20
+    erzaehler: Kiki schaut auf ihre Schuhe. Sie sind heute grün.
+    kiki: Drei Punkte. Fürs Kommen. Den Rest musst du dir verdienen.
+    kiki/verlegen: Aber drei sind mehr als null. Nur so.
+* Ohne mich hätte dein Onkel dich nie verstanden. [du gibst dir selbst recht]
+    ~ sorry_kiki = 1
+    ~ v.kiki -= 6
+    kiki/wuetend: Wow. Das war die schlechteste Entschuldigung von ganz Unterwerk.
+-> ende
+
+== sorry_adomeit
+! thema Du willst dich entschuldigen
+ich: Herr Adomeit, ich muss Ihnen etwas sagen.
+{adomeit_verraten==1} ich: Ihr Gehalt. Das war ich. Ich habe es Frau Sandmann erzählt.
+{adomeit_belogen==1} ich: Ich habe Sie angelogen.
+adomeit: Ich weiß. Es steht im Buch. Das heißt, es stand da mit Bleistift.
+* Schreiben Sie es mit Tinte. Es stimmt. Und es tut mir leid. [ehrlich]
+    ~ sorry_adomeit = 2
+    ~ v.adomeit += 20
+    erzaehler: Er nimmt den Radiergummi. Er radiert sehr lange und sehr gründlich.
+    adomeit: Bleistift ist dafür da, dass Menschen klüger werden.
+* Frau Sandmann hätte es sowieso gemerkt. [du schiebst es weg]
+    ~ sorry_adomeit = 1
+    ~ v.adomeit -= 4
+    adomeit: Möglich. Aber gemerkt hat sie es durch Sie. Der Hund sieht Sie übrigens nicht an.
+-> ende
+
+== sorry_sandmann
+! thema Du willst dich entschuldigen
+ich: Frau Sandmann, ich war nicht fair zu Ihnen.
+sandmann: Das sagt mir selten jemand. Meistens sagt man es über mich.
+* Ich habe nur den Mantel gesehen. Nicht Sie. [ehrlich]
+    ~ sorry_sandmann = 2
+    ~ v.sandmann += 20
+    sandmann/verlegen: Der Mantel ist auch sehr groß. Danke.
+    erzaehler: Sie knöpft ihn auf. Darunter trägt sie einen Pullover mit einem Loch.
+* Aber Sie sind ja auch reich. [das ist kein Grund]
+    ~ sorry_sandmann = 1
+    ~ v.sandmann -= 4
+    sandmann: Ja. Damit wollte ich auch einmal Leute zum Bleiben bringen. Es geht nicht.
+-> ende
+
+== sorry_juri
+! thema Du willst dich entschuldigen
+{juri_geklaut>=1} ich: Juri. Ich hab dich bei den Kronkorken betrogen.
+{juri_wahrheit==2} ich: Ich hab dich angelogen. Wegen dem Fahrrad.
+{juri_geklaut<1 & juri_wahrheit!=2} ich: Juri. Ich war gemein zu dir.
+juri: Ja.
+* Das war falsch. Ich bin groß und hätte es wissen müssen. [ehrlich]
+    ~ sorry_juri = 2
+    ~ juri_sauer = 0
+    ~ v.juri += 20
+    juri: Sagst du das, weil du musst?
+    ich: Nein.
+    juri: Gut. Dann gilt es. Aber die erste Stufe ist für dich eine Woche lang Lava.
+* Ach komm, das war doch nur Spaß. [er findet das nicht]
+    ~ sorry_juri = 1
+    ~ v.juri -= 6
+    juri/traurig: Spaß ist, wenn beide lachen. Das ist die Regel.
+-> ende
+
+# ================================================================ Kapitel 9: Vom Brief erzählen
+== brief_brzoska
+~ brief_brzoska = 1
+! ding brief
+ich: Frau Brzoska, ich könnte weggehen. In die Stadt, ans Kunsthaus.
+wenn v.brzoska<0 -> brief_brzoska_kalt
+brzoska: Lesen Sie mir das vor. Langsam. Und die schönen Stellen zweimal.
+erzaehler: Du liest. Sie nickt an den schönen Stellen, noch bevor sie kommen.
+* Soll ich gehen?
+    brzoska: Meinem Detlef hab ich damals gesagt: Bleib. Er ist gegangen und war mir böse.
+    brzoska: Ihnen sag ich gar nichts. Ich koch so oder so für vier.
+* Ich hab Angst, dass Sie dann allein sind.
+    ~ v.brzoska += 4
+    brzoska: Kind, ich war allein, als Sie noch nicht mal nass waren. Das kann ich.
+    brzoska/traurig: Können heißt nicht, dass ich es mag.
+-> ende
+== brief_brzoska_kalt
+brzoska: Dann gehen Sie. Die Stadt ist groß. Da fällt es nicht so auf, wie einer ist.
+-> ende
+
+== brief_nilay
+~ brief_nilay = 1
+! ding brief
+ich: Nilay. Die wollen mich in der Stadt.
+wenn v.nilay<0 -> brief_nilay_kalt
+nilay/froh: WAS? Das ist ja... Das ist RIESIG! Ich freu mich so! Ich freu mich total!
+erzaehler: Sie freut sich eine ganze Minute lang. Dann muss sie plötzlich etwas in Maschine zwei suchen.
+* Du weinst ja in die Trommel.
+    nilay/traurig: Die ist zum Nasswerden da!
+    nilay: Man darf sich doch freuen und es blöd finden. Gleichzeitig. Ich kann das!
+* Wärst du an meiner Stelle gegangen?
+    nilay: Ich bin damals in den Zug gestiegen und hierhergekommen. Also ja.
+    nilay: Und dann bin ich geblieben. Also nein. Hilft dir das?
+-> ende
+== brief_nilay_kalt
+nilay: Okay. Deine Sachen sind trocken. Du kannst sie mitnehmen.
+-> ende
+
+== brief_tomek
+~ brief_tomek = 1
+! ding brief
+ich: Tomek, ich hab einen Brief bekommen. Aus der Stadt.
+wenn v.tomek<0 -> brief_tomek_kalt
+erzaehler: Tomek liest ihn. Er liest jedes Wort einzeln. Dann gibt er ihn zurück.
+tomek: Gutes Papier.
+* Und was denkst du?
+    erzaehler: Er sucht in der Tasche. Er legt dir eine kleine Schraube in die Hand.
+    ! ding schraube
+    tomek: Die passt nirgends. Und fehlt überall.
+    ich: Meinst du die Schraube?
+    tomek/traurig: Ja. Auch.
+* Sag, dass ich bleiben soll.
+    ~ v.tomek += 3
+    tomek: Nee. Muss von dir kommen. Sonst hält es nicht.
+-> ende
+== brief_tomek_kalt
+tomek: Hm. Gute Fahrt.
+-> ende
+
+== brief_wuttke
+~ brief_wuttke = 1
+! ding brief
+ich: Herr Wuttke, was macht man mit so einem Brief?
+wenn v.wuttke<0 -> brief_wuttke_kalt
+wuttke: Man legt zwei Listen an. Links: Was spricht dafür. Rechts: Was dagegen.
+erzaehler: Er schreibt links vierzehn Punkte. Rechts schreibt er nur einen.
+* Was steht rechts?
+    wuttke/verlegen: Das ist vertraulich.
+    erzaehler: Du liest es trotzdem, auf dem Kopf. Da steht: "Wir."
+* Links gewinnt also.
+    wuttke: Nach Punkten, ja. Ich habe mein Leben lang nach Punkten entschieden. Ich empfehle es nicht.
+-> ende
+== brief_wuttke_kalt
+wuttke: Man beantwortet ihn fristgerecht. Mehr möchte ich dazu nicht sagen.
+-> ende
+
+== brief_kiki
+~ brief_kiki = 1
+! ding brief
+ich: Kiki. Ich soll in die Stadt kommen. Zum Malen.
+wenn v.kiki<0 -> brief_kiki_kalt
+kiki: Cool. Mir egal. Wann?
+ich: In ein paar Tagen. Wenn ich will.
+kiki: Hab ich doch gesagt. Egal.
+erzaehler: Sie tritt gegen das Geländer. Dann noch einmal. Dem Geländer ist es auch egal.
+* Kiki. Ich bin nicht deine Mutter.
+    ~ v.kiki += 5
+    erzaehler: Das trifft. Sie zieht die Kapuze bis zur Nase.
+    kiki/traurig: Dann sag wenigstens, in welchem Sommer du wiederkommst. Mit Zahl.
+* Du könntest mich besuchen.
+    ~ v.kiki += 2
+    kiki: Und wenn du dann so ein Stadtmensch bist, mit Schal?
+    ich: Dann ziehst du mir Punkte ab.
+    kiki: Alle. ALLE.
+-> ende
+== brief_kiki_kalt
+kiki: Na endlich.
+-> ende
+
+== brief_adomeit
+~ brief_adomeit = 1
+! ding brief
+ich: Herr Adomeit, vielleicht gehe ich fort.
+wenn v.adomeit<0 -> brief_adomeit_kalt
+adomeit: Dann brauche ich eine Uhrzeit. Für das Buch. Für die Spalte "Ausgang".
+erzaehler: Er blättert. Bei "Ausgang" stehen sehr viele Namen. Hinter keinem steht wieder "Eingang".
+* Sind die alle nie wiedergekommen?
+    adomeit/traurig: Es waren achthundert Leute. Ich habe jeden Morgen das Licht angelassen.
+    adomeit: Bei Ihnen lasse ich es auch an. Das heißt, wenn Sie erlauben.
+* Lassen Sie die Zeile noch frei.
+    ~ v.adomeit += 4
+    adomeit/froh: Mit dem größten Vergnügen. Ich habe sowieso gerade keine Tinte.
+    erzaehler: Das Tintenfass steht voll neben ihm. Der Hund sieht es auch.
+-> ende
+== brief_adomeit_kalt
+adomeit: Der Ausgang ist dort. Bitte leise, der Hund schläft.
+-> ende
+
+== brief_sandmann
+~ brief_sandmann = 1
+! ding brief
+ich: Frau Sandmann, Sie kennen das Kunsthaus?
+wenn v.sandmann<0 -> brief_sandmann_kalt
+sandmann: Ich habe das Dach bezahlt. Es ist ein gutes Haus. Hohe Räume, sehr leise.
+sandmann: Beruflich rate ich Ihnen: Gehen Sie. So ein Angebot kommt einmal.
+* Und nicht beruflich?
+    sandmann/traurig: Ich habe jedes Angebot angenommen, das einmal kam. Ich wohne in Zimmer 412.
+* Danke. Das ist klar und deutlich.
+    sandmann: Ja. Das kann ich gut. Falsch liegen kann ich dabei auch.
+-> ende
+== brief_sandmann_kalt
+sandmann: Das Angebot ist gut. Mehr sollten Sie von mir nicht wissen wollen.
+-> ende
+
+== brief_juri
+~ brief_juri = 1
+! ding brief
+ich: Juri, vielleicht fahre ich weg. Mit dem Zug.
+wenn v.juri<0 -> brief_juri_kalt
+juri: Kommst du gleich wieder?
+erzaehler: Er sagt "gleich" wie immer, wenn er nicht weiß, wie lange etwas dauert.
+* Nein. Nicht gleich.
+    ~ v.juri += 3
+    juri/traurig: Danke, dass du nicht "gleich" gesagt hast.
+    juri: Dann brauch ich ein Foto von dir. Oder du malst dich. Aber mit richtigen Ohren.
+* Ja, gleich. [gelogen]
+    ~ v.juri -= 5
+    juri: Du hast "gleich" gesagt. Das sag ich auch immer. Ich weiß, was das heißt.
+* Vielleicht fahre ich gar nicht.
+    ~ v.juri += 2
+    juri: Vielleicht zählt nicht. Sag Bescheid, wenn es ein Wort mit weniger Buchstaben ist.
+-> ende
+== brief_juri_kalt
+juri: Okay. Tschüss.
+-> ende
+
+== entscheiden
+! thema Bleiben oder gehen?
+! ding brief
+erzaehler: Du sitzt an deinem Feuer. Der Brief liegt auf deinem Knie.
+{freunde>=4} erzaehler: Überall im Viertel brennt Licht. Du weißt bei jedem Fenster, wer dahinter wohnt.
+{freunde<4 & freunde>=1} erzaehler: Hier und da brennt Licht. Bei ein paar Fenstern weißt du, wer dahinter wohnt.
+{freunde<1} erzaehler: Hier und da brennt Licht. Du weißt bei keinem Fenster, wie es drinnen aussieht.
+{versprechen==1} ich: Ein Bild, vor dem jemand stehen bleibt. Das hab ich geschafft. Und jetzt?
+{versprechen==2} ich: Eine eigene Tür wollte ich. Jetzt hab ich eine. Und soll sie zumachen.
+{versprechen==3} ich: Meine Schwester hätte gesagt: Mach, was du willst. Aber mach es ganz.
+* Ich bleibe hier. [das Ende spielt in Unterwerk]
+    ~ entschluss = 1
+    erzaehler: Du hältst den Brief ins Feuer. Er rollt sich ein, als wäre ihm kalt gewesen.
+    ich: Dann bleib ich.
+* Ich gehe in die Stadt. [du verlässt Unterwerk]
+    ~ entschluss = 2
+    erzaehler: Du schreibst "Ja" auf die Rückseite. Es ist das kürzeste Bild, das du je gemalt hast.
+    ich: Dann geh ich.
+* (noch eine Nacht warten) [du kannst morgen Abend entscheiden]
+    erzaehler: Du steckst ihn wieder ein. Er ist schwerer als vorhin.
+-> ende
+
+# ================================================================ Die neun Enden. Alle spielen im Hinterhof.
+# 1 gut: geblieben, viele echte Freunde
+== schluss_1
+! thema Die zehnte Klingel
+erzaehler: Im Hof brennt die Tonne. Alle sind da. Wirklich alle, die du magst.
+{hier_tomek==1} tomek: Komm mal. Haustür.
+erzaehler: Am Mietshaus sind neun Klingeln. Seit heute sind es zehn.
+! ding schild
+{hier_kiki==1} kiki: Das Schild ist von mir. Ich hab nur zweimal deinen Namen falsch geschrieben.
+{hier_brzoska==1} brzoska: Und sie geht. Ich hab sie den ganzen Tag geprüft. Ich sag das nur.
+{hier_wuttke==1} wuttke: Die Genehmigung habe ich rückwirkend ab dem ersten Tag ausgestellt.
+{hier_juri==1} juri: Jetzt musst du drücken. Und dann musst du aufmachen. Beides du!
+* (auf deine Klingel drücken)
+    erzaehler: Es klingelt. In zehn Wohnungen gleichzeitig. Tomek hat da etwas verwechselt.
+    {hier_nilay==1} nilay/froh: Lass es so! Lass es GENAU so!
+* Ich weiß nicht, was ich sagen soll.
+    {hier_adomeit==1} adomeit: Dann trage ich ein: "Eingang." Mehr muss da nicht stehen.
+    erzaehler: Keiner braucht einen Satz von dir. Jemand gibt dir einen Teller.
+{hier_sandmann==1} erzaehler: Frau Sandmann steht an der Mauer. Dann rückt jemand, und sie sitzt dazwischen.
+erzaehler: Es schneit und schneit. Auf dem Schnee sieht man jede Farbe.
+ich/froh: Ich bin da.
+-> ende
+
+# 2 gut, klein: geblieben, wenige Freunde
+== schluss_2
+! thema Ein Teller mehr
+erzaehler: Es sind nicht viele im Hof. Für die, die da sind, reicht ein Topf.
+{hier_brzoska==1} brzoska: Heute passt es. Für jeden genau ein Teller.
+{hier_juri==1} juri: Wenn nur wenige da sind, kriegt jeder mehr Kuchen. Das ist Mathe.
+{hier_tomek==1} tomek: Gute Größe.
+{hier_nilay==1} nilay: Bei vielen Leuten hört einem ja keiner zu. Ihr müsst jetzt alle zuhören!
+{hier_kiki==1} kiki: Ich bin nur wegen der Suppe hier. Und wegen dir. Aber hauptsächlich Suppe.
+{hier_wuttke==1} wuttke: Anwesend: genügend.
+{hier_adomeit==1} adomeit: Kein Gedränge am Eingang. Das ist auch einmal schön.
+{hier_sandmann==1} sandmann: Eine kleine Runde. Ich dachte immer, das sei eine zu kleine.
+erzaehler: Oben sind Fenster, in denen keiner winkt. Du kennst die Leute dahinter noch nicht.
+* Morgen klingel ich mal da oben.
+    erzaehler: Du merkst dir das Fenster. Drittes von links, mit der kaputten Gardine.
+* So wie es ist, ist es genug.
+    erzaehler: Das Feuer ist klein. Man muss nah zusammenrücken. Das ist der Trick daran.
+erzaehler: Es schneit und schneit. Ihr bleibt sitzen, bis man eure Spuren nicht mehr sieht.
+-> ende
+
+# 3 bittersuess: gegangen, Freunde bleiben zurueck
+== schluss_3
+! thema Der Zug um 21 Uhr 40
+erzaehler: Deine Tasche ist klein. Du bist mit weniger gekommen, aber es fühlt sich an wie mehr.
+{hier_adomeit==1} adomeit: Ausgang: 21 Uhr 40. Das heißt, ich schreibe es erst, wenn man den Zug nicht mehr hört.
+{hier_brzoska==1} ! ding kanne
+{hier_brzoska==1} brzoska: Hier, für unterwegs. Suppe in der Kanne. Die Kanne will ich aber zurück.
+{hier_tomek==1} ! ding klinke
+{hier_tomek==1} erzaehler: Tomek gibt dir eine Klinke, in ein Tuch gewickelt. Er sagt nichts dazu.
+! ding weg
+{hier_kiki==1} kiki/wuetend: Ich wink nicht. Dass das klar ist.
+{hier_juri==1} juri: Fenster drei. Setz dich ans dritte Fenster. Dann find ich dich.
+{hier_nilay==1} nilay: Ich hab nichts vorbereitet. Ich dachte, mir fällt was ein. Mir fällt nichts ein!
+{hier_wuttke==1} wuttke: Gute Reise. Das ist keine Floskel, ich habe die Strecke geprüft.
+{hier_sandmann==1} sandmann: Hängen Sie dort etwas Eigenes auf. Am ersten Tag. Glauben Sie mir.
+* (alle noch einmal ansehen)
+    erzaehler: Du siehst sie so an, wie du sonst nur Bilder ansiehst.
+* (schnell gehen, bevor du weinst)
+    erzaehler: Es klappt nicht. Du weinst schon auf der Treppe.
+erzaehler: Dann fährt der Zug über Unterwerk. Von oben ist es ganz klein. Und überall ist Farbe.
+{hier_kiki==1} erzaehler: Auf der Kanalmauer steht jemand mit Kapuze. Und winkt, mit beiden Armen.
+erzaehler: Du malst es auf die beschlagene Scheibe. Bis die Stadt kommt, ist es wieder weg.
+-> ende
+
+# 4 gut: gegangen und zurueckgekommen
+== schluss_4
+! thema Hin und zurück
+erzaehler: Alle stehen im Hof. Keiner redet, und das ist bei diesen Leuten sehr laut.
+{hier_wuttke==1} wuttke: Wir haben gesammelt. Es ist eine Fahrkarte. Bitte prüfen Sie sie.
+{hier_wuttke!=1} erzaehler: Jemand drückt dir etwas in die Hand. Es ist eine Fahrkarte.
+ich: Die gilt für hin und zurück.
+{hier_juri==1} juri: Klar. Sonst zählt es ja nicht als Reise.
+{hier_brzoska==1} brzoska: Weggehen darf man. Man muss nur wissen, wo der Löffel liegt.
+erzaehler: Du fährst. Die Stadt ist hell. Du malst dort elf Monate lang Unterwerk.
+erzaehler: Die Leute stehen vor den Bildern und fragen: "Wo ist denn das?"
+* Das ist zu Hause.
+    erzaehler: Du hörst dich das sagen. Am selben Abend packst du.
+* Kommen Sie mit, ich zeig es Ihnen.
+    erzaehler: Sie lachen. Sieben von ihnen kommen wirklich mit.
+erzaehler: Unter dem Bahnbogen brennt die Tonne. Jemand hat jeden Tag Holz nachgelegt.
+{hier_adomeit==1} adomeit: Eingang: 17 Uhr 03. Die Tinte war übrigens die ganze Zeit da.
+{hier_kiki==1} kiki: Du hast einen Schal. Punktabzug.
+{hier_nilay==1} nilay/froh: Hundertzwölf! Ich hab elf Monate zu erzählen! Setz dich! SETZ DICH!
+{hier_tomek==1} tomek/froh: Bist spät.
+-> ende
+
+# 5 traurig: gegangen, keiner da
+== schluss_5
+! thema Keiner winkt
+erzaehler: Um neun soll dich jemand abholen. Du stehst im Hof, eine halbe Stunde zu früh.
+erzaehler: Du bist extra früh gekommen. Falls noch jemand Tschüss sagen will.
+{hier_juri==1} juri: Ich hab dich vom Fenster gesehen. Du standst so da.
+{hier_brzoska==1} brzoska: Ziehen Sie was Warmes an. In der Stadt zieht es auch.
+{hier_adomeit==1} adomeit: Einer muss ja aufschreiben, dass Sie gegangen sind.
+erzaehler: Es ist zwanzig vor. Es ist zehn vor. Hinter den Fenstern gehen die Lichter aus.
+* (noch fünf Minuten warten)
+    erzaehler: Du wartest zehn.
+* (ein kleines Bild an die Hauswand malen)
+    erzaehler: Du malst eine Tür mit einer Klingel. Du schreibst keinen Namen dran.
+erzaehler: In der Stadt ist das Licht gut und das Zimmer warm. Deine Bilder werden besser.
+erzaehler: Manchmal fragt jemand, wo du herkommst. Du sagst: "Von da drüben." Keiner fragt weiter.
+ich/traurig: Ich hab da gewohnt. Und keiner hat gemerkt, dass ich weg bin.
+-> ende
+
+# 6 traurig: geblieben, Erfolg, aber allein
+== schluss_6
+! thema Zwölf Stühle
+erzaehler: Du hast Bilder verkauft. Du hast ein Atelier. Du hast alles geschafft, was auf der Liste stand.
+erzaehler: Heute ist dein Fest im Hof. Du hast alles bezahlt. Zwölf Stühle hast du bestellt.
+{hier_brzoska==1} brzoska: Ich setz mich mal dazu. Zwölf Stühle, das sieht sonst so aus.
+{hier_sandmann==1} sandmann: Das kenne ich. Bei mir waren es zwanzig.
+{hier_juri==1} juri: Kommen die anderen noch?
+! ding suppe
+erzaehler: Um neun ist die Suppe kalt. Um zehn trägst du den ersten Stuhl wieder rein.
+* Ich hätte sie öfter fragen sollen, wie es ihnen geht.
+    erzaehler: Du sagst es zu einem Stuhl. Es ist ein guter Stuhl. Er kann nichts dafür.
+* Dann bleibt mehr für mich.
+    erzaehler: Du isst zwei Teller. Vom dritten schmeckst du nichts mehr.
+erzaehler: Zu Hause hängen deine schönsten Bilder. Du setzt dich davor, damit jemand sie ansieht.
+erzaehler: Morgen kommt ein Käufer. Er wird "großartig" sagen und auf die Uhr schauen.
+-> ende
+
+# 7 schlecht: zu viele Leute verletzt
+== schluss_7
+! thema Übermalt
+erzaehler: Im Hof ist kein Fest. Es sagt dir nur keiner. Du merkst es an den leeren Tischen.
+erzaehler: Alle sind in der Wäscherei. Man hört sie bis hierher. Wenn du klopfst, wird es still.
+{hier_sandmann==1} sandmann: Sie haben hier jeden verkauft, der sich verkaufen ließ. Ich erkenne das. Leider.
+{hier_juri==1} juri: Ich darf nicht mit dir reden. Ich wollte es dir nur selbst sagen.
+erzaehler: An deinem Bogen hat jemand gestrichen. Deine Zeichnungen sind weg. Alles ist grau.
+{entschluss==2} erzaehler: Auch aus der Stadt kommt Post: "Wir haben uns umgehört. Leider ist der Platz vergeben."
+* Das ist unfair!
+    erzaehler: Es hallt im Hof. Oben geht ein Fenster zu.
+* Das hab ich selbst gemacht.
+    erzaehler: Es ist der erste ehrliche Satz seit Langem. Es ist nur keiner da, der ihn hört.
+erzaehler: In deiner Tasche ist ein Stück Kohle. So eins hattest du auch am ersten Tag.
+erzaehler: Du setzt es an die graue Wand. Dann nimmst du es wieder weg. Dir fällt niemand ein.
+-> ende
+
+# 8 traurig: Freunde da, aber jemand fehlt wegen dir
+== schluss_8
+! thema Ein leerer Teller
+erzaehler: Der Hof ist voll. Es gibt Suppe, Kuchen und zu wenige Löffel.
+erzaehler: Und es gibt einen Teller, den keiner anfasst.
+! ding teller
+{brzoska_weg==1} erzaehler: Er ist für Frau Brzoska. Die Suppe schmeckt nach dem richtigen Rezept, aber nicht nach ihr.
+{tomek_verraten==1 & sorry_tomek!=2} erzaehler: Er ist für Tomek. Er hat heute noch die Bank repariert. Dann ist er gegangen.
+{kiki_nie==1} erzaehler: Er ist für Kiki. Am Rand ist frische Farbe. Sie war da, bevor du kamst.
+{brzoska_weg!=1 & tomek_verraten!=1 & kiki_nie!=1} erzaehler: Oben sitzen welche hinter dem Fenster. Du hast ihnen wehgetan und es nie gutgemacht.
+{hier_juri==1} juri: Kommt da noch wer?
+* Nein. Wegen mir nicht.
+    erzaehler: Keiner widerspricht. Aber es steht auch keiner auf.
+    {hier_adomeit==1} adomeit: Ich habe die Spalte "Eingang" offen gelassen. Nur für den Fall.
+* Vielleicht nächstes Jahr.
+    {hier_juri==1} juri: Vielleicht zählt nicht.
+    erzaehler: Trotzdem räumt ihn niemand weg.
+erzaehler: Später schneit es stärker. Alle rücken zusammen. Auf dem Teller liegt Schnee.
+erzaehler: Du wischst ihn ab. Dann noch einmal. Du machst das, bis das Fest vorbei ist.
+-> ende
+
+# 9 gut: etwas wiedergutgemacht
+== schluss_9
+! thema Noch einmal klingeln
+erzaehler: Du kommst zuletzt in den Hof. Du warst nicht sicher, ob du darfst.
+erzaehler: Es wird leiser. Du siehst Gesichter, denen du wehgetan hast. Sie sehen dich auch.
+{hier_nilay==1 & sorry_nilay==2} nilay: Wer mit dem nassen Handtuch bezahlt hat, darf rein. Das ist jetzt Gesetz.
+{hier_tomek==1 & sorry_tomek==2} erzaehler: Tomek schiebt mit dem Fuß einen Stuhl raus. Er schaut dabei woandershin.
+{hier_kiki==1 & sorry_kiki==2} kiki: Neunzehn Punkte. Setz dich, bevor ich mich verzähle.
+{hier_brzoska==1 & sorry_brzoska==2} brzoska: Der Teller war die ganze Zeit warm. Ich hab ihn auf den Topf gestellt.
+{hier_adomeit==1 & sorry_adomeit==2} adomeit: Im Buch ist jetzt eine helle Stelle. Da stand einmal etwas. Ich weiß nicht mehr, was.
+{hier_juri==1 & sorry_juri==2} juri: Die Stufe ist keine Lava mehr. Seit vorhin.
+{hier_wuttke==1 & sorry_wuttke==2} wuttke: Es liegt nichts gegen Sie vor.
+{hier_sandmann==1 & sorry_sandmann==2} sandmann: Nehmen Sie den Platz neben mir. Ich weiß, wie das ist, wenn man zu spät kommt.
+* Danke, dass ihr noch da seid.
+    erzaehler: Jemand sagt: "Wo sollen wir denn hin? Wir wohnen hier." Und alle lachen, du auch.
+* (dich setzen und ganz still sein)
+    erzaehler: Der Stuhl knarrt. Es ist das schönste Geräusch von diesem Jahr.
+erzaehler: Es ist nicht wie vorher. Man sieht, wo es gebrochen war. Aber es hält.
+-> ende

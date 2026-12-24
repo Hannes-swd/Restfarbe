@@ -1,0 +1,32 @@
+neu
+tag 6
+zeit 12
+zonen 1
+hgspiel fangen 1
+warte 3
+bild q_h_fangen.png
+hgbot
+warte 22
+hgstand
+hgspiel fangen 2
+hgbot
+warte 24
+hgstand
+hgspiel fangen 3
+hgbot
+warte 24
+hgstand
+hgspiel stapeln 1
+warte 3
+bild q_h_stapeln.png
+hgbot
+warte 22
+hgstand
+hgspiel stapeln 2
+hgbot
+warte 24
+hgstand
+hgspiel stapeln 3
+hgbot
+warte 24
+hgstand

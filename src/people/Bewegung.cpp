@@ -234,6 +234,8 @@ struct Steller {
         arm[1] = ziel(schulter(1) + Y * (vec3(-0.06f, -0.52f, 0.56f) * l), { -0.35f, -0.9f, -0.5f }, Y * vec3(0, -0.96f, -0.24f), Y * vec3(1, 0, 0), 86);
     }
 
+    void schirm() { mat3 Y = dreh(0, 0, 0); const float l = m.armO + m.armU; arm[1] = ziel(schulter(1) + Y * (vec3(.10f, -.26f, .52f) * l), { -0.5f, -0.9f, -0.3f }, vec3(0, .15f, 1), vec3(1, 0, 0), 86); }
+
     // Stoffbahnen: die Beine schieben sie, sonst haengen und schwingen sie
     void stoff() {
         const mat3& Hw = h.W[Huefte]; mat3 Hi = glm::transpose(Hw);
@@ -286,7 +288,7 @@ void stelle(const Entwurf& e, const FigurZustand& z, const Ausdruck& a, Haltung&
         q.stehen(vec3(12, 0, 0), vec3(8, 0, 0), vec3(-6, 0, 3)); float y = 0.82f; for (int i = 0; i < 2; i++) { float x = i ? -1.f : 1.f; q.arm[i] = q.ziel({ -x * 0.045f, y + (i ? 0.035f : 0.f), 0.335f + (i ? 0.02f : 0.f) }, { x, -0.9f, -0.2f }, { -x, -0.05f, 0.05f }, { 0, -1, -0.1f }, 22); }
         float r = a[Ausdruck::Rede]; if (z.tun == Tun::Reden) q.arm[1] = mix(q.arm[1], q.ziel(vec3(-0.17f, y + 0.20f + 0.05f * std::sin(q.t * 3), 0.40f), { -1, -0.8f, 0 }, { 0.1f, 0.8f, 0.5f }, { 0.7f, 0.2f, 0.5f }, 25), smooth01(0.2f, 0.9f, r));
     }
-    if (z.lampe && z.tun != Tun::Winken && z.tun != Tun::Betteln && z.tun != Tun::Zeichnen) q.lampe();
+    if (z.lampe && z.tun != Tun::Winken && z.tun != Tun::Betteln && z.tun != Tun::Zeichnen) q.lampe(); else if (z.schirm && z.tun != Tun::Winken && z.tun != Tun::Betteln && z.tun != Tun::Zeichnen && z.tun != Tun::Arbeiten) q.schirm();
     for (int i = 0; i < 2; i++) q.setzeArm(i);
     q.stoff(); q.anhang();
     if (h.requisit == 1) { h.P[KN_MAX - 1] = q.kappe; h.W[KN_MAX - 1] = dreh(9, 0, 3); }

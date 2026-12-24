@@ -1,3 +1,4 @@
+#include "core/Sprache.h"
 #include "world/Gegenstand.h"
 #include "world/Gegenstand_Modell.h"
 
@@ -126,7 +127,8 @@ void Modell::punkt(vec3 m, float R, vec3 col, vec3 n, Kind k, float glow) {
     n = glm::normalize(n); vec3 u = glm::normalize(glm::cross(std::abs(n.y) > 0.8f ? vec3(0, 0, 1) : vec3(0, 1, 0), n)), v = glm::cross(n, u); int z = std::max(3, int(R / 0.022f)); z = std::min(z, 7);
     for (int i = 0; i < z; i++) { float y = (float(i) + 0.5f) / float(z) * 2.f - 1.f, h = std::sqrt(1.f - y * y * 0.85f) * R * 1.12f; vec3 q = m + v * (y * R * 0.85f); b.strich(t(q - u * h), t(q + u * h), R * 2.6f / float(z), tn(n), col * r.range(0.94f, 1.06f), 1.1f, k, 0.02f, glow); }
 }
-void Modell::text(const std::string& s, vec3 mi, float size, vec3 col, float dicke, vec3 re, vec3 ob) {
+void Modell::text(const std::string& de, vec3 mi, float size, vec3 col, float dicke, vec3 re, vec3 ob) {
+    const std::string s = trFest(de);
     vec3 n = glm::normalize(glm::cross(re, ob)); vec3 p = mi - re * (schrift::breite(s, size) * 0.5f) - ob * (size * 0.5f) + n * 0.022f; float k = glm::length(vec3(T[0])); size_t von = g.strokes.size();
     schrift::wand(s, p, re, ob, size, col, (dicke > 0.f ? dicke : std::max(0.016f, size * 0.15f)) * k, 1.15f, Kind::Text, 0, g.strokes);
     for (size_t i = von; i < g.strokes.size(); i++) { Stroke& q = g.strokes[i]; q.a = t(q.a); q.b = t(q.b); q.c = t(q.c); q.n = tn(n); }      // Schrift macht jede Woelbung mit

@@ -1,0 +1,2062 @@
+# Gespräche, die von selbst entstehen: dein Stil spricht sich herum, die Leute streiten und vertragen sich ohne dich, jemand braucht etwas aus Ton, jemand will etwas bemalt haben.
+# Wann was drankommt, steht in src/game/Leben.cpp (extras). bz_h_<nr>: hast du geholfen (+) oder gestört (-). ton_<wer>: 1 zugesagt, 2 gebrannt, 3 abgegeben. nochmal = 1: das Gespräch kommt wieder.
+# faelscher: 1 Pohl malt selbst, 2 ihr teilt, 3 du hast ihn gemeldet. kiki_stil: 1 sie malt wie du, 2 sie sucht ihren eigenen Stil.
+@extern kiki_kopie kiki_stil_danach nilay_stil sandmann_stil l0_kiki l0_wuttke l0_gut l0_kalt l1_adomeit l1_brzoska l1_gut l1_kalt
+@extern l2_wuttke l2_sandmann l2_gut l2_kalt l3_juri l3_tomek l3_gut l3_kalt l4_vogt l4_quint l4_gut l4_kalt
+@extern scheibe_neu ton_adomeit ton_juri ton_brzoska ton_nilay tonda_adomeit tonda_juri tonda_brzoska tonda_nilay
+@extern sache_rad_tomek sache_rad_juri sache_suppe sache_kanne sache_kopfhoerer pohl_faelschung pohl_eigen pohl_partner nilay_faelschung quint_faelschung
+
+# ================================================================ Dein Stil
+== kiki_kopie
+! thema Kiki malt wie du
+kiki/verlegen: Okay. Nicht lachen. Drüben beim Bauzaun hängt was. Mit Klebeband.
+kiki: Das ist von mir. Aber es sieht aus wie von dir. Ich hab dein bestes Bild abgemalt.
+erzaehler: Du hast es im Vorbeigehen gesehen. Es ist dein Bild, nur spiegelverkehrt.
+* Das ist gut! Mal ruhig weiter so. [Kiki malt weiter wie du]
+    ~ kiki_stil = 1
+    ~ v.kiki += 6
+    kiki/froh: Echt? Ich hab drei Tage an den Strichen geübt!
+* Und wie malst du, wenn du nicht ich bist? [Kiki sucht den eigenen Stil]
+    ~ kiki_stil = 2
+    ~ v.kiki += 4
+    kiki/skeptisch: Boah. Das ist eine blöde Frage. ... Eine gute, blöde Frage.
+* Lass das. Das sind meine Ideen. [Kiki ist verletzt]
+    ~ kiki_stil = 2
+    ~ v.kiki -= 10
+    kiki/wuetend: Deine Ideen! Schon klar. Ich nehm es ab. Irgendwann.
+-> ende
+
+== kiki_stil_danach
+! thema Kikis neue Bilder
+{kiki_stil==1} kiki/froh: Ich hab jetzt acht Bilder. Alle sagen: Die sind von dir. Alle acht!
+{kiki_stil==1} kiki: Erst fand ich das super. Jetzt finde ich es komisch. Keiner sagt meinen Namen.
+{kiki_stil==2} kiki: Ich hab es probiert. So malen wie ich. Weißt du, was rauskam? Augen. Nur Augen.
+{kiki_stil==2} kiki/froh: Auf ALLEM. Ich glaub, das ist es. Ich glaub, ich bin Augen.
+* Schreib deinen Namen groß drauf. [macht Kiki stolz]
+    ~ v.kiki += 6
+    kiki/froh: Ich schreib ihn größer als das Bild!
+* Zeig mir das beste davon.
+    ~ v.kiki += 5
+    kiki/verlegen: Das beste ist unter meinem Bett. Das zeig ich nur, wenn ich achtzehn bin. Oder morgen.
+-> ende
+
+== nilay_stil
+! thema Daran erkennt man dich
+nilay/froh: Weißt du, was heute war? Eine Kundin hat ein Bild von dir im Korb. Ganz unten, unter den Socken!
+nilay: Ich sag: Das kenn ich! Sie sagt: Woher denn, da steht ja kein Name. Ich sag: Braucht es nicht!
+nilay: Du malst immer irgendwie gleich. Also nicht langweilig gleich. Du-gleich. Verstehst du?
+* Woran siehst du das denn?
+    ~ v.nilay += 4
+    nilay: Keine Ahnung! Woran erkennst du meine Schritte? Die erkennst du doch auch!
+    ich: Du rennst immer.
+    nilay/froh: Siehst du!
+* Vielleicht sollte ich mal ganz anders malen.
+    ~ v.nilay += 2
+    nilay/staunen: Kannst du! Aber dann muss ich dich neu lernen. Gib mir vorher Bescheid.
+nilay: Im Skizzenbuch müsste das stehen. Vorne drauf. "So bin ich." Dann vergisst du es nicht.
+-> ende
+
+== sandmann_stil
+! thema Was Ihr Stil wert ist
+sandmann: Ich habe gestern elf Bilder gesehen. Sechs waren von Ihnen. Ich lag sechsmal richtig.
+sandmann: Das ist mehr wert, als Sie denken. Leute zahlen für etwas, das sie wiedererkennen.
+sandmann: Aber ich warne Sie auch. Wer nur noch das malt, was alle erwarten, baut immer dasselbe Haus.
+* Ich bleibe bei dem, was ich kann.
+    ~ v.sandmann += 3
+    sandmann: Vernünftig. Dann verlangen Sie bitte auch mehr dafür.
+* Mir ist egal, was die Leute wiedererkennen.
+    ~ v.sandmann += 5
+    sandmann/froh: Das hätte ich mit dreißig auch gern gesagt. Ich habe stattdessen Parkhäuser gebaut.
+* Haben Sie schon immer dasselbe Haus gebaut?
+    ~ v.sandmann += 6
+    sandmann/muede: Neunzehnmal. Ich habe nur die Farbe vom Aufzug geändert.
+-> ende
+
+# ================================================================ 0 Wuttke und Kiki
+== l0_kiki
+! thema Kiki hat Streit mit Dennis
+erzaehler: Kiki sitzt allein da, wo sonst keiner sitzt. Ohne Taschenlampe.
+kiki/wuetend: Er hat meinen Geburtstag vergessen. Meinen GEBURTSTAG. Er hat eine Liste für ALLES. Und ich steh nicht drauf!
+kiki/traurig: Der Müll steht auf der Liste. Der Müll!
+* Vielleicht traut er sich nicht, es dir zu sagen. Rede mit ihm. [du hilfst]
+    ~ bz_h_0 += 1
+    ~ v.kiki += 4
+    kiki/skeptisch: Ich? Ich soll reden? Er hat es doch vergessen! ... Vielleicht setz ich mich in die Nähe. Nur so.
+* Alles Gute nachträglich, Kiki.
+    ~ bz_h_0 += 1
+    ~ v.kiki += 7
+    kiki/verlegen: ... Danke. Du bist die erste Person, die das sagt. Es war am Dienstag.
+* Dann lass ihn halt seine Lampe selber tragen. [der Streit wird schlimmer]
+    ~ bz_h_0 -= 1
+    ~ v.kiki += 2
+    kiki/wuetend: GENAU. Für immer. Soll er doch gegen die Laterne laufen.
+-> ende
+
+== l0_wuttke
+! thema Wo ist Kiki?
+wuttke: Meine Nichte ist heute nicht zum Dienst erschienen. Gestern auch nicht. Es liegt keine Entschuldigung vor.
+wuttke/verlegen: Ich habe meine Liste geprüft. Und da ist mir etwas aufgefallen. Etwas, das nicht drauf stand.
+* Ihr Geburtstag. Gehen Sie hin und sagen Sie es ihr. [du hilfst]
+    ~ bz_h_0 += 1
+    ~ v.wuttke += 4
+    wuttke: Ohne Vordruck? Einfach so, mit dem Mund?
+    wuttke/verlegen: Ich werde es üben. Vor dem Spiegel im Aufenthaltsraum.
+* Kaufen Sie ihr etwas. Dann ist es wieder gut.
+    ~ v.wuttke += 1
+    wuttke: Ich habe ihr eine Taschenlampe gekauft. Mir wird gerade klar, dass das kein gutes Geschenk ist.
+* Kinder vergessen das. Warten Sie einfach. [der Streit wird schlimmer]
+    ~ bz_h_0 -= 1
+    ~ v.wuttke += 2
+    wuttke: Warten. Gut. Das kann ich. Ich warte beruflich.
+-> ende
+
+== l0_gut
+! thema Kiki und Dennis vertragen sich
+kiki/froh: Er hat sich entschuldigt! Er hat es auf einen Zettel geschrieben. Mit Stempel. Und dann hat er es auch noch GESAGT.
+kiki: Jetzt sitzen wir nachmittags am Bauzaun. Er macht Kreuzworträtsel, ich sag falsche Wörter rein.
+{bz_h_0>0} kiki/verlegen: Hast du mit ihm geredet? Musst nix sagen. Danke.
+* Was hat er dir geschenkt?
+    kiki: Eine Taschenlampe. Aber mit rotem Licht! Rot! Wie im Film!
+* Gut, dass ihr geredet habt.
+    ~ v.kiki += 2
+    kiki: Er hat geredet. Ich hab böse geguckt. Das war Teamarbeit.
+-> ende
+
+== l0_kalt
+! thema Dennis geht jetzt allein
+wuttke/traurig: Kiki spricht nicht mit mir. Seit Tagen. Ich habe es notiert, und dann habe ich den Zettel weggeworfen.
+wuttke: Ich trage die Lampe jetzt selbst. Sie ist schwerer, als sie immer gesagt hat.
+* Es ist nie zu spät für einen Geburtstag.
+    ~ v.wuttke += 5
+    wuttke: Sie meinen, man darf den nachreichen? ... Dazu gibt es keine Regel. Dann darf man wohl.
+* Das tut mir leid.
+    ~ v.wuttke += 3
+    wuttke: Danke. Das sagt sonst niemand zu mir. Ich bin meistens der Grund, warum es Leuten leidtut.
+-> ende
+
+# ================================================================ 1 Adomeit und Brzoska
+== l1_adomeit
+! thema Das geschlossene Fenster
+adomeit: Sehen Sie das Fenster dort oben? Es ist zu. Um diese Zeit ist es sonst offen.
+adomeit/traurig: Ich habe Frau Brzoska gesagt, ihre Suppe sei früher besser gewesen. Es sollte ein Kompliment an früher werden.
+* Klopfen Sie bei ihr. Mit einem leeren Teller. [du hilfst]
+    ~ bz_h_1 += 1
+    ~ v.adomeit += 4
+    adomeit/verlegen: Mit einem leeren Teller. Das ist sehr direkt. ... Das könnte sie verstehen.
+* Stimmt das denn? Mit der Suppe?
+    ~ v.adomeit += 3
+    adomeit: Nein. Früher war ich jünger. Das habe ich verwechselt.
+* Dann essen Sie eben woanders. [der Streit wird schlimmer]
+    ~ bz_h_1 -= 1
+    adomeit: Woanders. Ja. Das wäre dann wohl Brot. Im Stehen.
+-> ende
+
+== l1_brzoska
+! thema Ärger wegen der Suppe
+brzoska/wuetend: Der Heinz Adomeit hat gesagt, meine Suppe war früher besser. Früher!
+brzoska: Vierzig Jahre dasselbe Rezept. Dasselbe! Da hat sich was geändert, aber nicht die Suppe.
+* Ich glaube, er vermisst eher früher als die Suppe. [du hilfst]
+    ~ bz_h_1 += 1
+    ~ v.brzoska += 5
+    brzoska/traurig: ... Ach. Sie meinen, er meinte die Leute, die mitgegessen haben.
+    brzoska: Na. Dann mach ich morgen eben für zwei. Aus Versehen.
+* Unverschämt. Der kriegt nichts mehr! [der Streit wird schlimmer]
+    ~ bz_h_1 -= 1
+    ~ v.brzoska += 2
+    brzoska: Nichts. Keinen Löffel. Der Hund schon. Der Hund kann nichts dafür.
+* Kann ich probieren? Dann sage ich es Ihnen ehrlich.
+    ~ v.brzoska += 4
+    ! essen
+    erzaehler: Du probierst. Sie ist heiß, salzig und sehr gut.
+    brzoska/froh: Sehen Sie! Sehen Sie. Das Gesicht sagt alles.
+-> ende
+
+== l1_gut
+! thema Zwei auf der Bank
+brzoska/froh: Er stand vor der Tür. Mit einem leeren Teller. Gesagt hat er nichts, der Dummkopf.
+brzoska: Jetzt sitzen wir nachmittags auf der Bank. Er sagt nichts, ich sag nichts. Der Hund seufzt. Das reicht uns.
+* Das klingt schön.
+    ~ v.brzoska += 3
+    brzoska: Schön ist es nicht. Es zieht. Aber wir gehen trotzdem hin.
+* Mögen Sie ihn?
+    ~ v.brzoska += 4
+    brzoska/verlegen: Mögen. In unserem Alter bringt man einem den Teller wieder. Das ist mehr.
+-> ende
+
+== l1_kalt
+! thema Adomeit geht außen herum
+adomeit/traurig: Ich gehe jetzt außen herum. So muss Frau Brzoska das Fenster nicht zumachen, wenn ich komme.
+adomeit: Es sind vierhundert Schritte mehr. Die Kollegin findet es gut. Mehr Ecken.
+* Vielleicht wartet sie, dass Sie vorne langgehen.
+    ~ v.adomeit += 5
+    adomeit/staunen: Meinen Sie? ... Dann müsste ich mir vorher etwas überlegen. Etwas über Suppe. Etwas Gutes.
+* Schade. Sie haben sich gut verstanden.
+    ~ v.adomeit += 3
+    adomeit: Vierzig Jahre lang. Man darf nicht zu genau nachzählen.
+-> ende
+
+# ================================================================ 2 Wuttke und Sandmann
+== l2_wuttke
+! thema Herr Wuttke schaut
+erzaehler: Herr Wuttke steht am Bauzaun. Er schaut nicht auf den Bauzaun.
+wuttke/verlegen: Frau Doktor Sandmann misst jede Wand zweimal. Zweimal! Haben Sie so etwas schon gesehen?
+wuttke: Ich messe auch zweimal. Ich dachte, das macht nur einer auf der Welt.
+* Fragen Sie sie nach ihrem Maßband. [du hilfst]
+    ~ bz_h_2 += 1
+    ~ v.wuttke += 5
+    wuttke/staunen: Nach dem Maßband. Das ist persönlich. Aber es ist ein guter Anfang.
+* Sie sind verliebt!
+    ~ v.wuttke += 3
+    wuttke/verlegen: Das ist nicht zulässig. Das heißt, ich müsste nachsehen. Ich glaube, es steht nirgends.
+* Die Frau will das ganze Viertel abreißen. [du redest es ihm aus]
+    ~ bz_h_2 -= 1
+    wuttke/traurig: Das weiß ich. Ich habe es nur für einen Moment nicht gewusst. Der Moment war schön.
+-> ende
+
+== l2_sandmann
+! thema Der Mann mit den Quittungen
+sandmann: Eine Frage. Der Herr von der Nachtschicht hat mir eine Quittung geschrieben. Für ein Guten Morgen.
+sandmann/verlegen: Es steht drauf: Ein Guten Morgen, erhalten, 9 Uhr 52. Ich habe sie aufgehoben. Ist das normal?
+* Er mag Sie. Trinken Sie einen Kaffee mit ihm. [du hilfst]
+    ~ bz_h_2 += 1
+    ~ v.sandmann += 5
+    sandmann: Ich habe seit elf Jahren keinen Kaffee im Sitzen getrunken. ... Um elf wäre eine Lücke.
+* So ist er zu allen.
+    sandmann: Zu allen. Verstehe. Dann hebe ich sie trotzdem auf. Als Beleg.
+* Vorsicht. Er nimmt Leuten Geld ab. [du redest es ihr aus]
+    ~ bz_h_2 -= 1
+    ~ v.sandmann += 1
+    sandmann/traurig: Ich auch. Nur mit mehr Papier. Aber danke. Dann lasse ich das wohl.
+-> ende
+
+== l2_gut
+! thema Kaffee um elf
+sandmann/froh: Er bringt zwei Becher mit. Jeden Tag um elf. Und eine Quittung dazu. Null Euro.
+sandmann: Gestern haben wir zusammen eine Mauer ausgemessen. Einfach so. Niemand wollte es wissen.
+* Und? Wie lang war sie?
+    ~ v.sandmann += 5
+    sandmann/verlegen: Das weiß ich nicht mehr. Das ist mir noch nie passiert.
+* Reißen Sie das Viertel jetzt trotzdem ab?
+    ~ v.sandmann += 3
+    sandmann/muede: Fragen Sie mich das bitte nicht um elf. Um elf habe ich frei.
+-> ende
+
+== l2_kalt
+! thema Kein Kaffee
+wuttke/traurig: Ich habe zwei Becher gekauft. Sie kam nicht. Ich habe dann beide getrunken und konnte nicht schlafen.
+wuttke: Ich habe eine Quittung geschrieben. Über einen Kaffee. Nicht abgeholt.
+* Schenken Sie den zweiten Becher jemand anderem.
+    ~ v.wuttke += 5
+    wuttke: Jemand anderem. ... Kiki trinkt keinen Kaffee. Aber sie hält gern warme Becher.
+* Es war mutig, dass Sie gefragt haben.
+    ~ v.wuttke += 4
+    wuttke/verlegen: Mutig. Das steht in keinem meiner Zeugnisse. Ich trage es nach.
+-> ende
+
+# ================================================================ 3 Tomek und Juri
+== l3_juri
+! thema Juri will auch bauen
+juri: Psst. Ich gucke nur. Der Riese macht gerade was mit Funken.
+juri: Ich will auch Funken können. Aber ich trau mich nicht hin. Er ist so groß wie zwei Mamas.
+* Er hat mehr Angst vor dir als du vor ihm. [du hilfst]
+    ~ bz_h_3 += 1
+    ~ v.juri += 5
+    juri/staunen: Vor MIR? Ich bin doch nur neun!
+    juri: Dann geh ich ganz langsam hin. Damit er sich nicht erschreckt.
+* Frag ihn, ob du Schrauben sortieren darfst. [du hilfst]
+    ~ bz_h_3 += 1
+    ~ v.juri += 4
+    juri/froh: Sortieren kann ich! Ich hab schon alle Kronkorken nach Rost sortiert!
+* Bleib lieber weg. Da ist es gefährlich. [du redest es ihm aus]
+    ~ bz_h_3 -= 1
+    juri/traurig: Okay. Dann gucke ich von da hinten. Von da sieht man aber nur seine Mütze.
+-> ende
+
+== l3_tomek
+! thema Das Kind am Zaun
+tomek: Da steht ein Kind. Jeden Tag. Guckt.
+tomek/verlegen: Ich hab weggeguckt. Hilft nicht. Es ist noch da.
+* Gib ihm etwas zu tun. Etwas Kleines. [du hilfst]
+    ~ bz_h_3 += 1
+    ~ v.tomek += 4
+    tomek: Kleines. Hm. Ich hab achthundert Schrauben in einem Eimer.
+* Schick ihn weg. [Juri darf nicht helfen]
+    ~ bz_h_3 -= 1
+    tomek/traurig: Ja. Ist wohl besser. Schade.
+* Hattest du früher auch jemanden, dem du zugeguckt hast?
+    ~ v.tomek += 6
+    tomek: Meinen Opa. Der hat nie was gesagt. Der hat mir nur immer den Hammer hingehalten.
+    tomek: ... Ach so.
+-> ende
+
+== l3_gut
+! thema Tomeks Lehrling
+tomek/froh: Der Kleine hat alle Schrauben sortiert. Nach Größe. Und dann nach Farbe. Schrauben haben Farben. Wusste ich nicht.
+tomek: Er redet die ganze Zeit. Ich muss gar nichts sagen. Ist gut.
+* Was baut ihr gerade?
+    ~ v.tomek += 3
+    tomek/verlegen: Eine Tür. Für niemanden. Er wollte, dass sie in beide Richtungen aufgeht.
+* Du bist ein guter Lehrer.
+    ~ v.tomek += 5
+    tomek/verlegen: Nee. Ich halt nur den Hammer hin.
+-> ende
+
+== l3_kalt
+! thema Juri darf nicht mitbauen
+juri/traurig: Ich hab gefragt. Er hat gesagt, das ist nichts für Kinder. Ganz leise. Und dann hat er die Tür zugemacht.
+juri: Dabei hatte ich meine eigenen Schrauben mit.
+* Zeig mir mal deine Schrauben.
+    ~ v.juri += 6
+    juri: Das ist Bernd. Das ist auch Bernd. Und die krumme ist Susanne.
+* In ein paar Jahren fragst du nochmal.
+    ~ v.juri += 2
+    juri: In ein paar Jahren bin ich zwölf. Dann kann ich wahrscheinlich schon alles.
+-> ende
+
+# ================================================================ 4 Vogt und Quint
+== l4_vogt
+! thema Die Bahn um 14 Uhr 12
+vogt/verlegen: Um 14 Uhr 12 fährt hier die Linie 4 durch. Ich räume um diese Zeit immer ganz vorne im Fenster auf.
+vogt: Frau Quint schaut nie her. Sie muss ja auf die Straße schauen. Das ist sehr vernünftig von ihr.
+* Stellen Sie etwas ins Fenster, das nur sie versteht. [du hilfst]
+    ~ bz_h_4 += 1
+    ~ v.vogt += 5
+    vogt/staunen: Eine kleine Bahn. Aus Pappe. ... Ach, das ist albern. Ich fange heute Nacht an.
+* Steigen Sie doch einfach mal ein. [du hilfst]
+    ~ bz_h_4 += 1
+    ~ v.vogt += 4
+    vogt: In Socken? ... Ich besitze Schuhe. Irgendwo stehen die. In einem Schaufenster, glaube ich.
+* Sie ist nichts für Sie. Zu laut. [du redest es ihm aus]
+    ~ bz_h_4 -= 1
+    vogt/traurig: Ja. Vermutlich. Ich bin ja eher für leise Sachen zuständig.
+-> ende
+
+== l4_quint
+! thema Das Schaufenster an der Kurve
+quint: Sag mal, wer macht das Fenster vom Kaufhaus? Letzte Woche war da ein Hase drin, der liest Zeitung!
+quint/froh: Ich brems da immer ein bisschen. Die Fahrgäste schimpfen. Ich sag, das ist die Kurve. Da ist keine Kurve.
+* Das ist Herr Vogt. Der wartet jeden Tag auf deine Bahn. [du hilfst]
+    ~ bz_h_4 += 1
+    ~ v.quint += 5
+    quint/verlegen: Auf MEINE? ... Ich muss mir die Haare machen. Nee. Muss ich nicht. Oder?
+* Keine Ahnung, irgendein Angestellter.
+    ~ v.quint += 1
+    quint: Schade. Der mit dem Hasen ist nicht irgendeiner.
+* Der ist ein bisschen seltsam. Läuft in Socken rum. [du redest es ihr aus]
+    ~ bz_h_4 -= 1
+    quint: In Socken? Na ja. Seltsame hab ich den ganzen Tag. Dann eben nicht.
+-> ende
+
+== l4_gut
+! thema Frau Quint und Herr Vogt
+quint/froh: Da steht meine Bahn im Fenster! Aus Pappe! Und vorne sitz ich drin, mit Haaren aus Putzwolle!
+quint: Ich hab angehalten. Mitten auf der Strecke. Bin raus und hab geklopft. Er hat vor Schreck eine Puppe umarmt.
+* Und dann?
+    ~ v.quint += 4
+    quint: Dann haben zweiundvierzig Leute in der Bahn geklatscht. Jetzt machen wir zusammen Pause. Jeden Tag um zwei.
+* Haare aus Putzwolle?
+    ~ v.quint += 3
+    quint/froh: Sitzt besser als meine echten!
+-> ende
+
+== l4_kalt
+! thema Die andere Seite vom Fenster
+vogt/traurig: Ich dekoriere jetzt die Seite zur Hofeinfahrt. Da kommt keine Bahn vorbei. Nur Lieferwagen.
+vogt: Die Fahrer hupen manchmal. Ich glaube nicht, dass sie mich meinen.
+* Machen Sie das vordere Fenster wieder. Für sich.
+    ~ v.vogt += 6
+    vogt: Für mich. ... Das hat noch nie jemand bestellt. Aber ich sage zu.
+* Vielleicht schaut auch mal ein Lieferwagen.
+    ~ v.vogt += 2
+    vogt/froh: Einer hat gewunken. Wenn ich ehrlich bin, war es der Scheibenwischer.
+-> ende
+
+# ================================================================ Ton
+== scheibe_neu
+! thema Die Töpferscheibe
+~ scheibe = 1
+tomek/froh: Komm mal gucken. Steht in der Werkstatt. Hinten.
+tomek: War eine Waschmaschine. Dreht sich jetzt anders rum. Oben kommt Ton drauf.
+* Eine Töpferscheibe? Für mich?
+    ~ v.tomek += 4
+    tomek/verlegen: Du machst immer nur flache Sachen. Bilder. Ich dachte, willst vielleicht mal was zum Anfassen.
+* Was kann ich da machen?
+    ~ v.tomek += 2
+    tomek: Töpfe. Schalen. Was du willst. Drück rein, dann wird es hoch. Zieh raus, dann wird es breit.
+tomek: Ton kostet fünf Euro. Den Ofen heiz ich. Stell dich einfach dran.
+erzaehler: In Tomeks Werkstatt kannst du jetzt töpfern. Bald fragen dich Leute nach Sachen aus Ton.
+-> ende
+
+== ton_adomeit
+! thema Ein Napf für Sicherung
+adomeit: Die Kollegin frisst aus einem Aschenbecher. Aus einem sauberen. Aber trotzdem.
+adomeit: Ich habe gehört, Sie haben jetzt eine Töpferscheibe. Könnten Sie ihr einen Napf machen?
+adomeit: Breit und flach bitte. Und in der Mitte hohl. Sie steckt gern das ganze Gesicht hinein.
+* Mach ich. Breit und flach. [töpfern in Tomeks Werkstatt]
+    ~ ton_adomeit = 1
+    ~ v.adomeit += 4
+    adomeit/froh: Ich sage ihr noch nichts. Sonst schläft sie nicht.
+* Gerade nicht.
+    ~ nochmal = 1
+    adomeit: Natürlich. Der Aschenbecher hält noch. Er ist von 1974.
+-> ende
+
+== ton_juri
+! thema Eine Dose für Kronkorken
+juri: Kannst du eine Dose machen? Für meine Kronkorken? Die sind in einer Socke. Die Socke ist voll.
+juri: Sie muss hoch sein. Und innen ganz tief. Es sind vierhundertzwölf!
+* Klar. Hoch und tief. [töpfern in Tomeks Werkstatt]
+    ~ ton_juri = 1
+    ~ v.juri += 5
+    juri/froh: Vierhundertdreizehn! Ich hab gerade noch einen gefunden!
+* Später vielleicht.
+    ~ nochmal = 1
+    juri: Okay. Ich hab noch eine zweite Socke. Aber die hab ich gerade an.
+-> ende
+
+== ton_brzoska
+! thema Eine Vase für das Fenster
+brzoska: Ich wollte immer eine Vase. Mein Mann hat gesagt: Wozu, wir haben Gläser.
+brzoska: Hoch soll sie sein. Und oben schmaler als unten, damit eine einzelne Blume nicht umfällt.
+* Ich mache Ihnen eine. [töpfern in Tomeks Werkstatt]
+    ~ ton_brzoska = 1
+    ~ v.brzoska += 5
+    brzoska/verlegen: Aber nichts Teures. Und nicht Weiß. Wissen Sie ja.
+* Heute nicht.
+    ~ nochmal = 1
+    brzoska: Es eilt nicht. Ich habe auch noch gar keine Blume.
+-> ende
+
+== ton_nilay
+! thema Eine Schale für Knöpfe
+nilay: Weißt du, wie viele Knöpfe hier jede Nacht verloren gehen? Elf! Ungefähr! Ich hab sie alle noch!
+nilay: Ich brauch eine Schale. Breiter als hoch, damit man reingreifen kann. Dann findet jeder seinen Knopf wieder.
+* Kriegst du. Breiter als hoch. [töpfern in Tomeks Werkstatt]
+    ~ ton_nilay = 1
+    ~ v.nilay += 5
+    nilay/froh: Ein Fundbüro für Knöpfe! Ich mach ein Schild dran!
+* Ich hab gerade keine Zeit.
+    ~ nochmal = 1
+    nilay: Macht nichts! Die Knöpfe laufen nicht weg. Na ja. Rollen schon.
+-> ende
+
+== tonda_adomeit
+! thema Der Napf ist fertig
+! topf
+adomeit: Ist er das? Darf ich ihn halten?
+{ton_passt_adomeit==0} adomeit/verlegen: Er ist ... hoch. Oder nicht hohl genug. Sie käme mit der Nase nicht auf den Boden.
+{ton_passt_adomeit==1 & ton_schoen_adomeit==1} adomeit/staunen: Der ist ja schöner als mein Teller. Wir werden tauschen müssen.
+{ton_passt_adomeit==1 & ton_schoen_adomeit==0} adomeit/froh: Etwas schief. Sie ist auch etwas schief. Das passt.
+* {ton_passt_adomeit==1} Der ist für Sicherung. [er steht dann im Pförtnerhaus]
+    ~ ton_adomeit = 3
+    ~ v.adomeit += 12
+    ! topf_geben
+    erzaehler: Er stellt den Napf auf den Boden. Sicherung schaut hinein, dann schaut sie dich an. Lange.
+    adomeit/froh: Das macht sie sonst nur beim Briefträger. Den mag sie sehr.
+* {ton_passt_adomeit==0} Nehmen Sie ihn trotzdem? [er steht dann im Pförtnerhaus]
+    ~ ton_adomeit = 3
+    ~ v.adomeit += 4
+    ! topf_geben
+    adomeit: Gern. Für Wasser wird es gehen. Sie hat eine lange Zunge.
+* {ton_passt_adomeit==0} Ich mache einen neuen.
+    ~ ton_adomeit = 1
+    ~ nochmal = 1
+    ! topf_weg
+    adomeit: Das ist nett. Breit und flach, bitte. Wie ein Hut, der sich hingelegt hat.
+* Ich behalte ihn noch.
+    ~ nochmal = 1
+    adomeit: Natürlich. Wir laufen nicht weg. Nur um die Ecke.
+-> ende
+
+== tonda_juri
+! thema Die Dose ist fertig
+! topf
+juri/staunen: Ist die für mich? Darf ich reingucken?
+{ton_passt_juri==0} juri: Da passen aber nur so zwanzig rein. Und die anderen dreihundertdreiundneunzig?
+{ton_passt_juri==1} juri/froh: Da geht mein ganzer Arm rein! Guck! ... Kannst du mal ziehen?
+{ton_schoen_juri==1} juri: Und die ist bunt! Die ist schöner als alles, was da reinkommt!
+* {ton_passt_juri==1} Gehört dir. [sie steht dann auf der Straße bei ihm]
+    ~ ton_juri = 3
+    ~ v.juri += 14
+    ! topf_geben
+    erzaehler: Juri kippt die Socke aus. Es klingelt sehr lange.
+    juri/froh: Vierhundertdreizehn! Alle drin! Keiner muss mehr in der Socke wohnen!
+* {ton_passt_juri==0} Dann nimm sie für die besten zwanzig.
+    ~ ton_juri = 3
+    ~ v.juri += 6
+    ! topf_geben
+    juri: Die besten zwanzig! Oh nein. Jetzt muss ich entscheiden!
+* {ton_passt_juri==0} Ich mache eine größere.
+    ~ ton_juri = 1
+    ~ nochmal = 1
+    ! topf_weg
+    juri: Hoch! Bis hier! Nein, bis HIER!
+* Ich brauch sie noch kurz.
+    ~ nochmal = 1
+    juri: Okay. Aber nichts anderes reintun!
+-> ende
+
+== tonda_brzoska
+! thema Die Vase ist fertig
+! topf
+brzoska/staunen: Haben Sie die mit den Händen gemacht? Mit diesen Händen da?
+{ton_passt_brzoska==0} brzoska: Schön ist sie. Aber da fällt mir die Blume um. Sie müsste oben enger sein.
+{ton_passt_brzoska==1 & ton_schoen_brzoska==1} brzoska: Wenn mein Mann die sehen könnte. Er würde sagen: Wozu. Und dann würde er sie jeden Tag abstauben.
+{ton_passt_brzoska==1 & ton_schoen_brzoska==0} brzoska/froh: Sie hat eine Beule. Die drehe ich zu mir. Die gehört dann mir.
+* {ton_passt_brzoska==1} Für Ihren Küchentisch. [sie steht dann in der Küche]
+    ~ ton_brzoska = 3
+    ~ v.brzoska += 13
+    ! topf_geben
+    brzoska/verlegen: Ich habe noch keine Blume. Ich stelle erst mal einen Kochlöffel rein. Bis Mai.
+* {ton_passt_brzoska==0} Vielleicht für Kochlöffel? [sie steht dann in der Küche]
+    ~ ton_brzoska = 3
+    ~ v.brzoska += 6
+    ! topf_geben
+    brzoska: Für Kochlöffel ist sie genau richtig. Die fallen nicht um, die sind stur.
+* {ton_passt_brzoska==0} Ich mache Ihnen eine bessere.
+    ~ ton_brzoska = 1
+    ~ nochmal = 1
+    ! topf_weg
+    brzoska: Lassen Sie sich Zeit. Oben schmal, unten dick. Wie ich, nur umgekehrt.
+* Ich bringe sie später.
+    ~ nochmal = 1
+    brzoska: Ist gut. Ich bin ja da.
+-> ende
+
+== tonda_nilay
+! thema Die Schale ist fertig
+! topf
+nilay/staunen: Oh! Ist die noch warm? Die ist noch warm! Oder sind das meine Hände?
+{ton_passt_nilay==0} nilay: Hm. Da komm ich mit der Hand nicht gut rein. Die müsste breiter sein. Aber sonst: Oh!
+{ton_schoen_nilay==1} nilay/froh: Die Farben! Da will ja keiner mehr seinen Knopf zurück, der soll da drin bleiben!
+* {ton_passt_nilay==1} Für das Knopf-Fundbüro. [sie steht dann im Waschraum]
+    ~ ton_nilay = 3
+    ~ v.nilay += 13
+    ! topf_geben
+    erzaehler: Nilay schüttet die Knöpfe hinein. Einer ist aus Holz. Den legt sie nach oben.
+    nilay/verlegen: Der ist von meinem Vater. Der holt ihn nicht ab. Aber er liegt jetzt gut.
+* {ton_passt_nilay==0} Für kleine Knöpfe reicht es. [sie steht dann im Waschraum]
+    ~ ton_nilay = 3
+    ~ v.nilay += 6
+    ! topf_geben
+    nilay/froh: Hemdknöpfe! Nur Hemdknöpfe! Die Mantelknöpfe müssen draußen schlafen!
+* {ton_passt_nilay==0} Ich mache eine breitere.
+    ~ ton_nilay = 1
+    ~ nochmal = 1
+    ! topf_weg
+    nilay: Du bist toll! Breiter als hoch! Ich sag den Knöpfen Bescheid!
+* Gleich, ich muss noch etwas nachschauen.
+    ~ nochmal = 1
+    nilay: Klar! Ich bin eh die ganze Nacht hier!
+-> ende
+
+# ================================================================ Sachen von anderen bemalen
+== sache_rad_tomek
+! thema Das Fahrrad braucht Farbe
+! ding fahrrad
+tomek: Das Rad für Juri. Rollt schon. Aber es ist grau wie ein Rohr.
+tomek/verlegen: Farbe kann ich nicht. Ich kann nur Rost weg. Machst du das?
+* Gib her. [du bemalst das Fahrrad selbst]
+    ! ding weg
+    ! bemalen fahrrad
+    -> rad_bemalt
+* Lass es, wie es ist.
+    ! ding weg
+    ~ v.tomek -= 1
+    tomek: Na gut. Dann nehm ich den Rest Gelb.
+    -> ende
+* Später.
+    ! ding weg
+    ~ nochmal = 1
+    tomek: Beeil dich. Morgen ist es fertig.
+    -> ende
+
+== rad_bemalt
+{ergebnis==0} tomek: Kein Stress. Steht ja da.
+{ergebnis==0} -> ende
+! ding fahrrad
+~ v.tomek += 6
+{ergebnis==2} tomek/staunen: Oh. ... Das ist ... Oh.
+{ergebnis==2} tomek/verlegen: Ich wollte auch mal so eins. Früher. Sag das keinem.
+{ergebnis==1} tomek/froh: Gut. Sieht man von weitem. Dann fährt ihn keiner um.
+! ding weg
+tomek: Die Klingel mach ich noch dran. Dann ist es seins.
+-> ende
+
+== sache_rad_juri
+! thema Juris Fahrrad soll bunt werden
+juri: Mein Fahrrad ist das schnellste. Das weiß nur keiner, weil man es nicht sieht.
+juri: Kannst du es anmalen? So, dass man es SIEHT? Mit allen Farben?
+* Stell es hin. [du bemalst das Fahrrad selbst]
+    ! bemalen fahrrad
+    -> rad_bunt
+* Später, versprochen.
+    ~ nochmal = 1
+    juri: Okay! Ich putz schon mal die Reifen! Mit Spucke!
+    -> ende
+
+== rad_bunt
+{ergebnis==0} juri: Bist du schon fertig? Nein? Okay. Ich warte. Ich kann das gut.
+{ergebnis==0} -> ende
+! ding fahrrad
+~ v.juri += 10
+{ergebnis==2} juri/staunen: WOW! Das ist kein Fahrrad mehr! Das ist eine Rakete mit Klingel!
+{ergebnis==1} juri/froh: Jetzt ist es viel schneller! Das merkt man sofort!
+! ding weg
+juri: Ich fahr jetzt ganz langsam. Damit es alle sehen können.
+-> ende
+
+== sache_suppe
+! thema Der alte Suppentopf
+! ding suppe
+brzoska: Schauen Sie sich den an. Der Topf ist älter als Sie. Und er sieht auch so aus.
+brzoska: Ich gebe ihn nicht weg. Aber ein bisschen Farbe außen, das könnte er doch vertragen?
+* Mit Vergnügen. [du bemalst den Topf selbst]
+    ! ding weg
+    ! bemalen suppe
+    -> suppe_bunt
+* Ein anderes Mal.
+    ! ding weg
+    ~ nochmal = 1
+    brzoska: Er wartet. Er hat schon ganz andere Sachen abgewartet.
+    -> ende
+
+== suppe_bunt
+{ergebnis==0} brzoska: Dann koche ich solange noch einmal darin.
+{ergebnis==0} -> ende
+! ding suppe
+~ v.brzoska += 9
+{ergebnis==2} brzoska/froh: Ach! Jetzt sieht er aus wie zu unserer Hochzeit! Da war er rot. Das hatte ich ganz vergessen.
+{ergebnis==1} brzoska/froh: Sehen Sie, jetzt guckt er freundlicher.
+! ding weg
+brzoska: Der kommt mitten auf den Tisch. Da kann er bleiben.
+-> ende
+
+== sache_kanne
+! thema Die verwechselte Kanne
+! ding kanne
+adomeit: Es gibt im Viertel vier solche Kannen. Ich habe gestern aus einer fremden getrunken. Es war Kamille.
+adomeit/verlegen: Könnten Sie meine so bemalen, dass man sie erkennt? Auch morgens um vier?
+* Geben Sie her. [du bemalst die Kanne selbst]
+    ! ding weg
+    ! bemalen kanne
+    -> kanne_bunt
+* Heute schaffe ich das nicht.
+    ! ding weg
+    ~ nochmal = 1
+    adomeit: Dann rieche ich solange vorher daran.
+    -> ende
+
+== kanne_bunt
+{ergebnis==0} adomeit: Es eilt nicht. Ich habe den Deckel mit einem Faden markiert.
+{ergebnis==0} -> ende
+! ding kanne
+~ v.adomeit += 9
+{ergebnis==2} adomeit/staunen: Die ist ja viel zu schön für meinen Kaffee. Ich werde besseren kaufen müssen.
+{ergebnis==1} adomeit/froh: Die erkenne ich sofort. Sogar ohne Brille.
+! ding weg
+erzaehler: Er stellt sie so hin, dass das Bild zum Tor zeigt. Falls jemand kommt.
+-> ende
+
+== sache_kopfhoerer
+! thema Graue Kopfhörer
+! ding kopfhoerer
+nilay: Guck mal, meine Kopfhörer. Die sind so grau, ich such sie jede Nacht in der grauen Wäsche!
+nilay: Mach die bunt! Bitte! So bunt, dass die Leute die Musik sehen können!
+* Leg sie hin! [du bemalst die Kopfhörer selbst]
+    ! ding weg
+    ! bemalen kopfhoerer
+    -> kopf_bunt
+* Nicht jetzt.
+    ! ding weg
+    ~ nochmal = 1
+    nilay: Okay! Dann such ich sie heute nochmal!
+    -> ende
+
+== kopf_bunt
+{ergebnis==0} nilay: Lass dir Zeit! Ich sing solange selber!
+{ergebnis==0} -> ende
+! ding kopfhoerer
+~ v.nilay += 9
+{ergebnis==2} nilay/staunen: Oh mein Gott. Oh mein Gott! Die sind lauter geworden! Hörst du das?
+{ergebnis==1} nilay/froh: Ja! Jetzt find ich die sogar im Dunkeln!
+! ding weg
+nilay: Ich leg die nie wieder in die Tasche. Die liegen ab jetzt oben auf der Maschine.
+-> ende
+
+# ================================================================ Fälschungen
+== pohl_faelschung
+! thema Falsche Bilder von dir
+erzaehler: Im Fenster vom Kopierladen hängen drei Bilder. Sie sehen aus wie deine. Du hast sie nie gemalt.
+pohl/verlegen: Oh. Sie sind das. Sie sind echt. Ich dachte, Sie kommen nie hierher.
+pohl: Die Leute fragen danach. Ich habe eins kopiert und dann mit Buntstift ... Ich kann auch nichts anderes als Kopieren.
+* Und was malen Sie, wenn keiner fragt? [Pohl soll selbst malen]
+    ~ faelscher = 1
+    ~ v.pohl += 14
+    pohl/staunen: Ich? Nichts. Doch. Papierstau. Ich zeichne manchmal, wie das Papier im Gerät feststeckt.
+    ich: Das will ich sehen. Hängen Sie das ins Fenster.
+    pohl/verlegen: Das hat noch nie jemand sehen wollen. ... Ich nehme Ihre ab.
+* Machen Sie weiter. Aber wir teilen. [Geld für dich, andere mögen das nicht]
+    ~ faelscher = 2
+    ~ geld += 25
+    ~ v.pohl += 5
+    pohl: Teilen? Sie sind gar nicht böse? ... Hier. Das ist Ihre Hälfte bis heute. 25 Euro.
+* Das melde ich. [Pohl bekommt Ärger]
+    ~ faelscher = 3
+    ~ v.pohl -= 25
+    pohl/traurig: Ja. Das ist richtig so. Ich hätte mich auch gemeldet.
+-> ende
+
+== pohl_eigen
+! thema Papierstau, Teil eins
+~ v.pohl += 8
+pohl/froh: Es hängt. Mein eigenes. "Papierstau, Teil eins". Seit vorgestern.
+pohl: Eine Frau ist stehen geblieben. Sie hat gesagt: Genau so fühle ich mich. Und dann hat sie es gekauft.
+* Und was machen Sie jetzt?
+    ~ v.pohl += 4
+    pohl/verlegen: Teil zwei. Da kommt noch ein Stau dazu.
+* Ich wusste, dass Sie das können.
+    ~ v.pohl += 5
+    pohl: Ich nicht. Ich wusste es wirklich nicht. Ich bin 51.
+pohl: Hier, für Sie. Das ist mein erster Zwanziger mit Kunst. Den will ich nicht selbst ausgeben.
+~ geld += 20
+-> ende
+
+== pohl_partner
+! thema Abrechnung mit Pohl
+pohl: Es läuft gut. Zu gut. Ich habe diese Woche elf Bilder von Ihnen gemacht. Das ist mehr als Sie.
+~ geld += 40
+pohl: Ihre Hälfte sind 40 Euro. Bitte.
+* Schön. Weiter so.
+    ~ v.pohl += 2
+    pohl/muede: Weiter so. Ja. Ich träume schon in Ihren Farben. Meine habe ich vergessen.
+* Wir hören damit auf. Malen Sie etwas Eigenes. [keine Fälschungen mehr]
+    ~ faelscher = 1
+    ~ v.pohl += 10
+    pohl/staunen: Aufhören? ... Ich glaube, ich habe darauf gewartet, dass das jemand sagt.
+-> ende
+
+== nilay_faelschung
+! thema Nilay war in der Stadt
+nilay/traurig: Ich war in der Stadt. Im Kopierladen hingen drei von dir. Ich hab mich so gefreut!
+nilay: Und dann hab ich genau hingeguckt. Die sind gar nicht von dir. Das seh ich doch! Weißt du davon?
+* Ja. Ich bekomme die Hälfte. [die Wahrheit]
+    ~ v.nilay -= 5
+    nilay/traurig: Aber dann kaufen die Leute was von dir, wo du gar nicht drin bist. Das ist doch traurig.
+* Nein, keine Ahnung. [gelogen]
+    ~ v.nilay -= 2
+
+    nilay/skeptisch: Komisch. Der Mann hat gesagt, ihr teilt euch das.
+* Du hast recht. Ich rede mit ihm. [keine Fälschungen mehr]
+    ~ faelscher = 1
+    ~ v.nilay += 6
+    nilay/froh: Gut! Sag ihm, er soll seine eigenen Sachen machen! Jeder hat eigene Sachen!
+-> ende
+
+== quint_faelschung
+! thema Was aus Pohl wurde
+quint: Du hast den Pohl gemeldet, oder? Der hat eine Strafe bekommen. Dreihundert Euro.
+quint: Er fährt jetzt jeden Morgen mit mir. Zeitungen austragen, vor dem Laden. Er sagt nichts. Er sagt ja nie was.
+* Er hat meine Bilder gefälscht.
+    ~ v.quint += 1
+    quint: Hat er. Stimmt. War falsch. Müde sieht er trotzdem aus.
+* {geld>=30} Das wollte ich nicht. [du gibst 30 € für ihn]
+    ~ geld -= 30
+    ~ v.quint += 6
+    ~ v.pohl += 15
+    quint/froh: Dreißig Euro? Ich leg es ihm auf den Sitz. Ich sag, das hat jemand verloren.
+-> ende
+
+# ================================================================ Zum Merken: Lieblingsfarbe, kleine Geheimnisse, besondere Tage (erzeugt aus build/merk.txt, danach von Hand weiter pflegen)
+# lf_ Lieblingsfarbe 1-3, lk_ Kleinigkeit 1-3, gi_ in wie vielen Tagen: legt das Spiel je Durchgang fest. fw_/kw_/gb_ = gefragt. geb_ = Tag, gr_ = daran gedacht
+@extern fr_juri qz_juri qk_juri tag_ja_juri tag_nein_juri tag_vorbei_juri
+== fr_juri
+! thema Eine Frage, nur so
+~ nochmal = 1
+juri: Klar. Aber nur eine Frage, dann bin ich dran mit Weiterlaufen.
+* {!fw_juri} Was ist deine Lieblingsfarbe? [merk dir die Antwort]
+    ~ fw_juri = 1
+    ~ v.juri += 2
+    {lf_juri==1} juri: Orange! Wie der Bagger, der mal hier war. Der durfte alles kaputt machen.
+    {lf_juri==2} juri: Blau! Aber nicht so Himmelblau. So richtig Kugelschreiber.
+    {lf_juri==3} juri: Violett. Das kennt keiner in meiner Klasse, die sagen alle Lila.
+* {!kw_juri} Was ist dein Lieblingstier? [merk dir die Antwort]
+    ~ kw_juri = 1
+    ~ v.juri += 2
+    {lk_juri==1} juri: Die Schnecke. Die hat ihr Haus immer dabei. Die muss nie warten, bis einer aufschließt.
+    {lk_juri==2} juri: Die Krähe! Die klauen Pommes und gucken dich dabei an.
+    {lk_juri==3} juri: Der Wal. Der kann eine Stunde die Luft anhalten. Ich schaffe zwanzig Sekunden.
+* {!gb_juri} Wann hast du Geburtstag? [merk dir den Tag]
+    ~ gb_juri = 1
+    ~ v.juri += 2
+    juri: Ich werde neun! Ich hab es an die Tür geschrieben, aber es kam Regen.
+    {gi_juri==3} juri: In drei Tagen ist es so weit.
+    {gi_juri==4} juri: In vier Tagen ist es so weit.
+    {gi_juri==5} juri: In fünf Tagen ist es so weit.
+* Ein andermal.
+-> ende
+== qz_juri
+! thema Hast du zugehört?
+juri: Sag mal. Weißt du noch, was meine Lieblingsfarbe ist?
+* Orange
+    ~ mk_antwort = 1
+* Blau
+    ~ mk_antwort = 2
+* Violett
+    ~ mk_antwort = 3
+* Grün
+    ~ mk_antwort = 4
+* Das weiß ich nicht mehr. [ehrlich]
+    ~ mk_antwort = 5
+wenn mk_antwort==lf_juri -> qz_juri_ja
+wenn mk_antwort==5 -> qz_juri_ehrlich
+~ v.juri -= 2
+juri/skeptisch: Nein. Die ist es nicht.
+-> ende
+== qz_juri_ja
+~ v.juri += 7
+~ gemerkt += 1
+juri/froh: Ja! Genau die! Du hast es behalten.
+-> ende
+== qz_juri_ehrlich
+juri: Wenigstens tust du nicht so. Beim nächsten Mal passt du besser auf.
+-> ende
+== qk_juri
+! thema Hast du zugehört?
+juri: Weißt du noch, was mein Lieblingstier ist? Mama hat es vergessen.
+* Schnecke
+    ~ mk_antwort = 1
+* Krähe
+    ~ mk_antwort = 2
+* Wal
+    ~ mk_antwort = 3
+wenn mk_antwort==lk_juri -> qk_juri_ja
+~ v.juri -= 1
+juri: Nein. Macht nichts. Es ist auch ein schweres Tier.
+-> ende
+== qk_juri_ja
+~ v.juri += 7
+~ gemerkt += 1
+juri/froh: Du weißt es! Du hast mir richtig zugehört!
+-> ende
+== tag_ja_juri
+! thema Der besondere Tag
+~ v.juri += 12
+~ gemerkt += 1
+juri/staunen: Du hast dran gedacht! Du bist heute die erste Person! Mama kommt erst um acht.
+-> ende
+== tag_nein_juri
+juri: Heute doch nicht! Oder doch? Nein. Ich hätte das gemerkt.
+-> ende
+== tag_vorbei_juri
+! thema Ein Tag, der schon war
+juri/traurig: Gestern oder so war mein Geburtstag. Ich hab bis zum Abend geguckt, ob du kommst.
+* Es tut mir leid. Ich hab es vergessen.
+    ~ v.juri += 2
+    erzaehler: Das Nächste merkst du dir besser. Oder du schreibst es dir auf.
+* War das nicht erst morgen?
+    ~ v.juri -= 2
+    juri: Nein.
+-> ende
+
+@extern fr_brzoska qz_brzoska qk_brzoska tag_ja_brzoska tag_nein_brzoska tag_vorbei_brzoska
+== fr_brzoska
+! thema Eine Frage, nur so
+~ nochmal = 1
+brzoska: Fragen Sie nur. In meinem Alter ist jede Frage ein Besuch.
+* {!fw_brzoska} Was ist Ihre Lieblingsfarbe? [merk dir die Antwort]
+    ~ fw_brzoska = 1
+    ~ v.brzoska += 2
+    {lf_brzoska==1} brzoska: Gelb. Unsere erste Küche war gelb. Er hat zwei Eimer gestrichen, und einer davon war auf ihm.
+    {lf_brzoska==2} brzoska: Grün. So wie das Moos hinterm Haus. Da haben wir uns das erste Mal gezankt.
+    {lf_brzoska==3} brzoska: Violett. Ich hatte einen Hut in der Farbe. Den hat der Wind geholt, 1962.
+* {!kw_brzoska} Was haben Sie früher gern getan? [merk dir die Antwort]
+    ~ kw_brzoska = 1
+    ~ v.brzoska += 2
+    {lk_brzoska==1} brzoska: Tanzen. Jeden Samstag. Er konnte es nicht, aber er hat gezählt, ganz laut.
+    {lk_brzoska==2} brzoska: Schwimmen, im Kanal. Das war verboten. Deshalb war es ja so schön.
+    {lk_brzoska==3} brzoska: Singen, im Werkschor. Ich war zu laut. Man hat mich nach hinten gestellt.
+* {!gb_brzoska} Haben Sie bald einen besonderen Tag? [merk dir den Tag]
+    ~ gb_brzoska = 1
+    ~ v.brzoska += 2
+    brzoska: Unser Hochzeitstag. Ich decke dann für zwei. Das wissen nur Sie jetzt.
+    {gi_brzoska==3} brzoska: In drei Tagen ist es so weit.
+    {gi_brzoska==4} brzoska: In vier Tagen ist es so weit.
+    {gi_brzoska==5} brzoska: In fünf Tagen ist es so weit.
+* Ein andermal.
+-> ende
+== qz_brzoska
+! thema Hast du zugehört?
+brzoska: Sagen Sie mal. Wissen Sie noch, was meine Lieblingsfarbe ist?
+* Gelb
+    ~ mk_antwort = 1
+* Grün
+    ~ mk_antwort = 2
+* Violett
+    ~ mk_antwort = 3
+* Blau
+    ~ mk_antwort = 4
+* Das weiß ich nicht mehr. [ehrlich]
+    ~ mk_antwort = 5
+wenn mk_antwort==lf_brzoska -> qz_brzoska_ja
+wenn mk_antwort==5 -> qz_brzoska_ehrlich
+~ v.brzoska -= 2
+brzoska/skeptisch: Nein. Die ist es nicht.
+-> ende
+== qz_brzoska_ja
+~ v.brzoska += 7
+~ gemerkt += 1
+brzoska/froh: Ja! Genau die! Sie haben es behalten.
+-> ende
+== qz_brzoska_ehrlich
+brzoska: Wenigstens tun Sie nicht so. Dann achten Sie beim nächsten Mal darauf.
+-> ende
+== qk_brzoska
+! thema Hast du zugehört?
+brzoska: Ich habe Ihnen einmal erzählt, was ich früher so gern getan habe. Wissen Sie das noch?
+* Tanzen
+    ~ mk_antwort = 1
+* Schwimmen
+    ~ mk_antwort = 2
+* Singen
+    ~ mk_antwort = 3
+wenn mk_antwort==lk_brzoska -> qk_brzoska_ja
+~ v.brzoska -= 1
+brzoska: Nein, das war es nicht. Ach, ich verwechsle ja selber alles.
+-> ende
+== qk_brzoska_ja
+~ v.brzoska += 7
+~ gemerkt += 1
+brzoska/froh: Ja. Genau das. Jetzt weiß es wieder einer außer mir.
+-> ende
+== tag_ja_brzoska
+! thema Der besondere Tag
+~ v.brzoska += 12
+~ gemerkt += 1
+brzoska/staunen: Dass Sie das behalten haben. Kommen Sie, der zweite Teller steht schon da.
+-> ende
+== tag_nein_brzoska
+brzoska: Hochzeitstag? Nein, heute nicht. Oder wollen Sie mir einen Antrag machen?
+-> ende
+== tag_vorbei_brzoska
+! thema Ein Tag, der schon war
+brzoska/traurig: Unser Hochzeitstag ist vorbei. Ich habe beide Teller wieder abgewaschen.
+* Es tut mir leid. Ich hab es vergessen.
+    ~ v.brzoska += 2
+    erzaehler: Das Nächste merkst du dir besser. Oder du schreibst es dir auf.
+* War das nicht erst morgen?
+    ~ v.brzoska -= 2
+    brzoska: Nein.
+-> ende
+
+@extern fr_nilay qz_nilay qk_nilay tag_ja_nilay tag_nein_nilay tag_vorbei_nilay
+== fr_nilay
+! thema Eine Frage, nur so
+~ nochmal = 1
+nilay: Oh ja, frag! Mich fragt sonst immer nur einer, wann seine Hose fertig ist!
+* {!fw_nilay} Was ist deine Lieblingsfarbe? [merk dir die Antwort]
+    ~ fw_nilay = 1
+    ~ v.nilay += 2
+    {lf_nilay==1} nilay: ROT! Da brauchst du gar nicht überlegen. Rot ist die einzige Farbe, die laut ist!
+    {lf_nilay==2} nilay: Orange! Wie die Aprikosen bei meiner Tante. Ich hab mal vierzig gegessen!
+    {lf_nilay==3} nilay: Blau. Ganz tiefes. Das sag ich keinem, weil alle denken, ich bin eher so Konfetti.
+* {!kw_nilay} Was wolltest du mal werden? [merk dir die Antwort]
+    ~ kw_nilay = 1
+    ~ v.nilay += 2
+    {lk_nilay==1} nilay: Pilotin! Jetzt sitze ich vor zwölf runden Fenstern, und alles dreht sich. Fast dasselbe.
+    {lk_nilay==2} nilay: Sängerin! Ich übe immer beim Schleudern. Da hört mich keiner.
+    {lk_nilay==3} nilay: Tierärztin! Aber ich weine schon, wenn ein Pullover ein Loch hat.
+* {!gb_nilay} Wann hast du Geburtstag? [merk dir den Tag]
+    ~ gb_nilay = 1
+    ~ v.nilay += 2
+    nilay: Bald! Ich tu immer so, als wäre es mir egal. Es ist mir ÜBERHAUPT nicht egal!
+    {gi_nilay==3} nilay: In drei Tagen ist es so weit.
+    {gi_nilay==4} nilay: In vier Tagen ist es so weit.
+    {gi_nilay==5} nilay: In fünf Tagen ist es so weit.
+* Ein andermal.
+-> ende
+== qz_nilay
+! thema Hast du zugehört?
+nilay: Sag mal. Weißt du noch, was meine Lieblingsfarbe ist?
+* Rot
+    ~ mk_antwort = 1
+* Orange
+    ~ mk_antwort = 2
+* Blau
+    ~ mk_antwort = 3
+* Grün
+    ~ mk_antwort = 4
+* Das weiß ich nicht mehr. [ehrlich]
+    ~ mk_antwort = 5
+wenn mk_antwort==lf_nilay -> qz_nilay_ja
+wenn mk_antwort==5 -> qz_nilay_ehrlich
+~ v.nilay -= 2
+nilay/skeptisch: Nein. Die ist es nicht.
+-> ende
+== qz_nilay_ja
+~ v.nilay += 7
+~ gemerkt += 1
+nilay/froh: Ja! Genau die! Du hast es behalten.
+-> ende
+== qz_nilay_ehrlich
+nilay: Wenigstens tust du nicht so. Beim nächsten Mal passt du besser auf.
+-> ende
+== qk_nilay
+! thema Hast du zugehört?
+nilay: Wetten, du weißt nicht mehr, was ich als Kind mal werden wollte?
+* Pilotin
+    ~ mk_antwort = 1
+* Sängerin
+    ~ mk_antwort = 2
+* Tierärztin
+    ~ mk_antwort = 3
+wenn mk_antwort==lk_nilay -> qk_nilay_ja
+~ v.nilay -= 1
+nilay: Falsch! Ha! Gewonnen! ... Ein bisschen schade ist es schon.
+-> ende
+== qk_nilay_ja
+~ v.nilay += 7
+~ gemerkt += 1
+nilay/froh: DU WEISST ES! Ich hab die Wette verloren, und ich freu mich wie verrückt!
+-> ende
+== tag_ja_nilay
+! thema Der besondere Tag
+~ v.nilay += 12
+~ gemerkt += 1
+nilay/staunen: Du hast es dir GEMERKT! Mein Bruder hat angerufen und nach Waschpulver gefragt!
+-> ende
+== tag_nein_nilay
+nilay: Heute? Nein! Aber gratulier ruhig, ich nehm alles!
+-> ende
+== tag_vorbei_nilay
+! thema Ein Tag, der schon war
+nilay/traurig: Weißt du, was gestern oder vorgestern war? Nichts. Nur mein Geburtstag. Egal. Alles gut.
+* Es tut mir leid. Ich hab es vergessen.
+    ~ v.nilay += 2
+    erzaehler: Das Nächste merkst du dir besser. Oder du schreibst es dir auf.
+* War das nicht erst morgen?
+    ~ v.nilay -= 2
+    nilay: Nein.
+-> ende
+
+@extern fr_tomek qz_tomek qk_tomek tag_ja_tomek tag_nein_tomek tag_vorbei_tomek
+== fr_tomek
+! thema Eine Frage, nur so
+~ nochmal = 1
+tomek: Frag. Wenn die Antwort lang wird, höre ich vorher auf.
+* {!fw_tomek} Was ist deine Lieblingsfarbe? [merk dir die Antwort]
+    ~ fw_tomek = 1
+    ~ v.tomek += 2
+    {lf_tomek==1} tomek: Grün. Wenn Kupfer alt wird, wird es grün. Alt werden und dabei schöner, das kann nicht jeder.
+    {lf_tomek==2} tomek: Rot. Rost ist auch Rot. Er hat nur mehr Geduld.
+    {lf_tomek==3} tomek: Gelb. Mein erster Laster war gelb. Man hat ihn aus drei Dörfern gesehen.
+* {!kw_tomek} Was hörst du, wenn du allein arbeitest? [merk dir die Antwort]
+    ~ kw_tomek = 1
+    ~ v.tomek += 2
+    {lk_tomek==1} tomek: Regen auf Blech. Kostet nichts und hört nie auf, wenn es gerade gut ist.
+    {lk_tomek==2} tomek: Akkordeon. Von meiner Mutter. Die Kassette leiert, jetzt spielt sie langsamer als früher.
+    {lk_tomek==3} tomek: Fußball im Radio. Ich verstehe die Regeln nicht. Aber die Männer freuen sich so.
+* {!gb_tomek} Hast du bald einen besonderen Tag? [merk dir den Tag]
+    ~ gb_tomek = 1
+    ~ v.tomek += 2
+    tomek: Der Tag, an dem ich hier angekommen bin. Mit einem Koffer und dem falschen Bus.
+    {gi_tomek==3} tomek: In drei Tagen ist es so weit.
+    {gi_tomek==4} tomek: In vier Tagen ist es so weit.
+    {gi_tomek==5} tomek: In fünf Tagen ist es so weit.
+* Ein andermal.
+-> ende
+== qz_tomek
+! thema Hast du zugehört?
+tomek: Sag mal. Weißt du noch, was meine Lieblingsfarbe ist?
+* Grün
+    ~ mk_antwort = 1
+* Rot
+    ~ mk_antwort = 2
+* Gelb
+    ~ mk_antwort = 3
+* Blau
+    ~ mk_antwort = 4
+* Das weiß ich nicht mehr. [ehrlich]
+    ~ mk_antwort = 5
+wenn mk_antwort==lf_tomek -> qz_tomek_ja
+wenn mk_antwort==5 -> qz_tomek_ehrlich
+~ v.tomek -= 2
+tomek/skeptisch: Nein. Die ist es nicht.
+-> ende
+== qz_tomek_ja
+~ v.tomek += 7
+~ gemerkt += 1
+tomek/froh: Ja! Genau die! Du hast es behalten.
+-> ende
+== qz_tomek_ehrlich
+tomek: Wenigstens tust du nicht so. Beim nächsten Mal passt du besser auf.
+-> ende
+== qk_tomek
+! thema Hast du zugehört?
+tomek: Ich hab dir gesagt, was ich gern höre, wenn ich allein bin. Weißt du es noch?
+* Regen
+    ~ mk_antwort = 1
+* Akkordeon
+    ~ mk_antwort = 2
+* Fußball
+    ~ mk_antwort = 3
+wenn mk_antwort==lk_tomek -> qk_tomek_ja
+~ v.tomek -= 1
+tomek: Nein. Aber du hast wenigstens geraten.
+-> ende
+== qk_tomek_ja
+~ v.tomek += 7
+~ gemerkt += 1
+tomek/froh: Hm. Ja. Das hat sich noch keiner gemerkt.
+-> ende
+== tag_ja_tomek
+! thema Der besondere Tag
+~ v.tomek += 12
+~ gemerkt += 1
+tomek/staunen: Du weißt das noch. Komm, ich hab eine Dose Pfirsiche. Die mache ich nur einmal im Jahr auf.
+-> ende
+== tag_nein_tomek
+tomek: Heute ist nur Schrott gekommen. Ich bin an einem anderen Tag gekommen.
+-> ende
+== tag_vorbei_tomek
+! thema Ein Tag, der schon war
+tomek/traurig: Mein Tag war schon. Die Pfirsiche waren gut. Es waren viele für einen.
+* Es tut mir leid. Ich hab es vergessen.
+    ~ v.tomek += 2
+    erzaehler: Das Nächste merkst du dir besser. Oder du schreibst es dir auf.
+* War das nicht erst morgen?
+    ~ v.tomek -= 2
+    tomek: Nein.
+-> ende
+
+@extern fr_wuttke qz_wuttke qk_wuttke tag_ja_wuttke tag_nein_wuttke tag_vorbei_wuttke
+== fr_wuttke
+! thema Eine Frage, nur so
+~ nochmal = 1
+wuttke: Eine Frage zur Person? Gestattet. Eine. Pro Schicht.
+* {!fw_wuttke} Was ist Ihre Lieblingsfarbe? [merk dir die Antwort]
+    ~ fw_wuttke = 1
+    ~ v.wuttke += 2
+    {lf_wuttke==1} wuttke: Violett. Das steht so nicht in meiner Akte. Und da kommt es auch nicht rein.
+    {lf_wuttke==2} wuttke: Gelb. Wegen der Butterblumen. Ich sage den Kollegen: wegen der Warnwesten.
+    {lf_wuttke==3} wuttke: Grün. Beim Augenarzt sagten sie, das beruhigt. Seitdem gucke ich nach Dienstschluss auf Büsche.
+* {!kw_wuttke} Was machen Sie in Ihrer Freizeit? [merk dir die Antwort]
+    ~ kw_wuttke = 1
+    ~ v.wuttke += 2
+    {lk_wuttke==1} wuttke: Stricken. Die Mütze da ist von mir. Wenn jemand fragt, ist sie aus dem Laden.
+    {lk_wuttke==2} wuttke: Backen. Bienenstich, meistens. Den Bienen gegenüber verhalte ich mich neutral.
+    {lk_wuttke==3} wuttke: Rätselhefte. Mit Kugelschreiber! Ich lebe gern gefährlich.
+* {!gb_wuttke} Haben Sie bald einen besonderen Tag? [merk dir den Tag]
+    ~ gb_wuttke = 1
+    ~ v.wuttke += 2
+    wuttke: Mein Dienstjubiläum. Zwanzig Jahre. Man bekommt eine Nadel. Man muss sie selbst bestellen.
+    {gi_wuttke==3} wuttke: In drei Tagen ist es so weit.
+    {gi_wuttke==4} wuttke: In vier Tagen ist es so weit.
+    {gi_wuttke==5} wuttke: In fünf Tagen ist es so weit.
+* Ein andermal.
+-> ende
+== qz_wuttke
+! thema Hast du zugehört?
+wuttke: Sagen Sie mal. Wissen Sie noch, was meine Lieblingsfarbe ist?
+* Violett
+    ~ mk_antwort = 1
+* Gelb
+    ~ mk_antwort = 2
+* Grün
+    ~ mk_antwort = 3
+* Blau
+    ~ mk_antwort = 4
+* Das weiß ich nicht mehr. [ehrlich]
+    ~ mk_antwort = 5
+wenn mk_antwort==lf_wuttke -> qz_wuttke_ja
+wenn mk_antwort==5 -> qz_wuttke_ehrlich
+~ v.wuttke -= 2
+wuttke/skeptisch: Nein. Die ist es nicht.
+-> ende
+== qz_wuttke_ja
+~ v.wuttke += 7
+~ gemerkt += 1
+wuttke/froh: Ja! Genau die! Sie haben es behalten.
+-> ende
+== qz_wuttke_ehrlich
+wuttke: Wenigstens tun Sie nicht so. Dann achten Sie beim nächsten Mal darauf.
+-> ende
+== qk_wuttke
+! thema Hast du zugehört?
+wuttke: Kontrollfrage. Ich hatte Ihnen meine Freizeitbeschäftigung mitgeteilt. Welche war das?
+* Stricken
+    ~ mk_antwort = 1
+* Backen
+    ~ mk_antwort = 2
+* Rätsel
+    ~ mk_antwort = 3
+wenn mk_antwort==lk_wuttke -> qk_wuttke_ja
+~ v.wuttke -= 1
+wuttke: Falsch. Aber das ist vielleicht auch besser so. Vergessen Sie es ganz.
+-> ende
+== qk_wuttke_ja
+~ v.wuttke += 7
+~ gemerkt += 1
+wuttke/froh: Korrekt. Ich trage Sie als vertrauenswürdig ein. Mit Kugelschreiber.
+-> ende
+== tag_ja_wuttke
+! thema Der besondere Tag
+~ v.wuttke += 12
+~ gemerkt += 1
+wuttke/staunen: Sie ... haben den Termin eingehalten. Das hat in zwanzig Jahren noch niemand.
+-> ende
+== tag_nein_wuttke
+wuttke: Das Jubiläum ist nicht heute. Ich habe den Kalender doppelt geprüft.
+-> ende
+== tag_vorbei_wuttke
+! thema Ein Tag, der schon war
+wuttke/traurig: Das Jubiläum ist verstrichen. Die Nadel sitzt. Ich habe sie mir selbst angesteckt.
+* Es tut mir leid. Ich hab es vergessen.
+    ~ v.wuttke += 2
+    erzaehler: Das Nächste merkst du dir besser. Oder du schreibst es dir auf.
+* War das nicht erst morgen?
+    ~ v.wuttke -= 2
+    wuttke: Nein.
+-> ende
+
+@extern fr_kiki qz_kiki qk_kiki tag_ja_kiki tag_nein_kiki tag_vorbei_kiki
+== fr_kiki
+! thema Eine Frage, nur so
+~ nochmal = 1
+kiki: Okay. Aber wenn du das rumerzählst, steht morgen was über dich an der Wand.
+* {!fw_kiki} Was ist deine Lieblingsfarbe? [merk dir die Antwort]
+    ~ fw_kiki = 1
+    ~ v.kiki += 2
+    {lf_kiki==1} kiki: Rot. Weil man das nie ganz abkriegt. Die haben es versucht. Dreimal!
+    {lf_kiki==2} kiki: Blau. So wie es um halb fünf ist, kurz bevor man sowieso heim muss.
+    {lf_kiki==3} kiki: Orange. Die Dose war mal runtergesetzt. Jetzt ist es halt meine Farbe.
+* {!kw_kiki} Wovor hast du Angst? [merk dir die Antwort]
+    ~ kw_kiki = 1
+    ~ v.kiki += 2
+    {lk_kiki==1} kiki: Tauben. Lach nicht! Die gehen so, als wüssten sie was!
+    {lk_kiki==2} kiki: Fahrstühle. Ich nehm die Treppe und sag, das ist Training.
+    {lk_kiki==3} kiki: Gewitter. Dennis denkt, ich will dann nur zufällig Karten spielen.
+* {!gb_kiki} Hast du bald einen besonderen Tag? [merk dir den Tag]
+    ~ gb_kiki = 1
+    ~ v.kiki += 2
+    kiki: Mein Sprühtag! Da hab ich zum ersten Mal eine Wand gemacht. Der zählt mehr als Geburtstag.
+    {gi_kiki==3} kiki: In drei Tagen ist es so weit.
+    {gi_kiki==4} kiki: In vier Tagen ist es so weit.
+    {gi_kiki==5} kiki: In fünf Tagen ist es so weit.
+* Ein andermal.
+-> ende
+== qz_kiki
+! thema Hast du zugehört?
+kiki: Sag mal. Weißt du noch, was meine Lieblingsfarbe ist?
+* Rot
+    ~ mk_antwort = 1
+* Blau
+    ~ mk_antwort = 2
+* Orange
+    ~ mk_antwort = 3
+* Grün
+    ~ mk_antwort = 4
+* Das weiß ich nicht mehr. [ehrlich]
+    ~ mk_antwort = 5
+wenn mk_antwort==lf_kiki -> qz_kiki_ja
+wenn mk_antwort==5 -> qz_kiki_ehrlich
+~ v.kiki -= 2
+kiki/skeptisch: Nein. Die ist es nicht.
+-> ende
+== qz_kiki_ja
+~ v.kiki += 7
+~ gemerkt += 1
+kiki/froh: Ja! Genau die! Du hast es behalten.
+-> ende
+== qz_kiki_ehrlich
+kiki: Wenigstens tust du nicht so. Beim nächsten Mal passt du besser auf.
+-> ende
+== qk_kiki
+! thema Hast du zugehört?
+kiki: Ich hab dir mal gesagt, wovor ich Angst hab. Weißt du das noch? Hast du das wem erzählt?
+* Tauben
+    ~ mk_antwort = 1
+* Fahrstuhl
+    ~ mk_antwort = 2
+* Gewitter
+    ~ mk_antwort = 3
+wenn mk_antwort==lk_kiki -> qk_kiki_ja
+~ v.kiki -= 1
+kiki: Nee, falsch. Gut! Dann kannst du es auch keinem verraten.
+-> ende
+== qk_kiki_ja
+~ v.kiki += 7
+~ gemerkt += 1
+kiki/froh: Du weißt es noch. Und keiner hat gelacht. Also hast du dichtgehalten. Krass.
+-> ende
+== tag_ja_kiki
+! thema Der besondere Tag
+~ v.kiki += 12
+~ gemerkt += 1
+kiki/staunen: Alter! Du hast den Sprühtag nicht vergessen! Nicht mal Dennis kennt den Sprühtag!
+-> ende
+== tag_nein_kiki
+kiki: Sprühtag ist nicht heute. Aber wenn du feiern willst, ich bin dabei!
+-> ende
+== tag_vorbei_kiki
+! thema Ein Tag, der schon war
+kiki/traurig: Der Sprühtag war schon. Hab allein gefeiert. War voll super. Wirklich. Lass mich.
+* Es tut mir leid. Ich hab es vergessen.
+    ~ v.kiki += 2
+    erzaehler: Das Nächste merkst du dir besser. Oder du schreibst es dir auf.
+* War das nicht erst morgen?
+    ~ v.kiki -= 2
+    kiki: Nein.
+-> ende
+
+@extern fr_adomeit qz_adomeit qk_adomeit tag_ja_adomeit tag_nein_adomeit tag_vorbei_adomeit
+== fr_adomeit
+! thema Eine Frage, nur so
+~ nochmal = 1
+adomeit: Fragen Sie. Ich sitze ja. Und er da auch.
+* {!fw_adomeit} Was ist Ihre Lieblingsfarbe? [merk dir die Antwort]
+    ~ fw_adomeit = 1
+    ~ v.adomeit += 2
+    {lf_adomeit==1} adomeit: Blau. Arbeitsjackenblau. Vierzig Jahre getragen, und erst danach habe ich gemerkt, dass ich es mag.
+    {lf_adomeit==2} adomeit: Grün. Das Signal für freie Fahrt. Ich habe immer gewartet, bis es richtig grün war.
+    {lf_adomeit==3} adomeit: Rot. Der Hund hatte ein rotes Halsband, als ich ihn fand. Sonst hatte er nichts.
+* {!kw_adomeit} Was essen Sie am liebsten? [merk dir die Antwort]
+    ~ kw_adomeit = 1
+    ~ v.adomeit += 2
+    {lk_adomeit==1} adomeit: Milchreis. Mit zu viel Zimt. Meine Mutter ist beim Streuen immer ins Erzählen gekommen.
+    {lk_adomeit==2} adomeit: Pflaumenkuchen. Ohne Sahne. Die Sahne bekommt er.
+    {lk_adomeit==3} adomeit: Bratkartoffeln. Die schwarzen vom Rand. Die kriegt man nur, wenn man selber abwäscht.
+* {!gb_adomeit} Hat Ihr Hund eigentlich Geburtstag? [merk dir den Tag]
+    ~ gb_adomeit = 1
+    ~ v.adomeit += 2
+    adomeit: Ich weiß nicht, wann er geboren ist. Wir feiern den Tag, an dem er sich zu mir gesetzt hat.
+    {gi_adomeit==3} adomeit: In drei Tagen ist es so weit.
+    {gi_adomeit==4} adomeit: In vier Tagen ist es so weit.
+    {gi_adomeit==5} adomeit: In fünf Tagen ist es so weit.
+* Ein andermal.
+-> ende
+== qz_adomeit
+! thema Hast du zugehört?
+adomeit: Sagen Sie mal. Wissen Sie noch, was meine Lieblingsfarbe ist?
+* Blau
+    ~ mk_antwort = 1
+* Grün
+    ~ mk_antwort = 2
+* Rot
+    ~ mk_antwort = 3
+* Gelb
+    ~ mk_antwort = 4
+* Das weiß ich nicht mehr. [ehrlich]
+    ~ mk_antwort = 5
+wenn mk_antwort==lf_adomeit -> qz_adomeit_ja
+wenn mk_antwort==5 -> qz_adomeit_ehrlich
+~ v.adomeit -= 2
+adomeit/skeptisch: Nein. Die ist es nicht.
+-> ende
+== qz_adomeit_ja
+~ v.adomeit += 7
+~ gemerkt += 1
+adomeit/froh: Ja! Genau die! Sie haben es behalten.
+-> ende
+== qz_adomeit_ehrlich
+adomeit: Wenigstens tun Sie nicht so. Dann achten Sie beim nächsten Mal darauf.
+-> ende
+== qk_adomeit
+! thema Hast du zugehört?
+adomeit: Ich hatte Ihnen gesagt, was ich am liebsten esse. Das haben Sie bestimmt vergessen.
+* Milchreis
+    ~ mk_antwort = 1
+* Pflaumenkuchen
+    ~ mk_antwort = 2
+* Bratkartoffeln
+    ~ mk_antwort = 3
+wenn mk_antwort==lk_adomeit -> qk_adomeit_ja
+~ v.adomeit -= 1
+adomeit: Das ist es nicht. Aber es klingt auch gut. Ich könnte jetzt beides essen.
+-> ende
+== qk_adomeit_ja
+~ v.adomeit += 7
+~ gemerkt += 1
+adomeit/froh: Nein, das haben Sie nicht vergessen. Hörst du, Sicherung? Es hat jemand zugehört.
+-> ende
+== tag_ja_adomeit
+! thema Der besondere Tag
+~ v.adomeit += 12
+~ gemerkt += 1
+adomeit/staunen: Sie denken an seinen Tag! Er wedelt. Das macht er sonst nur bei Wurst.
+-> ende
+== tag_nein_adomeit
+adomeit: Heute ist nicht sein Tag. Aber er hat Ihnen zugehört. Er hofft jetzt auf Wurst.
+-> ende
+== tag_vorbei_adomeit
+! thema Ein Tag, der schon war
+adomeit/traurig: Sein Tag ist vorbei. Wir hatten eine Wurst. Er hat mir die Hälfte gelassen.
+* Es tut mir leid. Ich hab es vergessen.
+    ~ v.adomeit += 2
+    erzaehler: Das Nächste merkst du dir besser. Oder du schreibst es dir auf.
+* War das nicht erst morgen?
+    ~ v.adomeit -= 2
+    adomeit: Nein.
+-> ende
+
+@extern fr_sandmann qz_sandmann qk_sandmann tag_ja_sandmann tag_nein_sandmann tag_vorbei_sandmann
+== fr_sandmann
+! thema Eine Frage, nur so
+~ nochmal = 1
+sandmann: Eine private Frage? Das steht nicht in meinem Kalender. Also schnell.
+* {!fw_sandmann} Was ist Ihre Lieblingsfarbe? [merk dir die Antwort]
+    ~ fw_sandmann = 1
+    ~ v.sandmann += 2
+    {lf_sandmann==1} sandmann: Violett. In meinen Plänen kommt es nie vor. Es wäre jedes Mal zu teuer.
+    {lf_sandmann==2} sandmann: Gelb. Ich habe einen gelben Regenmantel. Er hängt im Schrank, und dort weiß er, warum.
+    {lf_sandmann==3} sandmann: Orange. Fragen Sie nicht, warum. Ich habe es selbst nie berechnen können.
+* {!kw_sandmann} Was wollten Sie als Kind bauen? [merk dir die Antwort]
+    ~ kw_sandmann = 1
+    ~ v.sandmann += 2
+    {lk_sandmann==1} sandmann: Ein Baumhaus. Es hatte vier Etagen. Der Baum war dagegen.
+    {lk_sandmann==2} sandmann: Einen Leuchtturm. Mitten in der Stadt. Damit alle nach Hause finden.
+    {lk_sandmann==3} sandmann: Eine Brücke. Vom Kinderzimmer zu meiner Freundin gegenüber. Neun Meter zwanzig.
+* {!gb_sandmann} Haben Sie bald Geburtstag? [merk dir den Tag]
+    ~ gb_sandmann = 1
+    ~ v.sandmann += 2
+    sandmann: Demnächst. Ich lege Termine auf den Tag. Dann fällt es nicht auf, wenn keiner anruft.
+    {gi_sandmann==3} sandmann: In drei Tagen ist es so weit.
+    {gi_sandmann==4} sandmann: In vier Tagen ist es so weit.
+    {gi_sandmann==5} sandmann: In fünf Tagen ist es so weit.
+* Ein andermal.
+-> ende
+== qz_sandmann
+! thema Hast du zugehört?
+sandmann: Sagen Sie mal. Wissen Sie noch, was meine Lieblingsfarbe ist?
+* Violett
+    ~ mk_antwort = 1
+* Gelb
+    ~ mk_antwort = 2
+* Orange
+    ~ mk_antwort = 3
+* Blau
+    ~ mk_antwort = 4
+* Das weiß ich nicht mehr. [ehrlich]
+    ~ mk_antwort = 5
+wenn mk_antwort==lf_sandmann -> qz_sandmann_ja
+wenn mk_antwort==5 -> qz_sandmann_ehrlich
+~ v.sandmann -= 2
+sandmann/skeptisch: Nein. Die ist es nicht.
+-> ende
+== qz_sandmann_ja
+~ v.sandmann += 7
+~ gemerkt += 1
+sandmann/froh: Ja! Genau die! Sie haben es behalten.
+-> ende
+== qz_sandmann_ehrlich
+sandmann: Wenigstens tun Sie nicht so. Dann achten Sie beim nächsten Mal darauf.
+-> ende
+== qk_sandmann
+! thema Hast du zugehört?
+sandmann: Ich prüfe gern, ob jemand zuhört. Was wollte ich als Kind bauen?
+* Baumhaus
+    ~ mk_antwort = 1
+* Leuchtturm
+    ~ mk_antwort = 2
+* Brücke
+    ~ mk_antwort = 3
+wenn mk_antwort==lk_sandmann -> qk_sandmann_ja
+~ v.sandmann -= 1
+sandmann: Nein. Aber das haben die meisten nicht einmal gefragt.
+-> ende
+== qk_sandmann_ja
+~ v.sandmann += 7
+~ gemerkt += 1
+sandmann/froh: Richtig. Ich hatte mit einem Fehler gerechnet. Ich verrechne mich sonst nie.
+-> ende
+== tag_ja_sandmann
+! thema Der besondere Tag
+~ v.sandmann += 12
+~ gemerkt += 1
+sandmann/staunen: Sie sind der erste Termin heute, der nicht im Kalender stand. Danke. Wirklich.
+-> ende
+== tag_nein_sandmann
+sandmann: Mein Geburtstag ist nicht heute. Aber notieren Sie ruhig weiter. Sie sind nah dran.
+-> ende
+== tag_vorbei_sandmann
+! thema Ein Tag, der schon war
+sandmann/traurig: Mein Geburtstag war sehr produktiv. Sieben Termine. Keiner hat etwas gesagt.
+* Es tut mir leid. Ich hab es vergessen.
+    ~ v.sandmann += 2
+    erzaehler: Das Nächste merkst du dir besser. Oder du schreibst es dir auf.
+* War das nicht erst morgen?
+    ~ v.sandmann -= 2
+    sandmann: Nein.
+-> ende
+
+# ---------------------------------------------------------------- Merk dir das: Losung, Einkauf, Versteck
+@extern lo_wuttke lo2_wuttke ein_brzoska ein2_brzoska ver_tomek ver2_tomek
+== lo_wuttke
+! thema Die Losung der Nachtschicht
+wuttke: Moment. Sie sind ja öfter nachts unterwegs. Dann brauchen Sie die neue Losung.
+{mk_losung==1} wuttke: Sie lautet: Rostiger Reiher. Nicht aufschreiben!
+{mk_losung==2} wuttke: Sie lautet: Kalter Kaffee. Nicht aufschreiben!
+{mk_losung==3} wuttke: Sie lautet: Stiller Dienstag. Nicht aufschreiben!
+wuttke: Ich werde Sie prüfen. Unangekündigt.
+-> ende
+== lo2_wuttke
+! thema Halt, wer da?
+wuttke: Halt! Losung!
+* Kalter Dienstag.
+    ~ mk_antwort = 4
+* Rostiger Reiher.
+    ~ mk_antwort = 1
+* Stiller Dienstag.
+    ~ mk_antwort = 3
+* Kalter Kaffee.
+    ~ mk_antwort = 2
+wenn mk_antwort==mk_losung -> lo2_ja
+wuttke: Falsch. Ich lasse Sie trotzdem durch. Ich kenne Sie ja. Aber der Form halber: falsch.
+-> ende
+== lo2_ja
+~ v.wuttke += 7
+~ geld += 5
+~ gemerkt += 1
+wuttke/froh: Richtig! Sie sind die erste Person, die das kann. Fünf Euro aus der Prämienkasse!
+-> ende
+== ein_brzoska
+! thema Frau Brzoskas Einkauf
+brzoska: Ich schreibe mir nie etwas auf, und dann stehe ich im Laden. Merken Sie sich das für mich?
+{mk_einkauf==1} brzoska: Für die Suppe fehlen mir noch Graupen, Sellerie und Majoran.
+{mk_einkauf==2} brzoska: Für die Suppe fehlen mir noch Linsen, Essig und Lorbeer.
+{mk_einkauf==3} brzoska: Für die Suppe fehlen mir noch Bohnen, Speck und Kümmel.
+brzoska: In zwei Tagen gehe ich los. Dann frage ich Sie.
+-> ende
+== ein2_brzoska
+! thema Was war es noch gleich?
+brzoska: So, die Tasche habe ich. Was brauche ich jetzt für meine Suppe?
+* Linsen, Essig und Lorbeer.
+    ~ mk_antwort = 2
+* Bohnen, Speck und Kümmel.
+    ~ mk_antwort = 3
+* Linsen, Speck und Majoran.
+    ~ mk_antwort = 4
+* Graupen, Sellerie und Majoran.
+    ~ mk_antwort = 1
+wenn mk_antwort==mk_einkauf -> ein2_ja
+brzoska/skeptisch: Hm. Das klingt nach einer Suppe, die ich noch nie gekocht habe. Na, wir werden sehen.
+-> ende
+== ein2_ja
+~ v.brzoska += 7
+~ gemerkt += 1
+brzoska/froh: Genau das war es! Sie kriegen den ersten Teller. Und den letzten auch.
+! essen
+-> ende
+== ver_tomek
+! thema Tomeks Versteck
+tomek: Ich verliere dauernd den Schlüssel vom Tor. Jetzt liegt einer versteckt. Du merkst dir, wo.
+{mk_versteck==1} tomek: Unter dem Auto ohne Türen. Linkes Vorderrad.
+{mk_versteck==2} tomek: Im Ofenrohr. Ganz hinten, da ist Ruß.
+{mk_versteck==3} tomek: In der blauen Gießkanne. Die ohne Boden steht daneben.
+tomek: Wenn ich frage, war es dringend.
+-> ende
+== ver2_tomek
+! thema Tomek steht vor dem Tor
+tomek/traurig: Schlüssel weg. Und ich weiß nicht mehr, wo der andere liegt. Du?
+* In der blauen Gießkanne.
+    ~ mk_antwort = 3
+* Unter dem Auto, linkes Vorderrad.
+    ~ mk_antwort = 1
+* Unter der Fußmatte.
+    ~ mk_antwort = 4
+* Im Ofenrohr, ganz hinten.
+    ~ mk_antwort = 2
+wenn mk_antwort==mk_versteck -> ver2_ja
+tomek: Da hab ich schon geguckt. Gut. Dann klettere ich. Ich bin zu groß zum Klettern.
+-> ende
+== ver2_ja
+~ v.tomek += 7
+~ geld += 4
+~ gemerkt += 1
+tomek/froh: Da ist er. Du bist besser als mein Kopf. Hier, vier Euro. Sag nichts.
+-> ende
+
+# ---------------------------------------------------------------- Jemand bekommt etwas in der Lieblingsfarbe (fw_ = du hattest gefragt)
+@extern freu_juri
+@extern freu_brzoska
+@extern freu_nilay
+@extern freu_tomek
+@extern freu_wuttke
+@extern freu_kiki
+@extern freu_adomeit
+@extern freu_sandmann
+== freu_juri
+! thema Genau die richtige Farbe
+{fw_juri & lf_juri==1} juri/staunen: Das ist ja Orange! Du hast dir gemerkt, was meine Farbe ist!
+{fw_juri & lf_juri==2} juri/staunen: Das ist ja Blau! Du hast dir gemerkt, was meine Farbe ist!
+{fw_juri & lf_juri!=1 & lf_juri!=2} juri/staunen: Das ist ja Violett! Du hast dir gemerkt, was meine Farbe ist!
+{!fw_juri & lf_juri==1} juri/froh: Orange? Woher weißt du, dass ich das am liebsten mag?
+{!fw_juri & lf_juri==2} juri/froh: Blau? Woher weißt du, dass ich das am liebsten mag?
+{!fw_juri & lf_juri!=1 & lf_juri!=2} juri/froh: Violett? Woher weißt du, dass ich das am liebsten mag?
+-> ende
+
+== freu_brzoska
+! thema Genau die richtige Farbe
+{fw_brzoska & lf_brzoska==1} brzoska/staunen: Gelb. Das haben Sie behalten? Da muss ich mich kurz hinsetzen.
+{fw_brzoska & lf_brzoska==2} brzoska/staunen: Grün. Das haben Sie behalten? Da muss ich mich kurz hinsetzen.
+{fw_brzoska & lf_brzoska!=1 & lf_brzoska!=2} brzoska/staunen: Violett. Das haben Sie behalten? Da muss ich mich kurz hinsetzen.
+{!fw_brzoska & lf_brzoska==1} brzoska/froh: Ausgerechnet Gelb. Hat Ihnen das jemand verraten?
+{!fw_brzoska & lf_brzoska==2} brzoska/froh: Ausgerechnet Grün. Hat Ihnen das jemand verraten?
+{!fw_brzoska & lf_brzoska!=1 & lf_brzoska!=2} brzoska/froh: Ausgerechnet Violett. Hat Ihnen das jemand verraten?
+-> ende
+
+== freu_nilay
+! thema Genau die richtige Farbe
+{fw_nilay & lf_nilay==1} nilay/staunen: Rot! Meine Farbe! Du hast ZUGEHÖRT! Weißt du, wie selten das ist?
+{fw_nilay & lf_nilay==2} nilay/staunen: Orange! Meine Farbe! Du hast ZUGEHÖRT! Weißt du, wie selten das ist?
+{fw_nilay & lf_nilay!=1 & lf_nilay!=2} nilay/staunen: Blau! Meine Farbe! Du hast ZUGEHÖRT! Weißt du, wie selten das ist?
+{!fw_nilay & lf_nilay==1} nilay/froh: Rot! Das ist ja meine Lieblingsfarbe! Kannst du Gedanken lesen?
+{!fw_nilay & lf_nilay==2} nilay/froh: Orange! Das ist ja meine Lieblingsfarbe! Kannst du Gedanken lesen?
+{!fw_nilay & lf_nilay!=1 & lf_nilay!=2} nilay/froh: Blau! Das ist ja meine Lieblingsfarbe! Kannst du Gedanken lesen?
+-> ende
+
+== freu_tomek
+! thema Genau die richtige Farbe
+{fw_tomek & lf_tomek==1} tomek/staunen: Grün. Das hab ich dir mal gesagt. Und du hast es behalten. Hm.
+{fw_tomek & lf_tomek==2} tomek/staunen: Rot. Das hab ich dir mal gesagt. Und du hast es behalten. Hm.
+{fw_tomek & lf_tomek!=1 & lf_tomek!=2} tomek/staunen: Gelb. Das hab ich dir mal gesagt. Und du hast es behalten. Hm.
+{!fw_tomek & lf_tomek==1} tomek/froh: Grün. Als hättest du mich gefragt.
+{!fw_tomek & lf_tomek==2} tomek/froh: Rot. Als hättest du mich gefragt.
+{!fw_tomek & lf_tomek!=1 & lf_tomek!=2} tomek/froh: Gelb. Als hättest du mich gefragt.
+-> ende
+
+== freu_wuttke
+! thema Genau die richtige Farbe
+{fw_wuttke & lf_wuttke==1} wuttke/staunen: Violett! Sie haben sich das notiert! ... Nicht notiert? Gemerkt? Einfach so?
+{fw_wuttke & lf_wuttke==2} wuttke/staunen: Gelb! Sie haben sich das notiert! ... Nicht notiert? Gemerkt? Einfach so?
+{fw_wuttke & lf_wuttke!=1 & lf_wuttke!=2} wuttke/staunen: Grün! Sie haben sich das notiert! ... Nicht notiert? Gemerkt? Einfach so?
+{!fw_wuttke & lf_wuttke==1} wuttke/froh: Violett. Wer hat Ihnen das gesagt? Das ist vertraulich!
+{!fw_wuttke & lf_wuttke==2} wuttke/froh: Gelb. Wer hat Ihnen das gesagt? Das ist vertraulich!
+{!fw_wuttke & lf_wuttke!=1 & lf_wuttke!=2} wuttke/froh: Grün. Wer hat Ihnen das gesagt? Das ist vertraulich!
+-> ende
+
+== freu_kiki
+! thema Genau die richtige Farbe
+{fw_kiki & lf_kiki==1} kiki/staunen: Rot! Das hast du für MICH genommen, oder? Du hast dir das gemerkt!
+{fw_kiki & lf_kiki==2} kiki/staunen: Blau! Das hast du für MICH genommen, oder? Du hast dir das gemerkt!
+{fw_kiki & lf_kiki!=1 & lf_kiki!=2} kiki/staunen: Orange! Das hast du für MICH genommen, oder? Du hast dir das gemerkt!
+{!fw_kiki & lf_kiki==1} kiki/froh: Rot? Krass. Genau mein Ding. Hast du geraten?
+{!fw_kiki & lf_kiki==2} kiki/froh: Blau? Krass. Genau mein Ding. Hast du geraten?
+{!fw_kiki & lf_kiki!=1 & lf_kiki!=2} kiki/froh: Orange? Krass. Genau mein Ding. Hast du geraten?
+-> ende
+
+== freu_adomeit
+! thema Genau die richtige Farbe
+{fw_adomeit & lf_adomeit==1} adomeit/staunen: Blau. Das habe ich Ihnen nur einmal gesagt. Einmal. Und es hat gereicht.
+{fw_adomeit & lf_adomeit==2} adomeit/staunen: Grün. Das habe ich Ihnen nur einmal gesagt. Einmal. Und es hat gereicht.
+{fw_adomeit & lf_adomeit!=1 & lf_adomeit!=2} adomeit/staunen: Rot. Das habe ich Ihnen nur einmal gesagt. Einmal. Und es hat gereicht.
+{!fw_adomeit & lf_adomeit==1} adomeit/froh: Ach, Blau. Das ist mir die liebste. Das konnten Sie nicht wissen.
+{!fw_adomeit & lf_adomeit==2} adomeit/froh: Ach, Grün. Das ist mir die liebste. Das konnten Sie nicht wissen.
+{!fw_adomeit & lf_adomeit!=1 & lf_adomeit!=2} adomeit/froh: Ach, Rot. Das ist mir die liebste. Das konnten Sie nicht wissen.
+-> ende
+
+== freu_sandmann
+! thema Genau die richtige Farbe
+{fw_sandmann & lf_sandmann==1} sandmann/staunen: Violett. Sie haben sich das gemerkt. Ich muss kurz weggucken.
+{fw_sandmann & lf_sandmann==2} sandmann/staunen: Gelb. Sie haben sich das gemerkt. Ich muss kurz weggucken.
+{fw_sandmann & lf_sandmann!=1 & lf_sandmann!=2} sandmann/staunen: Orange. Sie haben sich das gemerkt. Ich muss kurz weggucken.
+{!fw_sandmann & lf_sandmann==1} sandmann/froh: Violett. Das war in keinem Plan. Woher wussten Sie das?
+{!fw_sandmann & lf_sandmann==2} sandmann/froh: Gelb. Das war in keinem Plan. Woher wussten Sie das?
+{!fw_sandmann & lf_sandmann!=1 & lf_sandmann!=2} sandmann/froh: Orange. Das war in keinem Plan. Woher wussten Sie das?
+-> ende
+
+
+@extern ng_zaehler1 ng_zaehler2 ng_zaehler3 ng_zaehler4 ng_kaefig1 ng_kaefig2 ng_kaefig3 ng_kaefig4 ng_mantel1 ng_mantel2 ng_mantel3 ng_mantel4
+== ng_zaehler1
+! thema Ein Mann zählt nachts Laternen
+zaehler: Siebzehn. Achtzehn. Neunzehn. So. Jetzt dürfen Sie reden.
+* Warum zählen Sie die Laternen?
+    zaehler: Weil es sonst keiner merkt, wenn eine fehlt.
+* Warum haben Sie einen Schirm? Es regnet nicht.
+    zaehler: Gegen den Mond. Der leuchtet auch und gehört nicht auf die Liste.
+zaehler: Neunzehn Stück. Merken Sie sich das bitte. Falls ich mal den Zettel verliere.
+-> ende
+
+== ng_zaehler2
+! thema Wie viele Laternen sind es?
+zaehler/verlegen: Sie kommen mir gerade recht. Der Zettel ist weg. Wie viele waren es?
+~ ng_antwort = 0
+* Siebzehn.
+* Neunzehn.
+    ~ ng_antwort = 1
+* Einundzwanzig.
+wenn ng_antwort==1 -> ng_zaehler2_ja
+zaehler/skeptisch: Hm. Das klingt falsch. Ich fange lieber noch mal von vorn an. Eins.
+-> ende
+== ng_zaehler2_ja
+~ geld += 3
+~ gemerkt += 1
+zaehler/froh: Neunzehn! Stimmt. Hier, drei Euro. So viel bekomme ich auch für eine Nacht.
+-> ende
+
+== ng_zaehler3
+! thema Eine Laterne zu viel
+zaehler/staunen: Heute sind es zwanzig. Ich habe dreimal gezählt.
+ich: Ist eine neue dazugekommen?
+zaehler: Ja. Unter der Brücke. Es ist Ihr Feuer. Ich habe es mitgezählt.
+zaehler/froh: Jetzt merkt es auch einer, wenn Sie mal fehlen.
+-> ende
+
+== ng_zaehler4
+zaehler: Zwanzig. Alle da. Ihr Feuer auch. Gute Nacht.
+-> ende
+
+== ng_kaefig1
+! thema Eine Glühbirne im Vogelkäfig
+kaefig: Pst. Leise bitte.
+ich: Da ist gar kein Vogel drin. Nur eine Glühbirne.
+kaefig: Ich weiß. Er ist weggeflogen. Das Licht zeigt ihm, wo er wohnt.
+* Wie sieht er aus?
+    kaefig: Klein und grau. Er kann nur ein Lied, und das singt er falsch.
+* Er kommt bestimmt wieder.
+    kaefig/muede: Das sagen alle. Dann gehen sie schlafen, und ich laufe weiter.
+kaefig: Wenn Sie ihn sehen, sagen Sie es mir. Aber nur, wenn es stimmt.
+-> ende
+
+== ng_kaefig2
+! thema Hast du den Vogel gesehen?
+kaefig: Haben Sie ihn gesehen? Klein, grau, singt falsch.
+~ ng_ehrlich = 0
+* Nein. Leider nicht. [das ist die Wahrheit]
+    ~ ng_ehrlich = 1
+    kaefig/froh: Danke. Die meisten sagen Ja, damit ich mich freue. Das ist schlimmer.
+* Ja, vorhin, gleich da drüben! [das ist gelogen]
+    kaefig/traurig: Da drüben war ich gerade. Sie lügen freundlich. Aber Sie lügen.
+-> ende
+
+== ng_kaefig3
+! thema Der Vogel war da
+kaefig/froh: Er war hier. Gestern, kurz bevor es hell wurde.
+ich: Und wo ist er jetzt?
+kaefig: Wieder weg. Aber er hat gesungen. Falsch, wie immer. Es geht ihm gut.
+wenn ng_ehrlich==1 -> ng_kaefig3_ehrlich
+kaefig: Die Tür lasse ich jetzt offen. Gute Nacht.
+-> ende
+== ng_kaefig3_ehrlich
+~ geld += 5
+kaefig: Sie waren ehrlich zu mir. Hier, das Futtergeld. Er findet draußen selbst etwas.
+-> ende
+
+== ng_kaefig4
+kaefig: Das Licht bleibt trotzdem an. Er weiß dann, dass jemand wach ist.
+-> ende
+
+== ng_mantel1
+! thema Ein sehr großer Mann
+mantel: Guten Abend. Ich bin ein ganz normaler Mann.
+erzaehler: Der Bauch von dem Mann niest.
+* Gesundheit, mein Herr.
+    mantel/froh: Danke! Hast du gehört? Wir sind ein Herr! Ich meine: ich.
+* Ihr seid zwei Kinder in einem Mantel.
+    mantel/skeptisch: Nein. Ich habe einen Bart. Kinder haben keinen Bart.
+mantel: Ich muss jetzt weiter. Zur Arbeit. Wie jeder Mann.
+-> ende
+
+== ng_mantel2
+! thema Der Mann hat einen Beruf
+mantel: Guten Abend. Ich komme gerade von der Arbeit. Ich bin Zöllner. Und Pirat.
+* Beides? Geht das denn?
+    mantel/froh: Halbe Tage.
+* Es ist spät. Wartet zu Hause niemand?
+    mantel/traurig: Noch nicht. Mama arbeitet nachts. Zu Hause ist es so leise.
+mantel: Hier draußen brennt wenigstens Licht. Und Sie sind ja auch noch wach.
+-> ende
+
+== ng_mantel3
+! thema Ein Geschenk von zweien
+mantel/froh: Mama hat ab nächster Woche Tagschicht! Dann muss ich nachts nicht mehr groß sein.
+ich: Das ist schön. Dann schlaft ihr beide endlich aus.
+mantel/verlegen: Ja. Hier, das ist für Sie. Von uns beiden. Von mir!
+~ geld += 2
+erzaehler: Zwei Euro, ganz warm. Eine Hand kam oben aus dem Mantel, eine unten.
+-> ende
+
+== ng_mantel4
+mantel: Guten Abend. Nur noch heute ein Mann. Morgen wieder wir.
+-> ende
+
+# ================================================================ Mara. mara: 1 Konkurrenz, 2 ihr arbeitet zusammen, 3 Streit. mara_wette: Tag der Wette
+@extern mara_wettet mara_ehrlich mara_langsam mara_frieden kh_anfang kh_vogt kh_pohl_frage kh_quint_frage kh_mara_frage kh_los kh_nacht kh_danach_gut kh_danach_zu pj_nilay pj_juri pj_adomeit pj_kiki
+== mara_wettet
+! thema Eine Wette mit Mara
+mara/froh: Wetten, dass ich heute mehr verkaufe als du? Zwanzig Euro.
+mara: Gezählt wird bis Mitternacht. Wer weniger hat, zahlt. Ganz einfach.
+* {geld>=20} Abgemacht. [verkauf heute mehr als sie, es geht um 20 €]
+    ~ mara_wette = tag
+    ~ mara_start = verkauft
+    mara/froh: Ha! Ich hab schon zwei weg. Beeil dich.
+* Ich male nicht um die Wette.
+    ~ v.mara += 3
+    mara/skeptisch: Schade. Dann zähl ich eben allein.
+* Wenn die Leute lieber zu dir gehen, ist das eben so.
+    ~ v.mara += 5
+    mara/verlegen: Das ... ist eine sehr langweilige Antwort. Und eine nette.
+-> ende
+
+== mara_ehrlich
+! thema Mara und die zehn Minuten
+erzaehler: Mara sitzt vor einem leeren Papier. Der Pinsel ist trocken.
+mara: Kann ich dich was fragen? Wie lange sitzt du an einem Bild?
+* Bis es fertig ist.
+    mara/traurig: Und woran merkt man das? Ich merke das nie. Ich höre auf, wenn die Uhr piept.
+* Manchmal lange.
+    mara/traurig: Ich nie. Zehn Minuten, dann piept die Uhr.
+mara: Elf Jahre lang habe ich Preisschilder für das Kaufhaus gemalt. Zehn Minuten pro Schild. Rot, gelb, fertig.
+mara: Ich habe es probiert. Etwas Langsames. Nach zehn Minuten zittert mir die Hand, und ich mache einen Preis drauf.
+* Wir machen zusammen einen Stand. [keine Konkurrenz mehr, du verdienst mit]
+    ~ mara = 2
+    ~ mara_tag = tag
+    ~ v.mara += 20
+    mara/staunen: Zusammen? Ich mache die Schilder, du die Bilder. Und ich lerne das Langsame.
+    mara/froh: Ich verkaufe Drucke von dir mit. Die Hälfte ist deine. Ohne Rabatt!
+* Dann nimm mir nicht die Kunden weg. [Streit: noch mehr Leute gehen zu ihr]
+    ~ mara = 3
+    ~ v.mara -= 25
+    mara/wuetend: Ah. So einer bist du. Dann wird ab morgen alles billiger.
+* Mal weiter, wenn es piept. Nur eine Minute. [bleibt Konkurrenz, aber mag dich mehr]
+    ~ v.mara += 12
+    mara/skeptisch: Eine Minute. Nach dem Piepen. ... Das klingt verboten. Ich probier es.
+-> ende
+
+== mara_langsam
+! thema Maras langsames Bild
+mara/verlegen: Guck mal. Nicht lachen. Vierzig Minuten.
+erzaehler: Ein kleines Bild von einem Fenster. Kein Rot, kein Gelb. Unten in der Ecke ist etwas übermalt. Man erkennt noch ein Eurozeichen.
+* Das ist das beste, das ich von dir kenne.
+    ~ v.mara += 12
+    mara/froh: Ich hab es dreimal weggeworfen und dreimal wieder rausgeholt!
+* Was kostet es?
+    ~ v.mara += 8
+    mara/staunen: Nichts. Das ... das verkauf ich nicht. Hab ich das gerade gesagt?
+mara: Hier, dein Teil vom Stand. Und ein bisschen mehr. Für das Papier.
+~ geld += 25
+-> ende
+
+== mara_frieden
+! thema Schluss mit dem Streit
+mara/muede: Vier Euro pro Bild. Dann drei. Dann zwei. Gestern hat einer gefragt, ob ich was dazugebe.
+mara: So geht das nicht weiter. Bei mir nicht, und bei dir bestimmt auch nicht.
+* Tut mir leid, was ich gesagt habe. Machen wir zusammen weiter? [Streit beenden, gemeinsamer Stand]
+    ~ mara = 2
+    ~ mara_tag = tag
+    ~ v.mara += 25
+    mara/froh: Gut. Aber die Schilder mache ich!
+* Jeder an seinem Platz. Ohne Rabatte. [Streit beenden, sie bleibt Konkurrenz]
+    ~ mara = 1
+    ~ v.mara += 12
+    mara: Damit kann ich leben. Hand drauf. Vorsicht, die ist rot.
+* Du hast angefangen. [Streit geht weiter]
+    ~ nochmal = 1
+    ~ v.mara -= 5
+    mara/wuetend: Dann eben ein Euro fünfzig!
+-> ende
+
+# ================================================================ Das Kaufhaus macht zu. kh: 1 sie hat es erzählt, 2 es gibt den Plan, 3 alles bereit, 5 gerettet, 6 zu
+# kf_pohl, kf_quint, kf_mara: 1 hilft. kf_hilfe: wie viele helfen. kf_bilder: wie viele Bilder von dir im Kaufhaus hängen (zählt das Spiel)
+== kh_anfang
+! thema Das Kaufhaus soll weg
+ehmke: Alles muss raus, weil ich raus muss. Am Monatsende kommt eine Firma. Sie baut ein Parkhaus.
+ehmke: Sechzig Jahre fahre ich diesen Aufzug. Früher war er so voll, dass die Hüte aneinander stießen.
+* Kaufen die Leute nichts mehr?
+    ~ v.ehmke += 5
+    ehmke: Das Kaufen ist gar nicht das Schlimme. Sie kommen nicht mehr herein. Nicht einmal bei Regen.
+* Kann man da nichts machen?
+    ~ v.ehmke += 4
+    ehmke/traurig: Die Bank will volle Räume sehen. Ich habe ihr einen vollen Aufzug angeboten. Aber da war nur ich drin.
+~ kh = 1
+ehmke: Fragen Sie Herrn Vogt. Der hat noch Ideen. Er schläft ja nie.
+-> ende
+
+== kh_vogt
+! thema Der Plan für das Kaufhaus
+vogt: Ich habe einen Plan. Annegret findet ihn gut. Eine Nacht lang hängt das ganze Haus voll mit Bildern. Ihren Bildern.
+vogt: Alle Lampen an. Türen auf. Jeder darf herein und muss nichts kaufen. Nur schauen!
+ich: Und wer soll kommen?
+vogt: Dafür brauchen wir Hilfe. Herr Pohl kann Einladungen machen. Frau Quint hat ein Mikrofon in der Bahn. Und Mara malt Schilder.
+~ kh = 2
+~ v.vogt += 5
+vogt: Hängen Sie drei Bilder bei uns auf. Und fragen Sie die anderen. Zwei sollten mitmachen, sonst bleibt es leer.
+erzaehler: Das brauchst du: 3 Bilder im Kaufhaus oder in Vogts Schaufenster. Und mindestens 2 Leute, die helfen. Dann rede mit Frau Ehmke.
+-> ende
+
+== kh_pohl_frage
+! thema Zweihundert Einladungen
+ich: Können Sie Einladungen drucken? Für das Kaufhaus. Zweihundert Stück.
+pohl/staunen: Zweihundert? Das wären zehn Euro. Entschuldigung. Das Papier will das so.
+* {geld>=10} Hier sind zehn Euro. [10 € zahlen, Pohl hilft]
+    ~ geld -= 10
+    ~ kf_pohl = 1
+    ~ v.pohl += 6
+    pohl/froh: Ich lege sie in jeden Briefkasten. Ich klingle auch. Nein. Ich klingle nicht.
+* {v.pohl>=20} Es ist für Frau Ehmke. Sie hat Ihnen das erste Gerät verkauft. [Pohl hilft umsonst]
+    ~ kf_pohl = 1
+    ~ v.pohl += 8
+    pohl/traurig: 1991. Auf Raten. Sie hat die letzte Rate vergessen, mit Absicht. ... Ich drucke dreihundert.
+* Ich überlege es mir noch.
+    ~ nochmal = 1
+    pohl: Natürlich. Entschuldigung.
+-> ende
+
+== kh_quint_frage
+! thema Eine Durchsage in der Linie 4
+ich: Könnten Sie in der Bahn etwas durchsagen? Eine Nacht im Kaufhaus, und jeder darf rein.
+quint/skeptisch: Durchsagen sind nur für Störungen erlaubt.
+* Dass das Kaufhaus zumacht, ist eine Störung. [Quint hilft]
+    ~ kf_quint = 1
+    ~ v.quint += 8
+    quint/froh: Meine Damen und Herren, wegen einer Störung im Herzen der Stadt ... Ja. Das sage ich. Bei jeder Haltestelle!
+* Dann lassen wir es. [Quint hilft nicht]
+    ~ kf_quint = 2
+    quint: Wie du meinst. Ich hätte mich überreden lassen, weißt du.
+-> ende
+
+== kh_mara_frage
+! thema Ein letztes Schild fürs Kaufhaus
+ich: Das Kaufhaus braucht ein Schild. Ein großes.
+mara/skeptisch: Ich hab da elf Jahre Schilder gemalt. Die letzten waren "ALLES MUSS RAUS". Danach musste ich auch raus.
+* {mara!=3} Diesmal steht drauf, dass alle rein sollen. [Mara hilft]
+    ~ kf_mara = 1
+    ~ v.mara += 8
+    mara/staunen: ALLE MÜSSEN REIN. ... Oh, das wird gut. Das wird riesig.
+* {mara==3} Wir haben Streit. Aber es geht nicht um uns. [Mara hilft trotzdem]
+    ~ kf_mara = 1
+    ~ v.mara += 12
+    mara: Stimmt. Es geht um Frau Ehmke. Sie hat mir jeden Freitag Kuchen in die Werkstatt gestellt.
+* Schon gut, ich frage jemand anderen. [Mara hilft nicht]
+    ~ kf_mara = 2
+    mara: Dann eben nicht.
+-> ende
+
+== kh_los
+! thema Die Nacht der Fenster
+ehmke/staunen: Da hängen Bilder! Bei mir! Ich bin heute viermal extra ins Erdgeschoss gefahren.
+{kf_hilfe>=2} ehmke: Und die halbe Stadt weiß Bescheid. Mein Friseur hat mich darauf angesprochen.
+{kf_hilfe==1} ehmke: Es hilft aber nur eine Person mit. Ob das reicht?
+* Heute Abend machen wir es. [ab 17 Uhr hier im Kaufhaus]
+    ~ kh = 3
+    ehmke/froh: Um siebzehn Uhr. Ich ziehe die guten Handschuhe an.
+* Ich will noch mehr Leute fragen. [warten]
+    ~ nochmal = 1
+    ehmke: Nehmen Sie sich Zeit. Bis zum Monatsende habe ich ja welche.
+-> ende
+
+== kh_nacht
+! thema Die Nacht der Fenster
+erzaehler: Es ist sieben. Alle Lampen im Kaufhaus Ehmke brennen. Auch die, die seit Jahren keiner mehr eingeschaltet hat.
+ehmke/verlegen: Sitzt die Mütze gerade?
+{kf_hilfe>=2} -> kh_voll
+-> kh_leer
+
+== kh_voll
+erzaehler: Erst kommt niemand. Dann hält die Linie 4 vor der Tür, und alle steigen aus.
+{kf_quint==1} quint/froh: Endstation! Alle aussteigen! Ja, auch Sie mit dem Fahrrad!
+{kf_pohl==1} pohl/staunen: Die haben alle meine Zettel in der Hand. Entschuldigung. Ich brauche kurz einen Stuhl.
+{kf_mara==1} mara/froh: ALLE MÜSSEN REIN! Und sie gehen rein! Seit wann funktionieren meine Schilder?
+vogt: Da schaut jemand seit zehn Minuten dasselbe Bild an. Annegret auch, aber die zählt nicht.
+erzaehler: Frau Ehmke fährt den Aufzug. Hoch, runter, hoch. Beim fünften Mal stoßen zwei Hüte aneinander.
+ehmke/froh: Haben Sie das gehört? Entschuldigung, hat er gesagt! Wegen des Hutes!
+~ kh = 5
+~ v.ehmke += 25
+~ v.vogt += 10
+ehmke: Der Herr von der Bank stand auch im Aufzug. Er wollte nur in den zweiten Stock. Er ist dreimal mitgefahren.
+ehmke: Ich darf bleiben. Das Haus bleibt offen. Und Ihre Bilder bleiben hängen, ja?
+* Solange Sie den Aufzug fahren.
+    ehmke/froh: Dann sterbe ich eben nicht. Das passt mir ganz gut.
+* Und was verkaufen Sie jetzt?
+    ehmke/froh: Handschuhe. Und dienstags nichts. Dienstags darf man nur schauen.
+-> ende
+
+== kh_leer
+erzaehler: Um acht kommen zwei Leute. Einer sucht die Toilette.
+{kf_pohl==1} pohl/traurig: Ich habe zweihundert Zettel verteilt. Vielleicht waren es die falschen Briefkästen. Entschuldigung.
+{kf_quint==1} quint/traurig: Ich hab es durchgesagt. Bei jeder Haltestelle. Sie haben alle aufs Handy geguckt.
+{kf_mara==1} mara/traurig: Das Schild war gut. Es hat nur keiner gewusst, wofür.
+erzaehler: Frau Ehmke fährt den Aufzug trotzdem. Hoch und runter. Man hört ihn durch das ganze leere Haus.
+ehmke/traurig: Es war ein schöner Abend. Das meine ich so. Ich habe das Haus noch einmal hell gesehen.
+~ kh = 6
+~ v.ehmke += 12
+~ aufzugklingel = 1
+ehmke: Morgen schließe ich ab. Das hier ist die Klingel aus dem Aufzug. Sie klingelt nur, wenn man ankommt.
+* Ich hebe sie gut auf.
+    ehmke: Heben Sie sie nicht auf. Klingeln Sie damit.
+* Es tut mir leid.
+    ehmke: Mir nicht. Sechzig Jahre, und nie stecken geblieben.
+-> ende
+
+== kh_danach_gut
+! thema Dienstags nur schauen
+ehmke/froh: Gestern waren einundvierzig Leute da. Gekauft hat einer. Ein Paar Handschuhe, zwei linke.
+ehmke: Er sagt, er verliert immer den linken. So etwas erfährt man nur, wenn jemand hereinkommt.
+* Und die Bank?
+    ~ v.ehmke += 4
+    ehmke: Der Herr kommt mittwochs zum Aufzugfahren. Er sagt, es sei dienstlich.
+* Tun Ihnen die Füße nicht weh?
+    ~ v.ehmke += 6
+    ehmke/froh: Doch! Endlich wieder!
+-> ende
+
+== kh_danach_zu
+! thema Auf der Bank vor dem Kaufhaus
+ehmke/traurig: Ich sitze jetzt hier. Von hier sieht man, wie der Zeiger im Fenster auf E steht.
+ehmke: Zu Hause habe ich nur Treppe. Ich stehe immer davor und warte, dass sie kommt.
+* Mit der Klingel klingeln. [die Klingel aus dem Aufzug]
+    ~ v.ehmke += 10
+    erzaehler: Ein heller Ton. Zwei Leute auf dem Platz machen einen Schritt nach vorn, als ginge eine Tür auf.
+    ehmke/froh: Erdgeschoss! ... Haben Sie gesehen? Sie wollten einsteigen!
+* Sich dazusetzen und nichts sagen.
+    ~ v.ehmke += 8
+    erzaehler: Ihr schaut zusammen auf das dunkle Fenster. Nach einer Weile rutscht sie ein Stück zur Seite. Jetzt ist genug Platz.
+-> ende
+
+# ================================================================ Was du fürs Viertel bezahlt hast (pj_<name> = Tag, an dem es gebaut wurde)
+== pj_nilay
+! thema Nilays Heimweg
+nilay: Weißt du, was ich gestern Nacht gemacht hab? Musik gehört. Auf dem Heimweg. Mit beiden Ohren.
+nilay: Sonst lass ich immer eins frei. Damit ich höre, wenn einer hinter mir geht.
+* Dafür stehen die Lampen da.
+    ~ v.nilay += 8
+    nilay/froh: Ich geh jetzt von Farbe zu Farbe. Unter der grünen tanz ich kurz. Sag es keinem.
+* Welche magst du am liebsten?
+    ~ v.nilay += 6
+    nilay/froh: Die blaue ganz hinten. Da weiß ich: gleich Bett.
+-> ende
+
+== pj_juri
+! thema Die Wippe
+juri/froh: Ich hab gewippt! Mit Pauline aus dem dritten Stock! Sie ist schwerer als ich. Ich war nur oben!
+* Und wie war es oben?
+    ~ v.juri += 8
+    juri: Man sieht das Dach von der Werkstatt. Da liegt ein Schuh drauf!
+* Wechselt ihr euch ab?
+    ~ v.juri += 6
+    juri: Jetzt sitzt Tomek auf meiner Seite. Dann bin ich unten. Dann geht es!
+-> ende
+
+== pj_adomeit
+! thema Die Uhr geht wieder
+adomeit: Sie ging elf Jahre lang nicht. Ich habe trotzdem jeden Tag hingeschaut. Aus Höflichkeit.
+adomeit/verlegen: Gestern habe ich zum ersten Mal Feierabend gemacht. Weil Feierabend war.
+* Und was haben Sie dann getan?
+    ~ v.adomeit += 8
+    adomeit/froh: Gegessen. Um sechs. Warm. Sicherung war sehr verwundert.
+* Haben Sie die Uhr vermisst?
+    ~ v.adomeit += 7
+    adomeit: Das Ticken. Man hört es bis ans Tor, wenn der Wind richtig steht.
+-> ende
+
+== pj_kiki
+! thema Halle Rot ist voll
+kiki/froh: Da sitzen jetzt Leute! In der Halle! Der Mann vom dritten Stock malt nur Kartoffeln!
+kiki: Und eine Frau hat geweint. Aber gut geweint. Sie hat gesagt, sie hat seit der Schule nicht mehr gemalt.
+* Zeig ihr deine Augen. [macht Kiki stolz]
+    ~ v.kiki += 8
+    kiki/verlegen: Ich hab ihr schon eins auf die Hand gemalt. Damit sie wiederkommt.
+* Sind die Kartoffeln gut?
+    ~ v.kiki += 7
+    kiki/froh: Mega gut! Man will sie essen! Roh!
+-> ende

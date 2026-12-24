@@ -18,7 +18,18 @@ void App::sBrett() {
     }
     if (bild) { auto w = leseWuensche(vorlagen()[size_t(bild - 1)].wunsch); bool passt = false; for (auto& b : s_.werke) if (b.status <= WerkStatus::Ausgelegt && pruefeAuftrag(b.g, w).erfuellt) passt = true;
         if (ui_.knopf({ 560, 850, 800, 66 }, passt ? "Bild abgeben: Du hast eins, das passt" : "Bild abgeben", 38, passt ? GRUEN : HELL, Links::Mitte, s_.eigeneBilder() > 0)) { zweck_ = Zweck::Brett; gewaehlt_.clear(); scroll_ = 0; partner_ = -1; wechsel(Schirm::BildWahl); return; } }
+    if (s_.kapitel() >= 4 && ui_.knopf({ 560, 930, 800, 62 }, "Etwas Großes fürs Viertel bezahlen", 34, hex(0xF0A050), Links::Mitte)) { wechsel(Schirm::Projekte); return; }
     if (zurueckKnopf()) wechsel(Schirm::Welt);
+}
+// Vier grosse Sachen, die danach fuer immer in der Strasse stehen
+void App::sProjekte() {
+    ui_.text({ 120, 120 }, "Fürs Viertel", 56, GELB); ui_.text({ 1800, 118 }, euro(s_.cent), 34, GELB, Links::Rechts); ui_.text({ 120, 168 }, "Das bleibt für immer in der Straße stehen.", 25, HELL); const auto& P = projekte();
+    for (int i = 0; i < int(P.size()); i++) {
+        const Projekt& p = P[size_t(i)]; const bool hat = s_.var.get(std::string("pj_") + p.id) != 0, geht = s_.kapitel() >= p.ab; const vec4 r(110 + 860.f * float(i % 2), 205 + 385.f * float(i / 2), 830, 360); ui_.papier(r, vec3(.10f, .085f, .125f), uint32_t(i * 9 + 5), 9); ui_.text({ r.x + 40, r.y + 62 }, p.name, 36, hat ? hex(0x9BD37A) : Figuren::kreide(p.wer));
+        ui_.absatz({ r.x + 40, r.y + 108 }, p.warum, 25, 750, HELL); ui_.text({ r.x + 40, r.y + 268 }, p.wirkt, 24, hex(0x9BD37A)); if (hat) ui_.text({ r.x + 40, r.y + 326 }, "Steht schon da. Danke.", 28, hex(0x9BD37A)); else if (!geht) ui_.text({ r.x + 40, r.y + 326 }, "Geht ab Kapitel " + std::to_string(p.ab) + ".", 26, HELL * .6f);
+        else if (ui_.knopf({ r.x + 36, r.y + 286, 500, 56 }, "Bezahlen: " + euro(p.preis), 32, s_.cent >= p.preis ? GELB : HELL * .6f)) { if (s_.projektBauen(i)) { ereignisse(); ton_.spiele(Klang::Kapitel); s_.ich.pos.x = p.x - 2.2f; s_.ich.pos.z = -.4f; hinweis(std::string("Fertig gebaut: ") + p.name, hex(0x9BD37A)); wechsel(Schirm::Welt); return; } hinweis("Dafür fehlen dir noch " + euro(p.preis - s_.cent) + "."); }
+    }
+    if (zurueckKnopf()) wechsel(Schirm::Brett);
 }
 
 std::string App::jobZeile() const {
@@ -29,7 +40,7 @@ std::string App::jobZeile() const {
 
 // ---------------------------------------------------------------- Portraet auf Zeit
 void App::starteMalPortraet(int w) {
-    Person& p = s_.leute[w]; p.inSzene = true; p.tun = Tun::Stehen; p.blase = "Für ein schnelles Bild halte ich still."; p.blaseZeit = 3; p.yaw = s_.ich.pos.x > p.pos.x ? 45.f : -45.f; portraets(); titel_.clear(); nachtWand_ = -1; lw_.neu(Papier::Packpapier, uint32_t(s_.tag * 53 + w)); leinwandTextur();
+    Person& p = s_.leute[w]; p.inSzene = true; p.tun = Tun::Stehen; p.blase = "Für ein schnelles Bild halte ich still."; p.blaseZeit = 3; p.yaw = s_.ich.pos.x > p.pos.x ? 45.f : -45.f; portraets(); titel_.clear(); nachtWand_ = malort_ = -1; lw_.neu(Papier::Packpapier, uint32_t(s_.tag * 53 + w)); leinwandTextur();
     while (farbe_ < int(s_.farben.size()) && !s_.farben[size_t(farbe_)]) farbe_ = (farbe_ + 1) % int(s_.farben.size()); wechsel(Schirm::Atelier); portraet_ = w; portraetZeit_ = 75;
 }
 void App::portraetEnde() {
@@ -41,7 +52,7 @@ void App::portraetEnde() {
 // ---------------------------------------------------------------- Versteigerung
 void App::sAuktion(float dt) {
     for (auto& p : s_.leute) if (p.blaseZeit > 0 && (p.blaseZeit -= dt) <= 0) p.blase.clear();
-    if (s_.auktionWeiter(auktion_, dt)) { ton_.spiele(auktion_.hammer ? Klang::Bestaetigen : Klang::Auswahl, 0, .8f); if (auktion_.ende) { if (const Werk* b = s_.werk(auktion_.werk); b && auktion_.wer) aukText_ = std::string("Verkauft an ") + profil(Wer(auktion_.wer)).name + " für " + euro(auktion_.gebot) + "!"; else aukText_ = "Niemand bietet. Du nimmst das Bild wieder mit."; ereignisse(); if (schirm_ != Schirm::Auktion) return; } }
+    if (s_.auktionWeiter(auktion_, dt)) { ton_.spiele(auktion_.hammer ? Klang::Hammer : Klang::Auswahl, 0, .8f); if (auktion_.ende) { if (const Werk* b = s_.werk(auktion_.werk); b && auktion_.wer) aukText_ = std::string("Verkauft an ") + profil(Wer(auktion_.wer)).name + " für " + euro(auktion_.gebot) + "!"; else aukText_ = "Niemand bietet. Du nimmst das Bild wieder mit."; ereignisse(); if (schirm_ != Schirm::Auktion) return; } }
     ui_.papier({ 60, 690, 1800, 350 }, DUNKEL, 91, 12); if (const Werk* b = s_.werk(auktion_.werk)) { bildRahmen(werkTextur(b->id), { 110, 730, 360, 260 }, b->seiten(), false); }
     static const char* H[] = { "", "Zum Ersten ...", "Zum Zweiten ...", "" }; ui_.text({ 530, 770 }, auktion_.wer ? "Höchstes Gebot" : "Startpreis", 25, MATT); ui_.text({ 530, 850 }, euro(auktion_.gebot), 66, GELB); if (auktion_.wer) ui_.text({ 530, 900 }, profil(Wer(auktion_.wer)).name, 30, Figuren::kreide(Wer(auktion_.wer))); if (!auktion_.ende && auktion_.hammer) ui_.text({ 530, 970 }, H[std::min(3, auktion_.hammer)], 40, ROT);
     if (auktion_.ende) { ui_.absatz({ 960, 800 }, aukText_, 32, 860, HELL); if (ui_.knopf({ 960, 940, 300, 60 }, "Weiter", 40, GELB) || taste(GLFW_KEY_E) || taste(GLFW_KEY_ENTER)) { s_.szeneFertig(); wechsel(Schirm::Welt); } return; }

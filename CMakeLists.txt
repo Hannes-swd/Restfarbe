@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(Restfarbe LANGUAGES C CXX)
+project(Restfarbe LANGUAGES C CXX RC)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -69,7 +69,8 @@ foreach(t kunst_test dialog_test spiel_test)
 endforeach()
 
 if(EXISTS ${CMAKE_SOURCE_DIR}/src/main.cpp)
-    add_executable(Restfarbe WIN32 src/main.cpp)
+    add_executable(Restfarbe WIN32 src/main.cpp icon/Restfarbe.rc)
+    set_source_files_properties(icon/Restfarbe.rc PROPERTIES OBJECT_DEPENDS ${CMAKE_SOURCE_DIR}/icon/Restfarbe.ico)
     target_link_libraries(Restfarbe PRIVATE m_ui)
     if(MSVC)
         target_link_options(Restfarbe PRIVATE /ENTRY:mainCRTStartup)
@@ -79,4 +80,10 @@ if(EXISTS ${CMAKE_SOURCE_DIR}/src/main.cpp)
         COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different ${CMAKE_SOURCE_DIR}/shaders $<TARGET_FILE_DIR:Restfarbe>/shaders
         COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different ${CMAKE_SOURCE_DIR}/data $<TARGET_FILE_DIR:Restfarbe>/data)
     add_dependencies(Restfarbe daten)
+endif()
+
+# Musik fuer den englischen Trailer (nur auf Wunsch: --target trailer_musik)
+if(EXISTS ${CMAKE_SOURCE_DIR}/steam/quellen/trailer_en/musik.cpp)
+    add_executable(trailer_musik EXCLUDE_FROM_ALL steam/quellen/trailer_en/musik.cpp)
+    target_link_libraries(trailer_musik PRIVATE m_audio)
 endif()

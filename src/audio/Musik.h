@@ -5,6 +5,7 @@
 // Morgen F lydisch, Tag G mixolydisch, Abend D dorisch, Nacht A aeolisch. Das Motiv (Stufen 1 5 6 5) bleibt gleich.
 namespace tn {
 int tagesphase(float stunde);                   // 0 Morgen, 1 Tag, 2 Abend, 3 Nacht
+int klanglage(const Umgebung& u);               // wie tagesphase, aber 4 = Innenstadt; sind alle wuetend, bleibt es bei der dunklen Nachtleiter
 class Musik {
 public:
     explicit Musik(uint32_t seed = 1);
@@ -21,7 +22,7 @@ private:
     void melodie(const Phrase& p, bool stufen, int inst, float von, float bis, float laut);
     void begleitung(const bool* an, const char* akkorde, int takte, bool melodieRuht);
     Orchester orch; Rauschen rn;
-    Phrase motiv[5], lied[4];
+    Phrase motiv[8], lied[10];
     std::array<Ton_, 640> noten; int nNoten = 0, naechste = 0;
     std::array<Ton_, 96> mel; int nMel = 0;     // Melodie des Abschnitts, fuer Echos
     float beat = 0, laenge = 0, bpm = 60, warte = 1.6f; int zaehler = 0, phase = -1, tonika = 62, tonPlatz = 29, neu = -1; bool atelier = false;

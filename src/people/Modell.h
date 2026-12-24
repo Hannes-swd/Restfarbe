@@ -79,6 +79,7 @@ struct Entwurf {
     std::vector<Pigment> mats; std::vector<Anhang> anhang;
     std::vector<Huelle> leib, kopf;
     float sparLeib = 1.f, sparKopf = 1.f;  // weniger, dafuer breitere Striche (Grenze: rund 12000 pro Figur)
+    Huelle schal[2], baender; vec3 anstecker{ 0 };      // Schal im Winter / dunkler Schal bei Wut, Leuchtstreifen der Nachtschicht, Platz fuer die Papierblume
     Huelle lampe, pappe, kappe;            // Requisiten, haengen an Handknochen
     vec3 umriss = hex(0xD8CDB8); float umrissMix = 0.35f, umrissDruck = 0.75f;
 };

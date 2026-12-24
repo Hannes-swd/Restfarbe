@@ -25,20 +25,20 @@ void ding::brief(Modell& m) {
 void ding::suppe(Modell& m) {
     vec3 beule(0.44f, -0.12f, 0.57f); m.verzug = [beule](vec3 p) { float d = glm::length((p - beule) / vec3(1.3f, 1.f, 1.3f)); if (p.y > 0.30f) return p; float k = 1.f - smooth01(0.f, 0.36f, d); return p - glm::normalize(vec3(beule.x, 0, beule.z)) * (0.115f * k); };
     Pigment email(0xC0452F, 0xA2352A, 0.3f, 0.07f), innen(0xE9E2D4, 0xCFC8C4, 0.3f, 0.04f), blau(0x33425E, 0x4A5C80, 0.3f);
-    m.dreh({ { 0.f, -0.56f }, { 0.60f, -0.56f }, { 0.69f, -0.50f }, { 0.72f, -0.40f }, { 0.73f, 0.30f } }, email);
-    m.dreh({ { 0.73f, 0.30f }, { 0.79f, 0.32f }, { 0.79f, 0.36f }, { 0.70f, 0.37f } }, blau); m.dreh({ { 0.70f, 0.37f }, { 0.68f, 0.16f } }, innen);
-    m.dreh({ { 0.69f, 0.19f }, { 0.f, 0.205f } }, Pigment(0xE09A3C, 0xC97A2C, 0.35f, 0.08f), false, [](float u, float v, vec3 c) { float n = noise2(u * 9.f, v * 5.f, 4u); return n > 0.62f ? misch(c, hex(0xF6CF74), 0.6f) : c; });
+    m.teil("Topf außen"); m.dreh({ { 0.f, -0.56f }, { 0.60f, -0.56f }, { 0.69f, -0.50f }, { 0.72f, -0.40f }, { 0.73f, 0.30f } }, email);
+    m.teil("Rand"); m.dreh({ { 0.73f, 0.30f }, { 0.79f, 0.32f }, { 0.79f, 0.36f }, { 0.70f, 0.37f } }, blau); m.teil("Innen"); m.dreh({ { 0.70f, 0.37f }, { 0.68f, 0.16f } }, innen);
+    m.teil(""); m.dreh({ { 0.69f, 0.19f }, { 0.f, 0.205f } }, Pigment(0xE09A3C, 0xC97A2C, 0.35f, 0.08f), false, [](float u, float v, vec3 c) { float n = noise2(u * 9.f, v * 5.f, 4u); return n > 0.62f ? misch(c, hex(0xF6CF74), 0.6f) : c; });
     for (int i = 0; i < 9; i++) { float a = 2.4f * float(i) + 0.4f, R = 0.14f + 0.05f * float(i); vec3 p(std::sin(a) * R, 0.215f, std::cos(a) * R); if (i % 3 == 0) m.kugel(p, { 0.085f, 0.04f, 0.075f }, Pigment(0xF2701E, 0xD9561A)); else if (i % 3 == 1) m.kugel(p, { 0.075f, 0.035f, 0.085f }, Pigment(0xF0E2B0, 0xD8C488)); else m.kugel(p, { 0.10f, 0.04f, 0.06f }, Pigment(0xA84A3C, 0x8C3630)); }
     for (int i = 0; i < 14; i++) { float a = 1.7f * float(i), R = 0.12f + 0.036f * float(i); vec3 p(std::sin(a) * R, 0.235f, std::cos(a) * R); m.linie({ p, p + vec3(m.r.sym(0.07f), 0, m.r.sym(0.07f)) }, 0.026f, hex(0x5E9A3C), false, true, { 0, 1, 0 }); }
-    for (float s : { -1.f, 1.f }) { m.rohr({ { s * 0.72f, 0.14f, -0.17f }, { s * 0.90f, 0.16f, -0.16f }, { s * 0.98f, 0.17f, 0.f }, { s * 0.90f, 0.16f, 0.16f }, { s * 0.72f, 0.14f, 0.17f } }, 0.048f, 0.048f, blau); }
+    for (float s : { -1.f, 1.f }) { m.teil(s < 0 ? "Linker Henkel" : "Rechter Henkel"); m.rohr({ { s * 0.72f, 0.14f, -0.17f }, { s * 0.90f, 0.16f, -0.16f }, { s * 0.98f, 0.17f, 0.f }, { s * 0.90f, 0.16f, 0.16f }, { s * 0.72f, 0.14f, 0.17f } }, 0.048f, 0.048f, blau); }
     // Kelle
-    m.rohr({ { -0.10f, 0.22f, -0.12f }, { -0.30f, 0.55f, -0.36f }, { -0.44f, 0.95f, -0.52f }, { -0.56f, 1.06f, -0.62f }, { -0.66f, 0.98f, -0.70f } }, 0.042f, 0.032f, STAHL); m.linie({ { -0.15f, 0.34f, -0.13f }, { -0.42f, 0.95f, -0.46f } }, 0.016f, GLANZ);
+    m.teil("Kelle"); m.rohr({ { -0.10f, 0.22f, -0.12f }, { -0.30f, 0.55f, -0.36f }, { -0.44f, 0.95f, -0.52f }, { -0.56f, 1.06f, -0.62f }, { -0.66f, 0.98f, -0.70f } }, 0.042f, 0.032f, STAHL); m.teil("Kelle", true); m.linie({ { -0.15f, 0.34f, -0.13f }, { -0.42f, 0.95f, -0.46f } }, 0.016f, GLANZ);
     // Beule: Schatten oben, Licht unten; abgeplatzte Stellen
     auto an = [](float w, float y, float R = 0.735f) { return vec3(std::sin(w) * R, y, std::cos(w) * R); };
-    m.linie({ an(0.34f, 0.02f), an(0.50f, 0.14f), an(0.70f, 0.15f), an(0.92f, 0.03f) }, 0.035f, hex(0x8E2C24), false, true, { .6f, 0, .8f }, 0.75f); m.linie({ an(0.36f, -0.26f), an(0.55f, -0.37f), an(0.78f, -0.36f), an(0.94f, -0.24f) }, 0.04f, hex(0xF08A66), false, true, { .6f, 0, .8f });
+    m.teil("Topf außen", true); m.linie({ an(0.34f, 0.02f), an(0.50f, 0.14f), an(0.70f, 0.15f), an(0.92f, 0.03f) }, 0.035f, hex(0x8E2C24), false, true, { .6f, 0, .8f }, 0.75f); m.linie({ an(0.36f, -0.26f), an(0.55f, -0.37f), an(0.78f, -0.36f), an(0.94f, -0.24f) }, 0.04f, hex(0xF08A66), false, true, { .6f, 0, .8f });
     for (int i = 0; i < 5; i++) { float w = -0.9f + 1.31f * float(i), y = i % 2 ? -0.42f : 0.20f; vec3 p = an(w, y); m.punkt(p, 0.05f - 0.006f * float(i), hex(0x39405C), p * vec3(1, 0, 1)); m.punkt(p + vec3(0.02f, 0.045f, 0), 0.022f, hex(0xEDE4D6), p * vec3(1, 0, 1)); }
     m.linie({ an(-0.75f, 0.18f), an(-0.72f, -0.30f) }, 0.05f, hex(0xF7A583), false, true, { -.6f, 0, .8f });
-    m.dampf({ 0.20f, 0.42f, 0.05f }, 0.62f); m.hoch = 27.f;
+    m.teil(""); m.dampf({ 0.20f, 0.42f, 0.05f }, 0.62f); m.hoch = 27.f;
 }
 void ding::foto(Modell& m) {
     m.duenn = true;
@@ -316,4 +316,14 @@ void ding::kassette(Modell& m) {
     m.text("Für T.", { -0.12f, 0.33f, d + 0.012f }, 0.22f, hex(0x2E48A8), 0.036f); m.linie2({ { 0.52f, 0.26f }, { 0.62f, 0.40f }, { 0.74f, 0.36f }, { 0.52f, 0.19f }, { 0.33f, 0.37f }, { 0.44f, 0.41f }, { 0.52f, 0.26f } }, d + 0.016f, 0.036f, ROT, false, true);
     for (vec2 p : { vec2(-0.93f, 0.56f), vec2(0.93f, 0.56f), vec2(-0.93f, -0.56f), vec2(0.93f, -0.56f) }) m.punkt(vec3(p, d + 0.01f), 0.032f, hex(0xC4CADA)); for (float x : { -0.42f, -0.20f, 0.20f, 0.42f }) m.punkt({ x, -0.50f, d + 0.055f }, 0.04f, hex(0x343852));
     m.schau = gedreht(-6, 0, 7);
+}
+void ding::kamera(Modell& m) {      // alte Sucherkamera mit rotem Leder, die Ecke ist mit Klebeband geflickt
+    const Pigment leder(0xA8402E, 0x8A3024, 0.35f, 0.08f), blech(0xC9CCD6, 0xAEB2C0, 0.3f, 0.05f), schwarz(0x2A2733, 0x3A3646, 0.3f, 0.06f), glas(0x3C5A94, 0x2A3C70, 0.35f, 0.08f);
+    m.quader({ 0, -0.14f, 0 }, { 0.98f, 0.42f, 0.26f }, leder, hex(0x5E2018)); m.quader({ 0, 0.38f, 0 }, { 0.98f, 0.11f, 0.26f }, blech, hex(0x767A8A)); m.quader({ 0, 0.58f, 0 }, { 0.34f, 0.12f, 0.20f }, blech, hex(0x767A8A));
+    m.mit(versetzt(vec3(0, -0.10f, 0.24f)) * gedreht(90, 0, 0), [&] { m.dreh({ { 0.44f, 0.f }, { 0.44f, 0.12f }, { 0.38f, 0.14f }, { 0.38f, 0.32f }, { 0.31f, 0.34f }, { 0.28f, 0.26f } }, schwarz); m.dreh({ { 0.29f, 0.25f }, { 0.18f, 0.29f }, { 0.f, 0.31f } }, glas); });
+    m.linie(raum(kreis({ 0, -0.10f }, 0.41f, 0.41f, 22), 0.385f), 0.045f, hex(0xE8EAF2), true); m.linie(raum(kreis({ -0.01f, -0.09f }, 0.17f, 0.17f, 10, 100, 190), 0.60f), 0.055f, hex(0xDDEBFF)); m.punkt({ 0.09f, -0.19f, 0.60f }, 0.03f, hex(0xBFD4FF));
+    m.quader({ 0, 0.59f, 0.21f }, { 0.20f, 0.065f, 0.02f }, glas, hex(0x23203A)); m.mit(versetzt(vec3(0.66f, 0.49f, 0)), [&] { m.dreh({ { 0.13f, 0.f }, { 0.13f, 0.09f }, { 0.f, 0.10f } }, Pigment(0xE8B23A, 0xD09828, 0.3f), true); }); m.mit(versetzt(vec3(-0.66f, 0.49f, 0)), [&] { m.dreh({ { 0.19f, 0.f }, { 0.19f, 0.08f }, { 0.f, 0.09f } }, schwarz, true); });
+    m.mit(versetzt(vec3(0.80f, -0.42f, 0.275f)) * gedreht(0, 0, 38), [&] { m.platte(eck(-0.24f, -0.075f, 0.24f, 0.075f), 0.f, 0.015f, Pigment(0xE6DDBE, 0xD2C69E, 0.3f), 3.f); });
+    m.rohr({ { -0.98f, 0.30f, 0 }, { -1.10f, 0.02f, 0.12f }, { -0.92f, -0.66f, 0.30f }, { 0.f, -0.86f, 0.36f }, { 0.92f, -0.66f, 0.30f }, { 1.10f, 0.02f, 0.12f }, { 0.98f, 0.30f, 0 } }, 0.035f, 0.035f, Pigment(0x7A5638, 0x5E4028, 0.3f));
+    m.schau = gedreht(4, -20, -3);
 }

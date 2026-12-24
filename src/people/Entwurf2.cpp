@@ -260,9 +260,10 @@ void entwirfHund(Entwurf& e) {
     GesichtDef& f = e.f; f.auge = { 0.036f, 0.020f }; f.augeB = 0.0155f; f.augeH = 0.0145f; f.iris = hex(0x3A2018); f.lebhaft = 1.4f; e.feld.bau(q, C, 0.075f);
 }
 
+void vogt(Entwurf& e); void quint(Entwurf& e); void pohl(Entwurf& e); void mara(Entwurf& e); void ehmke(Entwurf& e); void zaehler(Entwurf& e); void kaefig(Entwurf& e); void mantel(Entwurf& e); void lagenKleid(Entwurf& e);       // Entwurf3.cpp
 void entwirf(Entwurf& e, Wer w) {
     e.wer = w; e.saat = 77u + uint32_t(w) * 1000u; e.zone = Figuren::zone(w);
-    static const vec2 SPAR[WER_ANZAHL] = { { .88f, .83f }, { .62f, .72f }, { .86f, .84f }, { .82f, .72f }, { .80f, .85f }, { 1, 1 }, { .81f, .82f }, { .84f, .95f }, { 1, 1 }, { 1, 1 } }; e.sparLeib = SPAR[int(w)].x; e.sparKopf = SPAR[int(w)].y;
+    static const vec2 SPAR[WER_ANZAHL] = { { .88f, .83f }, { .62f, .72f }, { .86f, .84f }, { .82f, .72f }, { .80f, .85f }, { 1, 1 }, { .81f, .82f }, { .84f, .95f }, { 1, 1 }, { 1, 1 }, { .84f, .84f }, { .84f, .84f }, { .84f, .84f }, { .84f, .84f }, { .84f, .84f }, { .84f, .84f }, { .84f, .84f }, { .84f, .84f } }; e.sparLeib = SPAR[int(w)].x; e.sparKopf = SPAR[int(w)].y;
     switch (w) {
     case Wer::Ich: ich(e); break;
     case Wer::Brzoska: brzoska(e); break;
@@ -274,8 +275,17 @@ void entwirf(Entwurf& e, Wer w) {
     case Wer::Sandmann: sandmann(e); break;
     case Wer::Juri: juri(e); break;
     case Wer::Hund: entwirfHund(e); break;
+    case Wer::Vogt: vogt(e); break;
+    case Wer::Quint: quint(e); break;
+    case Wer::Pohl: pohl(e); break;
+    case Wer::Mara: mara(e); break;
+    case Wer::Ehmke: ehmke(e); break;
+    case Wer::Zaehler: zaehler(e); break;
+    case Wer::Kaefig: kaefig(e); break;
+    case Wer::Mantel: mantel(e); break;
     default: break;
     }
+    if (w != Wer::Hund) lagenKleid(e);
     // Taschenlampe: wird in der rechten Faust gehalten, leuchtet nach vorn
     if (w != Wer::Hund) {
         Bauer b(e, e.lampe, 1200); int i0 = int(e.mats.size()); e.mats.push_back(Pigment(0x4A4A58, 0x2E2E3C, 0.3f)); e.mats.push_back(Pigment(0xC8CCD8, 0x8A90A4, 0.3f)); e.mats.push_back(Pigment(0xFFF0B0));

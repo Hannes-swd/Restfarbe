@@ -5,13 +5,16 @@ static const RaumInfo TABELLE[int(Raum::ANZAHL)] = {
     { "strasse", "Straße", -60, 90, 0, 0, 0, true },
     { "kueche", "Brzoskas Küche", 200, 210, 200.8f, -27.f, 1, false },
     { "waschraum", "Waschraum", 240, 252, 240.8f, -5.f, 2, false },
-    { "werkstatt", "Tomeks Werkstatt", 280, 291, 280.8f, 41.5f, 4, false },
-    { "pforte", "Pförtnerhaus", 320, 328, 320.8f, 25.f, 3, false },
-    { "halle", "Halle Rot", 360, 380, 360.8f, 20.f, 3, false },
+    { "werkstatt", "Tomeks Werkstatt", 280, 291, 280.8f, 41.6f, 4, false },
+    { "pforte", "Pförtnerhaus", 320, 328, 320.8f, 26.f, 3, false },
+    { "halle", "Halle Rot", 360, 380, 360.8f, 21.2f, 3, false },
     { "hof", "Hinterhof", 400, 416, 400.8f, -17.5f, 1, true },
-    { "halle9", "Halle 9", 440, 454, 440.8f, 70.f, 5, false },
+    { "halle9", "Halle 9", 440, 454, 440.8f, 73.6f, 5, false },
     { "atelier", "Dein Atelier", 480, 492, 480.8f, -40.8f, 7, false },
     { "laden", "Kleiderladen", 520, 530, 520.8f, 1.2f, 2, false },
+    { "stadt", "Innenstadt", 560, 600, 561.2f, 86.f, 6, true },
+    { "kaufhaus", "Kaufhaus Ehmke", 640, 654, 640.8f, 569.55f, 6, false },
+    { "kopierladen", "Kopierladen", 690, 699, 690.8f, 591.5f, 6, false },
 };
 const RaumInfo& raumInfo(Raum r) { return TABELLE[glm::clamp(int(r), 0, int(Raum::ANZAHL) - 1)]; }
 Raum raumVonX(float x) {
@@ -34,7 +37,7 @@ bool Raeume::init(Renderer& r) {
         Stueck t; bau(t.s, raumInfo(z)); t.g = r.upload(t.s.geo); t.s.geo = Geo(); t.da = std::move(da); d.teile[int(z)].push_back(std::move(t)); };
     rein(Raum::Kueche, raum::kueche); rein(Raum::Waschraum, raum::waschraum); rein(Raum::Werkstatt, raum::werkstatt); rein(Raum::Pforte, raum::pforte); rein(Raum::Hof, raum::hof); rein(Raum::Halle9, raum::halle9);
     rein(Raum::Halle, raum::halle); rein(Raum::Halle, raum::halleKaputt, [](W w) { return w.halle <= 0; }); rein(Raum::Halle, raum::halleSauber, [](W w) { return w.halle >= 1; }); rein(Raum::Halle, raum::halleAusstellung, [](W w) { return w.halle >= 2; });
-    rein(Raum::Atelier, raum::atelier); rein(Raum::Laden, raum::laden);
+    rein(Raum::Atelier, raum::atelier); rein(Raum::Laden, raum::laden); rein(Raum::Stadt, raum::stadt); rein(Raum::Kaufhaus, raum::kaufhaus); rein(Raum::Kaufhaus, raum::kaufhausAlt, [](W w) { return w.kaufhaus == 0; }); rein(Raum::Kaufhaus, raum::kaufhausNeu, [](W w) { return w.kaufhaus != 0; }); rein(Raum::Kopierladen, raum::kopierladen); rein(Raum::Stadt, raum::stadtBahn, [](W w) { return w.stunde > 5.f; }); rein(Raum::Werkstatt, raum::toepferscheibe, [](W w) { return w.scheibe != 0; });
     for (int k = 1; k < 6; k++) rein(Raum::Laden, [=](RaumSzene& s, const RaumInfo& i) { Bau b(s.geo, 0, 7300u + uint32_t(k)); raum::kleid(b, { i.x0 + 2.05f + .78f * float(k - 1), 1.78f, -2.45f }, k); }, [=](W w) { return !((w.kleider >> k) & 1); });
     for (int k = 1; k < 5; k++) rein(Raum::Laden, [=](RaumSzene& s, const RaumInfo& i) { Bau b(s.geo, 0, 7320u + uint32_t(k)); raum::hut(b, { i.x0 + 6.05f + .62f * float(k - 1), 1.50f, -2.72f }, k); }, [=](W w) { return !((w.kleider >> (8 + k)) & 1); });
     for (int k = 0; k < 6; k++) for (int an = 0; an < 2; an++) rein(Raum::Atelier, [=](RaumSzene& s, const RaumInfo& i) { raum::atelierTeil(s, i, 1 << k, an == 1); }, [=](W w) { return ((w.atelier >> k) & 1) == an; });
@@ -45,12 +48,13 @@ static float tagKraft(const Stimmung& st) { return smooth01(.26f, .56f, st.ambOb
 
 void Raeume::licht(FrameInfo& f, float camX, const RaumZustand& w) const {
     Raum r = raumVonX(camX); if (!d_ || r == Raum::Strasse) return;
-    const Stimmung st = stimmung(w.stunde, w.regen); const float tag = tagKraft(st); const bool hof = r == Raum::Hof;
+    const Stimmung st = stimmung(w.stunde, w.regen); const float tag = tagKraft(st); const bool hof = r == Raum::Hof || r == Raum::Stadt;
     f.lights.clear(); f.sunDir = st.sonnenRichtung; f.fogCol = st.nebel;
-    if (hof) { f.ambTop = st.ambOben * 1.05f; f.ambBottom = st.ambUnten * 1.15f; f.sunCol = st.sonne; f.fogDensity = st.dichte * .55f; }
+    if (r == Raum::Stadt) { f.ambTop = st.ambOben * 1.18f; f.ambBottom = st.ambUnten * 1.25f; f.sunCol = st.sonne * 1.1f; f.fogDensity = st.dichte * .4f; }
+    else if (hof) { f.ambTop = st.ambOben * 1.05f; f.ambBottom = st.ambUnten * 1.15f; f.sunCol = st.sonne; f.fogDensity = st.dichte * .55f; }
     else {
         // Drinnen: das Zimmer behaelt seine Waerme, vom Tag kommt nur ein Teil herein
-        vec3 warm(.37f, .31f, .33f), unten(.31f, .25f, .27f); if (r == Raum::Waschraum) { warm = { .37f, .35f, .37f }; unten = { .30f, .28f, .31f }; } if (r == Raum::Halle && w.halle <= 0) { warm = { .36f, .30f, .39f }; unten = { .29f, .23f, .29f }; }
+        vec3 warm(.37f, .31f, .33f), unten(.31f, .25f, .27f); if (r == Raum::Waschraum) { warm = { .37f, .35f, .37f }; unten = { .30f, .28f, .31f }; } if (r == Raum::Kaufhaus) { warm = { .44f, .40f, .38f }; unten = { .36f, .32f, .33f }; } if (r == Raum::Kopierladen) { warm = { .36f, .37f, .43f }; unten = { .29f, .29f, .35f }; } if (r == Raum::Halle && w.halle <= 0) { warm = { .36f, .30f, .39f }; unten = { .29f, .23f, .29f }; }
         f.ambTop = warm + st.ambOben * .30f * tag; f.ambBottom = unten + st.ambUnten * .30f * tag; f.sunCol = st.sonne * .30f * tag; f.sunDir = glm::normalize(vec3(.3f, .7f, .6f)); f.fogDensity = 0.f;
     }
     for (int i = 0; i < 16; i++) f.zoneFill[i] = w.zoneFill[i];

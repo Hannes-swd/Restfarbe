@@ -1,7 +1,7 @@
 // x -60..-38: der Schlafplatz unter der Bahn. Feuertonne, Matratze, Kiste als Tisch.
 #include "world/Szene.h"
 
-void baueBahnbogen(Szene& s) {
+void baueBahnbogen(Szene& s) { bauePlanschild(s, -47.4f, 911);
     Bau b(s.geo, 7, 101); Rng& r = b.r; const float Z = -3.2f, H = 4.35f; const Flaeche F = Flaeche::front(Z);
     Loecher L; for (float m : { -73.f, -67.f, -61.f, -55.f, -49.f, -43.f }) L.push_back({ m - 2.3f, 0, m + 2.3f, 3.55f, 1 });
     const float x0 = -79.f, x1 = -39.4f;

@@ -1,0 +1,35 @@
+neu
+tag 9
+zeit 12
+zonen 1
+farben
+kennt juri
+kennt nilay
+kennt wuttke
+kennt adomeit
+person juri 20
+geh 19
+gespraech leben fr_juri
+warte 3
+bild q_m1.png
+klick 960 870
+warte 1
+bild q_m2.png
+schirm 1
+gespraech leben qz_nilay
+warte 3
+bild q_m3.png
+schirm 1
+setze var fw_juri 1
+gespraech leben freu_juri
+warte 3
+bild q_m4.png
+schirm 1
+setze var fw_adomeit 1
+setze var kw_adomeit 1
+gespraech malen st1_zweit
+warte 3
+bild q_m5.png
+schirm 1
+warte .3
+melde

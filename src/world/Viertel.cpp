@@ -40,12 +40,32 @@ Rahmen Viertel::wandPlatz(int i, float sv) {
     static const P p[7] = { { { -22.09f, 2.62f, -3.13f }, 0.90f, 0.90f }, { { -0.75f, 2.05f, -3.13f }, 1.05f, 1.05f }, { { 43.0f, 1.85f, -3.02f }, 0.95f, 0.95f }, { { 25.75f, 1.80f, -2.94f }, 0.90f, 0.90f }, { { 78.55f, 2.10f, -3.12f }, 1.35f, 1.20f }, { { 82.7f, 1.35f, -2.93f }, 1.30f, 1.15f }, { { -46.15f, 2.12f, -3.12f }, 0.86f, 1.00f } };
     const P& q = p[glm::clamp(i, 0, 6)]; return passe(q.m, { 1, 0, 0 }, { 0, 1, 0 }, q.b, q.h, sv);
 }
+// Wandtiefe je 10 cm, aus den gebauten Haeusern gemessen: so passt es immer zu dem, was man sieht
+constexpr int WX = 1500, WY = 42; static std::vector<float> wandZ;
+static void messeWaende(const std::vector<SolidVertex>& s) {
+    wandZ.assign(size_t(WX) * WY, -99.f);
+    for (size_t i = 0; i + 2 < s.size(); i += 3) {
+        const vec3 a = s[i].p, b = s[i + 1].p, c = s[i + 2].p; if (std::min({ a.z, b.z, c.z }) < -5.5f || std::min({ a.y, b.y, c.y }) > 4.2f) continue; const float d = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y); if (std::abs(d) < 1e-6f) continue;
+        const int x0 = std::max(0, int((std::min({ a.x, b.x, c.x }) + 60) * 10)), x1 = std::min(WX - 1, int((std::max({ a.x, b.x, c.x }) + 60) * 10)), y0 = std::max(0, int(std::min({ a.y, b.y, c.y }) * 10)), y1 = std::min(WY - 1, int(std::max({ a.y, b.y, c.y }) * 10));
+        for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++) { const float px = (float(x) + .5f) * .1f - 60, py = (float(y) + .5f) * .1f, u = ((px - a.x) * (c.y - a.y) - (c.x - a.x) * (py - a.y)) / d, v = ((b.x - a.x) * (py - a.y) - (px - a.x) * (b.y - a.y)) / d; if (u < -.01f || v < -.01f || u + v > 1.01f) continue; float& q = wandZ[size_t(y) * WX + size_t(x)]; q = std::max(q, a.z + u * (b.z - a.z) + v * (c.z - a.z)); }
+    }
+}
+bool Viertel::freieWand(float x, float& z, float& y) {
+    if (wandZ.empty()) return false; const int m = int((x + 60) * 10), bh = int(SPRUEH_B * 5), hh = int(SPRUEH_H * 5); if (m - bh < 0 || m + bh >= WX) return false;
+    for (int my = 9; my <= 21; my++) {      // so tief wie moeglich: unter den Fenstern ist fast immer Platz
+        std::vector<float> t; size_t luft = 0; for (int j = my - hh; j <= my + hh; j++) for (int i = m - bh; i <= m + bh; i++) { const float q = wandZ[size_t(j) * WX + size_t(i)]; if (q < -4.2f) luft++; else t.push_back(q); }
+        if (luft * 25 > t.size()) continue; std::sort(t.begin(), t.end()); const float lo = t[t.size() / 4], hi = t[t.size() - 1 - t.size() / 33]; if (hi - lo > .30f || hi > -1.9f) continue; z = hi; y = float(my) * .1f; return true;
+    }
+    return false;
+}
+void Viertel::wagen(Renderer& r, float x, int a) { if (!d_) return; const mat4 m = glm::translate(mat4(1), vec3(x, 0, 0)); r.drawModel(d_->wagen[glm::clamp(a, 0, 2)], &m, 1); }
 int Viertel::striche() const { return d_ ? d_->striche : 0; }
 int Viertel::dreiecke() const { return d_ ? d_->dreiecke : 0; }
 
 bool Viertel::init(Renderer& r) {
     d_ = std::make_shared<WeltDaten>(); WeltDaten& d = *d_; Szene s; s.geo.strokes.reserve(360000); s.geo.solids.reserve(500000);
     baueStrasse(s); baueBahnbogen(s); baueMietshaus(s); baueWaescherei(s); baueWerktor(s); baueSchrott(s); baueKanal(s); baueAusfahrt(s); baueFerne(s);
+    messeWaende(s.geo.solids);
     // In Stuecke teilen: vorn etwa 10 m breit, hinten breiter
     auto ebene = [](float z) { return z > -9.f ? 0 : z > -21.f ? 1 : z > -36.f ? 2 : 3; }; const float breite[4] = { 10.f, 15.f, 24.f, 40.f };
     std::map<std::pair<int, int>, Geo> st; std::map<std::pair<int, int>, float> tief;

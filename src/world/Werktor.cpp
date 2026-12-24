@@ -39,7 +39,7 @@ void schornstein(Szene& s, Bau& b, float x, float z, float h, float r0, float r1
 // Farbnase: ein erstarrter Tropfenlauf
 static void nase(Bau& b, vec3 p, float len, float dick, const Pigment& c) { vec3 e = p - vec3(b.r.sym(.03f), len, 0); b.strich(p, e, dick, { 0, 0, 1 }, c.pick(b.r), 1.f, Kind::Fill, .02f); b.strich(p + vec3(-dick * .2f, 0, .01f), misch(p, e, .8f) + vec3(-dick * .2f, 0, .01f), dick * .28f, { 0, .3f, 1 }, misch(c.main, vec3(1), .45f), .8f, Kind::Fill, 0); b.strich(e + vec3(-dick * .3f, 0, .01f), e + vec3(dick * .3f, -.02f, .01f), dick * 1.15f, { 0, 0, 1 }, c.main, 1.f); }
 
-void baueWerktor(Szene& s) {
+void baueWerktor(Szene& s) { bauePlanschild(s, 14.2f, 912);
     Bau b(s.geo, 3, 404); Rng& r = b.r; const float Z = -3.2f; const Flaeche F = Flaeche::front(Z); const Pigment V = farbe::Violett; const uint32_t bunt[8] = { 0xD0503C, 0xE8924A, 0xE8C450, 0x5EA070, 0x4AA0B0, 0x4A6AC8, 0x9A5AC0, 0xD890A8 };
     ZiegelStil st; st.luecken = .24f; st.ton = [](float x, float y, vec3 c) { float f = noise1(x * 1.1f, 41u); if (f > .6f) c = misch(c, hex(0x3E3A60), (f - .6f) * 1.4f * smooth01(0.f, 3.f, y)); return c; };
 

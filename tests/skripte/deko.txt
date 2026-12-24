@@ -1,0 +1,63 @@
+neu
+tag 14
+zeit 13
+atelier 127
+mal 1
+mal 0
+mal 2
+toepfern
+topfdemo 2
+topffertig
+warte .3
+toepfern
+topfdemo 1
+topffertig
+warte .3
+raum atelier
+warte .6
+bild q_d0.png
+deko
+warte 1.2
+bild q_d1.png
+klick 210 910
+maus 700 330
+warte .3
+klick 700 330
+warte .3
+bild q_d2.png
+taste R
+taste R
+rad 2
+halte Q .4
+warte .2
+klick 250 774
+warte .2
+klick 210 910
+maus 1000 600
+warte .2
+klick 1000 600
+klick 450 910
+maus 1350 380
+warte .2
+klick 1350 380
+warte .2
+bild q_d3.png
+klick 480 774
+warte .3
+klick 210 910
+maus 1200 330
+warte .2
+klick 1200 330
+taste R
+halte D 1
+warte .4
+klick 450 910
+maus 900 250
+warte .2
+klick 900 250
+warte .2
+bild q_d4.png
+klick 1720 70
+warte .8
+bild q_d5.png
+melde

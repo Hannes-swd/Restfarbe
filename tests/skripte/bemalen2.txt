@@ -1,0 +1,70 @@
+neu
+tag 8
+zeit 12
+farben
+bemalen fahrrad
+warte .5
+bild q_b0.png
+klick 270 298
+maus 960 620
+warte .2
+klick 1564 170
+klick 900 500
+klick 1626 232
+klick 760 640
+warte .3
+bild q_b1.png
+ziehe 560 200 900 420 .6
+warte .3
+bild q_b2.png
+ziehe 560 900 560 500 .5
+warte .3
+bild q_b3.png
+bemalen suppe
+klick 270 248
+klick 1750 170
+ziehe 760 620 1160 640 .5
+ziehe 760 680 1160 700 .5
+klick 1564 232
+ziehe 800 560 1100 760 .3
+warte .3
+bild q_b4.png
+taste Z
+warte .2
+bild q_b5.png
+bemalen kanne
+maledemo
+warte .3
+bild q_b6.png
+bemalen kopfhoerer
+maledemo
+maus 960 400
+rad 4
+warte .3
+bild q_b7.png
+messen
+bemalen fahrrad
+klick 270 298
+maus 1000 434
+warte .3
+bild q_b8.png
+klick 270 248
+drueck D 1
+warte 1.2
+drueck D 0
+rad 3
+klick 1564 232
+ziehe 850 420 1050 480 .4
+maus 1040 480
+warte .2
+bild q_b9.png
+messen
+toepfern
+topfdemo 2
+klick 270 406
+warte .3
+ziehe 700 900 700 500 .5
+klick 1626 170
+ziehe 900 560 1050 560 .4
+warte .2
+bild q_b10.png

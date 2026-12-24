@@ -23,7 +23,7 @@
   wenn wuttke_schichtende==1 -> plausch
   wenn wuttke_sirene==1 & tomek_horn==1 & adomeit_schluessel==1 -> schichtende
   wenn wuttke_gefallen==1 & tag>wuttke_tag -> gefallen
-  wenn tag==wuttke_tag -> plausch
+  wenn tag==wuttke_tag | ruhig_wuttke==1 -> plausch
   wenn !wuttke_plan -> plan
   wenn !wuttke_sprayer & kiki_verraten==0 -> sprayer
   wenn !wuttke_lampe -> lampe
@@ -1403,9 +1403,9 @@ Schönes Blau. Wie meine Durchschläge.
 Violett. Das gab es nur im Farbwerk.
 Lila mag ich. Aber sagen Sie es nicht weiter.
 %% handel_angebot
-Ich biete Ihnen {preis} Euro.
-{preis} Euro, aus meiner eigenen Tasche.
-Sind {preis} Euro in Ordnung? Gern auch schriftlich.
+Ich biete Ihnen {preis}.
+{preis}, aus meiner eigenen Tasche.
+Sind {preis} in Ordnung? Gern auch schriftlich.
 %% handel_ja
 Einverstanden. Bitte hier unterschreiben.
 Sehr gut. So machen wir das.

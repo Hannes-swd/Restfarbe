@@ -19,7 +19,8 @@ const std::vector<DingPlan>& dingPlaene() {
         { { "staffelei", "Staffelei", 1.75f }, staffelei, true, false }, { { "regal", "Farbenregal", 1.80f }, regal, true, false }, { { "ofen", "Kleiner Ofen", 1.70f }, ofen, true, false },
         { { "sofa", "Altes Sofa", 1.80f }, sofa, true, false }, { { "bauplan", "Bauplan", 0.60f }, bauplan, false, false }, { { "kassette", "Musikkassette", 0.11f }, kassette, false, false },
         { { "teller", "Teller mit Löffel", 0.25f }, teller, false, false }, { { "wagenrad", "Wagenrad", 0.70f }, wagenrad, false, false }, { { "wasserhahn", "Wasserhahn", 0.20f }, wasserhahn, false, false },
-        { { "hundeleine", "Hundeleine", 0.40f }, hundeleine, false, false } };
+        { { "hundeleine", "Hundeleine", 0.40f }, hundeleine, false, false }, { { "kamera", "Alte Kamera", 0.22f }, kamera, false, false },
+        { { "schere", "Schere und Kleber", 0.24f }, schere, false, false }, { { "marker", "Marker", 0.14f }, marker, false, false } };
     return P;
 }
 const std::vector<DingInfo>& dinge() {
@@ -38,8 +39,8 @@ constexpr float BILDWINKEL = 24.f; constexpr int BILD = 512;
 void untermalen(Geo& g, float hell, float deck) {      // der Koerper bekommt fast die Farbe der Kreide: zwischen den Strichen bleibt nichts Schwarzes
     for (SolidVertex& s : g.solids) { vec3 c = vec3(float(s.rgba & 255u), float((s.rgba >> 8) & 255u), float((s.rgba >> 16) & 255u)) / 255.f; s.rgba = packRgba(c * hell * (0.86f + 0.14f * s.n.y), deck); }
 }
-Fertig baue(Renderer& r, int ding, vec3 farbe) {
-    const DingPlan& pl = dingPlaene()[size_t(ding)]; Modell m(uint32_t(ding) * 101u + 7u); m.farbe = farbe; pl.bau(m); Fertig f;
+Fertig baue(Renderer& r, int ding, vec3 farbe, const std::vector<Tupfer>& bunt) {
+    const DingPlan& pl = dingPlaene()[size_t(ding)]; Modell m(uint32_t(ding) * 101u + 7u); m.farbe = farbe; pl.bau(m); if (!bunt.empty()) { Malgeo q; q.g = std::move(m.g); q.fertig(m.marken); for (auto& t : bunt) tupfe(q, t); m.g = std::move(q.g); } Fertig f;
     vec3 lo(1e9f), hi(-1e9f); for (auto& s : m.g.solids) { lo = glm::min(lo, s.p); hi = glm::max(hi, s.p); } vec3 mi = (lo + hi) * 0.5f, gr = hi - lo;
     float k = pl.info.groesse / std::max({ gr.x, gr.y, gr.z }); f.mass = glm::scale(mat4(1), vec3(k)) * versetzt(pl.steht ? -vec3(mi.x, lo.y, mi.z) : -mi);
     // Der Strichshader hebt jeden Strich 4 bis 16 mm ab. Auf der Strasse gut, bei kleinen Dingen steht dann alles ab: vorher hineinruecken
@@ -65,14 +66,14 @@ Fertig baue(Renderer& r, int ding, vec3 farbe) {
 }
 
 struct DingDaten {
-    std::map<uint64_t, Fertig> fertig; std::map<int, unsigned> bilder; uint32_t zaehler = 0;
+    std::map<uint64_t, Fertig> fertig; std::map<int, unsigned> bilder; std::map<int, std::vector<Tupfer>> bunt; uint32_t zaehler = 0;
     Fertig& hol(Renderer& r, int ding, vec3 farbe) {
         bool gef = dingPlaene()[size_t(ding)].gefaerbt; uint64_t key = uint64_t(ding) << 32 | (gef ? packRgba(farbe) : 0u);
         auto it = fertig.find(key);
         if (it == fertig.end()) {
             int n = 0; auto alt = fertig.end(); for (auto i = fertig.begin(); i != fertig.end(); ++i) if (int(i->first >> 32) == ding) { n++; if (alt == fertig.end() || i->second.benutzt < alt->second.benutzt) alt = i; }
             if (n >= 40 && alt != fertig.end()) { r.release(alt->second.welt); r.release(alt->second.gross); fertig.erase(alt); }     // viele gemischte Farben: die aelteste vergessen
-            it = fertig.emplace(key, baue(r, ding, farbe)).first;
+            it = fertig.emplace(key, baue(r, ding, farbe, bunt[ding])).first;
         }
         it->second.benutzt = ++zaehler; return it->second;
     }
@@ -83,6 +84,11 @@ bool Gegenstaende::init(Renderer&) { d_ = std::make_shared<DingDaten>(); return 
 void Gegenstaende::draw(Renderer& r, int ding, const mat4& platz, std::vector<Stroke>&, vec3 farbe) {
     if (!d_ || ding < 0 || ding >= int(dinge().size())) return;
     Fertig& f = d_->hol(r, ding, farbe); mat4 M = platz * f.mass; r.drawModel(f.welt, &M, 1);
+}
+
+Malgeo Gegenstaende::rohbau(int ding) const { if (ding < 0 || ding >= int(dinge().size())) return {}; Modell m(uint32_t(ding) * 101u + 7u); m.farbe = vec3(1); dingPlaene()[size_t(ding)].bau(m); untermalen(m.g, 0.86f, 0.95f); Malgeo q; q.g = std::move(m.g); q.fertig(m.marken); return q; }
+void Gegenstaende::bemale(Renderer& r, int ding, const std::vector<Tupfer>& t) {
+    if (!d_ || ding < 0) return; auto& alt = d_->bunt[ding]; if (alt.empty() && t.empty()) return; alt = t; for (auto i = d_->fertig.begin(); i != d_->fertig.end();) if (int(i->first >> 32) == ding) { r.release(i->second.welt); r.release(i->second.gross); i = d_->fertig.erase(i); } else ++i;
 }
 
 unsigned Gegenstaende::bild(Renderer& r, int ding, float dreh, float zeit, vec3 farbe) {

@@ -1,0 +1,52 @@
+neu
+tag 6
+kennt brzoska
+setze v.brzoska 70
+kennt nilay
+setze v.nilay 70
+kennt tomek
+setze v.tomek 70
+kennt wuttke
+setze v.wuttke 70
+kennt kiki
+setze v.kiki 70
+kennt adomeit
+setze v.adomeit 70
+kennt sandmann
+setze v.sandmann 70
+kennt juri
+setze v.juri 70
+kapitel 7
+zonen 1
+zeit 9.5
+geh -26
+warte 1
+bild q_l0.png
+zeit 13
+geh -26
+warte 1
+bild q_l1.png
+zeit 19
+geh -26
+warte 1
+bild q_l2.png
+zeit 23
+geh -26
+warte 1
+bild q_l3.png
+zeit 9.5
+geh -5
+warte 1
+bild q_l4.png
+zeit 13
+geh -5
+warte 1
+bild q_l5.png
+zeit 19
+geh -5
+warte 1
+bild q_l6.png
+zeit 23
+geh -5
+warte 1
+bild q_l7.png

@@ -1,4 +1,5 @@
 // Wiederkehrende Dinge: Laternen, Fenster, Tonnen, Zettel, Schrift. Und alles, was leuchtet.
+#include "core/Sprache.h"
 #include "world/Szene.h"
 
 float Leuchte::staerke(float h, float zeit) const {
@@ -130,7 +131,8 @@ void reifen(Bau& b, vec3 m, float R, float d, vec3 achse) {
     b.ring(m + n * d * 0.7f, u, v, R - 0.01f, 0.025f, hex(0x9A97AE)); b.ring(m + n * d * 0.7f, u, v, R - 2 * d + 0.015f, 0.022f, hex(0x7C7A94));
 }
 
-void schrift3d(Bau& b, const std::string& t, vec3 pos, float size, vec3 col, float dicke, float druck, Kind k, vec3 re, vec3 ob) {
+void schrift3d(Bau& b, const std::string& de, vec3 pos, float size, vec3 col, float dicke, float druck, Kind k, vec3 re, vec3 ob) {
+    const std::string t = trFest(de);
 #if RF_SCHRIFT
     float w = schrift::breite(t, size); size_t n0 = b.g->strokes.size();
     schrift::wand(t, pos - re * (w * 0.5f), re, ob, size, col, dicke, druck, k, b.zone, b.g->strokes);

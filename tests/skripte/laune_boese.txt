@@ -1,0 +1,51 @@
+neu
+tag 6
+kennt brzoska
+setze v.brzoska -40
+kennt nilay
+setze v.nilay -40
+kennt tomek
+setze v.tomek -40
+kennt wuttke
+setze v.wuttke -40
+kennt kiki
+setze v.kiki -40
+kennt adomeit
+setze v.adomeit -40
+kennt sandmann
+setze v.sandmann -40
+kennt juri
+setze v.juri -40
+kapitel 2
+zeit 9.5
+geh -26
+warte 1
+bild q_b0.png
+zeit 13
+geh -26
+warte 1
+bild q_b1.png
+zeit 19
+geh -26
+warte 1
+bild q_b2.png
+zeit 23
+geh -26
+warte 1
+bild q_b3.png
+zeit 9.5
+geh -5
+warte 1
+bild q_b4.png
+zeit 13
+geh -5
+warte 1
+bild q_b5.png
+zeit 19
+geh -5
+warte 1
+bild q_b6.png
+zeit 23
+geh -5
+warte 1
+bild q_b7.png

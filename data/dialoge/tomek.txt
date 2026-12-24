@@ -27,7 +27,7 @@
   wenn tomek_klinke_gab==1 & paar==0 & tag>tomek_klinke_tag+1 -> klinke_wartet
   wenn paar==1 & !tomek_paar -> zusammen
   wenn paar==2 & !tomek_paar -> eimer
-  wenn tag==tomek_tag -> plausch
+  wenn tag==tomek_tag | ruhig_tomek==1 -> plausch
   wenn tomek_raten>0 -> rate
   wenn !tomek_klinken -> klinken
   wenn nilay_rat==4 & paar==0 & tag>nilay_rat_tag & !tomek_preis -> voller_preis
@@ -1373,7 +1373,8 @@ tomek: Morgen ist es fertig. Hol es dann ab.
 ~ v.tomek += 4
 ! ding fahrrad
 tomek/froh: Juris Fahrrad ist fertig.
-erzaehler: Es ist gelb. Die Klingel ist eine kleine Türklinke.
+{sache_fahrrad==0} erzaehler: Es ist gelb. Die Klingel ist eine kleine Türklinke.
+{sache_fahrrad>0} erzaehler: Es hat deine Farben. Die Klingel ist eine kleine Türklinke.
 * Das ist das beste Fahrrad der Welt!
     ~ v.tomek += 4
     tomek/verlegen: Es bremst nur hinten.
@@ -1768,9 +1769,9 @@ Blau mag ich. Wegen der Wäscherei.
 Lila sieht man selten. Schön.
 Lila. Hm. Das merk ich mir.
 %% handel_angebot
-{preis} Euro.
-{preis} Euro. Und ein Käsebrot.
-Ich geb dir {preis} Euro. Mehr hab ich nicht.
+{preis}.
+{preis}. Und ein Käsebrot.
+Ich geb dir {preis}. Mehr hab ich nicht.
 %% handel_ja
 Gut. Hier.
 Passt. Hier.

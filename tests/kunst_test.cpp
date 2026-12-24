@@ -1,7 +1,12 @@
+#include "art/Foto.h"
+#include "gfx/Png.h"
+#include <fstream>
+#include <iterator>
 #include "art/Auge.h"
 #include "art/Messung.h"
 #include "gfx/Png.h"
 #include "../src/gfx/Png.cpp"
+#include "../src/gfx/PngLesen.cpp"
 #include <chrono>
 #include <cstdio>
 #include <filesystem>
@@ -182,6 +187,16 @@ static void kohlebild(Leinwand& l) {     // so faengt jeder an: Kohle und Kalkwe
     for (int i = 0; i < 8; i++) h.linie({ 0, 490.f + i * 13.f }, { 800, 488.f + i * 13.f }, W::Kohle, k, 6, 0.6f, 600);
     for (int i = 0; i < 12; i++) h.linie({ 80.f + i * 42.f, 200.f - 90.f * std::sin(i / 11.f * PI) }, { 100.f + i * 41.f, 180.f - 90.f * std::sin(i / 11.f * PI) }, W::Kreide, w, 5, 0.7f, 350);
 }
+// Hausfront mit der Feder: viele ruhige, geplante Linien und fast keine Flaeche
+static void federzeichnung(Leinwand& l, bool farbe) {
+    l.neu(Papier::Weiss, 21); Hand h(l, 9); const vec3 T = F("kesselruss"); auto L = [&](float a, float b, float c, float d, float r = 3.f) { h.linie({ a, b }, { c, d }, W::Feder, T, r, .75f, 420.f); };
+    if (farbe) { l.fuellen({ { 230, 190 }, { 480, 80 }, { 730, 190 } }, W::Kreide, F("werkrot"), 11, .7f, 4); l.fuellen({ { 0, 610 }, { 960, 600 }, { 960, 720 }, { 0, 720 } }, W::Kreide, F("kanalgruen"), 14, .7f, 5); }
+    L(230, 190, 230, 610, 4); L(730, 190, 730, 610, 4); L(230, 190, 730, 190, 4); L(230, 190, 480, 80, 4); L(480, 80, 730, 190, 4); L(20, 612, 940, 606, 4);
+    for (int j = 0; j < 3; j++) for (int i = 0; i < 4; i++) { float x = 262.f + 118.f * i, y = 220.f + 120.f * j; if (j == 2 && i == 1) { L(x, y, x, 610); L(x + 80, y, x + 80, 610); L(x, y, x + 80, y); h.kreis({ x + 66, y + 80 }, 5, W::Feder, T, 2); continue; } L(x, y, x + 74, y); L(x + 74, y, x + 74, y + 82); L(x + 74, y + 82, x, y + 82); L(x, y + 82, x, y); L(x + 37, y, x + 37, y + 82, 2); L(x, y + 40, x + 74, y + 40, 2); }
+    for (int j = 0; j < 4; j++) for (int i = 0; i < 4 + j * 3; i++) { float y = 110.f + 20.f * j, b = (y - 80) * 2.2f; float x = 480 - b + 2 * b * (float(i) + .5f) / float(4 + j * 3); L(x, y, x + 5, y + 14, 2); }
+    L(850, 610, 846, 380, 6); for (int i = 0; i < 16; i++) { float a = i * .39f; vec2 c(846, 330); L(c.x + std::cos(a) * 30, c.y + std::sin(a) * 30, c.x + std::cos(a) * (70 + 12 * (i % 3)), c.y + std::sin(a) * (70 + 12 * (i % 3)), 2.5f); }
+    h.kreis({ 110, 130 }, 44, W::Feder, T, 3); L(60, 610, 60, 480, 3); L(180, 610, 180, 480, 3); L(60, 500, 180, 500, 3); L(60, 540, 180, 540, 3);
+}
 static void rueckgaengigBetrug(Leinwand& l) { l.neu(Papier::Karton, 11); Hand h(l, 3); for (int i = 0; i < 60; i++) h.linie({ 100, 50.f + i * 8.f }, { 700, 55.f + i * 8.f }, W::Kreide, F("werkrot"), 8); while (l.log().size() > 2) l.zurueck(); }
 static void striche_viele(Leinwand& l) { l.neu(Papier::Weiss, 11); Hand h(l, 3); for (int i = 0; i < 60; i++) { vec2 p(h.r.range(50, 900), h.r.range(40, 680)); float a = h.r.range(0, 6.f); h.linie(p, p + vec2(std::cos(a), std::sin(a)) * 110.f, W::Kreide, farbtoene()[size_t(h.r.i(12))].farbe, 7); } }
 
@@ -199,6 +214,10 @@ static void leinwandPruefen() {
     pruefe(l.rgba() == eins, "nach zurueck ist das Bild Pixel fuer Pixel wie vorher"); pruefe(l.log().size() == 1, "Protokoll ist mit zurueckgenommen"); pruefe(l.aktivSekunden() == zeit2 && zeit2 > zeit1, "verbrauchte Zeit bleibt");
     l.leeren(); pruefe(l.rgba() == blank && l.log().empty(), "leeren macht das Blatt leer"); pruefe(l.zurueck() && l.rgba() == eins && l.log().size() == 1, "leeren laesst sich zuruecknehmen");
     pruefe(l.zurueck() && l.rgba() == blank, "letzter Strich weg = leeres Papier"); pruefe(!l.zurueck(), "mehr gibt es nicht zurueckzunehmen");
+    { Leinwand q; q.neu(Papier::Karton, 6); auto leer = q.rgba(); q.gerade({ 60, 60 }, { 500, 300 }, W::Feder, F("nachtblau"), 4, .8f, 1.f); auto a = q.rgba(); q.fuellen({ { 100, 100 }, { 400, 120 }, { 300, 400 } }, W::Kreide, F("werkrot"), 10, .8f, 2.f); auto b = q.rgba();
+      pruefe(a != leer && b != a && q.log().size() == 2, "gerade und fuellen malen je einen Strich"); pruefe(q.zurueck() && q.rgba() == a && q.zurueck() && q.rgba() == leer && !q.kannZurueck(), "beide lassen sich zuruecknehmen");
+      pruefe(q.wieder() && q.rgba() == a && q.wieder() && q.rgba() == b && q.log().size() == 2 && !q.wieder(), "wiederholen bringt beide zurueck"); q.zurueck(); q.gerade({ 10, 10 }, { 90, 90 }, W::Kreide, F("orange"), 5, .8f, 1.f); pruefe(!q.wieder(), "nach neuem Strich gibt es nichts zu wiederholen");
+      q.leeren(); q.zurueck(); pruefe(q.wieder() && q.rgba() == leer && q.log().empty() && q.zurueck() && q.log().size() == 2, "leeren und wiederholen"); q.fuellen({ { 5, 5 } }, W::Kreide, F("orange"), 5, .8f, 1.f); q.fuellen({ { -900, -900 }, { 5000, 10 }, { 300, 9000 } }, W::Pinsel, F("orange"), 40, 1, 1.f); pruefe(q.log().size() == 3, "zu kleine Flaeche zaehlt nicht, riesige stuerzt nicht ab"); }
     l.strichStart({ 50, 50 }, W::Kreide, F("orange"), 10, 1); l.strichWeiter({ 200, 80 }, 1); pruefe(l.zurueck() && !l.amZeichnen() && l.rgba() == blank && l.log().empty(), "zurueck mitten im Strich");
 
     // Protokoll
@@ -273,6 +292,10 @@ int main(int argc, char**) {
     bild("gekritzel_bunt", [](Leinwand& l) { gekritzel(l, true, 3000, 7); });
     bild("einfarbig", [](Leinwand& l) { einfarbig(l); });
     bild("linienbild", [](Leinwand& l) { linienbild(l); });
+    bild("federzeichnung", [](Leinwand& l) { federzeichnung(l, false); });
+    bild("federzeichnung_farbe", [](Leinwand& l) { federzeichnung(l, true); }, true);
+    bild("feder_streu", [](Leinwand& l) { l.neu(Papier::Weiss, 4); Hand h(l, 5); for (int i = 0; i < 110; i++) { vec2 a(h.r.range(20, 940), h.r.range(20, 700)); h.linie(a, a + vec2(h.r.sym(90), h.r.sym(90)), W::Feder, F("kesselruss"), 3); } });
+    bild("fuellungen", [](Leinwand& l) { l.neu(Papier::Karton, 5); const char* f[] = { "werkrot", "nachtblau", "schwefelgelb", "kanalgruen" }; for (int i = 0; i < 4; i++) { std::vector<vec2> p; vec2 c(120.f + 185.f * i, 300); for (int k = 0; k < 40; k++) { float a = float(k) * .157f; p.push_back(c + vec2(std::cos(a), std::sin(a)) * (60.f + 26.f * std::sin(a * (3 + i)))); } l.fuellen(p, i == 1 ? W::Pinsel : i == 3 ? W::Kohle : W::Kreide, F(f[i]), 10, .85f, 1.5f); l.tick(.5f); } });
     bild("streustriche", [](Leinwand& l) { striche_viele(l); });
     bild("strichmaennchen", [](Leinwand& l) { strichmaennchen(l); });
     bild("schlicht", [](Leinwand& l) { schlicht(l); });
@@ -305,12 +328,13 @@ int main(int argc, char**) {
     auto unter = [&](const char* a, const char* b, float abstand) { pruefe(G(a).wert + abstand <= G(b).wert, std::string(a) + " muss unter " + b + " liegen"); };
     pruefe(G("leer").wert == 0 && G("leer").leer && G("leer_gewartet").wert == 0 && G("leer_gewartet").leer, "leer ist leer");
     unter("leer", "zwei_striche", 0.2f); unter("zwei_striche", "gekritzel", 1.f); unter("gekritzel", "strichmaennchen", 5.f); unter("gekritzel_langsam", "schlicht", 15.f); unter("gekritzel_bunt", "schlicht", 15.f); unter("einfarbig", "schlicht", 20.f); unter("streustriche", "schlicht", 4.f); unter("strichmaennchen", "landschaft", 10.f);
+    unter("schlicht", "federzeichnung", 4.f); unter("feder_streu", "federzeichnung", 20.f); unter("federzeichnung", "federzeichnung_farbe", 5.f); unter("streustriche", "federzeichnung", 12.f); unter("federzeichnung", "detailreich", 5.f);
     unter("schlicht", "landschaft", 8.f); unter("landschaft", "detailreich", 5.f); unter("fuenf_striche", "strichmaennchen", 10.f); unter("betrug_zurueck", "schlicht", 25.f);
     pruefe(std::abs(G("zwei_striche").wert - G("zwei_striche_warten").wert) < 0.01f && std::abs(G("zwei_striche").muehe - G("zwei_striche_warten").muehe) < 0.01f, "Warten aendert nichts");
     pruefe(G("schlicht").wert > 35 && G("landschaft").wert > 52 && G("detailreich").wert > 65 && G("zwei_striche").wert < 5 && G("gekritzel").wert < 20, "Groessenordnung");
     for (const Bild& b : B) {
         const std::string& n = b.name; const Gutachten& g = b.g; auto in = [&](std::initializer_list<const char*> v) { for (auto x : v) if (n == x) return true; return false; };
-        pruefe(g.leer == in({ "leer", "leer_gewartet" }), n + ": leer falsch"); pruefe(g.faul == in({ "zwei_striche", "zwei_striche_warten", "fuenf_striche", "betrug_zurueck" }), n + ": faul falsch");
+        pruefe(g.leer == in({ "leer", "leer_gewartet" }), n + ": leer falsch"); pruefe(g.faul == in({ "zwei_striche", "zwei_striche_warten", "fuenf_striche", "betrug_zurueck", "fuellungen" }), n + ": faul falsch");
         pruefe(g.gekritzel == in({ "gekritzel", "gekritzel_langsam", "gekritzel_bunt" }), n + ": gekritzel falsch"); pruefe(g.kopie == in({ "kopie", "kopie_veraendert", "kopie_ungenau", "kopie_gespiegelt" }), n + ": kopie falsch");
         pruefe(g.notizen.size() >= 2 && g.notizen.size() <= 5, n + ": Anzahl Notizen"); for (float z : g.zug) pruefe(z >= 0 && z <= 1, n + ": Merkmal ausserhalb 0..1"); pruefe(b.msAuge < 120, n + ": Auge zu langsam");
     }
@@ -327,6 +351,15 @@ int main(int argc, char**) {
     AuftragErgebnis e = pruefeAuftrag(G("blau"), { { Z_blau, 0.6f, false }, { Z_wild, 0.5f, true } }); pruefe(e.erfuellt && e.einzeln.size() == 2 && e.einzeln[0] && e.einzeln[1], "Auftrag blau und nicht wild");
     e = pruefeAuftrag(G("blau"), { { Z_blau, 0.6f, false }, { Z_symmetrie, 0.6f, false } }); pruefe(!e.erfuellt && e.einzeln[0] && !e.einzeln[1], "halb erfuellter Auftrag"); pruefe(!pruefeAuftrag(G("leer"), { { Z_leer, 0.5f, false } }).erfuellt, "ein leeres Blatt erfuellt keinen Auftrag");
 
+    {   // Fotos: schreiben, lesen, filtern, zuschneiden, kaputte Dateien
+        FotoBild b; b.w = 240; b.h = 160; b.px.resize(240 * 160 * 4); for (int y = 0; y < 160; y++) for (int x = 0; x < 240; x++) { uint8_t* p = &b.px[size_t(y * 240 + x) * 4]; const bool kasten = x > 60 && x < 180 && y > 40 && y < 120; p[0] = uint8_t(kasten ? 210 : 40); p[1] = uint8_t(kasten ? 120 : 45 + x % 3); p[2] = uint8_t(kasten ? 50 : 70); p[3] = 255; }
+        const std::string f = "build/teststand/probe.png"; pruefe(writePng(f, b.w, b.h, b.px.data()), "PNG schreiben"); FotoBild c; pruefe(readPng(f, c.w, c.h, c.px) && c.w == b.w && c.h == b.h && c.px == b.px, "PNG wieder lesen");
+        FotoBild n; pruefe(readPng(std::string(RF_QUELLE) + "/tests/probe_net.png", n.w, n.h, n.px) && n.px == b.px, "gepackte PNG aus anderem Programm");
+        for (int i = 0; i < int(Filter::ANZAHL); i++) { const FotoBild q = filtern(b, Filter(i)); pruefe(q.w == b.w && q.h == b.h && q.px.size() == b.px.size() && (i == 0) == (q.px == b.px), "Filter"); }
+        const FotoBild z = zuschneiden(b, { .25f, .25f, .5f, .5f }); pruefe(z.w == 120 && z.h == 80 && z.px[0] == b.px[size_t(40 * 240 + 60) * 4], "Zuschneiden"); pruefe(verkleinern(b, 60).w == 60 && verkleinern(b, 60).h == 40, "Verkleinern"); pruefe(!zuschneiden(b, { .99f, .99f, 1, 1 }).leer(), "Rand");
+        const auto u = umrisse(b); float rand = 0, mitte = 0; for (int y = 60; y < 100; y++) { float r = 0; for (int x = 55; x < 66; x++) r = std::max(r, u[size_t(y * 240 + x)]); rand += r; mitte += u[size_t(y * 240 + 120)]; } pruefe(rand > 30 && mitte < 1, "Umrisse am Kasten, nicht mittendrin");
+        std::ifstream ein(f, std::ios::binary); std::string d((std::istreambuf_iterator<char>(ein)), {}); int gelesen = 0; Rng q(5); for (int i = 0; i < 200; i++) { std::string k = d; if (i % 2) k.resize(size_t(q.i(int(d.size())))); else for (int j = 0; j < 6; j++) k[size_t(8 + q.i(200))] = char(q.i(256)); { std::ofstream o("build/teststand/kaputt.png", std::ios::binary); o << k; } FotoBild x; gelesen += readPng("build/teststand/kaputt.png", x.w, x.h, x.px); } pruefe(gelesen < 200, "kaputte Dateien werfen nichts um");
+    }
     double sek = ms(start) / 1000.; pruefe(sek < 60, "Test dauert zu lange");
     std::printf("\n%d Pruefungen, %d Fehler, %.1f s\n", geprueft, fehler, sek);
     return fehler ? 1 : 0;

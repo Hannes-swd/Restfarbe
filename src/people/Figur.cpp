@@ -27,9 +27,9 @@ struct Figuren::Modell {
 Figuren::Figuren() = default;
 Figuren::~Figuren() = default;
 
-int Figuren::zone(Wer w) { return w == Wer::Ich ? 0 : w == Wer::Hund ? 13 : 7 + int(w); }
+int Figuren::zone(Wer w) { return w == Wer::Ich || w == Wer::Mara || w > Wer::Ehmke ? 0 : w == Wer::Hund ? 13 : w > Wer::Hund ? 6 : 7 + int(w); }
 vec3 Figuren::kreide(Wer w) {
-    static const uint32_t f[WER_ANZAHL] = { 0xF6EDD8, 0xFF6F5E, 0x86A8FF, 0xFFE24A, 0xCDA27C, 0x62DC84, 0xC294FF, 0xA4F0EC, 0xFF9E3E, 0xF0A8BE };
+    static const uint32_t f[WER_ANZAHL] = { 0xF6EDD8, 0xFF6F5E, 0x86A8FF, 0xFFE24A, 0xCDA27C, 0x62DC84, 0xC294FF, 0xA4F0EC, 0xFF9E3E, 0xF0A8BE, 0x9CE4C4, 0xFFB070, 0xD0A8E8, 0xFF7FB0, 0xE8D06A, 0xB8BCC8, 0xF0E0A0, 0xC8B090 };
     return hex(f[std::clamp(int(w), 0, WER_ANZAHL - 1)]);
 }
 
@@ -41,7 +41,7 @@ bool Figuren::init(Renderer& r) {
         auto hoch = [&](Huelle& h) { h.gpu = r.upload(h.geo); h.geo = Geo(); };
         for (Huelle& h : m.e.leib) hoch(h);
         for (Huelle& h : m.e.kopf) hoch(h);
-        hoch(m.e.lampe); hoch(m.e.pappe); hoch(m.e.kappe);
+        hoch(m.e.schal[0]); hoch(m.e.schal[1]); hoch(m.e.baender); hoch(m.e.lampe); hoch(m.e.pappe); hoch(m.e.kappe);
     }
     return true;
 }
@@ -104,6 +104,19 @@ static void schatten(const Entwurf& e, const FigurZustand& z, const Haltung& h, 
     }
 }
 
+// Was jemand je nach Lage zusaetzlich traegt
+static void lage(Renderer& r, const Entwurf& e, const FigurZustand& z, const mat4* B, const Haltung& h, vec3 blick, std::vector<Stroke>& dyn) {
+    if (z.schal) { const Huelle& q = e.schal[z.schal == 2]; r.drawModel(q.gpu, B, e.s.n); umriss(q, B, e, blick, dyn); }
+    if (z.baender && e.baender.gpu.strokes) r.drawModel(e.baender.gpu, B, e.s.n);
+    const float sz = float(e.wer) * 11.f; mat3 L(B[Brust]);
+    if (z.blume) { const vec3 m = vec3(B[Brust] * vec4(e.anstecker, 1)), n = L * vec3(0, 0, 1); for (int i = 0; i < 6; i++) { const float a = float(i) / 6.f * 2 * PI; const vec3 d = L * vec3(std::cos(a), std::sin(a), .15f); dyn.push_back(makeStroke(m + d * .010f, m + d * .026f, m + d * .042f, .026f, n, z.blumeF * (i % 2 ? 1.f : .84f), 1.15f, sz + float(i), Kind::Fill)); } dyn.push_back(makeStroke(m + n * .012f - L * vec3(.006f, 0, 0), m + n * .012f, m + n * .012f + L * vec3(.006f, 0, 0), .024f, n, { .96f, .94f, .86f }, 1.2f, sz, Kind::Line)); }
+    if (!z.schirm || z.lampe || h.requisit || e.wer == Wer::Kaefig) return;      // sie haelt statt des Schirms den Kaefig hoch
+    const vec3 f0 = glm::normalize(e.s.p[HandR] - e.s.p[UarmR]), H = vec3(B[HandR] * vec4(e.s.p[HandR] + f0 * .078f * e.m.hand, 1)); const float oben = z.pos.y + z.hoch + e.m.groesse * 1.0f + .36f; vec3 spitze(glm::mix(H.x, z.pos.x, .45f), oben, glm::mix(H.z, z.pos.z, .3f));
+    dyn.push_back(makeStroke(H - vec3(0, .10f, 0), (H + spitze) * .5f, spitze + vec3(0, .06f, 0), .020f, blick, hex(0x4A3E44), 1.1f, sz, Kind::Line)); const vec3 col = e.wer == Wer::Zaehler ? hex(0x86849C) : Figuren::kreide(e.wer) * .82f; const float R = .56f;
+    for (int i = 0; i < 8; i++) for (int j = 0; j < 9; j++) { const float a = (float(i) + (float(j) + .5f) / 9.f) / 8.f * 2 * PI + .2f, durch = .05f * std::sin((float(j) + .5f) / 9.f * PI); auto q = [&](float t) { return spitze + vec3(std::cos(a) * R * t, -.26f * t * t + durch * t, std::sin(a) * R * t); }; vec3 n = glm::normalize(vec3(std::cos(a) * .6f, 1.f, std::sin(a) * .6f)); if (n.z < 0) n.z *= .3f; dyn.push_back(makeStroke(q(.02f), q(.52f), q(1.f), .062f, n, col * (i % 2 ? 1.f : .80f) * lerp(.92f, 1.08f, hashF(uint32_t(i * 9 + j))), 1.15f, sz + float(i * 9 + j), Kind::Fill)); }
+    for (int i = 0; i < 8; i++) { const float a = float(i) / 8.f * 2 * PI + .2f, b = a + PI / 4.f; auto q = [&](float w, float y) { return spitze + vec3(std::cos(w) * R * 1.01f, -.26f + y, std::sin(w) * R * 1.01f); }; dyn.push_back(makeStroke(q(a, 0), q((a + b) * .5f, .075f), q(b, 0), .016f, { 0, .5f, .8f }, col * .5f, 1.f, sz + float(i), Kind::Line)); }
+}
+
 void Figuren::draw(Renderer& r, Wer w, const FigurZustand& z, std::vector<Stroke>& dyn) {
     if (size_t(w) >= m_.size()) return;
     Modell& m = m_[size_t(w)]; const Entwurf& e = m.e; Haltung h; Ausdruck a; bool folge; pose(m, z, h, a, folge);
@@ -118,6 +131,7 @@ void Figuren::draw(Renderer& r, Wer w, const FigurZustand& z, std::vector<Stroke
     const Huelle* Lb = kl < e.leib.size() ? &e.leib[kl] : nullptr, *K2 = hu < e.kopf.size() ? &e.kopf[hu] : nullptr; if (w == Wer::Ich) { Lb = m.hole(r, false, int(kl), std::clamp(z.kleidFarbe, 0, STOFFFARBEN - 1)); K2 = m.hole(r, true, int(hu), hu ? std::clamp(z.hutFarbe, 0, STOFFFARBEN - 1) : 0); }
     if (Lb) { r.drawModel(Lb->gpu, B, e.s.n); umriss(*Lb, B, e, blick, dyn); if (e.m.rock) nachmalen(*Lb, B, e, blick, dyn); }
     if (K2) { r.drawModel(K2->gpu, B, e.s.n); umriss(*K2, B, e, blick, dyn); }
+    if (w != Wer::Hund) lage(r, e, z, B, h, blick, dyn);
     bool lampe = z.lampe && w != Wer::Hund && h.requisit == 0;
     if (lampe) {
         r.drawModel(e.lampe.gpu, B, e.s.n); umriss(e.lampe, B, e, blick, dyn); vec3 f0 = glm::normalize(e.s.p[HandR] - e.s.p[UarmR]), p = e.s.p[HandR] + f0 * 0.078f * e.m.hand + vec3(0.030f * e.m.hand, 0, 0); mat3 L = mat3(B[HandR]); vec3 l = vec3(B[HandR] * vec4(p + vec3(0, 0, 0.112f), 1)), vo = L * vec3(0, 0, 1), s1 = L * vec3(1, 0, 0), s2 = L * vec3(0, 1, 0);
