@@ -5,6 +5,9 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# Wo data und shaders beim Entwickeln liegen. Fuer das Paket zum Verteilen: -DRF_QUELLE=.
+set(RF_QUELLE "${CMAKE_SOURCE_DIR}" CACHE STRING "")
+
 # Bibliotheken: alles liegt in external/, es wird nichts heruntergeladen.
 # Sie machen nur die Technik (Fenster, OpenGL laden, Mathe, Soundkarte).
 # Alles, was man sieht oder hoert, entsteht im eigenen Code.
@@ -29,7 +32,7 @@ function(modul name)
     endif()
     target_include_directories(m_${name} ${art} src)
     target_include_directories(m_${name} SYSTEM ${art} external/glm external/miniaudio)
-    target_compile_definitions(m_${name} ${art} RF_QUELLE="${CMAKE_SOURCE_DIR}" GLM_ENABLE_EXPERIMENTAL NOMINMAX WIN32_LEAN_AND_MEAN _CRT_SECURE_NO_WARNINGS)
+    target_compile_definitions(m_${name} ${art} RF_QUELLE="${RF_QUELLE}" GLM_ENABLE_EXPERIMENTAL NOMINMAX WIN32_LEAN_AND_MEAN _CRT_SECURE_NO_WARNINGS)
     if(MSVC)
         target_compile_options(m_${name} ${art} /W4 /permissive- /utf-8 /MP)
     endif()
@@ -86,4 +89,10 @@ endif()
 if(EXISTS ${CMAKE_SOURCE_DIR}/steam/quellen/trailer_en/musik.cpp)
     add_executable(trailer_musik EXCLUDE_FROM_ALL steam/quellen/trailer_en/musik.cpp)
     target_link_libraries(trailer_musik PRIVATE m_audio)
+endif()
+
+# Figuren, Dinge und Schrift fuer die Webseite (nur auf Wunsch: --target web_export)
+if(EXISTS ${CMAKE_SOURCE_DIR}/tests/web_export.cpp)
+    add_executable(web_export EXCLUDE_FROM_ALL tests/web_export.cpp)
+    target_link_libraries(web_export PRIVATE m_people m_world)
 endif()

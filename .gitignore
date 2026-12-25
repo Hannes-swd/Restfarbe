@@ -32,3 +32,9 @@ desktop.ini
 
 # Steam: das Video ist fuer GitHub zu gross (ueber 100 MB)
 steam/trailer/*.mp4
+
+# Sperrdatei von FilmCraft
+*.fcproj.lock
+
+# Fertiges ZIP zum Hochladen (paket.bat)
+download/

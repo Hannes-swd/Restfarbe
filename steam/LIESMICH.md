@@ -19,6 +19,8 @@
 | `screenshots_englisch/01` bis `12` | Dieselben Screenshots für die englische Shopseite | 1920 × 1080 | freiwillig |
 | `trailer/Restfarbe_Trailer_1080p.mp4` | Trailer, 61 Sekunden | 1920 × 1080, 60 Bilder/s | ja |
 | `trailer/vorschaubild_1920x1080.png` | Trailer-Vorschaubild | 1920 × 1080 | nein |
+| `trailer/Restfarbe_Trailer_English_1080p.mp4` | Englischer Trailer, 67 Sekunden | 1920 × 1080, 60 Bilder/s | nein |
+| `trailer/vorschaubild_englisch_1920x1080.png` | Vorschaubild zum englischen Trailer | 1920 × 1080 | nein |
 | `texte/` | Kurztext, langer Text, Angaben | | ja |
 
 Stand der Größen: Steamworks-Seiten vom 24.12.2026.
@@ -31,3 +33,11 @@ Nach Änderungen am Spiel, im Projektordner in der Git Bash (braucht ffmpeg):
     bash steam/quellen/screenshots_bauen.sh
     ZIEL=steam/screenshots_englisch RESTFARBE_SPRACHE=en bash steam/quellen/screenshots_bauen.sh
     bash steam/quellen/trailer_bauen.sh
+
+Der englische Trailer entsteht in drei Schritten (Szenen aufnehmen, Musik rechnen, in FilmCraft schneiden):
+
+    bash steam/quellen/trailer_en/szenen.sh
+    cmake --build build/neu --config Release --target trailer_musik && build/neu/Release/trailer_musik.exe build/trailer/musik.f32 && ffmpeg -y -f f32le -ar 48000 -ac 2 -i build/trailer/musik.f32 build/trailer/musik.wav
+    node steam/quellen/trailer_en/schnitt.js
+
+Danach `steam/quellen/trailer_en/Restfarbe_Trailer_English.fcproj` in FilmCraft oeffnen und exportieren. Das Projekt braucht die Aufnahmen in `build/trailer`, die also nicht loeschen.

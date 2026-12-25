@@ -1,0 +1,21 @@
+RESTFARBE
+
+Deutsch
+1. Entpacke den ganzen Ordner. Starte das Spiel nicht direkt aus dem ZIP.
+2. Doppelklick auf Restfarbe.exe.
+3. Windows kennt das Programm noch nicht und zeigt beim ersten Start eine Warnung.
+   Klick auf "Weitere Informationen" und dann auf "Trotzdem ausführen".
+Laufen: A und D. Reden und benutzen: E. Skizzenbuch: Tab. Malen: Maus.
+Die Sprache stellst du im Titelbild unten rechts um.
+Deine Spielstände liegen in deinem Benutzerordner unter "Restfarbe".
+
+English
+1. Unpack the whole folder. Don't start the game from inside the ZIP.
+2. Double-click Restfarbe.exe.
+3. Windows doesn't know the program yet and shows a warning the first time.
+   Click "More info", then "Run anyway".
+Walk: A and D. Talk and use: E. Sketchbook: Tab. Draw: mouse.
+You can change the language at the bottom right of the title screen.
+Your saves are in your user folder under "Restfarbe".
+
+Windows 10 (64 Bit), OpenGL 4.3
